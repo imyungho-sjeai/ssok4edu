@@ -6537,7 +6537,7 @@ SSOK_OpenSettingsMenu:
     currentKey := SSOK_GetGeminiApiKey()
     apiStatus := (currentKey != "") ? "등록됨" : "미등록"
     Gui, SSOKSettings:Destroy
-    Gui, SSOKSettings:New, +AlwaysOnTop +ToolWindow, Setup && Update
+    Gui, SSOKSettings:New, +AlwaysOnTop +ToolWindow, Setup & Update
     Gui, SSOKSettings:Color, F8FAFC
     Gui, SSOKSettings:Margin, 20, 16
     Gui, SSOKSettings:Font, s13 Bold c0F4C81, 맑은 고딕
@@ -6547,8 +6547,13 @@ SSOK_OpenSettingsMenu:
     Gui, SSOKSettings:Add, Progress, x20 y+10 w400 h1 +Disabled BackgroundD5E0EC cD5E0EC, 100
     Gui, SSOKSettings:Font, s10 Bold c1E293B, 맑은 고딕
     Gui, SSOKSettings:Add, Text, x20 y+10 w400, 1) 업데이트 (UPDATE)
+    localFile := FileExist(A_ScriptDir . "\ssok.ahk") ? A_ScriptDir . "\ssok.ahk" : A_ScriptDir . "\ssok.exe"
+    FileGetTime, localRaw, %localFile%, M
+    FormatTime, localVer, %localRaw%, yyyy-MM-dd
+    IniRead, latestSha, % A_ScriptDir . "\ssok.ini", Update, LastSeenSha, __EMPTY__
+    latestVer := (latestSha = "__EMPTY__" || latestSha = "ERROR" || latestSha = "") ? "업데이트 시 확인" : latestSha
     Gui, SSOKSettings:Font, s9 Norm c475569, 맑은 고딕
-    Gui, SSOKSettings:Add, Text, x20 y+4 w270, GitHub 최신 버전으로 SSOK를 업데이트합니다.
+    Gui, SSOKSettings:Add, Text, x20 y+4 w270, 현재 버전: %localVer%  /  최신: %latestVer%
     Gui, SSOKSettings:Add, Button, x300 yp-4 w120 h30 gSSOK_Settings_RunUpdate, 업데이트 실행
 
     ; 2) GOOGLE API
@@ -6563,22 +6568,141 @@ SSOK_OpenSettingsMenu:
     Gui, SSOKSettings:Add, DropDownList, x82 yp-4 w220 vSSOK_SettingsModelChoice, gemini-2.5-pro|gemini-2.5-flash|gemini-2.0-flash
     GuiControl, SSOKSettings:ChooseString, SSOK_SettingsModelChoice, %curModel%
 
-    ; 3) Browser & K-Edufine 연동 (별도 창 없이 바로 실행)
+    ; 3) Browser & K-Edufine 연동 (CDP 기본 + Extension 선택)
+    browserMode := SSOK_GetBrowserMode()
+    isCdp := (browserMode != "EXT")
+    if (isCdp && !FileExist(A_Desktop . "\SSOK 업무 브라우저.lnk"))
+        SSOK_CreateCdpShortcuts()
     Gui, SSOKSettings:Add, Progress, x20 y+12 w400 h1 +Disabled BackgroundD5E0EC cD5E0EC, 100
     Gui, SSOKSettings:Font, s10 Bold c1E293B, 맑은 고딕
-    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 3) Browser && K-Edufine 연동
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 3) 브라우저 && K-에듀파인 연동
+    Gui, SSOKSettings:Font, s9 Bold c0F4C81, 맑은 고딕
+    Gui, SSOKSettings:Add, Radio, % "x26 y+8 w260 vSSOK_SettingsModeCdp gSSOK_Settings_SetModeCdp " . (isCdp ? "Checked" : ""), CDP (전용 브라우저 · 기본)
+    Gui, SSOKSettings:Add, Button, x290 yp-4 w130 h28 gSSOK_Settings_OpenCdpBrowser, 전용 브라우저 열기
     Gui, SSOKSettings:Font, s9 Norm c334155, 맑은 고딕
-    Gui, SSOKSettings:Add, Text, x20 y+8 w260, Microsoft Edge  (edge://extensions/)
-    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h30 gSSOK_Settings_InstallEdge, 설치 / 관리
-    Gui, SSOKSettings:Add, Text, x20 y+12 w260, Google Chrome   (chrome://extensions/)
-    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h30 gSSOK_Settings_InstallChrome, 설치 / 관리
+    Gui, SSOKSettings:Add, Radio, % "x26 y+10 w300 vSSOK_SettingsModeExt gSSOK_Settings_SetModeExt " . (!isCdp ? "Checked" : ""), 확장 Extension
+    Gui, SSOKSettings:Add, Text, x44 y+8 w240, Microsoft Edge  (edge://extensions/)
+    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h28 gSSOK_Settings_InstallEdge, 설치 / 관리
+    Gui, SSOKSettings:Add, Text, x44 y+10 w240, Google Chrome   (chrome://extensions/)
+    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h28 gSSOK_Settings_InstallChrome, 설치 / 관리
     Gui, SSOKSettings:Font, s8 Norm c64748B, 맑은 고딕
-    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 1. 확장 화면에서 개발자 모드를 켜세요.`n2. 열린 [extention] 폴더를 창으로 드래그하거나 경로를 Ctrl+V 하세요.
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, · CDP 선택 시 바탕화면에 [SSOK]와 [SSOK 업무 브라우저] 아이콘이 자동 생성됩니다.
     Gui, SSOKSettings:Font, s9 Norm, 맑은 고딕
     Gui, SSOKSettings:Add, Button, x20 y+10 w140 h30 gSSOK_Settings_CopyExtPath, 폴더 경로 복사
     Gui, SSOKSettings:Add, Button, x168 yp w100 h30 gSSOK_Settings_OpenExtFolder, 폴더 열기
     Gui, SSOKSettings:Add, Button, x320 yp w100 h30 gSSOKSettingsGuiClose, 닫기
     Gui, SSOKSettings:Show, AutoSize Center
+return
+
+SSOK_GetBrowserMode()
+{
+    IniRead, mode, % A_ScriptDir . "\ssok.ini", Browser, Mode, __EMPTY__
+    if (mode = "__EMPTY__" || mode = "ERROR" || Trim(mode) = "")
+        return "CDP"
+    return (Trim(mode) = "EXT") ? "EXT" : "CDP"
+}
+
+SSOK_IsCdpBrowserRunning()
+{
+    try
+    {
+        http := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+        http.SetTimeouts(250, 250, 300, 300)
+        http.Open("GET", "http://127.0.0.1:9222/json/version", false)
+        http.Send()
+        return (http.Status = 200)
+    }
+    catch
+        return false
+}
+
+SSOK_FindCdpBrowserExe()
+{
+    RegRead, progId, HKCU\Software\Microsoft\Windows\Shell\Associations\UrlAssociations\https\UserChoice, ProgId
+    edgeList := [A_ProgramFiles . "\Microsoft\Edge\Application\msedge.exe"
+        , "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"]
+    chromeList := [A_ProgramFiles . "\Google\Chrome\Application\chrome.exe"
+        , "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"]
+    firstList := InStr(progId, "Chrome") ? chromeList : edgeList
+    secondList := InStr(progId, "Chrome") ? edgeList : chromeList
+    for _, exe in firstList
+        if FileExist(exe)
+            return exe
+    for _, exe in secondList
+        if FileExist(exe)
+            return exe
+    return InStr(progId, "Chrome") ? "chrome.exe" : "msedge.exe"
+}
+
+SSOK_LaunchCdpBrowser(url := "https://sje.eduptl.kr/")
+{
+    if SSOK_IsCdpBrowserRunning()
+    {
+        if WinExist("ahk_exe msedge.exe")
+            WinActivate, ahk_exe msedge.exe
+        else if WinExist("ahk_exe chrome.exe")
+            WinActivate, ahk_exe chrome.exe
+        return true
+    }
+    exe := SSOK_FindCdpBrowserExe()
+    EnvGet, localAppData, LOCALAPPDATA
+    profileDir := localAppData . "\SSOK\CDPProfile"
+    if !FileExist(profileDir)
+        FileCreateDir, %profileDir%
+    args := "--remote-debugging-port=9222 --user-data-dir=""" . profileDir . """"
+    if (url != "")
+        args .= " """ . url . """"
+    Run, "%exe%" %args%,, UseErrorLevel
+    return !ErrorLevel
+}
+
+SSOK_CreateCdpShortcuts()
+{
+    exe := SSOK_FindCdpBrowserExe()
+    EnvGet, localAppData, LOCALAPPDATA
+    profileDir := localAppData . "\SSOK\CDPProfile"
+    if !FileExist(profileDir)
+        FileCreateDir, %profileDir%
+    ssokTarget := FileExist(A_ScriptDir . "\ssok.exe") ? A_ScriptDir . "\ssok.exe" : A_ScriptDir . "\ssok.ahk"
+    icoPath := FileExist(A_ScriptDir . "\ssok.ico") ? A_ScriptDir . "\ssok.ico" : ""
+    try
+    {
+        ws := ComObjCreate("WScript.Shell")
+        sc1 := ws.CreateShortcut(A_Desktop . "\SSOK.lnk")
+        sc1.TargetPath := ssokTarget
+        sc1.WorkingDirectory := A_ScriptDir
+        sc1.Description := "SSOK 에듀파인 업무도우미"
+        if (icoPath != "")
+            sc1.IconLocation := icoPath
+        sc1.Save()
+
+        sc2 := ws.CreateShortcut(A_Desktop . "\SSOK 업무 브라우저.lnk")
+        sc2.TargetPath := exe
+        sc2.Arguments := "--remote-debugging-port=9222 --user-data-dir=""" . profileDir . """ ""https://sje.eduptl.kr/"""
+        sc2.WorkingDirectory := A_ScriptDir
+        sc2.Description := "SSOK 전용 업무 브라우저 (CDP)"
+        if (icoPath != "")
+            sc2.IconLocation := icoPath
+        sc2.Save()
+        return true
+    }
+    catch
+        return false
+}
+SSOK_Settings_SetModeCdp:
+    IniWrite, CDP, % A_ScriptDir . "\ssok.ini", Browser, Mode
+    SSOK_CreateCdpShortcuts()
+    MsgBox, 64, Setup && Update, CDP (전용 브라우저) 모드로 설정했습니다.`n바탕화면에 [SSOK]와 [SSOK 업무 브라우저] 아이콘을 생성했습니다.
+return
+
+SSOK_Settings_SetModeExt:
+    IniWrite, EXT, % A_ScriptDir . "\ssok.ini", Browser, Mode
+    MsgBox, 64, Setup && Update, 확장 Extension 모드로 설정했습니다.
+return
+
+SSOK_Settings_OpenCdpBrowser:
+    if !SSOK_LaunchCdpBrowser()
+        MsgBox, 48, Setup && Update, 전용 브라우저를 실행하지 못했습니다.
 return
 
 SSOK_Settings_InstallEdge:

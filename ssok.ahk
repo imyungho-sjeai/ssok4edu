@@ -8,7 +8,9 @@
 ;@Ahk2Exe-SetProductName SSOK
 ;@Ahk2Exe-SetOrigFilename ssok.exe
 
-global SSOK_VERSION := "261008"
+FileGetTime, _ssokVerTime, %A_ScriptFullPath%, M
+FormatTime, _ssokVerStr, %_ssokVerTime%, yyMMdd
+global SSOK_VERSION := _ssokVerStr
 global SSOK_VERSION_DATE := "2026.10.8"
 global SSOK_COPYRIGHT_TEXT := "ⓒ 세종시교육청 이명호(v." . SSOK_VERSION . ")"
 global SSOK_PrintPauseActive := false
@@ -2866,8 +2868,10 @@ SSOK_Sidebar_MiniExit:
 return
 
 SSOK_Sidebar_Delete:
-    ; 집중모드 하단 [종료]: 프로그램을 종료하고 자동실행 등록만 해제합니다.
+    ; 집중모드 하단 [종료]: 자동실행 해제 + 바탕화면 아이콘 2개 모두 삭제 후 종료
     Gosub, SSOK_DeleteDailyAutoRun
+    try FileDelete, %A_Desktop%\SSOK.lnk
+    try FileDelete, %A_Desktop%\SSOK 업무 브라우저.lnk
     Gosub, SSOK_ExitApplicationNow
 return
 
@@ -9476,6 +9480,8 @@ SSOK_EnsureDesktopShortcut(targetPath := "")
     args := Chr(34) . targetPath . Chr(34)
 
     FileCreateShortcut, %ahkPath%, %linkPath%, %A_ScriptDir%, %args%, SSOK, %icoPath%
+    if (IsFunc("SSOK_CreateCdpShortcuts") && (!IsFunc("SSOK_GetBrowserMode") || Func("SSOK_GetBrowserMode").Call() != "EXT"))
+        Func("SSOK_CreateCdpShortcuts").Call()
     if (ErrorLevel)
         return false
 
