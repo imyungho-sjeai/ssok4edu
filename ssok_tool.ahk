@@ -11694,8 +11694,9 @@ SSOK_AdminCalendar_Sejong(ymd)
             }
             if (dayItems != "")
             {
-                dayItems := LTrim(dayItems, "`n")
+                dayItems := Trim(dayItems, "`r`n")
                 Sort, dayItems
+                dayItems := Trim(RegExReplace(dayItems, "[\r\n]+", "`n"), "`n")
                 week5 .= dNum . "일 (" . wDays[wIdx] . ")`n" . dayItems . "`n"
             }
             shown++
