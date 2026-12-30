@@ -11345,7 +11345,7 @@ function fit(){
  page.style.transform='scale('+scale+')';
  }
 window.onbeforeprint=fit;
-document.fonts.ready.then(()=>{fit();window.print()});
+document.fonts.ready.then(()=>{fit()});
 </script></html>
 )"
 }
@@ -11409,15 +11409,17 @@ SSOK_AdminCalendar_ShowPopupColumns(title, seoulEvents, jeonbukEvents, schoolLin
     ; 날짜 선택: 이전날 / 직접 선택 / 다음날 / 오늘
     chooseDate := targetYmd . "000000"
     Gui, SSOKAdminCalPopup:Font, s8 Normal c222222, Malgun Gothic
-    Gui, SSOKAdminCalPopup:Add, Button, x304 y36 w34 h25 gSSOK_AdminCalendar_DatePrev, <
+    Gui, SSOKAdminCalPopup:Add, Button, x24 y36 w32 h25 gSSOK_AdminCalendar_DatePrev, <
     Gui, SSOKAdminCalPopup:Font, s10 Normal c222222, Malgun Gothic
-    Gui, SSOKAdminCalPopup:Add, DateTime, x346 y34 w190 h29 vSSOK_AdminCalDatePick gSSOK_AdminCalendar_DatePickChanged Choose%chooseDate%, yyyy-MM-dd dddd
+    Gui, SSOKAdminCalPopup:Add, DateTime, x62 y34 w185 h29 vSSOK_AdminCalDatePick gSSOK_AdminCalendar_DatePickChanged Choose%chooseDate%, yyyy-MM-dd dddd
     Gui, SSOKAdminCalPopup:Font, s8 Normal c222222, Malgun Gothic
-    Gui, SSOKAdminCalPopup:Add, Button, x544 y36 w34 h25 gSSOK_AdminCalendar_DateNext, >
-    Gui, SSOKAdminCalPopup:Add, Button, x588 y36 w58 h25 gSSOK_AdminCalendar_DateToday, 오늘 
-    Gui, SSOKAdminCalPopup:Add, Text, x775 y36 w44 h25 +0x200 Center, 출력:
-    Gui, SSOKAdminCalPopup:Add, Button, x820 y36 w57 h25 gSSOK_AdminCalendar_Print, 일정
-    Gui, SSOKAdminCalPopup:Add, Button, x883 y36 w57 h25 gSSOK_AdminCalendar_Print, 급식
+    Gui, SSOKAdminCalPopup:Add, Button, x253 y36 w32 h25 gSSOK_AdminCalendar_DateNext, >
+    Gui, SSOKAdminCalPopup:Add, Button, x291 y36 w54 h25 gSSOK_AdminCalendar_DateToday, 오늘 
+    Gui, SSOKAdminCalPopup:Add, Text, x626 y36 w38 h25 +0x200 Center, 출력:
+    Gui, SSOKAdminCalPopup:Add, Button, x666 y36 w68 h25 gSSOK_AdminCalendar_Print, 업무일정
+    Gui, SSOKAdminCalPopup:Add, Button, x737 y36 w60 h25 gSSOK_AdminCalendar_Print, 식단표
+    Gui, SSOKAdminCalPopup:Add, Button, x800 y36 w60 h25 gSSOK_AdminCalendar_ShowTimetable, 시간표
+    Gui, SSOKAdminCalPopup:Add, Button, x863 y36 w72 h25 gSSOK_AdminCalendar_ShowYearSchedule, 학사일정
     SSOK_AdminCalView := ""
 
     if IsObject(sejong)
@@ -11440,7 +11442,7 @@ SSOK_AdminCalendar_ShowPopupColumns(title, seoulEvents, jeonbukEvents, schoolLin
         }
         Gui, SSOKAdminCalPopup:Font, s8 Norm Bold c30445A, Malgun Gothic
         headingY := by + 26, bodyTop := headingY + 20
-        Gui, SSOKAdminCalPopup:Add, Text, x24 y%headingY% w310 h18, % category = "오늘 일정" ? category : (SubStr(targetYmd,5,2)+0) . "월 업무 일정 / " . category
+        Gui, SSOKAdminCalPopup:Add, Text, x24 y%headingY% w310 h18, % category = "오늘 일정" ? "주간 일정" : (SubStr(targetYmd,5,2)+0) . "월 업무 일정 / " . category
         if (category = "오늘 일정")
             Gui, SSOKAdminCalPopup:Add, Text, x342 y%headingY% w130 h18 Right c155E8D gSSOK_AdminCalendar_Manage, + 추가 / 삭제
         Gui, SSOKAdminCalPopup:Add, Text, x490 y%headingY% w450 h18, % (SubStr(targetYmd,5,2)+0) . "월 중점사항"
@@ -11672,7 +11674,35 @@ SSOK_AdminCalendar_Sejong(ymd)
                 events.Push(entry)
         }
     }
-    daily := events.Length() ? SSOK_AdminCalendar_FormatEventsAll(events) : "-"
+    wDays := ["일", "월", "화", "수", "목", "금", "토"]
+    week5 := ""
+    curStamp := ymd . "000000"
+    shown := 0
+    Loop, 10
+    {
+        if (shown >= 5)
+            break
+        FormatTime, wIdx, %curStamp%, WDay
+        if (wIdx != 1 && wIdx != 7)
+        {
+            dNum := SubStr(curStamp, 7, 2) + 0
+            dayItems := ""
+            if (byDay.HasKey(dNum) && SubStr(curStamp, 1, 6) = SubStr(ymd, 1, 6))
+            {
+                for _, dIt in byDay[dNum]
+                    dayItems .= "`n[" . dIt.tag . "] " . StrReplace(dIt.task, "※ ", "`n※ ")
+            }
+            if (dayItems != "")
+            {
+                dayItems := LTrim(dayItems, "`n")
+                Sort, dayItems
+                week5 .= dNum . "일 (" . wDays[wIdx] . ")`n" . dayItems . "`n"
+            }
+            shown++
+        }
+        curStamp += 1, Days
+    }
+    daily := week5 != "" ? Trim(week5, "`n") : "-"
     groups["오늘 일정"] := daily
     panel := {items:byDay.HasKey(day) ? byDay[day] : [], daily:daily, focus:Trim(focus, "`n"), groups:groups, options:options}
     return {ok:true, sejong:panel, events:events, count:events.Length(), text:panel.daily}
@@ -15245,3 +15275,314 @@ SSOK_AdminCalendar_ParseDateBusan(html, targetYmd)
     }
     return {ok:true, text:SSOK_AdminCalendar_FormatEvents(events), count:events.Length(), error:"", events:events}
 }
+
+
+SSOK_AdminCalendar_ShowTimetable:
+    global SSOK_AdminCalSelectedDate, SSOK_OrgName, SSOK_TimetableHtml
+    global SSOK_TTAllClasses, SSOK_TTGrid, SSOK_TTMaxPerio, SSOK_TTTitle
+    ttDate := RegExMatch(SSOK_AdminCalSelectedDate, "^\d{8}$") ? SSOK_AdminCalSelectedDate : A_YYYY . A_MM . A_DD
+    ttDateFmt := SubStr(ttDate,1,4) . "-" . SubStr(ttDate,5,2) . "-" . SubStr(ttDate,7,2)
+    ttWdays := ["일", "월", "화", "수", "목", "금", "토"]
+    FormatTime, ttWidx, %ttDate%, WDay
+    ttDateKo := SubStr(ttDate,1,4) . "년 " . (SubStr(ttDate,5,2)+0) . "월 " . (SubStr(ttDate,7,2)+0) . "일 (" . ttWdays[ttWidx] . ")"
+    ttSchool := Trim(SSOK_OrgName)
+    ttTitle := (ttSchool != "" ? ttSchool . " " : "") . ttDateKo . " 전체 반 시간표"
+
+    ; 기존 [MySchool] 섹션에서 학교코드 조회 + 미등록 시 기관명으로 자동 검색
+    officeCode := "", schoolCode := ""
+    IniRead, officeCode, % A_ScriptDir . "\ssok.ini", MySchool, OfficeCode, __EMPTY__
+    IniRead, schoolCode, % A_ScriptDir . "\ssok.ini", MySchool, SchoolCode, __EMPTY__
+    if (officeCode = "__EMPTY__" || officeCode = "ERROR")
+        officeCode := ""
+    if (schoolCode = "__EMPTY__" || schoolCode = "ERROR")
+        schoolCode := ""
+    if ((officeCode = "" || schoolCode = "") && ttSchool != "" && IsFunc("SSOK_AdminCalendar_FindExactSchool"))
+    {
+        exact := SSOK_AdminCalendar_FindExactSchool(ttSchool)
+        if (IsObject(exact) && exact.Length() >= 1)
+        {
+            officeCode := exact[1].officeCode
+            schoolCode := exact[1].schoolCode
+            IniWrite, % exact[1].schoolName, % A_ScriptDir . "\ssok.ini", MySchool, Name
+            IniWrite, %officeCode%, % A_ScriptDir . "\ssok.ini", MySchool, OfficeCode
+            IniWrite, %schoolCode%, % A_ScriptDir . "\ssok.ini", MySchool, SchoolCode
+        }
+    }
+
+    ttApi := InStr(ttSchool, "초등") ? "elsTimetable" : (InStr(ttSchool, "고등") ? "hisTimetable" : "misTimetable")
+    classMap := {}, classList := [], grid := {}, maxPerio := 7, statusMsg := ""
+
+    if (officeCode = "" || schoolCode = "")
+        statusMsg := "학교코드가 설정되지 않았습니다. 업무일정 [설정]에서 학교를 먼저 지정해 주세요."
+    else
+    {
+        params := Object("ATPT_OFCDC_SC_CODE", officeCode, "SD_SCHUL_CODE", schoolCode, "ALL_TI_YMD", ttDate)
+        url := SSOK_AdminCalendar_NeisBuildUrl(ttApi, params, 500)
+        resp := SSOK_AdminCalendar_NeisHttpGet(url)
+        if (!resp.ok)
+            statusMsg := "NEIS 시간표 조회에 실패했습니다."
+        else if InStr(resp.text, "INFO-200")
+            statusMsg := ttDateFmt . "에 등록된 시간표가 없습니다."
+        else
+        {
+            xmlClean := StrReplace(StrReplace(resp.text, "<![CDATA[", ""), "]]>", "")
+            pos := 1
+            while RegExMatch(xmlClean, "sO)<row>(.*?)</row>", rm, pos)
+            {
+                pos := rm.Pos(0) + rm.Len(0)
+                rowXml := rm.Value(1)
+                grade := "", cls := "", perio := "", subj := ""
+                if RegExMatch(rowXml, "<GRADE>([^<]+)</GRADE>", g)
+                    grade := Trim(g1)
+                if RegExMatch(rowXml, "<CLASS_NM>([^<]+)</CLASS_NM>", c)
+                    cls := Trim(c1)
+                if RegExMatch(rowXml, "<PERIO>([^<]+)</PERIO>", p)
+                    perio := Trim(p1) + 0
+                if RegExMatch(rowXml, "<ITRT_CNTNT>([^<]+)</ITRT_CNTNT>", s)
+                    subj := Trim(s1)
+                if (grade = "" || cls = "" || perio < 1)
+                    continue
+                key := grade . "-" . cls
+                if (!classMap.HasKey(key))
+                    classMap[key] := true, classList.Push(key)
+                if (perio > maxPerio)
+                    maxPerio := perio
+                grid[perio . "|" . key] := subj
+            }
+            if (classList.Length() = 0)
+            {
+                pos := 1
+                while RegExMatch(resp.text, "O)\{[^\{\}]*""ITRT_CNTNT""[^\{\}]*\}", jm, pos)
+                {
+                    pos := jm.Pos(0) + jm.Len(0)
+                    rowJson := jm.Value(0)
+                    grade := "", cls := "", perio := "", subj := ""
+                    if RegExMatch(rowJson, """GRADE""\s*:\s*""([^""]+)""", g)
+                        grade := Trim(g1)
+                    if RegExMatch(rowJson, """CLASS_NM""\s*:\s*""([^""]+)""", c)
+                        cls := Trim(c1)
+                    if RegExMatch(rowJson, """PERIO""\s*:\s*""?(\d+)""?", p)
+                        perio := p1 + 0
+                    if RegExMatch(rowJson, """ITRT_CNTNT""\s*:\s*""([^""]+)""", s)
+                        subj := Trim(s1)
+                    if (grade = "" || cls = "" || perio < 1)
+                        continue
+                    key := grade . "-" . cls
+                    if (!classMap.HasKey(key))
+                        classMap[key] := true, classList.Push(key)
+                    if (perio > maxPerio)
+                        maxPerio := perio
+                    grid[perio . "|" . key] := subj
+                }
+            }
+            if (classList.Length() = 0)
+                statusMsg := "시간표 데이터가 비어 있습니다. (" . SubStr(RegExReplace(resp.text, "\s+", " "), 1, 60) . ")"
+            else
+                statusMsg := "총 " . classList.Length() . "개 반 · 1~" . maxPerio . "교시"
+        }
+    }
+
+    if (classList.Length() = 0)
+        classList := ["1-1", "1-2", "1-3", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3"]
+
+    ; 간단한 오름차순 정렬
+    header := "교시"
+    for _, key in classList
+        header .= "|" . key
+
+    Gui, SSOKTimetable:Destroy
+    Gui, SSOKTimetable:New, +AlwaysOnTop +Resize, %ttTitle%
+    Gui, SSOKTimetable:Color, FFFFEF
+    Gui, SSOKTimetable:Margin, 16, 14
+    Gui, SSOKTimetable:Font, s12 Bold c1E293B, 맑은 고딕
+    Gui, SSOKTimetable:Add, Text, x16 y14 w820, %ttTitle%
+    Gui, SSOKTimetable:Font, s9 Bold c0F4C81, 맑은 고딕
+    Gui, SSOKTimetable:Add, Button, x860 y12 w86 h28 gSSOK_Timetable_Print, 출력
+    Gui, SSOKTimetable:Font, s9 Norm c475569, 맑은 고딕
+    Gui, SSOKTimetable:Add, Text, x16 y+6 w360, %statusMsg%
+    Gui, SSOKTimetable:Add, Text, x390 yp w36, 학년:
+    Gui, SSOKTimetable:Add, DropDownList, x428 yp-4 w90 vSSOK_TTGradeFilter gSSOK_Timetable_ApplyFilter Choose1, 전체|1학년|2학년|3학년
+    Gui, SSOKTimetable:Add, Text, x534 yp+4 w36, 과목:
+    Gui, SSOKTimetable:Add, Edit, x572 yp-4 w140 h24 vSSOK_TTSubjFilter gSSOK_Timetable_ApplyFilter
+    Gui, SSOKTimetable:Add, ListView, x16 y+8 w930 h300 Grid -Multi, %header%
+
+    html := "<!doctype html><html><head><meta charset='utf-8'><title>" . ttTitle . "</title>"
+        . "<style>@page{size:landscape;margin:8mm}html,body{height:100%;margin:0;padding:0}body{display:flex;flex-direction:column;box-sizing:border-box;font-family:'Malgun Gothic',sans-serif;padding:8px}h2{margin:0 0 8px;font-size:16px;text-align:center}table{flex:1;height:100%;border-collapse:collapse;width:100%;table-layout:fixed;font-size:10px}th,td{border:1px solid #94a3b8;padding:4px 2px;text-align:center;vertical-align:middle;word-break:keep-all}th{background:#f1f5f9;font-weight:bold}th:first-child{width:42px}@media print{.noprint{display:none}}</style></head><body>"
+        . "<h2>" . ttTitle . "</h2><table><thead><tr><th>교시</th>"
+    for _, key in classList
+        html .= "<th>" . key . "</th>"
+    html .= "</tr></thead><tbody>"
+
+    Loop, %maxPerio%
+    {
+        pIdx := A_Index
+        rowArr := [pIdx . "교시"]
+        html .= "<tr><th>" . pIdx . "교시</th>"
+        for _, key in classList
+        {
+            val := grid.HasKey(pIdx . "|" . key) ? grid[pIdx . "|" . key] : ""
+            rowArr.Push(val)
+            html .= "<td>" . val . "</td>"
+        }
+        html .= "</tr>"
+        LV_Add("", rowArr*)
+    }
+    html .= "</tbody></table><button class='noprint' onclick='window.print()' style='position:fixed;top:10px;right:14px;padding:6px 16px;font-size:13px;font-weight:bold;cursor:pointer;background:#0f4c81;color:#fff;border:none;border-radius:6px'>인쇄</button></body></html>"
+    SSOK_TimetableHtml := html
+    SSOK_TTAllClasses := classList
+    SSOK_TTGrid := grid
+    SSOK_TTMaxPerio := maxPerio
+    SSOK_TTTitle := ttTitle
+
+    LV_ModifyCol(1, 56)
+    colW := classList.Length() > 0 ? Max(58, Floor(860 / classList.Length())) : 70
+    Loop, % classList.Length()
+        LV_ModifyCol(A_Index + 1, colW)
+
+    Gui, SSOKTimetable:Add, Button, x846 y+10 w100 h30 gSSOKTimetableGuiClose, 닫기
+    Gui, SSOKTimetable:Show, AutoSize Center
+return
+
+SSOK_Timetable_Print:
+    global SSOK_TimetableHtml
+    if (SSOK_TimetableHtml = "")
+        return
+    ttHtmlFile := A_Temp . "\ssok_timetable_" . A_TickCount . ".html"
+    FileDelete, %ttHtmlFile%
+    FileAppend, %SSOK_TimetableHtml%, %ttHtmlFile%, UTF-8
+    Run, "%ttHtmlFile%"
+return
+
+SSOKTimetableGuiEscape:
+SSOKTimetableGuiClose:
+    Gui, SSOKTimetable:Destroy
+return
+
+SSOK_AdminCalendar_ShowYearSchedule:
+    global SSOK_AdminCalSelectedDate, SSOK_OrgName
+    ysDate := RegExMatch(SSOK_AdminCalSelectedDate, "^\d{8}$") ? SSOK_AdminCalSelectedDate : A_YYYY . A_MM . A_DD
+    ysYear := SubStr(ysDate, 1, 4) + 0
+    ysMonth := SubStr(ysDate, 5, 2) + 0
+    if (ysMonth <= 2)
+        ysYear -= 1
+    ysNextYear := ysYear + 1
+    ysSchool := Trim(SSOK_OrgName)
+    officeCode := "", schoolCode := ""
+    IniRead, officeCode, % A_ScriptDir . "\ssok.ini", MySchool, OfficeCode, __EMPTY__
+    IniRead, schoolCode, % A_ScriptDir . "\ssok.ini", MySchool, SchoolCode, __EMPTY__
+    if (officeCode = "__EMPTY__" || officeCode = "ERROR")
+        officeCode := ""
+    if (schoolCode = "__EMPTY__" || schoolCode = "ERROR")
+        schoolCode := ""
+    if ((officeCode = "" || schoolCode = "") && ysSchool != "" && IsFunc("SSOK_AdminCalendar_FindExactSchool"))
+    {
+        exact := SSOK_AdminCalendar_FindExactSchool(ysSchool)
+        if (IsObject(exact) && exact.Length() >= 1)
+            officeCode := exact[1].officeCode, schoolCode := exact[1].schoolCode
+    }
+    if (officeCode = "" || schoolCode = "")
+    {
+        MsgBox, 48, 연간일정, 학교코드를 찾지 못했습니다.
+        return
+    }
+    params := Object("ATPT_OFCDC_SC_CODE", officeCode, "SD_SCHUL_CODE", schoolCode, "AA_FROM_YMD", ysYear . "0301", "AA_TO_YMD", ysNextYear . ((Mod(ysNextYear,4)=0 && (Mod(ysNextYear,100)!=0 || Mod(ysNextYear,400)=0)) ? "0229" : "0228"))
+    url := SSOK_AdminCalendar_NeisBuildUrl("SchoolSchedule", params, 1000)
+    resp := SSOK_AdminCalendar_NeisHttpGet(url)
+    if (!resp.ok)
+    {
+        MsgBox, 48, 연간일정, NEIS 학사일정 조회에 실패했습니다.
+        return
+    }
+    events := SSOK_AdminCalendar_ParseNeisSchoolSchedule(resp.text)
+    monthItems := {}
+    Loop, 12
+        monthItems[A_Index] := []
+    for _, ev in events
+    {
+        evName := Trim(ev.name)
+        evDate := ev.date
+        if (evName = "" || !RegExMatch(evDate, "^\d{8}$"))
+            continue
+        if RegExMatch(evName, "토요휴업일|일요일")
+            continue
+        mNum := SubStr(evDate, 5, 2) + 0
+        dNum := SubStr(evDate, 7, 2) + 0
+        arr := monthItems[mNum]
+        if (arr.Length() > 0 && arr[arr.Length()].name = evName && InStr(evName, "방학"))
+            arr[arr.Length()].endDay := dNum
+        else
+            arr.Push({name: evName, startDay: dNum, endDay: dNum})
+    }
+    months := {}
+    Loop, 12
+    {
+        mIdx := A_Index
+        months[mIdx] := ""
+        for _, item in monthItems[mIdx]
+        {
+            if (item.startDay != item.endDay)
+                months[mIdx] .= "<div><b>" . item.name . "</b> (" . item.startDay . "일~" . item.endDay . "일)</div>"
+            else
+                months[mIdx] .= "<div><b>" . item.startDay . "일</b> " . item.name . "</div>"
+        }
+    }
+    title := (ysSchool != "" ? ysSchool . " " : "") . ysYear . "학년도 연간 학사일정"
+    html := "<!doctype html><html><head><meta charset='utf-8'><title>" . title . "</title>"
+        . "<style>@page{size:landscape;margin:8mm}html,body{height:100%}body{display:flex;flex-direction:column;box-sizing:border-box;font-family:'Malgun Gothic',sans-serif;margin:0;padding:10px;color:#1e293b}h2{margin:0 0 8px;font-size:16px;text-align:center}"
+        . ".grid{flex:1;display:flex;flex-direction:column;gap:4px}.box{flex:1;display:flex;align-items:center;border:1px solid #94a3b8;padding:4px 10px;font-size:11px;line-height:1.35;gap:12px}.items{flex:1;display:flex;flex-wrap:wrap;gap:4px 12px}.box div{display:inline;margin-right:10px}"
+        . ".box h3{margin:0;min-width:42px;font-size:11px;background:#e2e8f0;padding:2px 6px;text-align:center;flex-shrink:0}b{color:#0f4c81}@media print{.noprint{display:none}}</style></head><body>"
+        . "<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6px'><div></div><h2 style='margin:0'>" . title . "</h2><button class='noprint' onclick='window.print()' style='padding:5px 14px;font-size:12px;font-weight:bold;cursor:pointer;background:#0f4c81;color:#fff;border:none;border-radius:6px'>인쇄</button></div><div class='grid'>"
+    for _, mIdx in [3,4,5,6,7,8,9,10,11,12,1,2]
+        html .= "<div class='box'><h3>" . mIdx . "월</h3><div class='items'>" . (months[mIdx] != "" ? months[mIdx] : "<div style='color:#94a3b8'>-</div>") . "</div></div>"
+    html .= "</div></body></html>"
+    ysFile := A_Temp . "\ssok_year_schedule_" . A_TickCount . ".html"
+    FileDelete, %ysFile%
+    FileAppend, %html%, %ysFile%, UTF-8
+    Run, "%ysFile%"
+return
+
+SSOK_Timetable_ApplyFilter:
+    global SSOK_TTAllClasses, SSOK_TTGrid, SSOK_TTMaxPerio, SSOK_TTTitle, SSOK_TimetableHtml
+    GuiControlGet, gFilter, SSOKTimetable:, SSOK_TTGradeFilter
+    GuiControlGet, sFilter, SSOKTimetable:, SSOK_TTSubjFilter
+    sFilter := Trim(sFilter)
+    gPrefix := (gFilter = "1학년") ? "1-" : (gFilter = "2학년") ? "2-" : (gFilter = "3학년") ? "3-" : ""
+    filtered := []
+    for _, k in SSOK_TTAllClasses
+        if (gPrefix = "" || SubStr(k, 1, 2) = gPrefix)
+            filtered.Push(k)
+    Gui, SSOKTimetable:Default
+    LV_Delete()
+    Loop, % 40
+        LV_DeleteCol(2)
+    for idx, k in filtered
+        LV_InsertCol(idx + 1, 60, k)
+    html := "<!doctype html><html><head><meta charset='utf-8'><title>" . SSOK_TTTitle . "</title>"
+        . "<style>@page{size:landscape;margin:8mm}html,body{height:100%;margin:0;padding:0}body{display:flex;flex-direction:column;box-sizing:border-box;font-family:'Malgun Gothic',sans-serif;padding:8px}h2{margin:0 0 8px;font-size:16px;text-align:center}table{flex:1;height:100%;border-collapse:collapse;width:100%;table-layout:fixed;font-size:10px}th,td{border:1px solid #94a3b8;padding:4px 2px;text-align:center;vertical-align:middle;word-break:keep-all}th{background:#f1f5f9;font-weight:bold}th:first-child{width:42px}.hi{background:#fef08a;font-weight:bold}</style></head><body>"
+        . "<h2>" . SSOK_TTTitle . (gFilter != "전체" ? " (" . gFilter . ")" : "") . (sFilter != "" ? " - " . sFilter : "") . "</h2><table><thead><tr><th>교시</th>"
+    for _, k in filtered
+        html .= "<th>" . k . "</th>"
+    html .= "</tr></thead><tbody>"
+    Loop, %SSOK_TTMaxPerio%
+    {
+        pIdx := A_Index
+        rowArr := [pIdx . "교시"]
+        html .= "<tr><th>" . pIdx . "교시</th>"
+        for _, k in filtered
+        {
+            rawVal := SSOK_TTGrid.HasKey(pIdx . "|" . k) ? SSOK_TTGrid[pIdx . "|" . k] : ""
+            matched := (sFilter = "" || InStr(rawVal, sFilter))
+            dispVal := matched ? rawVal : ""
+            rowArr.Push(dispVal)
+            html .= "<td" . (sFilter != "" && matched && rawVal != "" ? " class='hi'" : "") . ">" . dispVal . "</td>"
+        }
+        html .= "</tr>"
+        LV_Add("", rowArr*)
+    }
+    html .= "</tbody></table><button class='noprint' onclick='window.print()' style='position:fixed;top:10px;right:14px;padding:6px 16px;font-size:13px;font-weight:bold;cursor:pointer;background:#0f4c81;color:#fff;border:none;border-radius:6px'>인쇄</button></body></html>"
+    SSOK_TimetableHtml := html
+    LV_ModifyCol(1, 56)
+    colW := filtered.Length() > 0 ? Max(58, Floor(860 / filtered.Length())) : 70
+    Loop, % filtered.Length()
+        LV_ModifyCol(A_Index + 1, colW)
+return
