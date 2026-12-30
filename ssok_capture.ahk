@@ -7870,6 +7870,26 @@ SSOK_CaptureBrief(text)
 
 SSOK_CaptureDraft(text)
 {
+    if IsFunc("SSOK_Expense_Parse")
+    {
+        parsed := Func("SSOK_Expense_Parse").Call(text)
+        if (IsObject(parsed) && IsObject(parsed.rows) && parsed.rows.Length() > 0 && parsed.error = "")
+        {
+            firstRow := parsed.rows[1]
+            titleItem := firstRow.name . (parsed.rows.Length() > 1 ? " 외 " . (parsed.rows.Length() - 1) . "건" : "")
+            itemsOut := ""
+            for _, r in parsed.rows
+                itemsOut .= "    · " . r.name . "  " . r.qty . "개  " . RegExReplace(Round(r.amount) . "", "\B(?=(\d{3})+(?!\d))", ",") . "원`r`n"
+            totalAmt := parsed.total + parsed.shipping
+            totalStr := RegExReplace(Round(totalAmt) . "", "\B(?=(\d{3})+(?!\d))", ",")
+            shipStr := parsed.shipping > 0 ? " (배송비 " . RegExReplace(Round(parsed.shipping) . "", "\B(?=(\d{3})+(?!\d))", ",") . "원 포함)" : ""
+            return "제목  물품 구입 (" . titleItem . ")`r`n`r`n"
+                . "다음과 같이 물품을 구입하고자 합니다.`r`n"
+                . "  가. 구입 품목 및 내역`r`n" . itemsOut
+                . "  나. 소요 예산: 금 " . totalStr . "원" . shipStr . "`r`n"
+                . "  다. 추진 방법: [확인 필요]  끝."
+        }
+    }
     fields := {}, details := "", lead := ""
     for _, raw in StrSplit(text, "`n", "`r")
     {

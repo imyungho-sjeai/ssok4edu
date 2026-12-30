@@ -44,7 +44,7 @@ SSOK_DoF2:
         }
 
         Clipboard := SavedClip
-        MsgBox, 48, SSOK Help, 텍스트의 범위를 지정하고 다시 실행해 주세요.`n
+        SSOK_ShowBigNotice("텍스트의 범위를 지정하고`n다시 실행해 주세요.", 2000)
         return
     }
 
@@ -5065,3 +5065,20 @@ NumToKor(num)
 
 
 ; =========================================================
+
+
+SSOK_ShowBigNotice(msg, ms := 2000)
+{
+    Gui, SSOKBigNotice:Destroy
+    Gui, SSOKBigNotice:New, +AlwaysOnTop -Caption +ToolWindow +Border
+    Gui, SSOKBigNotice:Color, FEF08A
+    Gui, SSOKBigNotice:Margin, 36, 26
+    Gui, SSOKBigNotice:Font, s18 Bold c1E293B, 맑은 고딕
+    Gui, SSOKBigNotice:Add, Text, Center, %msg%
+    Gui, SSOKBigNotice:Show, AutoSize Center NoActivate
+    SetTimer, SSOK_BigNoticeClose, % -Abs(ms)
+}
+
+SSOK_BigNoticeClose:
+    Gui, SSOKBigNotice:Destroy
+return

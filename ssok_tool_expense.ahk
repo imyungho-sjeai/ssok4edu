@@ -1,45 +1,36 @@
-; SSOK_BUILD_CARD_COMPARE_SIMPLE_FILENAME_NO_POPUP_20260921
-; °£Æí ÁöÃâÇ°ÀÇ: ¼±ÅÃÇÑ °ßÀû¼­ ÀĞ±â ¡æ Ç°¸í Ã¹ Ä­¿¡¼­ Win+1 ÀÔ·Â
-; AutoHotkey v1 ÁöÃâÇ°ÀÇ ¸ğµâÀÔ´Ï´Ù. Win+1 / Win+2 / Win+3¸¦ ÀÌ ÆÄÀÏ¿¡¼­ Á÷Á¢ Ã³¸®ÇÕ´Ï´Ù.
+ï»¿; SSOK_BUILD_CARD_COMPARE_SIMPLE_FILENAME_NO_POPUP_20260921
+; ê°„í¸ ì§€ì¶œí’ˆì˜: ì„ íƒí•œ ê²¬ì ì„œ ì½ê¸° â†’ í’ˆëª… ì²« ì¹¸ì—ì„œ Win+1 ì…ë ¥
+; AutoHotkey v1 ì§€ì¶œí’ˆì˜ ëª¨ë“ˆì…ë‹ˆë‹¤. Win+1 / Win+5 / Win+2ë¥¼ ì´ íŒŒì¼ì—ì„œ ì§ì ‘ ì²˜ë¦¬í•©ë‹ˆë‹¤.
 #If SSOK_Expense_HotkeyContext()
 ; ------------------------------------------------------------
-; ÁöÃâÇ°ÀÇ Àü¿ë Win ´ÜÃàÅ°
-; - Win+1 : °ßÀû¼­ ÀĞ±â / ÁöÃâÇ°ÀÇ Ç°¸ñ µî·Ï
-; - Win+2 : K-¿¡µàÆÄÀÎ È­¸éÀ» MSAA·Î ÀĞ¾î °Ë¼ö¿©ºÎ¡¤ÀüÀÚÁ¶´Ş±¸¸Å¡¤ÃÑ¿øÀÎÇàÀ§¾× Ã³¸®
-; - Win+3 : °³¿ä ÇÑ¹æ Á¤¸® + ¿øÀÎÇàÀ§ÃÑ¾× ¹İ¿µ / Win+4 : ±âÁ¸ Tab ¼ø¼­ ½ÇÇà
-; Win+1 / Win+2 / Win+3¸¦ ÀÌ ÆÄÀÏ¿¡¼­ Á÷Á¢ Ã³¸®ÇÕ´Ï´Ù.
+; ì§€ì¶œí’ˆì˜ ì „ìš© Win ë‹¨ì¶•í‚¤
+; - Win+1 : ê²¬ì ì„œ ì½ê¸° / ì§€ì¶œí’ˆì˜ í’ˆëª© ë“±ë¡
+; - Win+5 : K-ì—ë“€íŒŒì¸ í™”ë©´ì„ MSAAë¡œ ì½ì–´ ê²€ìˆ˜ì—¬ë¶€Â·ì „ìì¡°ë‹¬êµ¬ë§¤Â·ì´ì›ì¸í–‰ìœ„ì•¡ ì²˜ë¦¬
+; - Win+2 : ê°œìš” í•œë°© ì •ë¦¬ + ì›ì¸í–‰ìœ„ì´ì•¡ ë°˜ì˜ / Win+3 : ê¸°ì¡´ Tab ìˆœì„œ ì‹¤í–‰
+; Win+1 / Win+5 / Win+2ë¥¼ ì´ íŒŒì¼ì—ì„œ ì§ì ‘ ì²˜ë¦¬í•©ë‹ˆë‹¤.
 ;
-; º°µµ #If ÄÁÅØ½ºÆ®¸¦ »ç¿ëÇÏ¿© ±¸Çü ssok_tool.ahk¿¡ °°Àº ´ÜÃàÅ°°¡
-; ³²¾Æ ÀÖ¾îµµ AHKÀÇ Duplicate hotkey ÆÄ½Ì ¿À·ù°¡ ¹ß»ıÇÏÁö ¾Ê°Ô ÇÕ´Ï´Ù.
+; ë³„ë„ #If ì»¨í…ìŠ¤íŠ¸ë¥¼ ì‚¬ìš©í•˜ì—¬ êµ¬í˜• ssok_tool.ahkì— ê°™ì€ ë‹¨ì¶•í‚¤ê°€
+; ë‚¨ì•„ ìˆì–´ë„ AHKì˜ Duplicate hotkey íŒŒì‹± ì˜¤ë¥˜ê°€ ë°œìƒí•˜ì§€ ì•Šê²Œ í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
-#1::
+#5::
     KeyWait, LWin
     KeyWait, RWin
-    SSOK_Expense_Run()
+    SSOK_QuoteRun()
 return
 
-#2::
-    KeyWait, LWin
-    KeyWait, RWin
-    SendInput, {LWin up}{RWin up}{Alt up}{Ctrl up}{Shift up}
-    SetKeyDelay, 80, 40
-    Sleep, 150
-    SendInput, {Tab 10}
-    Sleep, 120
-    SendInput, {Right}
-    Sleep, 120
-    SendInput, {Tab 1}
-    Sleep, 120
-    SendInput, {Down 4}
-    Sleep, 120
-    SendInput, {Tab 2}
-    Sleep, 120
-    SendInput, {Enter}
-    Sleep, 1800
-    SendInput, 11
-    Sleep, 300
-    SendInput, {Enter}
+#1::
+    if (SSOK_CardBusy || SSOK_LegacyBusy)
+        return
+    SSOK_LegacyBusy := true
+    try {
+        KeyWait, LWin
+        KeyWait, RWin
+        SSOK_Expense_Run()
+    } finally {
+        SSOK_LegacyBusy := false
+    }
 return
+
 
 #If (SSOK_ExpenseBusy)
 Esc::
@@ -50,8 +41,13 @@ return
 SSOK_Expense_Run()
 {
     global SSOK_ExpenseBusy, SSOK_ExpenseReady, SSOK_ExpenseRows
-    if (SSOK_ExpenseBusy || WinActive("°£Æí ÁöÃâÇ°ÀÇ - °ßÀû¼­ È®ÀÎ"))
+    if (SSOK_ExpenseBusy || WinActive("ê°„í¸ ì§€ì¶œí’ˆì˜ - ê²¬ì ì„œ í™•ì¸"))
         return
+    global SSOK_QuotePending
+    if (SSOK_QuotePending != "") {
+        MsgBox, 48, SSOK, Win+5 ì…ë ¥ ëŒ€ê¸° ì¤‘ì…ë‹ˆë‹¤. Win+5ë¡œ ì…ë ¥í•˜ê±°ë‚˜ Escë¡œ ì·¨ì†Œí•˜ì„¸ìš”.
+        return
+    }
     if (SSOK_ExpenseReady)
     {
         SSOK_Expense_Write()
@@ -66,7 +62,7 @@ SSOK_Expense_GetClipboardHtml()
     if (!format)
         return ""
 
-    ; º¹»ç Á÷ÈÄ ChromeÀÌ Àá±ñ Å¬¸³º¸µå¸¦ Àâ°í ÀÖÀ» ¼ö ÀÖ¾î Âª°Ô Àç½ÃµµÇÕ´Ï´Ù.
+    ; ë³µì‚¬ ì§í›„ Chromeì´ ì ê¹ í´ë¦½ë³´ë“œë¥¼ ì¡ê³  ìˆì„ ìˆ˜ ìˆì–´ ì§§ê²Œ ì¬ì‹œë„í•©ë‹ˆë‹¤.
     Loop, 4
     {
         if DllCall("OpenClipboard", "Ptr", 0)
@@ -98,7 +94,7 @@ SSOK_Expense_GetClipboardHtml()
     return html
 }
 
-SSOK_Expense_Capture()
+SSOK_Expense_Capture(direct := false)
 {
     global SSOK_ExpenseRows, SSOK_ExpenseReady, SSOK_ExpenseSource
     global SSOK_ExpenseSourceWindow, SSOK_ExpenseBusy, SSOK_ExpenseStage
@@ -110,9 +106,17 @@ SSOK_Expense_Capture()
     SendInput, ^c
     ClipWait, 2
     copied := Clipboard
+    if (Trim(copied) = "")
+    {
+        SendInput, ^a
+        Sleep, 120
+        SendInput, ^c
+        ClipWait, 2
+        copied := Clipboard
+    }
 
-    ; Chrome/Edge À¥Ç¥´Â ÀÏ¹İ ÅØ½ºÆ®°¡ ±úÁ®µµ CF_HTML¿¡´Â ¿ø·¡ Ç¥ ±¸Á¶°¡ ³²¾Æ ÀÖ½À´Ï´Ù.
-    ; S2B Àü¿ë ÃÖÁ¾ fallback¿¡¼­¸¸ »ç¿ëÇÕ´Ï´Ù.
+    ; Chrome/Edge ì›¹í‘œëŠ” ì¼ë°˜ í…ìŠ¤íŠ¸ê°€ ê¹¨ì ¸ë„ CF_HTMLì—ëŠ” ì›ë˜ í‘œ êµ¬ì¡°ê°€ ë‚¨ì•„ ìˆìŠµë‹ˆë‹¤.
+    ; S2B ì „ìš© ìµœì¢… fallbackì—ì„œë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     SSOK_ExpenseCopiedHtml := SSOK_Expense_GetClipboardHtml()
 
     Clipboard := saved
@@ -120,41 +124,51 @@ SSOK_Expense_Capture()
     SSOK_ExpenseBusy := false
     if (copied = "")
     {
-        SSOK_Expense_ShowCaptureNotice()
+        if direct
+            MsgBox, 48, Win+5, ê²¬ì ì„œ í‘œë¥¼ ë¸”ë¡ ì§€ì •í•˜ê³  Win+5ë¥¼ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
+        else
+            SSOK_Expense_ShowCaptureNotice()
         return
     }
     result := SSOK_Expense_Parse(copied)
     if (result.error != "")
     {
-        ; Ç°¸í/¼ö·®/´Ü°¡/±İ¾× ¹ÌÀÎ½Ä ¾È³»¸¸ Å« 2ÃÊ ÀÚµ¿Á¾·á Ã¢À¸·Î Ç¥½Ã
-        if InStr(result.error, "°ßÀû¼­ÀÇ Ç°¸í, ¼ö·®, ´Ü°¡, ±İ¾×ÀÌ ¾ø½À´Ï´Ù.")
+        ; í’ˆëª…/ìˆ˜ëŸ‰/ë‹¨ê°€/ê¸ˆì•¡ ë¯¸ì¸ì‹ ì•ˆë‚´ë§Œ í° 2ì´ˆ ìë™ì¢…ë£Œ ì°½ìœ¼ë¡œ í‘œì‹œ
+        if (!direct && InStr(result.error, "ê²¬ì ì„œì˜ í’ˆëª…, ìˆ˜ëŸ‰, ë‹¨ê°€, ê¸ˆì•¡ì´ ì—†ìŠµë‹ˆë‹¤."))
             SSOK_Expense_ShowParseMissingNotice()
         else
-            MsgBox, 48, °£Æí ÁöÃâÇ°ÀÇ, % result.error
+            MsgBox, 48, ê°„í¸ ì§€ì¶œí’ˆì˜, % result.error
         return
     }
-    ; ½ÇÁ¦ ÀÔ·Â¿ë ÇàÀ» º°µµ·Î ±¸¼ºÇÕ´Ï´Ù.
-    ; »óÇ° Çà µÚ¿¡ ¹è¼Ûºñ°¡ ÀÖÀ¸¸é ¸¶Áö¸· ÇàÀ¸·Î ÀÚµ¿ Ãß°¡ÇÕ´Ï´Ù.
+    SSOK_Expense_ShowParsedRows(result, direct, copied)
+}
+
+SSOK_Expense_ShowParsedRows(result, direct := false, copied := "")
+{
+    global SSOK_ExpenseRows, SSOK_ExpenseSource, SSOK_ExpenseReady, SSOK_ExpenseStage
+    if direct
+        SSOK_QuoteUnits(result, copied)
+    ; ìƒí’ˆ í–‰ ë’¤ì— ë°°ì†¡ë¹„ê°€ ìˆìœ¼ë©´ ë§ˆì§€ë§‰ í–‰ìœ¼ë¡œ ìë™ ì¶”ê°€í•©ë‹ˆë‹¤.
     SSOK_ExpenseRows := []
     for _, row in result.rows
         SSOK_ExpenseRows.Push(row)
     if (result.shipping > 0)
-        SSOK_ExpenseRows.Push({name: "¹è¼Ûºñ", spec: "", qty: 1, amount: result.shipping, price: result.shipping})
+        SSOK_ExpenseRows.Push({name: "ë°°ì†¡ë¹„", spec: "", qty: 1, amount: result.shipping, price: result.shipping})
     SSOK_ExpenseSource := result.source
     SSOK_Expense_ResetRegistration()
     SSOK_ExpenseReady := false
     SSOK_ExpenseStage := ""
-    SSOK_Expense_Preview(result)
+    SSOK_Expense_Preview(result, direct)
 }
 
 
 
 ; ------------------------------------------------------------
-; °ßÀû¼­ ÇÊ¼ö ¿­ ¹ÌÀÎ½Ä ¾È³»
-; - Å« ±Û¾¾ / ±½°Ô
-; - °¡¿îµ¥ Á¤·Ä
-; - È®ÀÎ ¹öÆ° ¾øÀ½
-; - 3ÃÊ ÈÄ ÀÚµ¿ Á¾·á
+; ê²¬ì ì„œ í•„ìˆ˜ ì—´ ë¯¸ì¸ì‹ ì•ˆë‚´
+; - í° ê¸€ì”¨ / êµµê²Œ
+; - ê°€ìš´ë° ì •ë ¬
+; - í™•ì¸ ë²„íŠ¼ ì—†ìŒ
+; - 3ì´ˆ í›„ ìë™ ì¢…ë£Œ
 ; ------------------------------------------------------------
 SSOK_Expense_ShowParseMissingNotice()
 {
@@ -163,16 +177,16 @@ SSOK_Expense_ShowParseMissingNotice()
     Gui, SSOKExpenseParseNotice:Color, FFF7DF
     Gui, SSOKExpenseParseNotice:Margin, 18, 20
 
-    ; 4ÁÙÀ» °¢°¢ º°µµ Text·Î ºĞ¸®ÇØ ³ôÀÌ ºÎÁ·À¸·Î Àß¸®Áö ¾Êµµ·Ï ÇÔ
+    ; 4ì¤„ì„ ê°ê° ë³„ë„ Textë¡œ ë¶„ë¦¬í•´ ë†’ì´ ë¶€ì¡±ìœ¼ë¡œ ì˜ë¦¬ì§€ ì•Šë„ë¡ í•¨
     Gui, SSOKExpenseParseNotice:Font, s16 Bold, Malgun Gothic
-    Gui, SSOKExpenseParseNotice:Add, Text, w620 h36 Center c222222, °ßÀû¼­ÀÇ Ç°¸í ¡¤ ¼ö·® ¡¤ ´Ü°¡ ¡¤ ±İ¾×À»
+    Gui, SSOKExpenseParseNotice:Add, Text, w620 h36 Center c222222, ê²¬ì ì„œì˜ í’ˆëª… Â· ìˆ˜ëŸ‰ Â· ë‹¨ê°€ Â· ê¸ˆì•¡ì„
 
-    Gui, SSOKExpenseParseNotice:Add, Text, y+1 w620 h36 Center c222222, Ã£Áö ¸øÇß½À´Ï´Ù.
+    Gui, SSOKExpenseParseNotice:Add, Text, y+1 w620 h36 Center c222222, ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
 
     Gui, SSOKExpenseParseNotice:Font, s14 Bold, Malgun Gothic
-    Gui, SSOKExpenseParseNotice:Add, Text, y+5 w620 h34 Center c222222, °ßÀû¼­ Ç¥¸¦ ¹üÀ§(Block) ÁöÁ¤ÇÑ ÈÄ
+    Gui, SSOKExpenseParseNotice:Add, Text, y+5 w620 h34 Center c222222, ê²¬ì ì„œ í‘œë¥¼ ë²”ìœ„(Block) ì§€ì •í•œ í›„
 
-    Gui, SSOKExpenseParseNotice:Add, Text, y+1 w620 h34 Center c222222, Ç°ÀÇ(Win+1)¸¦ ´Ù½Ã ´­·¯ÁÖ¼¼¿ä.
+    Gui, SSOKExpenseParseNotice:Add, Text, y+1 w620 h34 Center c222222, í’ˆì˜(Win+1)ë¥¼ ë‹¤ì‹œ ëˆŒëŸ¬ì£¼ì„¸ìš”.
 
     Gui, SSOKExpenseParseNotice:Show, AutoSize Center NoActivate
 
@@ -184,11 +198,11 @@ SSOKExpenseParseNoticeClose:
 return
 
 ; ------------------------------------------------------------
-; Win+1 ¹üÀ§ ¹ÌÁöÁ¤ ¾È³»
-; - Å« ±Û¾¾
-; - °¡¿îµ¥ Á¤·Ä
-; - È®ÀÎ ¹öÆ° ¾øÀ½
-; - 2ÃÊ ÈÄ ÀÚµ¿ Á¾·á
+; Win+1 ë²”ìœ„ ë¯¸ì§€ì • ì•ˆë‚´
+; - í° ê¸€ì”¨
+; - ê°€ìš´ë° ì •ë ¬
+; - í™•ì¸ ë²„íŠ¼ ì—†ìŒ
+; - 2ì´ˆ í›„ ìë™ ì¢…ë£Œ
 ; ------------------------------------------------------------
 SSOK_Expense_ShowCaptureNotice()
 {
@@ -197,19 +211,19 @@ SSOK_Expense_ShowCaptureNotice()
     Gui, SSOKExpenseCaptureNotice:Color, FFFBEA
     Gui, SSOKExpenseCaptureNotice:Margin, 18, 16
 
-    ; ÇÑ ÁÙÀÌ ±æ¾îÁöÁö ¾Êµµ·Ï 3ÁÙ·Î ¿ÏÀüÈ÷ ºĞ¸®
+    ; í•œ ì¤„ì´ ê¸¸ì–´ì§€ì§€ ì•Šë„ë¡ 3ì¤„ë¡œ ì™„ì „íˆ ë¶„ë¦¬
     Gui, SSOKExpenseCaptureNotice:Font, s16 Bold, Malgun Gothic
-    Gui, SSOKExpenseCaptureNotice:Add, Text, w620 h34 Center c222222, °ßÀû¼­¿¡¼­ Ç°¸ñ ¡¤ ´Ü°¡ ¡¤ ±İ¾×À» ¹üÀ§ ÁöÁ¤ÇÑ ÈÄ
+    Gui, SSOKExpenseCaptureNotice:Add, Text, w620 h34 Center c222222, ê²¬ì ì„œì—ì„œ í’ˆëª© Â· ë‹¨ê°€ Â· ê¸ˆì•¡ì„ ë²”ìœ„ ì§€ì •í•œ í›„
 
     Gui, SSOKExpenseCaptureNotice:Font, s15 Bold, Malgun Gothic
-    Gui, SSOKExpenseCaptureNotice:Add, Text, y+2 w620 h34 Center c222222, Ç°ÀÇ(Win+1)¸¦ ´Ù½Ã ´­·¯ÁÖ¼¼¿ä.
+    Gui, SSOKExpenseCaptureNotice:Add, Text, y+2 w620 h34 Center c222222, í’ˆì˜(Win+1)ë¥¼ ë‹¤ì‹œ ëˆŒëŸ¬ì£¼ì„¸ìš”.
 
     Gui, SSOKExpenseCaptureNotice:Font, s11 Norm, Malgun Gothic
-    Gui, SSOKExpenseCaptureNotice:Add, Text, y+2 w620 h26 Center c555555, °ßÀû¼­ Ç¥ ÀüÃ¼¸¦ ¼±ÅÃÇÏ¸é ´õ Á¤È®ÇÏ°Ô ÀÎ½ÄÇÕ´Ï´Ù.
+    Gui, SSOKExpenseCaptureNotice:Add, Text, y+2 w620 h26 Center c555555, ê²¬ì ì„œ í‘œ ì „ì²´ë¥¼ ì„ íƒí•˜ë©´ ë” ì •í™•í•˜ê²Œ ì¸ì‹í•©ë‹ˆë‹¤.
 
     Gui, SSOKExpenseCaptureNotice:Show, AutoSize Center NoActivate
 
-    ; 2ÃÊ ÈÄ ÀÚµ¿ Á¾·á
+    ; 2ì´ˆ í›„ ìë™ ì¢…ë£Œ
     SetTimer, SSOKExpenseCaptureNoticeClose, -2000
 }
 
@@ -218,10 +232,10 @@ SSOKExpenseCaptureNoticeClose:
 return
 
 ; ------------------------------------------------------------
-; °ßÀû¼­ È®ÀÎ È­¸é Ç¥½Ã Àü¿ë ¼ıÀÚ Æ÷¸Ë
-; ½ÇÁ¦ ÀÔ·Â°ªÀº º¯°æÇÏÁö ¾Ê°í Ãµ ´ÜÀ§ ½°Ç¥¸¸ Ç¥½ÃÇÕ´Ï´Ù.
-; ¼Ò¼ö ´Ü°¡°¡ ÀÖÀ¸¸é ¼Ò¼öÁ¡ ÀÌÇÏµµ ±×´ë·Î º¸Á¸ÇÕ´Ï´Ù.
-; ¿¹: 935000 -> 935,000 / 32503.334 -> 32,503.334
+; ê²¬ì ì„œ í™•ì¸ í™”ë©´ í‘œì‹œ ì „ìš© ìˆ«ì í¬ë§·
+; ì‹¤ì œ ì…ë ¥ê°’ì€ ë³€ê²½í•˜ì§€ ì•Šê³  ì²œ ë‹¨ìœ„ ì‰¼í‘œë§Œ í‘œì‹œí•©ë‹ˆë‹¤.
+; ì†Œìˆ˜ ë‹¨ê°€ê°€ ìˆìœ¼ë©´ ì†Œìˆ˜ì  ì´í•˜ë„ ê·¸ëŒ€ë¡œ ë³´ì¡´í•©ë‹ˆë‹¤.
+; ì˜ˆ: 935000 -> 935,000 / 32503.334 -> 32,503.334
 ; ------------------------------------------------------------
 SSOK_Expense_FormatPreviewNumber(value)
 {
@@ -246,7 +260,7 @@ SSOK_Expense_FormatPreviewNumber(value)
         decPart := ""
     }
 
-    ; È¤½Ã ±âÁ¸ ½°Ç¥°¡ µé¾î ÀÖ¾îµµ Á¦°Å ÈÄ ´Ù½Ã Á¤¸®
+    ; í˜¹ì‹œ ê¸°ì¡´ ì‰¼í‘œê°€ ë“¤ì–´ ìˆì–´ë„ ì œê±° í›„ ë‹¤ì‹œ ì •ë¦¬
     intPart := StrReplace(intPart, ",")
     out := ""
 
@@ -264,32 +278,34 @@ SSOK_Expense_FormatPreviewNumber(value)
     return result
 }
 
-SSOK_Expense_Preview(result)
+SSOK_Expense_Preview(result, direct := false)
 {
+    global SSOK_QuotePreview
+    SSOK_QuotePreview := direct
     Gui, SSOKExpense:Destroy
-    Gui, SSOKExpense:New, +AlwaysOnTop +LabelSSOKExpense +HwndSSOK_ExpensePreviewHwnd, °£Æí ÁöÃâÇ°ÀÇ - °ßÀû¼­ È®ÀÎ
+    Gui, SSOKExpense:New, +AlwaysOnTop +LabelSSOKExpense +HwndSSOK_ExpensePreviewHwnd, ê°„í¸ ì§€ì¶œí’ˆì˜ - ê²¬ì ì„œ í™•ì¸
     Gui, SSOKExpense:Font, s9, Malgun Gothic
 
     displayTotal := SSOK_Expense_FormatPreviewNumber(result.total)
     displayShipping := SSOK_Expense_FormatPreviewNumber(result.shipping)
     displayGrandTotal := SSOK_Expense_FormatPreviewNumber(result.total + result.shipping)
-    Gui, SSOKExpense:Add, Text, w980, % result.source . " / »óÇ° " . result.rows.Length() . "°³ / »óÇ° " . displayTotal . "¿ø, ¹è¼Ûºñ " . displayShipping . "¿ø ÇÕ°è " . displayGrandTotal . "¿ø"
+    Gui, SSOKExpense:Add, Text, w980, % result.source . " / ìƒí’ˆ " . result.rows.Length() . "ê°œ / ìƒí’ˆ " . displayTotal . "ì›, ë°°ì†¡ë¹„ " . displayShipping . "ì› í•©ê³„ " . displayGrandTotal . "ì›"
 
-    ; È®ÀÎ Ç¥´Â °øÅë 6Ä­¸¸ Ç¥½ÃÇÏ°í, ¿øÇà¸ñ·Ï ÀÔ·Â ½Ã¿¡¸¸ 2Ä­À» Ãß°¡ÇÕ´Ï´Ù.
-    ; °ßÀû¼­¿¡ Á¶´Ş¼ö¼ö·á/¿ëµµ °ªÀÌ ¾øÀ¸¸é µÎ Ä­Àº ºóÄ­À¸·Î Ã³¸®ÇÕ´Ï´Ù.
-    Gui, SSOKExpense:Add, ListView, w980 h280, Ç°¸í|±Ô°İ|¼ö·®|´ÜÀ§|´Ü°¡|±İ¾×
+    ; í™•ì¸ í‘œëŠ” ê³µí†µ 6ì¹¸ë§Œ í‘œì‹œí•˜ê³ , ì›í–‰ëª©ë¡ ì…ë ¥ ì‹œì—ë§Œ 2ì¹¸ì„ ì¶”ê°€í•©ë‹ˆë‹¤.
+    ; ê²¬ì ì„œì— ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ/ìš©ë„ ê°’ì´ ì—†ìœ¼ë©´ ë‘ ì¹¸ì€ ë¹ˆì¹¸ìœ¼ë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
+    Gui, SSOKExpense:Add, ListView, w980 h280 Grid, í’ˆëª…|ê·œê²©|ìˆ˜ëŸ‰|ë‹¨ìœ„|ë‹¨ê°€|ê¸ˆì•¡
 
     for i, row in result.rows
     {
         displayPrice := SSOK_Expense_FormatPreviewNumber(row.price)
         displayAmount := SSOK_Expense_FormatPreviewNumber(row.amount)
-        LV_Add("", row.name, row.spec, row.qty, "°³", displayPrice, displayAmount)
+        LV_Add("", row.name, row.spec, row.qty, direct ? row.unit : "ê°œ", displayPrice, displayAmount)
     }
 
     if (result.shipping > 0)
     {
         displayShipping := SSOK_Expense_FormatPreviewNumber(result.shipping)
-        LV_Add("", "¹è¼Ûºñ", "", 1, "°³", displayShipping, displayShipping)
+        LV_Add("", "ë°°ì†¡ë¹„", "", 1, "ê°œ", displayShipping, displayShipping)
     }
 
     LV_ModifyCol(1, 350)
@@ -298,28 +314,36 @@ SSOK_Expense_Preview(result)
     LV_ModifyCol(4, 55)
     LV_ModifyCol(5, 85)
     LV_ModifyCol(6, 85)
-    Gui, SSOKExpense:Add, Text, w980, ±âº» ÀÔ·Â: Ç°¸í ¡¤ ±Ô°İ ¡¤ ¼ö·® ¡¤ ´ÜÀ§ ¡¤ ´Ü°¡ ¡¤ ±İ¾× / ¿øÇà¸ñ·Ï¸¸ Á¶´Ş¼ö¼ö·á ¡¤ ¿ëµµ(Àû¿ä) Ãß°¡
+    if direct {
+        Gui, SSOKExpense:Add, Text, w980, Win+5 ì „ìš© | ë‹¨ìœ„ì™€ í•©ê³„ë¥¼ í™•ì¸í•˜ì„¸ìš”. ë‹¨ìœ„ê°€ ë¶ˆë¶„ëª…í•˜ë©´ ê°œë¡œ í‘œì‹œí•©ë‹ˆë‹¤. ê¸°ì¡´ í’ˆëª©ì€ ê±´ë„ˆëœë‹ˆë‹¤.
+        Gui, SSOKExpense:Font, s10 Bold, Malgun Gothic
+        Gui, SSOKExpense:Add, Button, x16 y+10 w270 h52 gSSOKExpenseArm Default, í’ˆì˜ ìë™ ì…ë ¥ (í’ˆëª©Â·ê°œìš”Â·ì œëª©)
+        Gui, SSOKExpense:Add, Button, x+10 yp w240 h52 gSSOKExpenseItemsArm, í’ˆì˜ì„œ ì‚°ì¶œë‚´ì—­ë§Œ ì…ë ¥
+        Gui, SSOKExpense:Add, Button, x+10 yp w240 h52 gSSOKExpenseCauseArm, ì›ì¸í–‰ìœ„ í’ˆëª© ì…ë ¥
+        Gui, SSOKExpense:Add, Button, x+10 yp w140 h52 gSSOKExpenseCancel, ì·¨ì†Œ
+    } else {
+    Gui, SSOKExpense:Add, Text, w980, ê¸°ë³¸ ì…ë ¥: í’ˆëª… Â· ê·œê²© Â· ìˆ˜ëŸ‰ Â· ë‹¨ìœ„ Â· ë‹¨ê°€ Â· ê¸ˆì•¡ / ì›í–‰ëª©ë¡ë§Œ ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ Â· ìš©ë„(ì ìš”) ì¶”ê°€
 
     ; --------------------------------------------------------
-    ; ±âÁ¸ 3°³ ¸Ş´º À¯Áö + ¿ìÃø ¼ÒÇü ¿øÀÎÇàÀ§ ¸Ş´º Ãß°¡
+    ; ê¸°ì¡´ 3ê°œ ë©”ë‰´ ìœ ì§€ + ìš°ì¸¡ ì†Œí˜• ì›ì¸í–‰ìœ„ ë©”ë‰´ ì¶”ê°€
     ; --------------------------------------------------------
     ; --------------------------------------------------------
-    ; ÇÏ´Ü ¹öÆ°: ¿ŞÂÊ 3°³´Â ÃÎÃÎÇÏ°Ô, ¿øÀÎÇàÀ§´Â ¿À¸¥ÂÊ ³¡¿¡ ÀÛ°Ô ºĞ¸®
+    ; í•˜ë‹¨ ë²„íŠ¼: ì™¼ìª½ 3ê°œëŠ” ì´˜ì´˜í•˜ê²Œ, ì›ì¸í–‰ìœ„ëŠ” ì˜¤ë¥¸ìª½ ëì— ì‘ê²Œ ë¶„ë¦¬
     ; --------------------------------------------------------
     Gui, SSOKExpense:Font, s9 Bold, Malgun Gothic
-    Gui, SSOKExpense:Add, Button, x16 y+8 w300 h58 gSSOKExpenseArm Default, K-¿¡µàÆÄÀÎ ÁöÃâÇ°ÀÇ`n(Ç°¸ñ.°³¿ä.Á¦¸ñ)`nÀÚµ¿ ÀÔ·ÂÇÏ±â
+    Gui, SSOKExpense:Add, Button, x16 y+8 w300 h58 gSSOKExpenseArm Default, K-ì—ë“€íŒŒì¸ ì§€ì¶œí’ˆì˜`n(í’ˆëª©.ê°œìš”.ì œëª©)`nìë™ ì…ë ¥í•˜ê¸°
 
     Gui, SSOKExpense:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKExpense:Add, Button, x326 yp w200 h58 gSSOKExpenseItemsArm, Ç°ÀÇ¸ñ·Ï ÀÔ·ÂÇÏ±â`n(ÇàÃß°¡ ÈÄ ½ÇÇà)
+    Gui, SSOKExpense:Add, Button, x326 yp w200 h58 gSSOKExpenseItemsArm, í’ˆì˜ëª©ë¡ ì…ë ¥í•˜ê¸°`n(í–‰ì¶”ê°€ í›„ ì‹¤í–‰)
 
-    Gui, SSOKExpense:Add, Button, x536 yp w120 h58 gSSOKExpenseCancel, Ãë¼ÒÇÏ±â
+    Gui, SSOKExpense:Add, Button, x536 yp w120 h58 gSSOKExpenseCancel, ì·¨ì†Œí•˜ê¸°
 
-    ; ¿øÇà¸ñ·ÏÀº ´Ù¸¥ ¹öÆ°°ú ¿ÏÀüÈ÷ ºĞ¸®ÇÏ¿© Ã¢ Á¦ÀÏ ¿ìÃø¿¡ ¾ÆÁÖ ÀÛ°Ô ¹èÄ¡
+    ; ì›í–‰ëª©ë¡ì€ ë‹¤ë¥¸ ë²„íŠ¼ê³¼ ì™„ì „íˆ ë¶„ë¦¬í•˜ì—¬ ì°½ ì œì¼ ìš°ì¸¡ì— ì•„ì£¼ ì‘ê²Œ ë°°ì¹˜
     Gui, SSOKExpense:Font, s6 Norm, Malgun Gothic
-    Gui, SSOKExpense:Add, Button, x930 yp+14 w50 h30 gSSOKExpenseCauseArm, ¿øÇà¸ñ·Ï`nÀÔ·ÂÇÏ±â
+    Gui, SSOKExpense:Add, Button, x930 yp+14 w50 h30 gSSOKExpenseCauseArm, ì›í–‰ëª©ë¡`nì…ë ¥í•˜ê¸°
+    }
 
-
-    ; ½ÇÁ¦ Ã¢ Å©±â·Î °è»êÇÏµÇ °ø°£ÀÌ ºÎÁ·ÇØµµ ¸ŞÀÎ ¸Ş´º ¿À¸¥ÂÊÀ¸·Î ³Ñ±âÁö ¾Ê½À´Ï´Ù.
+    ; ì‹¤ì œ ì°½ í¬ê¸°ë¡œ ê³„ì‚°í•˜ë˜ ê³µê°„ì´ ë¶€ì¡±í•´ë„ ë©”ì¸ ë©”ë‰´ ì˜¤ë¥¸ìª½ìœ¼ë¡œ ë„˜ê¸°ì§€ ì•ŠìŠµë‹ˆë‹¤.
     Gui, SSOKExpense:Show, Hide AutoSize
     expenseDetectHidden := A_DetectHiddenWindows
     DetectHiddenWindows, On
@@ -338,15 +362,15 @@ SSOK_Expense_Preview(result)
 }
 
 SSOKExpenseArm:
-    SSOK_Expense_Arm("all")
+    SSOK_QuoteArm("all")
 return
 
 SSOKExpenseItemsArm:
-    SSOK_Expense_Arm("items")
+    SSOK_QuoteArm("items")
 return
 
 SSOKExpenseCauseArm:
-    SSOK_Expense_Arm("cause")
+    SSOK_QuoteArm("cause")
 return
 
 SSOKExpenseClose:
@@ -366,15 +390,15 @@ return
 SSOK_Expense_Parse11stPdf(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "11¹ø°¡ PDF(ÇÒÀÎ ÈÄ ±İ¾×)"
+    out.source := "11ë²ˆê°€ PDF(í• ì¸ í›„ ê¸ˆì•¡)"
     clean := RegExReplace(StrReplace(text, Chr(160), " "), "\s+", " ")
-    header := "i)No\s*»óÇ°¹øÈ£\s*»óÇ°¸í\s*/\s*»óÇ°¿É¼Ç\s*¼ö\s*·®\s*ÆÇ¸Å°¡\s*\(ÇÒÀÎÀü±İ¾×\)\s*°ø±Ş°¡¾×\s*¼¼¾×\s*±İ¾×"
+    header := "i)No\s*ìƒí’ˆë²ˆí˜¸\s*ìƒí’ˆëª…\s*/\s*ìƒí’ˆì˜µì…˜\s*ìˆ˜\s*ëŸ‰\s*íŒë§¤ê°€\s*\(í• ì¸ì „ê¸ˆì•¡\)\s*ê³µê¸‰ê°€ì•¡\s*ì„¸ì•¡\s*ê¸ˆì•¡"
     start := RegExMatch(clean, header, h)
     if (!start)
         return out
     out.recognized := true
     body := Trim(SubStr(clean, start + StrLen(h)))
-    money := "(\d[\d,]*)\s*¿ø"
+    money := "(\d[\d,]*)\s*ì›"
     pattern := "^(\d+)\s+(\d{8,})\s+(.+?)\s+(\d+)\s+" . money . "\s+" . money . "\s+" . money . "\s+" . money . "(?=\s|$)"
     expected := 1, supplyTotal := 0, vatTotal := 0
     while RegExMatch(body, pattern, row)
@@ -386,7 +410,7 @@ SSOK_Expense_Parse11stPdf(text)
         amount := SSOK_Expense_Number(row8)
         if (row1 + 0 != expected || qty <= 0 || supply + vat != sales || amount > sales)
         {
-            out.error := "11¹ø°¡ PDFÀÇ " . expected . "¹ø ¹øÈ£¡¤¼ö·®¡¤±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "11ë²ˆê°€ PDFì˜ " . expected . "ë²ˆ ë²ˆí˜¸Â·ìˆ˜ëŸ‰Â·ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         name := Trim(row3), spec := ""
@@ -397,6 +421,8 @@ SSOK_Expense_Parse11stPdf(text)
             name := Trim(SubStr(name, 1, split - 1))
         }
         price := SSOK_Expense_CalcExpectedPrice(amount, qty, out)
+        if (price = Round(price))
+            price := Round(price)
         out.rows.Push({name:name, spec:spec, qty:qty, price:price, amount:amount})
         out.total += amount
         supplyTotal += supply
@@ -404,17 +430,93 @@ SSOK_Expense_Parse11stPdf(text)
         expected++
         body := Trim(SubStr(body, StrLen(row) + 1))
     }
-    totals := "^ÇÕ°è\s+" . money . "\s+" . money . "\s+" . money . "$"
+    totals := "^í•©ê³„\s+" . money . "\s+" . money . "\s+" . money . "(?=\s|$)"
     if (!out.rows.Length())
-        out.error := "11¹ø°¡ PDF¿¡¼­ Ç°¸ñÀ» ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "11ë²ˆê°€ PDFì—ì„œ í’ˆëª©ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
     else if RegExMatch(body, totals, total)
     {
         out.quoteTotal := SSOK_Expense_Number(total3)
         if (SSOK_Expense_Number(total1) != supplyTotal || SSOK_Expense_Number(total2) != vatTotal || out.quoteTotal != out.total)
-            out.error := "11¹ø°¡ PDFÀÇ ÇÕ°è°¡ Ç°¸ñº° ±İ¾×°ú ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù."
+            out.error := "11ë²ˆê°€ PDFì˜ í•©ê³„ê°€ í’ˆëª©ë³„ ê¸ˆì•¡ê³¼ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
+        else
+        {
+            tail := Trim(SubStr(body, StrLen(total) + 1))
+            if (tail != "")
+            {
+                if RegExMatch(tail, "ë°°ì†¡ë¹„ ì •ë³´\s+ë°°ì†¡ë¹„\(ì„ ê²°ì œ\)\s+" . money . "\s+ì°©ë¶ˆë°°ì†¡ë¹„\s+" . money, ship)
+                    out.shipping := SSOK_Expense_Number(ship1) + SSOK_Expense_Number(ship2)
+                if RegExMatch(tail, "ì´í•©ê³„ ì •ë³´\s+ì´í•©ê³„\s+" . money, grand)
+                    out.grandTotal := SSOK_Expense_Number(grand1)
+                if (out.grandTotal && out.grandTotal != out.total + out.shipping)
+                    out.error := "11ë²ˆê°€ PDFì˜ ì´í•©ê³„ê°€ ìƒí’ˆ ê¸ˆì•¡ê³¼ ë°°ì†¡ë¹„ì˜ í•©ê³¼ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
+                else if (!out.grandTotal || !InStr(tail, "ë°°ì†¡ë¹„ ì •ë³´") || !InStr(tail, "ë°°ì†¡ë¹„(ì„ ê²°ì œ)"))
+                    out.error := "11ë²ˆê°€ PDFì˜ ë°°ì†¡ë¹„ ë˜ëŠ” ì´í•©ê³„ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+            }
+        }
     }
     else if (body != "")
-        out.error := "11¹ø°¡ PDF¿¡ ÀĞÁö ¸øÇÑ Ç°¸ñ ¶Ç´Â ÇÕ°è°¡ ÀÖ½À´Ï´Ù."
+        out.error := "11ë²ˆê°€ PDFì— ì½ì§€ ëª»í•œ í’ˆëª© ë˜ëŠ” í•©ê³„ê°€ ìˆìŠµë‹ˆë‹¤."
+    return out
+}
+
+SSOK_Expense_Parse11stOcr(text)
+{
+    out := SSOK_Expense_NewGenericResult()
+    out.source := "11ë²ˆê°€ OCR"
+    if !(InStr(text, "ìƒí’ˆë²ˆí˜¸") && InStr(text, "ê³µê¸‰ê°€ì•¡") && InStr(text, "ì„¸ì•¡"))
+        return out
+    lastRow := ""
+    pending := ""
+    money := "(\d[\d,]*)\s*ì›?"
+    pat := "^\s*(\d+)\s+(\d{8,})\s+(.+?)\s+(\d+)\s+" . money . "\s+" . money . "\s+" . money . "\s+" . money . "\s*$"
+    patStart := "^\s*(\d+)\s+(\d{8,})\s+(.+)$"
+    for _, raw in StrSplit(StrReplace(text, "`r"), "`n")
+    {
+        line := Trim(raw, " `t" . Chr(160))
+        if (line = "")
+            continue
+        if (pending != "")
+        {
+            line := pending . " " . line
+            pending := ""
+        }
+        if RegExMatch(line, pat, m)
+        {
+            qty := SSOK_Expense_Number(m4)
+            amount := SSOK_Expense_Number(m8)
+            if (qty > 0 && amount > 0)
+            {
+                price := (amount = qty * Round(amount / qty)) ? Round(amount / qty) : Round(amount / qty, 0)
+                name := RegExReplace(Trim(m3), "(\d)\s*m[!t]", "$1ml")
+                name := RegExReplace(name, "(\d)\.\s+(\d)", "$1.$2")
+                row := {name: name, spec: "", qty: qty, price: price, amount: amount}
+                out.rows.Push(row)
+                out.total += amount
+                lastRow := row
+            }
+            continue
+        }
+        if RegExMatch(line, patStart)
+        {
+            pending := line
+            continue
+        }
+        if RegExMatch(line, "^(í•©ê³„|ë°°ì†¡ë¹„|ì°©ë¶ˆë°°ì†¡ë¹„|ì´í•©ê³„)")
+        {
+            lastRow := ""
+            if RegExMatch(line, "ë°°ì†¡ë¹„\(ì„ ê²°ì œ\)\s*" . money, sh)
+                out.shipping += SSOK_Expense_Number(sh1)
+            continue
+        }
+        if (IsObject(lastRow) && !RegExMatch(line, "^\(?í• ì¸ì „ê¸ˆì•¡\)?$"))
+        {
+            cont := RegExReplace(line, "(\d)\s*m!", "$1ml")
+            sep := (RegExMatch(lastRow.name, "[ê°€-í£]$") && RegExMatch(cont, "^[ê°€-í£]")) ? "" : " "
+            lastRow.name := Trim(lastRow.name . sep . cont)
+        }
+    }
+    if (out.rows.Length() > 0)
+        out.recognized := true
     return out
 }
 
@@ -423,21 +525,24 @@ SSOK_Expense_Parse(text)
     pdfResult := SSOK_Expense_Parse11stPdf(text)
     if IsObject(pdfResult) && pdfResult.recognized
         return pdfResult
+    ocrResult := SSOK_Expense_Parse11stOcr(text)
+    if IsObject(ocrResult) && ocrResult.recognized
+        return ocrResult
 
     out := {rows: [], source: "", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: ""}
     text := StrReplace(text, "`r")
-    if (InStr(text, "»óÇ°¹øÈ£") && InStr(text, "¼¼¾×"))
-        out.source := "11¹ø°¡"
-    else if (InStr(text, "°ø±ŞÀÚ¸í") && InStr(text, "°ø±ŞÇÕ°è"))
+    if (InStr(text, "ìƒí’ˆë²ˆí˜¸") && InStr(text, "ì„¸ì•¡"))
+        out.source := "11ë²ˆê°€"
+    else if (InStr(text, "ê³µê¸‰ìëª…") && InStr(text, "ê³µê¸‰í•©ê³„"))
     {
-        ; Áö¸¶ÄÏÀº HTML Ç¥¿¡¼­ º¹»çÇÑ ÅÇ Çü½Ä°ú PDF¿¡¼­ º¹»çÇÑ ¼¼·Î Çü½ÄÀÌ
-        ; °°Àº °ßÀû¼­¶óµµ ¼­·Î ´Ù¸£°Ô µé¾î¿Ã ¼ö ÀÖ½À´Ï´Ù.
-        ; 7¿­ °íÁ¤/1<TAB> ¿©ºÎ·Î ³ª´©Áö ¾Ê°í °øÅë ÆÄ¼­¿¡¼­ µÑ ´Ù Ã³¸®ÇÕ´Ï´Ù.
+        ; ì§€ë§ˆì¼“ì€ HTML í‘œì—ì„œ ë³µì‚¬í•œ íƒ­ í˜•ì‹ê³¼ PDFì—ì„œ ë³µì‚¬í•œ ì„¸ë¡œ í˜•ì‹ì´
+        ; ê°™ì€ ê²¬ì ì„œë¼ë„ ì„œë¡œ ë‹¤ë¥´ê²Œ ë“¤ì–´ì˜¬ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+        ; 7ì—´ ê³ ì •/1<TAB> ì—¬ë¶€ë¡œ ë‚˜ëˆ„ì§€ ì•Šê³  ê³µí†µ íŒŒì„œì—ì„œ ë‘˜ ë‹¤ ì²˜ë¦¬í•©ë‹ˆë‹¤.
         return SSOK_Expense_ParseGmarketUniversal(text)
     }
     else
     {
-        ; G¸¶ÄÏ/11¹ø°¡°¡ ¾Æ´Ï¸é Ç¥ÀÇ ¸Ó¸®±ÛÀ» ÀĞ´Â ¹ü¿ë °ßÀû¼­ ÆÄ¼­·Î Ã³¸®ÇÕ´Ï´Ù.
+        ; Gë§ˆì¼“/11ë²ˆê°€ê°€ ì•„ë‹ˆë©´ í‘œì˜ ë¨¸ë¦¬ê¸€ì„ ì½ëŠ” ë²”ìš© ê²¬ì ì„œ íŒŒì„œë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
         return SSOK_Expense_ParseGenericTable(text)
     }
     ended := false
@@ -452,15 +557,15 @@ SSOK_Expense_Parse(text)
             line := Trim(line, "|")
             line := Trim(RegExReplace(line, " *\| *", "`t"), " `t")
         }
-        if (RegExMatch(line, "^¹è¼Ûºñ(?:\(¼±°áÁ¦\))?[\s|]+([\d,]+)¿ø?", ship))
+        if (RegExMatch(line, "^ë°°ì†¡ë¹„(?:\(ì„ ê²°ì œ\))?[\s|]+([\d,]+)ì›?", ship))
             out.shipping := StrReplace(ship1, ",") + 0
 
-        ; ¿øº» °ßÀû¼­ ÇÕ°èµµ ÀĞ¾î ÆÄ½Ì °á°ú¿Í ´ëÁ¶ÇÕ´Ï´Ù.
-        if (RegExMatch(line, "^ÇÕ°è"))
+        ; ì›ë³¸ ê²¬ì ì„œ í•©ê³„ë„ ì½ì–´ íŒŒì‹± ê²°ê³¼ì™€ ëŒ€ì¡°í•©ë‹ˆë‹¤.
+        if (RegExMatch(line, "^í•©ê³„"))
         {
             nums := []
             posNum := 1
-            while (posNum := RegExMatch(line, "([\d,]+)¿ø", n, posNum))
+            while (posNum := RegExMatch(line, "([\d,]+)ì›", n, posNum))
             {
                 nums.Push(StrReplace(n1, ",") + 0)
                 posNum += StrLen(n)
@@ -469,10 +574,10 @@ SSOK_Expense_Parse(text)
                 out.quoteTotal := nums[nums.Length()]
         }
 
-        if (RegExMatch(line, "^ÃÑ ±¸¸Å±İ¾×[\s|]+([\d,]+)¿ø?", gm))
+        if (RegExMatch(line, "^ì´ êµ¬ë§¤ê¸ˆì•¡[\s|]+([\d,]+)ì›?", gm))
             out.grandTotal := StrReplace(gm1, ",") + 0
 
-        if (RegExMatch(line, "^(ÇÕ°è|¹è¼Ûºñ|ÃÑÇÕ°è|ÃÑ ±¸¸Å±İ¾×|\*)"))
+        if (RegExMatch(line, "^(í•©ê³„|ë°°ì†¡ë¹„|ì´í•©ê³„|ì´ êµ¬ë§¤ê¸ˆì•¡|\*)"))
         {
             ended := true
             continue
@@ -486,39 +591,41 @@ SSOK_Expense_Parse(text)
                 cells[i] := Trim(cell, " " . Chr(160))
             while (cells.Length() && cells[cells.Length()] = "")
                 cells.Pop()
-            need := (out.source = "11¹ø°¡" ? 8 : 7)
+            need := (out.source = "11ë²ˆê°€" ? 8 : 7)
             if (cells.Length() != need || !RegExMatch(cells[1], "^\d+$"))
             {
-                out.error := "»óÇ° ÇàÀÇ ¿­À» ±¸ºĞÇÏÁö ¸øÇß½À´Ï´Ù. ¿øº» °ßÀû¼­ Ç¥¿¡¼­ º¹»çÇØ ÁÖ¼¼¿ä. ¹®Á¦ Çà: " . line
+                out.error := "ìƒí’ˆ í–‰ì˜ ì—´ì„ êµ¬ë¶„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ì›ë³¸ ê²¬ì ì„œ í‘œì—ì„œ ë³µì‚¬í•´ ì£¼ì„¸ìš”. ë¬¸ì œ í–‰: " . line
                 return out
             }
             if (cells[1] + 0 != expected)
             {
-                out.error := "»óÇ° ¹øÈ£°¡ 1¹øºÎÅÍ ¿¬¼ÓµÇÁö ¾Ê½À´Ï´Ù. ÀüÃ¼ »óÇ° ³»¿ªÀ» ´Ù½Ã ¼±ÅÃÇØ ÁÖ¼¼¿ä."
+                out.error := "ìƒí’ˆ ë²ˆí˜¸ê°€ 1ë²ˆë¶€í„° ì—°ì†ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ì „ì²´ ìƒí’ˆ ë‚´ì—­ì„ ë‹¤ì‹œ ì„ íƒí•´ ì£¼ì„¸ìš”."
                 return out
             }
             expected++
-            name := cells[out.source = "11¹ø°¡" ? 3 : 2]
+            name := cells[out.source = "11ë²ˆê°€" ? 3 : 2]
             qty := SSOK_Expense_Number(cells[4])
             amount := SSOK_Expense_Number(cells[need])
             if (name = "" || qty = "" || qty <= 0 || amount = "" || amount < 0)
             {
-                out.error := "»óÇ°¸í¡¤¼ö·®¡¤±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä. ¹®Á¦ Çà: " . line
+                out.error := "ìƒí’ˆëª…Â·ìˆ˜ëŸ‰Â·ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”. ë¬¸ì œ í–‰: " . line
                 return out
             }
-            ; K-¿¡µàÆÄÀÎÀº ¼Ò¼ö ´Ü°¡ ¡¿ ¼ö·® °á°úÀÇ ¼Ò¼ö ºÎºĞÀ» ¹ö¸± ¼ö ÀÖ½À´Ï´Ù.
-            ; ÀÏ¹İ ¹İ¿Ã¸²À¸·Î 6ÀÚ¸® ´Ü°¡¸¦ ¸¸µé¸é ¸ñÇ¥±İ¾×º¸´Ù 1¿ø ÀÛ¾ÆÁú ¼ö ÀÖÀ¸¹Ç·Î,
-            ; ³ª´©¾î¶³¾îÁöÁö ¾Ê´Â °æ¿ì ´Ü°¡¸¦ ¼Ò¼ö 6ÀÚ¸®¿¡¼­ "¿Ã¸²"ÇÏ¿©
-            ; ¿¹»ó±İ¾×ÀÌ °ßÀû¼­ÀÇ ¿ø·¡ °ø±ŞÇÕ°è¿Í Á¤È®È÷ ¸Âµµ·Ï ÇÕ´Ï´Ù.
+            ; K-ì—ë“€íŒŒì¸ì€ ì†Œìˆ˜ ë‹¨ê°€ Ã— ìˆ˜ëŸ‰ ê²°ê³¼ì˜ ì†Œìˆ˜ ë¶€ë¶„ì„ ë²„ë¦´ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+            ; ì¼ë°˜ ë°˜ì˜¬ë¦¼ìœ¼ë¡œ 6ìë¦¬ ë‹¨ê°€ë¥¼ ë§Œë“¤ë©´ ëª©í‘œê¸ˆì•¡ë³´ë‹¤ 1ì› ì‘ì•„ì§ˆ ìˆ˜ ìˆìœ¼ë¯€ë¡œ,
+            ; ë‚˜ëˆ„ì–´ë–¨ì–´ì§€ì§€ ì•ŠëŠ” ê²½ìš° ë‹¨ê°€ë¥¼ ì†Œìˆ˜ 6ìë¦¬ì—ì„œ "ì˜¬ë¦¼"í•˜ì—¬
+            ; ì˜ˆìƒê¸ˆì•¡ì´ ê²¬ì ì„œì˜ ì›ë˜ ê³µê¸‰í•©ê³„ì™€ ì •í™•íˆ ë§ë„ë¡ í•©ë‹ˆë‹¤.
             price := SSOK_Expense_CalcExpectedPrice(amount, qty, out)
+        if (price = Round(price))
+            price := Round(price)
 
             out.rows.Push({name: name, spec: "", qty: qty, amount: amount, price: price})
             out.total += amount
         }
-        else if (out.source = "Áö¸¶ÄÏ" && out.rows.Length())
+        else if (out.source = "ì§€ë§ˆì¼“" && out.rows.Length())
         {
-            ; Áö¸¶ÄÏÀÇ »óÇ° ¹Ù·Î ´ÙÀ½ ÁÙ¿¡ Ç¥½ÃµÇ´Â ÇÊ¼ö¼±ÅÃ/Ãß°¡±¸¼º/»ö»óÀº
-            ; »óÇ°¸í¿¡ ºÙÀÌÁö ¾Ê°í K¿¡µàÆÄÀÎ "±Ô°İ" °ªÀ¸·Î º¸Á¸ÇÕ´Ï´Ù.
+            ; ì§€ë§ˆì¼“ì˜ ìƒí’ˆ ë°”ë¡œ ë‹¤ìŒ ì¤„ì— í‘œì‹œë˜ëŠ” í•„ìˆ˜ì„ íƒ/ì¶”ê°€êµ¬ì„±/ìƒ‰ìƒì€
+            ; ìƒí’ˆëª…ì— ë¶™ì´ì§€ ì•Šê³  Kì—ë“€íŒŒì¸ "ê·œê²©" ê°’ìœ¼ë¡œ ë³´ì¡´í•©ë‹ˆë‹¤.
             option := Trim(RegExReplace(line, "\t+", " "))
             if (option != "" && !RegExMatch(option, "^[-: ]+$"))
             {
@@ -532,21 +639,21 @@ SSOK_Expense_Parse(text)
     }
     if (!out.rows.Length())
     {
-        out.error := "ÀĞÀ» ¼ö ÀÖ´Â »óÇ° ÇàÀÌ ¾ø½À´Ï´Ù. ¿øº» °ßÀû¼­ÀÇ Ç¥¸¦ ¼±ÅÃÇØ ÁÖ¼¼¿ä."
+        out.error := "ì½ì„ ìˆ˜ ìˆëŠ” ìƒí’ˆ í–‰ì´ ì—†ìŠµë‹ˆë‹¤. ì›ë³¸ ê²¬ì ì„œì˜ í‘œë¥¼ ì„ íƒí•´ ì£¼ì„¸ìš”."
         return out
     }
 
-    ; »óÇ° ÇÕ°è°¡ ¿øº» ÇÕ°è¿Í ´Ù¸£¸é ÀÚµ¿ÀÔ·ÂÀ» ½ÃÀÛÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìƒí’ˆ í•©ê³„ê°€ ì›ë³¸ í•©ê³„ì™€ ë‹¤ë¥´ë©´ ìë™ì…ë ¥ì„ ì‹œì‘í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (out.quoteTotal > 0 && Round(out.total) != Round(out.quoteTotal))
     {
-        out.error := "°ßÀû¼­ »óÇ° ÇÕ°è °ËÁõ¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n¿øº» ÇÕ°è: " . out.quoteTotal . "¿ø`nÀÎ½Ä ÇÕ°è: " . out.total . "¿ø`nÀÚµ¿ÀÔ·ÂÀ» Áß´ÜÇÕ´Ï´Ù."
+        out.error := "ê²¬ì ì„œ ìƒí’ˆ í•©ê³„ ê²€ì¦ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`nì›ë³¸ í•©ê³„: " . out.quoteTotal . "ì›`nì¸ì‹ í•©ê³„: " . out.total . "ì›`nìë™ì…ë ¥ì„ ì¤‘ë‹¨í•©ë‹ˆë‹¤."
         return out
     }
 
-    ; ÃÑ ±¸¸Å±İ¾× = »óÇ°ÇÕ°è + ¹è¼Ûºñ °ËÁõ
+    ; ì´ êµ¬ë§¤ê¸ˆì•¡ = ìƒí’ˆí•©ê³„ + ë°°ì†¡ë¹„ ê²€ì¦
     if (out.grandTotal > 0 && Round(out.total + out.shipping) != Round(out.grandTotal))
     {
-        out.error := "°ßÀû¼­ ÃÑ ±¸¸Å±İ¾× °ËÁõ¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n¿øº» ÃÑ ±¸¸Å±İ¾×: " . out.grandTotal . "¿ø`nÀÎ½Ä ±İ¾×: " . (out.total + out.shipping) . "¿ø`nÀÚµ¿ÀÔ·ÂÀ» Áß´ÜÇÕ´Ï´Ù."
+        out.error := "ê²¬ì ì„œ ì´ êµ¬ë§¤ê¸ˆì•¡ ê²€ì¦ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`nì›ë³¸ ì´ êµ¬ë§¤ê¸ˆì•¡: " . out.grandTotal . "ì›`nì¸ì‹ ê¸ˆì•¡: " . (out.total + out.shipping) . "ì›`nìë™ì…ë ¥ì„ ì¤‘ë‹¨í•©ë‹ˆë‹¤."
         return out
     }
 
@@ -555,21 +662,21 @@ SSOK_Expense_Parse(text)
 
 
 ; ============================================================================
-; G¸¶ÄÏ HTML / PDF °øÅë ÆÄ¼­
+; Gë§ˆì¼“ HTML / PDF ê³µí†µ íŒŒì„œ
 ;
-; Áö¿ø Çü½Ä
-; 1) HTML Ç¥ º¹»ç: ¹øÈ£<TAB>»óÇ°¸í<TAB>°ø±ŞÀÚ¸í<TAB>¼ö·®<TAB>°ø±Ş°¡¾×<TAB>ÇÒÀÎ±İ¾×<TAB>°ø±ŞÇÕ°è
-; 2) PDF º¹»ç: À§ °¢ ¼¿ÀÌ ÁÙ¹Ù²ŞµÇ¾î ¼¼·Î·Î ³»·Á¿À´Â Çü½Ä
-; 3) Markdown/ÆÄÀÌÇÁ Ç¥: | ¹øÈ£ | »óÇ°¸í | ... |
+; ì§€ì› í˜•ì‹
+; 1) HTML í‘œ ë³µì‚¬: ë²ˆí˜¸<TAB>ìƒí’ˆëª…<TAB>ê³µê¸‰ìëª…<TAB>ìˆ˜ëŸ‰<TAB>ê³µê¸‰ê°€ì•¡<TAB>í• ì¸ê¸ˆì•¡<TAB>ê³µê¸‰í•©ê³„
+; 2) PDF ë³µì‚¬: ìœ„ ê° ì…€ì´ ì¤„ë°”ê¿ˆë˜ì–´ ì„¸ë¡œë¡œ ë‚´ë ¤ì˜¤ëŠ” í˜•ì‹
+; 3) Markdown/íŒŒì´í”„ í‘œ: | ë²ˆí˜¸ | ìƒí’ˆëª… | ... |
 ;
-; ÇÙ½ÉÀº ÇàÀÇ ¿­ °³¼ö¸¦ °íÁ¤ÇÏÁö ¾Ê´Â °ÍÀÔ´Ï´Ù.
-; ÅÇ/ÁÙ¹Ù²Ş/ÆÄÀÌÇÁ¸¦ ¸ğµÎ ¼¿ ÅäÅ«À¸·Î ¸¸µç µÚ
-; "¼ö·® + °ø±Ş°¡¾× + ÇÒÀÎ±İ¾× + °ø±ŞÇÕ°è" ÆĞÅÏÀ¸·Î °¢ »óÇ°ÇàÀ» È®Á¤ÇÕ´Ï´Ù.
+; í•µì‹¬ì€ í–‰ì˜ ì—´ ê°œìˆ˜ë¥¼ ê³ ì •í•˜ì§€ ì•ŠëŠ” ê²ƒì…ë‹ˆë‹¤.
+; íƒ­/ì¤„ë°”ê¿ˆ/íŒŒì´í”„ë¥¼ ëª¨ë‘ ì…€ í† í°ìœ¼ë¡œ ë§Œë“  ë’¤
+; "ìˆ˜ëŸ‰ + ê³µê¸‰ê°€ì•¡ + í• ì¸ê¸ˆì•¡ + ê³µê¸‰í•©ê³„" íŒ¨í„´ìœ¼ë¡œ ê° ìƒí’ˆí–‰ì„ í™•ì •í•©ë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParseGmarketUniversal(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "Áö¸¶ÄÏ(HTML/PDF ÀÚµ¿ÀÎ½Ä)"
+    out.source := "ì§€ë§ˆì¼“(HTML/PDF ìë™ì¸ì‹)"
 
     text := StrReplace(text, "`r")
     tokens := []
@@ -580,7 +687,7 @@ SSOK_Expense_ParseGmarketUniversal(text)
         if (line = "")
             continue
 
-        ; Markdown Ç¥¶ó¸é ÆÄÀÌÇÁ¸¦ ½ÇÁ¦ ¼¿ ±¸ºĞÀÚ·Î Ãë±ŞÇÕ´Ï´Ù.
+        ; Markdown í‘œë¼ë©´ íŒŒì´í”„ë¥¼ ì‹¤ì œ ì…€ êµ¬ë¶„ìë¡œ ì·¨ê¸‰í•©ë‹ˆë‹¤.
         isPipe := (SubStr(line, 1, 1) = "|")
         if (isPipe)
         {
@@ -600,14 +707,14 @@ SSOK_Expense_ParseGmarketUniversal(text)
         {
             cell := Trim(part, " `t" . Chr(160))
             cell := StrReplace(cell, Chr(160), " ")
-            cell := StrReplace(cell, "¡¡", " ")
+            cell := StrReplace(cell, "ã€€", " ")
             cell := RegExReplace(cell, "[ `t]+", " ")
             cell := Trim(cell)
 
             if (cell = "")
                 continue
 
-            ; Markdown Á¤·Ä¼±Àº µ¥ÀÌÅÍ°¡ ¾Æ´Õ´Ï´Ù.
+            ; Markdown ì •ë ¬ì„ ì€ ë°ì´í„°ê°€ ì•„ë‹™ë‹ˆë‹¤.
             if RegExMatch(cell, "^:?-{2,}:?$")
                 continue
 
@@ -617,16 +724,16 @@ SSOK_Expense_ParseGmarketUniversal(text)
 
     if (tokens.Length() < 8)
     {
-        out.error := "Áö¸¶ÄÏ °ßÀû¼­ÀÇ »óÇ° Ç¥¸¦ ÃæºĞÈ÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ ê²¬ì ì„œì˜ ìƒí’ˆ í‘œë¥¼ ì¶©ë¶„íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
-    ; HTML¿¡¼­´Â ¸Ó¸®±ÛÀÌ ¿©·¯ ¼¿, ÀÏºÎ ºê¶ó¿ìÀú/º¹»ç ¹æ½Ä¿¡¼­´Â ÇÑ ¼¿·Î
-    ; ºÙ¾î¼­ µé¾î¿Ã ¼ö ÀÖÀ¸¹Ç·Î '°ø±ŞÇÕ°è'°¡ Æ÷ÇÔµÈ ÅäÅ«±îÁö¸¸ ¸Ó¸®±Û·Î º¾´Ï´Ù.
+    ; HTMLì—ì„œëŠ” ë¨¸ë¦¬ê¸€ì´ ì—¬ëŸ¬ ì…€, ì¼ë¶€ ë¸Œë¼ìš°ì €/ë³µì‚¬ ë°©ì‹ì—ì„œëŠ” í•œ ì…€ë¡œ
+    ; ë¶™ì–´ì„œ ë“¤ì–´ì˜¬ ìˆ˜ ìˆìœ¼ë¯€ë¡œ 'ê³µê¸‰í•©ê³„'ê°€ í¬í•¨ëœ í† í°ê¹Œì§€ë§Œ ë¨¸ë¦¬ê¸€ë¡œ ë´…ë‹ˆë‹¤.
     headerEnd := 0
     Loop, % tokens.Length()
     {
-        if InStr(tokens[A_Index], "°ø±ŞÇÕ°è")
+        if InStr(tokens[A_Index], "ê³µê¸‰í•©ê³„")
         {
             headerEnd := A_Index
             break
@@ -635,7 +742,7 @@ SSOK_Expense_ParseGmarketUniversal(text)
 
     if (!headerEnd)
     {
-        out.error := "Áö¸¶ÄÏ °ßÀû¼­ÀÇ '°ø±ŞÇÕ°è' ¸Ó¸®±ÛÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ ê²¬ì ì„œì˜ 'ê³µê¸‰í•©ê³„' ë¨¸ë¦¬ê¸€ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
@@ -645,7 +752,7 @@ SSOK_Expense_ParseGmarketUniversal(text)
 
     if (pos > tokens.Length())
     {
-        out.error := "Áö¸¶ÄÏ °ßÀû¼­¿¡¼­ 1¹ø »óÇ°À» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ ê²¬ì ì„œì—ì„œ 1ë²ˆ ìƒí’ˆì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
@@ -653,8 +760,8 @@ SSOK_Expense_ParseGmarketUniversal(text)
 
     while (pos <= tokens.Length())
     {
-        ; ´ÙÀ½ »óÇ° ¹øÈ£¸¦ Ã£½À´Ï´Ù. ¿É¼Ç¿¡ Æ÷ÇÔµÈ '00_...' °°Àº °ªÀº
-        ; Á¤È®È÷ ¼ıÀÚ ÇÏ³ª¿Í °°Áö ¾ÊÀ¸¹Ç·Î »óÇ°¹øÈ£·Î ¿ÀÀÎÇÏÁö ¾Ê½À´Ï´Ù.
+        ; ë‹¤ìŒ ìƒí’ˆ ë²ˆí˜¸ë¥¼ ì°¾ìŠµë‹ˆë‹¤. ì˜µì…˜ì— í¬í•¨ëœ '00_...' ê°™ì€ ê°’ì€
+        ; ì •í™•íˆ ìˆ«ì í•˜ë‚˜ì™€ ê°™ì§€ ì•Šìœ¼ë¯€ë¡œ ìƒí’ˆë²ˆí˜¸ë¡œ ì˜¤ì¸í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
         while (pos <= tokens.Length() && Trim(tokens[pos]) != expected . "")
             pos++
 
@@ -665,12 +772,12 @@ SSOK_Expense_ParseGmarketUniversal(text)
         if (pos > tokens.Length())
             break
 
-        ; ¹øÈ£ ¹Ù·Î ´ÙÀ½ ¼¿ÀÌ »óÇ°¸íÀÔ´Ï´Ù. HTML/Markdown Ç¥¿¡¼­´Â ¼¿ ÇÏ³ª,
-        ; PDF ¼¼·Î º¹»ç¿¡¼­µµ Ã¹ ´ÙÀ½ ÁÙÀÌ »óÇ°¸íÀ¸·Î µé¾î¿É´Ï´Ù.
+        ; ë²ˆí˜¸ ë°”ë¡œ ë‹¤ìŒ ì…€ì´ ìƒí’ˆëª…ì…ë‹ˆë‹¤. HTML/Markdown í‘œì—ì„œëŠ” ì…€ í•˜ë‚˜,
+        ; PDF ì„¸ë¡œ ë³µì‚¬ì—ì„œë„ ì²« ë‹¤ìŒ ì¤„ì´ ìƒí’ˆëª…ìœ¼ë¡œ ë“¤ì–´ì˜µë‹ˆë‹¤.
         name := Trim(tokens[pos])
         if (name = "" || RegExMatch(name, "^\\d+$") || SSOK_Expense_IsWonLine(name))
         {
-            out.error := "Áö¸¶ÄÏ °ßÀû¼­ÀÇ " . expected . "¹ø »óÇ°¸íÀ» ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "ì§€ë§ˆì¼“ ê²¬ì ì„œì˜ " . expected . "ë²ˆ ìƒí’ˆëª…ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -679,8 +786,8 @@ SSOK_Expense_ParseGmarketUniversal(text)
         qty := ""
         finalAmount := ""
 
-        ; °ø±ŞÀÚ¸íÀº ÇÑ ¼¿/¿©·¯ ÁÙ ¸ğµÎ ¹«½ÃÇÏ°í,
-        ; ¼ö·® + °ø±Ş°¡¾× + ÇÒÀÎ±İ¾× + °ø±ŞÇÕ°è°¡ ¿¬¼ÓµÇ´Â À§Ä¡¸¦ Ã£½À´Ï´Ù.
+        ; ê³µê¸‰ìëª…ì€ í•œ ì…€/ì—¬ëŸ¬ ì¤„ ëª¨ë‘ ë¬´ì‹œí•˜ê³ ,
+        ; ìˆ˜ëŸ‰ + ê³µê¸‰ê°€ì•¡ + í• ì¸ê¸ˆì•¡ + ê³µê¸‰í•©ê³„ê°€ ì—°ì†ë˜ëŠ” ìœ„ì¹˜ë¥¼ ì°¾ìŠµë‹ˆë‹¤.
         scan := pos
         scanLimit := Min(tokens.Length() - 3, pos + 30)
         while (scan <= scanLimit)
@@ -688,7 +795,7 @@ SSOK_Expense_ParseGmarketUniversal(text)
             qText := Trim(tokens[scan])
             q := SSOK_Expense_Number(qText)
 
-            if (q != "" && q > 0 && !InStr(qText, "¿ø")
+            if (q != "" && q > 0 && !InStr(qText, "ì›")
                 && SSOK_Expense_IsWonLine(tokens[scan + 1])
                 && SSOK_Expense_IsWonLine(tokens[scan + 2])
                 && SSOK_Expense_IsWonLine(tokens[scan + 3]))
@@ -697,7 +804,7 @@ SSOK_Expense_ParseGmarketUniversal(text)
                 discountAmount := SSOK_Expense_Number(tokens[scan + 2])
                 totalAmount := SSOK_Expense_Number(tokens[scan + 3])
 
-                ; Áö¸¶ÄÏÀº °ø±Ş°¡¾× - ÇÒÀÎ±İ¾× = °ø±ŞÇÕ°èÀÔ´Ï´Ù.
+                ; ì§€ë§ˆì¼“ì€ ê³µê¸‰ê°€ì•¡ - í• ì¸ê¸ˆì•¡ = ê³µê¸‰í•©ê³„ì…ë‹ˆë‹¤.
                 if (supplyAmount != "" && discountAmount != "" && totalAmount != ""
                     && Round(supplyAmount - discountAmount) = Round(totalAmount))
                 {
@@ -712,13 +819,13 @@ SSOK_Expense_ParseGmarketUniversal(text)
 
         if (!qtyPos)
         {
-            out.error := "Áö¸¶ÄÏ °ßÀû¼­ÀÇ " . expected . "¹ø »óÇ°¿¡¼­ ¼ö·®¡¤°ø±Ş°¡¾×¡¤ÇÒÀÎ±İ¾×¡¤°ø±ŞÇÕ°è¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "ì§€ë§ˆì¼“ ê²¬ì ì„œì˜ " . expected . "ë²ˆ ìƒí’ˆì—ì„œ ìˆ˜ëŸ‰Â·ê³µê¸‰ê°€ì•¡Â·í• ì¸ê¸ˆì•¡Â·ê³µê¸‰í•©ê³„ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
         price := SSOK_Expense_CalcExpectedPrice(finalAmount, qty, out)
 
-        ; °ø±ŞÇÕ°è ´ÙÀ½ºÎÅÍ ´ÙÀ½ »óÇ°¹øÈ£ Àü±îÁö´Â ¼±ÅÃ¿É¼Ç/Ãß°¡±¸¼ºÀÔ´Ï´Ù.
+        ; ê³µê¸‰í•©ê³„ ë‹¤ìŒë¶€í„° ë‹¤ìŒ ìƒí’ˆë²ˆí˜¸ ì „ê¹Œì§€ëŠ” ì„ íƒì˜µì…˜/ì¶”ê°€êµ¬ì„±ì…ë‹ˆë‹¤.
         spec := ""
         seek := qtyPos + 4
         nextNoPos := 0
@@ -732,10 +839,10 @@ SSOK_Expense_ParseGmarketUniversal(text)
                 break
             }
 
-            if RegExMatch(cell, "^(ÇÕ°è|¹è¼Ûºñ|ÃÑÇÕ°è|ÃÑ ±¸¸Å±İ¾×|°áÁ¦±İ¾×|ÁÖ¹®±İ¾×)")
+            if RegExMatch(cell, "^(í•©ê³„|ë°°ì†¡ë¹„|ì´í•©ê³„|ì´ êµ¬ë§¤ê¸ˆì•¡|ê²°ì œê¸ˆì•¡|ì£¼ë¬¸ê¸ˆì•¡)")
                 break
 
-            ; ±İ¾×°ú ¼ø¼ö ¼ıÀÚ´Â ¿É¼Ç¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù.
+            ; ê¸ˆì•¡ê³¼ ìˆœìˆ˜ ìˆ«ìëŠ” ì˜µì…˜ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤.
             if (cell != "" && !SSOK_Expense_IsWonLine(cell) && !RegExMatch(cell, "^\\d+(?:\\.\\d+)?$"))
             {
                 if (spec = "")
@@ -756,46 +863,46 @@ SSOK_Expense_ParseGmarketUniversal(text)
     }
 
     if (!out.rows.Length())
-        out.error := "ÀĞÀ» ¼ö ÀÖ´Â »óÇ° ÇàÀÌ ¾ø½À´Ï´Ù. Áö¸¶ÄÏ »óÇ° Ç¥ ÀüÃ¼¸¦ ¼±ÅÃÇØ ÁÖ¼¼¿ä."
+        out.error := "ì½ì„ ìˆ˜ ìˆëŠ” ìƒí’ˆ í–‰ì´ ì—†ìŠµë‹ˆë‹¤. ì§€ë§ˆì¼“ ìƒí’ˆ í‘œ ì „ì²´ë¥¼ ì„ íƒí•´ ì£¼ì„¸ìš”."
 
     return out
 }
 
 
 ; ============================================================================
-; G¸¶ÄÏ °è¿­ PDF ¼¼·ÎÇü ÆÄ¼­
+; Gë§ˆì¼“ ê³„ì—´ PDF ì„¸ë¡œí˜• íŒŒì„œ
 ;
-; PDF¿¡¼­ Ç¥¸¦ º¹»çÇßÀ» ¶§ ¾Æ·¡Ã³·³ ¼¿ ³»¿ëÀÌ ¼¼·Î·Î Ç®¸®´Â ÇüÅÂ¸¦ Ã³¸®ÇÕ´Ï´Ù.
+; PDFì—ì„œ í‘œë¥¼ ë³µì‚¬í–ˆì„ ë•Œ ì•„ë˜ì²˜ëŸ¼ ì…€ ë‚´ìš©ì´ ì„¸ë¡œë¡œ í’€ë¦¬ëŠ” í˜•íƒœë¥¼ ì²˜ë¦¬í•©ë‹ˆë‹¤.
 ;
-; ¹øÈ£
-; »óÇ°¸í / ÇÊ¼ö¼±ÅÃ / Ãß°¡±¸¼º
-; °ø±ŞÀÚ¸í
-; ¼ö·®
-; °ø±Ş°¡¾×
-; ÇÒÀÎ±İ¾×
-; °ø±ŞÇÕ°è
+; ë²ˆí˜¸
+; ìƒí’ˆëª… / í•„ìˆ˜ì„ íƒ / ì¶”ê°€êµ¬ì„±
+; ê³µê¸‰ìëª…
+; ìˆ˜ëŸ‰
+; ê³µê¸‰ê°€ì•¡
+; í• ì¸ê¸ˆì•¡
+; ê³µê¸‰í•©ê³„
 ; 1
-; »óÇ°¸í
-; °ø±ŞÀÚ¸í(¿©·¯ ÁÙ °¡´É)
+; ìƒí’ˆëª…
+; ê³µê¸‰ìëª…(ì—¬ëŸ¬ ì¤„ ê°€ëŠ¥)
 ; 8
-; 30,400¿ø
-; 2,000¿ø
-; 28,400¿ø
-; ¼±ÅÃ¿É¼Ç(ÀÖÀ» ¼ö ÀÖÀ½)
+; 30,400ì›
+; 2,000ì›
+; 28,400ì›
+; ì„ íƒì˜µì…˜(ìˆì„ ìˆ˜ ìˆìŒ)
 ; 2
 ; ...
 ;
-; ÇÙ½É:
-; - »óÇ°¸íÀº ¹øÈ£ ¹Ù·Î ´ÙÀ½ÀÇ Ã¹ ÅØ½ºÆ®¸¦ »ç¿ë
-; - °ø±ŞÀÚ¸íÀº ¸î ÁÙ·Î °¥¶óÁ®µµ ¹«½Ã
-; - "¼ö·® + °ø±Ş°¡¾× + ÇÒÀÎ±İ¾× + °ø±ŞÇÕ°è" 4ÁÙ ÆĞÅÏÀ» Ã£¾Æ ÇàÀ» È®Á¤
-; - K-¿¡µàÆÄÀÎ ±İ¾×Àº ÇÒÀÎ ¹İ¿µ ÈÄ "°ø±ŞÇÕ°è"¸¦ »ç¿ë
-; - °ø±ŞÇÕ°è µÚ ´ÙÀ½ »óÇ°¹øÈ£ Àü±îÁöÀÇ ÅØ½ºÆ®´Â ±Ô°İ/¿É¼ÇÀ¸·Î º¸Á¸
+; í•µì‹¬:
+; - ìƒí’ˆëª…ì€ ë²ˆí˜¸ ë°”ë¡œ ë‹¤ìŒì˜ ì²« í…ìŠ¤íŠ¸ë¥¼ ì‚¬ìš©
+; - ê³µê¸‰ìëª…ì€ ëª‡ ì¤„ë¡œ ê°ˆë¼ì ¸ë„ ë¬´ì‹œ
+; - "ìˆ˜ëŸ‰ + ê³µê¸‰ê°€ì•¡ + í• ì¸ê¸ˆì•¡ + ê³µê¸‰í•©ê³„" 4ì¤„ íŒ¨í„´ì„ ì°¾ì•„ í–‰ì„ í™•ì •
+; - K-ì—ë“€íŒŒì¸ ê¸ˆì•¡ì€ í• ì¸ ë°˜ì˜ í›„ "ê³µê¸‰í•©ê³„"ë¥¼ ì‚¬ìš©
+; - ê³µê¸‰í•©ê³„ ë’¤ ë‹¤ìŒ ìƒí’ˆë²ˆí˜¸ ì „ê¹Œì§€ì˜ í…ìŠ¤íŠ¸ëŠ” ê·œê²©/ì˜µì…˜ìœ¼ë¡œ ë³´ì¡´
 ; ============================================================================
 SSOK_Expense_ParseGmarketPdfVertical(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "Áö¸¶ÄÏ PDF(±¸Çü ¼¼·ÎÇü ÆÄ¼­)"
+    out.source := "ì§€ë§ˆì¼“ PDF(êµ¬í˜• ì„¸ë¡œí˜• íŒŒì„œ)"
 
     text := StrReplace(text, "`r")
     rawLines := StrSplit(text, "`n")
@@ -808,24 +915,24 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
             continue
 
         line := StrReplace(line, Chr(160), " ")
-        line := StrReplace(line, "¡¡", " ")
+        line := StrReplace(line, "ã€€", " ")
         line := RegExReplace(line, "[ `t]+", " ")
         lines.Push(Trim(line))
     }
 
     if (lines.Length() < 10)
     {
-        out.error := "Áö¸¶ÄÏ PDFÀÇ »óÇ° Ç¥¸¦ ÃæºĞÈ÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ PDFì˜ ìƒí’ˆ í‘œë¥¼ ì¶©ë¶„íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
-    ; Çì´õ È®ÀÎ
+    ; í—¤ë” í™•ì¸
     headerOK := false
     headerEnd := 0
     Loop, % lines.Length()
     {
         s := lines[A_Index]
-        if (InStr(s, "°ø±ŞÇÕ°è"))
+        if (InStr(s, "ê³µê¸‰í•©ê³„"))
         {
             headerEnd := A_Index
             headerOK := true
@@ -835,18 +942,18 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
 
     if (!headerOK)
     {
-        out.error := "Áö¸¶ÄÏ PDFÀÇ '°ø±ŞÇÕ°è' ¸Ó¸®±ÛÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ PDFì˜ 'ê³µê¸‰í•©ê³„' ë¨¸ë¦¬ê¸€ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
-    ; Ã¹ »óÇ° ¹øÈ£ 1 Ã£±â
+    ; ì²« ìƒí’ˆ ë²ˆí˜¸ 1 ì°¾ê¸°
     pos := headerEnd + 1
     while (pos <= lines.Length() && Trim(lines[pos]) != "1")
         pos++
 
     if (pos > lines.Length())
     {
-        out.error := "Áö¸¶ÄÏ PDF¿¡¼­ 1¹ø »óÇ°À» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "ì§€ë§ˆì¼“ PDFì—ì„œ 1ë²ˆ ìƒí’ˆì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
@@ -854,7 +961,7 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
 
     while (pos <= lines.Length())
     {
-        ; ÇöÀç Çà ¹øÈ£°¡ ¸Â´Â À§Ä¡¸¦ Ã£½À´Ï´Ù.
+        ; í˜„ì¬ í–‰ ë²ˆí˜¸ê°€ ë§ëŠ” ìœ„ì¹˜ë¥¼ ì°¾ìŠµë‹ˆë‹¤.
         while (pos <= lines.Length() && Trim(lines[pos]) != expected . "")
             pos++
 
@@ -867,11 +974,11 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
         if (pos > lines.Length())
             break
 
-        ; ¹øÈ£ ¹Ù·Î ´ÙÀ½ Ã¹ ÅØ½ºÆ®¸¦ »óÇ°¸íÀ¸·Î »ç¿ëÇÕ´Ï´Ù.
+        ; ë²ˆí˜¸ ë°”ë¡œ ë‹¤ìŒ ì²« í…ìŠ¤íŠ¸ë¥¼ ìƒí’ˆëª…ìœ¼ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
         name := Trim(lines[pos])
         if (name = "" || RegExMatch(name, "^\d+$") || SSOK_Expense_IsWonLine(name))
         {
-            out.error := "Áö¸¶ÄÏ PDFÀÇ " . expected . "¹ø »óÇ°¸íÀ» ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "ì§€ë§ˆì¼“ PDFì˜ " . expected . "ë²ˆ ìƒí’ˆëª…ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -882,15 +989,15 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
         discountAmount := ""
         finalAmount := ""
 
-        ; °ø±ŞÀÚ¸íÀº ¿©·¯ ÁÙÀÏ ¼ö ÀÖÀ¸¹Ç·Î °Ç³Ê¶Ù¸é¼­
-        ; ¼ö·® + °ø±Ş°¡¾× + ÇÒÀÎ±İ¾× + °ø±ŞÇÕ°è ÆĞÅÏÀ» Ã£½À´Ï´Ù.
+        ; ê³µê¸‰ìëª…ì€ ì—¬ëŸ¬ ì¤„ì¼ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ê±´ë„ˆë›°ë©´ì„œ
+        ; ìˆ˜ëŸ‰ + ê³µê¸‰ê°€ì•¡ + í• ì¸ê¸ˆì•¡ + ê³µê¸‰í•©ê³„ íŒ¨í„´ì„ ì°¾ìŠµë‹ˆë‹¤.
         scan := pos
         while (scan + 3 <= lines.Length())
         {
             qText := Trim(lines[scan])
             q := SSOK_Expense_Number(qText)
 
-            if (q != "" && q > 0 && !InStr(qText, "¿ø")
+            if (q != "" && q > 0 && !InStr(qText, "ì›")
                 && SSOK_Expense_IsWonLine(lines[scan + 1])
                 && SSOK_Expense_IsWonLine(lines[scan + 2])
                 && SSOK_Expense_IsWonLine(lines[scan + 3]))
@@ -899,8 +1006,8 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
                 s2 := SSOK_Expense_Number(lines[scan + 2])
                 s3 := SSOK_Expense_Number(lines[scan + 3])
 
-                ; ÀÌ °ßÀû¼­ ±¸Á¶¿¡¼­´Â °ø±Ş°¡¾× - ÇÒÀÎ±İ¾× = °ø±ŞÇÕ°èÀÔ´Ï´Ù.
-                ; ¼ö½ÄÀÌ ¸Â´Â ÆĞÅÏÀ» ¿ì¼± Ã¤ÅÃÇÏ¿© ´Ù¸¥ ¼ıÀÚ¸¦ ¼ö·®À¸·Î ¿ÀÀÎÇÏÁö ¾Ê°Ô ÇÕ´Ï´Ù.
+                ; ì´ ê²¬ì ì„œ êµ¬ì¡°ì—ì„œëŠ” ê³µê¸‰ê°€ì•¡ - í• ì¸ê¸ˆì•¡ = ê³µê¸‰í•©ê³„ì…ë‹ˆë‹¤.
+                ; ìˆ˜ì‹ì´ ë§ëŠ” íŒ¨í„´ì„ ìš°ì„  ì±„íƒí•˜ì—¬ ë‹¤ë¥¸ ìˆ«ìë¥¼ ìˆ˜ëŸ‰ìœ¼ë¡œ ì˜¤ì¸í•˜ì§€ ì•Šê²Œ í•©ë‹ˆë‹¤.
                 if (s1 != "" && s2 != "" && s3 != "" && Round(s1 - s2) = Round(s3))
                 {
                     qtyPos := scan
@@ -912,7 +1019,7 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
                 }
             }
 
-            ; ´ÙÀ½ Ç°¸ñ ¹øÈ£±îÁö °¬´Âµ¥ °¡°İ ÆĞÅÏÀ» ¸ø Ã£¾ÒÀ¸¸é ÇöÀç Çà ½ÇÆĞ
+            ; ë‹¤ìŒ í’ˆëª© ë²ˆí˜¸ê¹Œì§€ ê°”ëŠ”ë° ê°€ê²© íŒ¨í„´ì„ ëª» ì°¾ì•˜ìœ¼ë©´ í˜„ì¬ í–‰ ì‹¤íŒ¨
             if (scan > pos && Trim(lines[scan]) = (expected + 1) . "")
                 break
 
@@ -921,19 +1028,19 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
 
         if (!qtyPos)
         {
-            out.error := "Áö¸¶ÄÏ PDFÀÇ " . expected . "¹ø »óÇ°¿¡¼­ ¼ö·®¡¤°ø±Ş°¡¾×¡¤ÇÒÀÎ±İ¾×¡¤°ø±ŞÇÕ°è¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "ì§€ë§ˆì¼“ PDFì˜ " . expected . "ë²ˆ ìƒí’ˆì—ì„œ ìˆ˜ëŸ‰Â·ê³µê¸‰ê°€ì•¡Â·í• ì¸ê¸ˆì•¡Â·ê³µê¸‰í•©ê³„ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
         if (qty <= 0 || finalAmount < 0)
         {
-            out.error := "Áö¸¶ÄÏ PDFÀÇ " . expected . "¹ø »óÇ° ¼ö·® ¶Ç´Â °ø±ŞÇÕ°è°¡ ¿Ã¹Ù¸£Áö ¾Ê½À´Ï´Ù."
+            out.error := "ì§€ë§ˆì¼“ PDFì˜ " . expected . "ë²ˆ ìƒí’ˆ ìˆ˜ëŸ‰ ë˜ëŠ” ê³µê¸‰í•©ê³„ê°€ ì˜¬ë°”ë¥´ì§€ ì•ŠìŠµë‹ˆë‹¤."
             return out
         }
 
         price := SSOK_Expense_CalcExpectedPrice(finalAmount, qty, out)
 
-        ; °ø±ŞÇÕ°è µÚÀÇ ¿É¼Ç/Ãß°¡±¸¼ºÀº ´ÙÀ½ »óÇ° ¹øÈ£ Àü±îÁö ±Ô°İÀ¸·Î ÀúÀåÇÕ´Ï´Ù.
+        ; ê³µê¸‰í•©ê³„ ë’¤ì˜ ì˜µì…˜/ì¶”ê°€êµ¬ì„±ì€ ë‹¤ìŒ ìƒí’ˆ ë²ˆí˜¸ ì „ê¹Œì§€ ê·œê²©ìœ¼ë¡œ ì €ì¥í•©ë‹ˆë‹¤.
         spec := ""
         afterPrice := qtyPos + 4
         nextNoPos := 0
@@ -948,11 +1055,11 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
                 break
             }
 
-            ; ¸¶Áö¸· »óÇ° µÚÀÇ ÇÕ°è/¹è¼Ûºñ ¿µ¿ªÀº ¿É¼ÇÀ¸·Î ³ÖÁö ¾Ê½À´Ï´Ù.
-            if RegExMatch(s, "^(ÇÕ°è|¹è¼Ûºñ|ÃÑÇÕ°è|ÃÑ ±¸¸Å±İ¾×|°áÁ¦±İ¾×|ÁÖ¹®±İ¾×)")
+            ; ë§ˆì§€ë§‰ ìƒí’ˆ ë’¤ì˜ í•©ê³„/ë°°ì†¡ë¹„ ì˜ì—­ì€ ì˜µì…˜ìœ¼ë¡œ ë„£ì§€ ì•ŠìŠµë‹ˆë‹¤.
+            if RegExMatch(s, "^(í•©ê³„|ë°°ì†¡ë¹„|ì´í•©ê³„|ì´ êµ¬ë§¤ê¸ˆì•¡|ê²°ì œê¸ˆì•¡|ì£¼ë¬¸ê¸ˆì•¡)")
                 break
 
-            ; ±İ¾×/¼ıÀÚ¸¸ ÀÖ´Â ÀÜ¿©°ªÀº ±Ô°İ¿¡¼­ Á¦¿Ü
+            ; ê¸ˆì•¡/ìˆ«ìë§Œ ìˆëŠ” ì”ì—¬ê°’ì€ ê·œê²©ì—ì„œ ì œì™¸
             if (s != "" && !SSOK_Expense_IsWonLine(s) && !RegExMatch(s, "^\d+(?:\.\d+)?$"))
             {
                 if (spec = "")
@@ -976,36 +1083,36 @@ SSOK_Expense_ParseGmarketPdfVertical(text)
     }
 
     if (!out.rows.Length())
-        out.error := "ÀĞÀ» ¼ö ÀÖ´Â »óÇ° ÇàÀÌ ¾ø½À´Ï´Ù. Áö¸¶ÄÏ PDF »óÇ° Ç¥ ÀüÃ¼¸¦ ¼±ÅÃÇØ ÁÖ¼¼¿ä."
+        out.error := "ì½ì„ ìˆ˜ ìˆëŠ” ìƒí’ˆ í–‰ì´ ì—†ìŠµë‹ˆë‹¤. ì§€ë§ˆì¼“ PDF ìƒí’ˆ í‘œ ì „ì²´ë¥¼ ì„ íƒí•´ ì£¼ì„¸ìš”."
 
     return out
 }
 
 SSOK_Expense_IsWonLine(s)
 {
-    ; HTML/Markdown º¹»ç ½Ã ±İ¾×ÀÌ **28,400¿ø**Ã³·³ °­Á¶ ±âÈ£¸¦ Æ÷ÇÔÇÒ ¼ö ÀÖ½À´Ï´Ù.
+    ; HTML/Markdown ë³µì‚¬ ì‹œ ê¸ˆì•¡ì´ **28,400ì›**ì²˜ëŸ¼ ê°•ì¡° ê¸°í˜¸ë¥¼ í¬í•¨í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
     s := StrReplace(s, "*")
     s := Trim(s, " `t" . Chr(160))
-    return RegExMatch(s, "^\d[\d,]*(?:\.\d+)?\s*¿ø$")
+    return RegExMatch(s, "^\d[\d,]*(?:\.\d+)?\s*ì›$")
 }
 
 
 ; ============================================================================
-; ¹ü¿ë °ßÀû¼­ Ç¥ ÆÄ¼­
+; ë²”ìš© ê²¬ì ì„œ í‘œ íŒŒì„œ
 ;
-; Áö¿ø ¿¹:
-;   No / Ç°¸í / Description of goods / ¼ö·® / Quantity / ±İ¾× / Amount
-;      / ºÎ°¡¼¼ / VAT / ÇÕ°è / Total
+; ì§€ì› ì˜ˆ:
+;   No / í’ˆëª… / Description of goods / ìˆ˜ëŸ‰ / Quantity / ê¸ˆì•¡ / Amount
+;      / ë¶€ê°€ì„¸ / VAT / í•©ê³„ / Total
 ;
-;   No / Ç°¸ñ¡¤±Ô°İ / ´ÜÀ§ / ¼ö·® / ´Ü°¡ / °ø±Ş°¡ / ¼¼¾× / ÇÕ°è
+;   No / í’ˆëª©Â·ê·œê²© / ë‹¨ìœ„ / ìˆ˜ëŸ‰ / ë‹¨ê°€ / ê³µê¸‰ê°€ / ì„¸ì•¡ / í•©ê³„
 ;
-; ±ÔÄ¢:
-;   - ÃÖÁ¾ ÇÕ°è(Total/ÇÕ°è)¸¦ ½ÇÁ¦ ±İ¾×À¸·Î »ç¿ë
-;   - ´Ü°¡ = ÃÖÁ¾ ÇÕ°è / ¼ö·®
-;   - ±Ô°İ ¿­ÀÌ µû·Î ÀÖÀ¸¸é ±Ô°İ ÀÔ·Â, ¾øÀ¸¸é ºóÄ­
-;   - ´ÜÀ§´Â ¿øº»°ú °ü°è¾øÀÌ K-¿¡µàÆÄÀÎ¿¡¼­ Ç×»ó "°³"
-;   - ±İ¾× = °ßÀû¼­ÀÇ ¿ø·¡ ÃÖÁ¾ ÇÕ°è
-;   - Á¶´Ş¼ö¼ö·á / ¿ëµµ(Àû¿ä)´Â ºóÄ­À¸·Î À¯Áö
+; ê·œì¹™:
+;   - ìµœì¢… í•©ê³„(Total/í•©ê³„)ë¥¼ ì‹¤ì œ ê¸ˆì•¡ìœ¼ë¡œ ì‚¬ìš©
+;   - ë‹¨ê°€ = ìµœì¢… í•©ê³„ / ìˆ˜ëŸ‰
+;   - ê·œê²© ì—´ì´ ë”°ë¡œ ìˆìœ¼ë©´ ê·œê²© ì…ë ¥, ì—†ìœ¼ë©´ ë¹ˆì¹¸
+;   - ë‹¨ìœ„ëŠ” ì›ë³¸ê³¼ ê´€ê³„ì—†ì´ K-ì—ë“€íŒŒì¸ì—ì„œ í•­ìƒ "ê°œ"
+;   - ê¸ˆì•¡ = ê²¬ì ì„œì˜ ì›ë˜ ìµœì¢… í•©ê³„
+;   - ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ / ìš©ë„(ì ìš”)ëŠ” ë¹ˆì¹¸ìœ¼ë¡œ ìœ ì§€
 ; ============================================================================
 SSOK_Expense_BookPdfBibliography(text, ByRef title, ByRef spec)
 {
@@ -1015,30 +1122,30 @@ SSOK_Expense_BookPdfBibliography(text, ByRef title, ByRef spec)
     if !IsObject(catalog)
     {
         catalog := {}
-        catalog["°úÇĞÇÏ´Â¸¶À½ÀÓÁöÇÑÁ¦Ã¶¼Ò"] := {title:"°úÇĞÇÏ´Â ¸¶À½", spec:"ÀÓÁöÇÑ / Á¦Ã¶¼Ò"}
-        catalog["¾Æ¹«Æ°,ÀÎÅÍºäÀºÀ¯Á¦Ã¶¼Ò"] := {title:"¾Æ¹«Æ°, ÀÎÅÍºä", spec:"ÀºÀ¯ / Á¦Ã¶¼Ò"}
-        catalog["¾î¶»°Ô°úÇĞÀ»»ç¶ûÇÏÁö¾ÊÀ»¼öÀÖ°Ú¾îÀÌÀ±Á¾¾îÅ©·Î½º"] := {title:"¾î¶»°Ô °úÇĞÀ» »ç¶ûÇÏÁö ¾ÊÀ» ¼ö ÀÖ°Ú¾î", spec:"ÀÌÀ±Á¾ / ¾îÅ©·Î½º"}
-        catalog["¿©ÀÚ°¡»ç¶ûÇÑ¿©ÀÚµéÀÌ¿¹ÁöÀ§Áî´ıÇÏ¿ì½º"] := {title:"¿©ÀÚ°¡ »ç¶ûÇÑ ¿©ÀÚµé", spec:"ÀÌ¿¹Áö / À§Áî´ıÇÏ¿ì½º"}
-        catalog["Á×À½À»ÀÎÅÍºäÇÏ´Ù¹Ú»êÈ£½Ü¾ØÆÄÄ¿½º"] := {title:"Á×À½À» ÀÎÅÍºäÇÏ´Ù", spec:"¹Ú»êÈ£ / ½Ü¾ØÆÄÄ¿½º"}
-        catalog["³ª,ºí·çÄ®¶ó¿©ÀÚ¹ÚÁ¤¿¬ÇÑ°Ü·¹ÃâÆÇ"] := {title:"³ª, ºí·çÄ®¶ó ¿©ÀÚ", spec:"¹ÚÁ¤¿¬ / ÇÑ°Ü·¹ÃâÆÇ"}
-        catalog["¿ì¸®ÀÇ½ÇÆĞ°¡½×¿©¿ìÁÖ°¡µÈ´Ù±èÁöÀºÈŞ¸Ó´Ï½ºÆ®"] := {title:"¿ì¸®ÀÇ ½ÇÆĞ°¡ ½×¿© ¿ìÁÖ°¡ µÈ´Ù", spec:"±èÁöÀº / ÈŞ¸Ó´Ï½ºÆ®"}
-        catalog["µå¶ó¸¶¸¸µå´Â¿©ÀÚµé¹é½Ã¿ø´À¸°¼­Àç"] := {title:"µå¶ó¸¶ ¸¸µå´Â ¿©ÀÚµé", spec:"¹é½Ã¿ø / ´À¸°¼­Àç"}
-        catalog["¿ì¸®ÀÇÈ°º¸´Â»çÄ¡°¡¾Æ´Ï¾ß±èÁö¿ìÈŞ¸Ó´Ï½ºÆ®"] := {title:"¿ì¸®ÀÇ È°º¸´Â »çÄ¡°¡ ¾Æ´Ï¾ß", spec:"±èÁö¿ì / ÈŞ¸Ó´Ï½ºÆ®"}
-        catalog["°¡³­ÇÑ¾ÆÀÌµéÀº¾î¶»°Ô¾î¸¥ÀÌµÇ´Â°¡°­Áö³ªµ¹º£°³"] := {title:"°¡³­ÇÑ ¾ÆÀÌµéÀº ¾î¶»°Ô ¾î¸¥ÀÌ µÇ´Â°¡", spec:"°­Áö³ª / µ¹º£°³"}
-        catalog["±×¸®°í,ÅÍÁö´Ù¹ÚÈñÁ¤ÆÄ½ÃÅ¬"] := {title:"±×¸®°í, ÅÍÁö´Ù", spec:"¹ÚÈñÁ¤ / ÆÄ½ÃÅ¬"}
-        catalog["³íÇÈ¼Ç±Û¾²±âÀü¼³µéÁ¶¹®Èñ¿Ü¼­ÇØ¹®Áı"] := {title:"³íÇÈ¼Ç ±Û¾²±â Àü¼³µé", spec:"Á¶¹®Èñ ¿Ü / ¼­ÇØ¹®Áı"}
-        catalog["ÀÚÁ¸°¡µé±èÁö¼ö¾î¶²Ã¥"] := {title:"ÀÚÁ¸°¡µé", spec:"±èÁö¼ö / ¾î¶²Ã¥"}
-        catalog["À§´ëÇÑ´ëÈ­±èÁö¼ö»ı°¢ÀÇÈû"] := {title:"À§´ëÇÑ ´ëÈ­", spec:"±èÁö¼ö / »ı°¢ÀÇÈû"}
-        catalog["°¡³­ÇÑµµ½Ã»ıÈ°ÀÚÀÇ¼­¿ï»êÃ¥±èÀ±¿µÈÄ¸¶´ÏÅ¸½º"] := {title:"°¡³­ÇÑ µµ½Ã»ıÈ°ÀÚÀÇ ¼­¿ï »êÃ¥", spec:"±èÀ±¿µ / ÈÄ¸¶´ÏÅ¸½º"}
-        catalog["±â´Ù¸®±â¿¡´Â³»ÀÏÀÌ³Ê¹«°¡±î¿ö¼­¹®¼÷Èñµ¿³è"] := {title:"±â´Ù¸®±â¿¡´Â ³»ÀÏÀÌ ³Ê¹« °¡±î¿ö¼­", spec:"¹®¼÷Èñ / µ¿³è"}
-        catalog["¿ì¸®°¡¸íÇÔÀÌ¾øÁöÀÏÀ»¾ÈÇß³Ä°æÇâ½Å¹®Á¨´õ±âÈ¹ÆÀÈŞ¸Ó´Ï½ºÆ®"] := {title:"¿ì¸®°¡ ¸íÇÔÀÌ ¾øÁö ÀÏÀ» ¾È Çß³Ä", spec:"°æÇâ½Å¹® Á¨´õ±âÈ¹ÆÀ / ÈŞ¸Ó´Ï½ºÆ®"}
-        catalog["Å©°Ô±×¸°»ç¶÷ÀºÀ¯ÇÑ°Ü·¹ÃâÆÇ"] := {title:"Å©°Ô ±×¸° »ç¶÷", spec:"ÀºÀ¯ / ÇÑ°Ü·¹ÃâÆÇ"}
-        catalog["³»ÀÏÀ»À§ÇÑ³»ÀÏÀÌ´ÙÇıÃ¢ºñ"] := {title:"³»ÀÏÀ» À§ÇÑ ³» ÀÏ", spec:"ÀÌ´ÙÇı / Ã¢ºñ"}
-        catalog["¸ÚÀÖÀ¸¸é´Ù¾ğ´ÏÈ²¼±¿ìÀÌº½"] := {title:"¸ÚÀÖÀ¸¸é ´Ù ¾ğ´Ï", spec:"È²¼±¿ì / ÀÌº½"}
-        catalog["»õ¸¶À½À¸·ÎÀÌ½½¾ÆÇì¾ö"] := {title:"»õ ¸¶À½À¸·Î", spec:"ÀÌ½½¾Æ / Çì¾ö"}
-        catalog["ÀÚ±âÀÎ»ıÀÇÃ¶ÇĞÀÚµé±èÁö¼ö¾î¶²Ã¥"] := {title:"ÀÚ±â ÀÎ»ıÀÇ Ã¶ÇĞÀÚµé", spec:"±èÁö¼ö / ¾î¶²Ã¥"}
-        catalog["ÀÖÁö¸¸¾ø´Â¾ÆÀÌµéÀºÀ¯Ã¢ºñ"] := {title:"ÀÖÁö¸¸ ¾ø´Â ¾ÆÀÌµé", spec:"ÀºÀ¯ / Ã¢ºñ"}
-        catalog["»ç¶÷À»±â·ÏÇÏ´ÂÀÎÅÍºä±Û¾²±â:ÇÒ¸Ó´ÏÀÌ¾ß±â¸¦µé·ÁÁÖ¼¼¿äÀºÁ¤¾Æ»êÁö´Ï"] := {title:"»ç¶÷À» ±â·ÏÇÏ´Â ÀÎÅÍºä ±Û¾²±â: ÇÒ¸Ó´Ï ÀÌ¾ß±â¸¦ µé·ÁÁÖ¼¼¿ä", spec:"ÀºÁ¤¾Æ / »êÁö´Ï"}
+        catalog["ê³¼í•™í•˜ëŠ”ë§ˆìŒì„ì§€í•œì œì² ì†Œ"] := {title:"ê³¼í•™í•˜ëŠ” ë§ˆìŒ", spec:"ì„ì§€í•œ / ì œì² ì†Œ"}
+        catalog["ì•„ë¬´íŠ¼,ì¸í„°ë·°ì€ìœ ì œì² ì†Œ"] := {title:"ì•„ë¬´íŠ¼, ì¸í„°ë·°", spec:"ì€ìœ  / ì œì² ì†Œ"}
+        catalog["ì–´ë–»ê²Œê³¼í•™ì„ì‚¬ë‘í•˜ì§€ì•Šì„ìˆ˜ìˆê² ì–´ì´ìœ¤ì¢…ì–´í¬ë¡œìŠ¤"] := {title:"ì–´ë–»ê²Œ ê³¼í•™ì„ ì‚¬ë‘í•˜ì§€ ì•Šì„ ìˆ˜ ìˆê² ì–´", spec:"ì´ìœ¤ì¢… / ì–´í¬ë¡œìŠ¤"}
+        catalog["ì—¬ìê°€ì‚¬ë‘í•œì—¬ìë“¤ì´ì˜ˆì§€ìœ„ì¦ˆë¤í•˜ìš°ìŠ¤"] := {title:"ì—¬ìê°€ ì‚¬ë‘í•œ ì—¬ìë“¤", spec:"ì´ì˜ˆì§€ / ìœ„ì¦ˆë¤í•˜ìš°ìŠ¤"}
+        catalog["ì£½ìŒì„ì¸í„°ë·°í•˜ë‹¤ë°•ì‚°í˜¸ìŒ¤ì•¤íŒŒì»¤ìŠ¤"] := {title:"ì£½ìŒì„ ì¸í„°ë·°í•˜ë‹¤", spec:"ë°•ì‚°í˜¸ / ìŒ¤ì•¤íŒŒì»¤ìŠ¤"}
+        catalog["ë‚˜,ë¸”ë£¨ì¹¼ë¼ì—¬ìë°•ì •ì—°í•œê²¨ë ˆì¶œíŒ"] := {title:"ë‚˜, ë¸”ë£¨ì¹¼ë¼ ì—¬ì", spec:"ë°•ì •ì—° / í•œê²¨ë ˆì¶œíŒ"}
+        catalog["ìš°ë¦¬ì˜ì‹¤íŒ¨ê°€ìŒ“ì—¬ìš°ì£¼ê°€ëœë‹¤ê¹€ì§€ì€íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"] := {title:"ìš°ë¦¬ì˜ ì‹¤íŒ¨ê°€ ìŒ“ì—¬ ìš°ì£¼ê°€ ëœë‹¤", spec:"ê¹€ì§€ì€ / íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"}
+        catalog["ë“œë¼ë§ˆë§Œë“œëŠ”ì—¬ìë“¤ë°±ì‹œì›ëŠë¦°ì„œì¬"] := {title:"ë“œë¼ë§ˆ ë§Œë“œëŠ” ì—¬ìë“¤", spec:"ë°±ì‹œì› / ëŠë¦°ì„œì¬"}
+        catalog["ìš°ë¦¬ì˜í™œë³´ëŠ”ì‚¬ì¹˜ê°€ì•„ë‹ˆì•¼ê¹€ì§€ìš°íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"] := {title:"ìš°ë¦¬ì˜ í™œë³´ëŠ” ì‚¬ì¹˜ê°€ ì•„ë‹ˆì•¼", spec:"ê¹€ì§€ìš° / íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"}
+        catalog["ê°€ë‚œí•œì•„ì´ë“¤ì€ì–´ë–»ê²Œì–´ë¥¸ì´ë˜ëŠ”ê°€ê°•ì§€ë‚˜ëŒë² ê°œ"] := {title:"ê°€ë‚œí•œ ì•„ì´ë“¤ì€ ì–´ë–»ê²Œ ì–´ë¥¸ì´ ë˜ëŠ”ê°€", spec:"ê°•ì§€ë‚˜ / ëŒë² ê°œ"}
+        catalog["ê·¸ë¦¬ê³ ,í„°ì§€ë‹¤ë°•í¬ì •íŒŒì‹œí´"] := {title:"ê·¸ë¦¬ê³ , í„°ì§€ë‹¤", spec:"ë°•í¬ì • / íŒŒì‹œí´"}
+        catalog["ë…¼í”½ì…˜ê¸€ì“°ê¸°ì „ì„¤ë“¤ì¡°ë¬¸í¬ì™¸ì„œí•´ë¬¸ì§‘"] := {title:"ë…¼í”½ì…˜ ê¸€ì“°ê¸° ì „ì„¤ë“¤", spec:"ì¡°ë¬¸í¬ ì™¸ / ì„œí•´ë¬¸ì§‘"}
+        catalog["ìì¡´ê°€ë“¤ê¹€ì§€ìˆ˜ì–´ë–¤ì±…"] := {title:"ìì¡´ê°€ë“¤", spec:"ê¹€ì§€ìˆ˜ / ì–´ë–¤ì±…"}
+        catalog["ìœ„ëŒ€í•œëŒ€í™”ê¹€ì§€ìˆ˜ìƒê°ì˜í˜"] := {title:"ìœ„ëŒ€í•œ ëŒ€í™”", spec:"ê¹€ì§€ìˆ˜ / ìƒê°ì˜í˜"}
+        catalog["ê°€ë‚œí•œë„ì‹œìƒí™œìì˜ì„œìš¸ì‚°ì±…ê¹€ìœ¤ì˜í›„ë§ˆë‹ˆíƒ€ìŠ¤"] := {title:"ê°€ë‚œí•œ ë„ì‹œìƒí™œìì˜ ì„œìš¸ ì‚°ì±…", spec:"ê¹€ìœ¤ì˜ / í›„ë§ˆë‹ˆíƒ€ìŠ¤"}
+        catalog["ê¸°ë‹¤ë¦¬ê¸°ì—ëŠ”ë‚´ì¼ì´ë„ˆë¬´ê°€ê¹Œì›Œì„œë¬¸ìˆ™í¬ë™ë…˜"] := {title:"ê¸°ë‹¤ë¦¬ê¸°ì—ëŠ” ë‚´ì¼ì´ ë„ˆë¬´ ê°€ê¹Œì›Œì„œ", spec:"ë¬¸ìˆ™í¬ / ë™ë…˜"}
+        catalog["ìš°ë¦¬ê°€ëª…í•¨ì´ì—†ì§€ì¼ì„ì•ˆí–ˆëƒê²½í–¥ì‹ ë¬¸ì  ë”ê¸°íšíŒ€íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"] := {title:"ìš°ë¦¬ê°€ ëª…í•¨ì´ ì—†ì§€ ì¼ì„ ì•ˆ í–ˆëƒ", spec:"ê²½í–¥ì‹ ë¬¸ ì  ë”ê¸°íšíŒ€ / íœ´ë¨¸ë‹ˆìŠ¤íŠ¸"}
+        catalog["í¬ê²Œê·¸ë¦°ì‚¬ëŒì€ìœ í•œê²¨ë ˆì¶œíŒ"] := {title:"í¬ê²Œ ê·¸ë¦° ì‚¬ëŒ", spec:"ì€ìœ  / í•œê²¨ë ˆì¶œíŒ"}
+        catalog["ë‚´ì¼ì„ìœ„í•œë‚´ì¼ì´ë‹¤í˜œì°½ë¹„"] := {title:"ë‚´ì¼ì„ ìœ„í•œ ë‚´ ì¼", spec:"ì´ë‹¤í˜œ / ì°½ë¹„"}
+        catalog["ë©‹ìˆìœ¼ë©´ë‹¤ì–¸ë‹ˆí™©ì„ ìš°ì´ë´„"] := {title:"ë©‹ìˆìœ¼ë©´ ë‹¤ ì–¸ë‹ˆ", spec:"í™©ì„ ìš° / ì´ë´„"}
+        catalog["ìƒˆë§ˆìŒìœ¼ë¡œì´ìŠ¬ì•„í—¤ì—„"] := {title:"ìƒˆ ë§ˆìŒìœ¼ë¡œ", spec:"ì´ìŠ¬ì•„ / í—¤ì—„"}
+        catalog["ìê¸°ì¸ìƒì˜ì² í•™ìë“¤ê¹€ì§€ìˆ˜ì–´ë–¤ì±…"] := {title:"ìê¸° ì¸ìƒì˜ ì² í•™ìë“¤", spec:"ê¹€ì§€ìˆ˜ / ì–´ë–¤ì±…"}
+        catalog["ìˆì§€ë§Œì—†ëŠ”ì•„ì´ë“¤ì€ìœ ì°½ë¹„"] := {title:"ìˆì§€ë§Œ ì—†ëŠ” ì•„ì´ë“¤", spec:"ì€ìœ  / ì°½ë¹„"}
+        catalog["ì‚¬ëŒì„ê¸°ë¡í•˜ëŠ”ì¸í„°ë·°ê¸€ì“°ê¸°:í• ë¨¸ë‹ˆì´ì•¼ê¸°ë¥¼ë“¤ë ¤ì£¼ì„¸ìš”ì€ì •ì•„ì‚°ì§€ë‹ˆ"] := {title:"ì‚¬ëŒì„ ê¸°ë¡í•˜ëŠ” ì¸í„°ë·° ê¸€ì“°ê¸°: í• ë¨¸ë‹ˆ ì´ì•¼ê¸°ë¥¼ ë“¤ë ¤ì£¼ì„¸ìš”", spec:"ì€ì •ì•„ / ì‚°ì§€ë‹ˆ"}
     }
     key := RegExReplace(text, "\s+", "")
     if !catalog.HasKey(key)
@@ -1051,9 +1158,9 @@ SSOK_Expense_BookPdfBibliography(text, ByRef title, ByRef spec)
 SSOK_Expense_ParseBookPdf(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "µµ¼­ PDF °ßÀû¼­"
+    out.source := "ë„ì„œ PDF ê²¬ì ì„œ"
     clean := RegExReplace(StrReplace(StrReplace(text, Chr(160), " "), "`r"), "\s+", " ")
-    header := "¹øÈ£\s*µµ¼­¸í\s*ÀúÀÚ\s*ÃâÆÇ»ç\s*Á¤°¡\s*´Ü°¡\s*¼ö·®\s*±İ¾×"
+    header := "ë²ˆí˜¸\s*ë„ì„œëª…\s*ì €ì\s*ì¶œíŒì‚¬\s*ì •ê°€\s*ë‹¨ê°€\s*ìˆ˜ëŸ‰\s*ê¸ˆì•¡"
     start := RegExMatch(clean, header, matchedHeader)
     if (!start)
         return out
@@ -1066,7 +1173,7 @@ SSOK_Expense_ParseBookPdf(text)
     {
         if (row1 + 0 != expected)
         {
-            out.error := "µµ¼­ °ßÀû¼­ ¹øÈ£°¡ ¿¬¼ÓµÇÁö ¾Ê½À´Ï´Ù. ¿¹»ó ¹øÈ£: " . expected
+            out.error := "ë„ì„œ ê²¬ì ì„œ ë²ˆí˜¸ê°€ ì—°ì†ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ì˜ˆìƒ ë²ˆí˜¸: " . expected
             return out
         }
         name := Trim(row2)
@@ -1076,7 +1183,7 @@ SSOK_Expense_ParseBookPdf(text)
         amount := SSOK_Expense_Number(row6)
         if (name = "" || qty <= 0 || price <= 0 || listPrice < price || price * qty != amount)
         {
-            out.error := "µµ¼­ °ßÀû¼­ " . expected . "¹øÀÇ ´Ü°¡ ¡¿ ¼ö·®°ú ±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "ë„ì„œ ê²¬ì ì„œ " . expected . "ë²ˆì˜ ë‹¨ê°€ Ã— ìˆ˜ëŸ‰ê³¼ ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         spec := ""
@@ -1089,17 +1196,17 @@ SSOK_Expense_ParseBookPdf(text)
     }
     if (!out.rows.Length())
     {
-        out.error := "µµ¼­ PDF °ßÀû¼­ÀÇ µµ¼­¸í¡¤´Ü°¡¡¤¼ö·®¡¤±İ¾×À» ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "ë„ì„œ PDF ê²¬ì ì„œì˜ ë„ì„œëª…Â·ë‹¨ê°€Â·ìˆ˜ëŸ‰Â·ê¸ˆì•¡ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
-    if RegExMatch(body, "^(?:ÇÕ°è\s*)?(\d+)\s+(" . money . ")\s*(?:¿ø)?$", totals)
+    if RegExMatch(body, "^(?:í•©ê³„\s*)?(\d+)\s+(" . money . ")\s*(?:ì›)?$", totals)
     {
         out.quoteTotal := SSOK_Expense_Number(totals2)
         if (totals1 + 0 != quantity || out.quoteTotal != out.total)
-            out.error := "µµ¼­ °ßÀû¼­ÀÇ ÇÕ°è°¡ ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù.`nÀÎ½Ä ¼ö·®: " . quantity . "±Ç / ÀÎ½Ä ±İ¾×: " . out.total . "¿ø"
+            out.error := "ë„ì„œ ê²¬ì ì„œì˜ í•©ê³„ê°€ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.`nì¸ì‹ ìˆ˜ëŸ‰: " . quantity . "ê¶Œ / ì¸ì‹ ê¸ˆì•¡: " . out.total . "ì›"
     }
     else if (body != "")
-        out.error := "µµ¼­ °ßÀû¼­¿¡ ÀĞÁö ¸øÇÑ Çà ¶Ç´Â ÇÕ°è°¡ ÀÖ½À´Ï´Ù. ÀüÃ¼ Ç¥¸¦ ´Ù½Ã º¹»çÇØ ÁÖ¼¼¿ä."
+        out.error := "ë„ì„œ ê²¬ì ì„œì— ì½ì§€ ëª»í•œ í–‰ ë˜ëŠ” í•©ê³„ê°€ ìˆìŠµë‹ˆë‹¤. ì „ì²´ í‘œë¥¼ ë‹¤ì‹œ ë³µì‚¬í•´ ì£¼ì„¸ìš”."
     return out
 }
 
@@ -1107,7 +1214,7 @@ SSOK_Expense_ParseBookPdf(text)
 SSOK_Expense_ParseCraftPdf(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(Á¦Ç°¸í/±Ô°İ/¼ö·®/´Ü°¡/±İ¾×)"
+    out.source := "PDF ê²¬ì ì„œ(ì œí’ˆëª…/ê·œê²©/ìˆ˜ëŸ‰/ë‹¨ê°€/ê¸ˆì•¡)"
     lines := []
     for _, raw in StrSplit(StrReplace(text, "`r"), "`n")
     {
@@ -1122,17 +1229,17 @@ SSOK_Expense_ParseCraftPdf(text)
         header := ""
         Loop, 6
             header .= RegExReplace(lines[i + A_Index - 1], "\s+", "") . "|"
-        if RegExMatch(header, "i)^NO\.?\|Á¦Ç°¸í\|±Ô°İ\|¼ö·®\|´Ü°¡\|±İ¾×\|$")
+        if RegExMatch(header, "i)^NO\.?\|ì œí’ˆëª…\|ê·œê²©\|ìˆ˜ëŸ‰\|ë‹¨ê°€\|ê¸ˆì•¡\|$")
         {
             start := i + 6
             break
         }
-        if (header = "¹øÈ£|Ç°¸ñ|±Ô°İ/´ÜÀ§|¼ö·®|´Ü°¡|°ø±Ş°¡¾×|"
-            && i + 6 <= lines.Length() && RegExReplace(lines[i + 6], "\s+", "") = "ºñ°í")
+        if (header = "ë²ˆí˜¸|í’ˆëª©|ê·œê²©/ë‹¨ìœ„|ìˆ˜ëŸ‰|ë‹¨ê°€|ê³µê¸‰ê°€ì•¡|"
+            && i + 6 <= lines.Length() && RegExReplace(lines[i + 6], "\s+", "") = "ë¹„ê³ ")
         {
             start := i + 7
             supplyMode := true
-            out.source := "PDF °ßÀû¼­(Ç°¸ñ/±Ô°İ´ÜÀ§/°ø±Ş°¡¾×/ºñ°í)"
+            out.source := "PDF ê²¬ì ì„œ(í’ˆëª©/ê·œê²©ë‹¨ìœ„/ê³µê¸‰ê°€ì•¡/ë¹„ê³ )"
             break
         }
     }
@@ -1140,23 +1247,23 @@ SSOK_Expense_ParseCraftPdf(text)
         return out
     out.recognized := true
     pos := start, expected := 1, quantity := 0
-    money := "^\d[\d,]*(?:\.\d+)?(?:\s*¿ø)?$"
+    money := "^\d[\d,]*(?:\.\d+)?(?:\s*ì›)?$"
     while (pos <= lines.Length())
     {
         compact := RegExReplace(lines[pos], "\s+", "")
-        if (compact = "ÇÕ°è" || (supplyMode && compact = "°ø±Ş°¡¾×"))
+        if (compact = "í•©ê³„" || (supplyMode && compact = "ê³µê¸‰ê°€ì•¡"))
             break
         if (lines[pos] != expected . "")
         {
-            out.error := "PDF °ßÀû¼­ Ç°¸ñ ¹øÈ£¸¦ È®ÀÎÇØ ÁÖ¼¼¿ä. ¿¹»ó ¹øÈ£: " . expected
+            out.error := "PDF ê²¬ì ì„œ í’ˆëª© ë²ˆí˜¸ë¥¼ í™•ì¸í•´ ì£¼ì„¸ìš”. ì˜ˆìƒ ë²ˆí˜¸: " . expected
             return out
         }
         pos++
-        ; ºñ¾î ÀÖ´Â °ø±Ş°¡¾× ÇàÀÇ '-' Ç¥½Ãµµ °Ç³Ê¶İ´Ï´Ù.
+        ; ë¹„ì–´ ìˆëŠ” ê³µê¸‰ê°€ì•¡ í–‰ì˜ '-' í‘œì‹œë„ ê±´ë„ˆëœë‹ˆë‹¤.
         if (supplyMode && pos <= lines.Length() && lines[pos] = "-")
             pos++
-        ; PDFÀÇ ºó ÇàÀº ¹øÈ£¸¸ º¹»çµË´Ï´Ù.
-        if (pos <= lines.Length() && (lines[pos] = (expected + 1) . "" || RegExReplace(lines[pos], "\s+", "") = "ÇÕ°è" || (supplyMode && RegExReplace(lines[pos], "\s+", "") = "°ø±Ş°¡¾×")))
+        ; PDFì˜ ë¹ˆ í–‰ì€ ë²ˆí˜¸ë§Œ ë³µì‚¬ë©ë‹ˆë‹¤.
+        if (pos <= lines.Length() && (lines[pos] = (expected + 1) . "" || RegExReplace(lines[pos], "\s+", "") = "í•©ê³„" || (supplyMode && RegExReplace(lines[pos], "\s+", "") = "ê³µê¸‰ê°€ì•¡")))
         {
             expected++
             continue
@@ -1164,7 +1271,7 @@ SSOK_Expense_ParseCraftPdf(text)
         fields := []
         while (pos <= lines.Length() && !RegExMatch(lines[pos], money))
         {
-            if (RegExReplace(lines[pos], "\s+", "") = "ÇÕ°è" || (supplyMode && RegExReplace(lines[pos], "\s+", "") = "°ø±Ş°¡¾×"))
+            if (RegExReplace(lines[pos], "\s+", "") = "í•©ê³„" || (supplyMode && RegExReplace(lines[pos], "\s+", "") = "ê³µê¸‰ê°€ì•¡"))
                 break
             fields.Push(RegExReplace(lines[pos], "[ `t]+", " "))
             pos++
@@ -1172,7 +1279,7 @@ SSOK_Expense_ParseCraftPdf(text)
         if (!fields.Length() || pos + 2 > lines.Length()
             || !RegExMatch(lines[pos], money) || !RegExMatch(lines[pos + 1], money) || !RegExMatch(lines[pos + 2], money))
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸í¡¤¼ö·®¡¤´Ü°¡¡¤±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª…Â·ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         qty := SSOK_Expense_Number(lines[pos])
@@ -1180,7 +1287,7 @@ SSOK_Expense_ParseCraftPdf(text)
         amount := SSOK_Expense_Number(lines[pos + 2])
         if (qty <= 0 || price < 0 || Abs(qty * price - amount) > 0.01)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø ¼ö·® ¡¿ ´Ü°¡¿Í ±İ¾×ÀÌ ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ ìˆ˜ëŸ‰ Ã— ë‹¨ê°€ì™€ ê¸ˆì•¡ì´ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
             return out
         }
         name := fields[1], spec := ""
@@ -1190,38 +1297,38 @@ SSOK_Expense_ParseCraftPdf(text)
         out.total += amount
         quantity += qty
         pos += 3
-        ; ºñ°í´Â ±Ô°İ¿¡ ºÙÀÌÁö ¾Ê½À´Ï´Ù. ´ÙÀ½ ¹øÈ£ ¶Ç´Â ÇÕ°è¿¡¼­ ¸ØÃä´Ï´Ù.
+        ; ë¹„ê³ ëŠ” ê·œê²©ì— ë¶™ì´ì§€ ì•ŠìŠµë‹ˆë‹¤. ë‹¤ìŒ ë²ˆí˜¸ ë˜ëŠ” í•©ê³„ì—ì„œ ë©ˆì¶¥ë‹ˆë‹¤.
         if (supplyMode)
         {
             while (pos <= lines.Length() && !RegExMatch(lines[pos], "^\d+$")
-                && RegExReplace(lines[pos], "\s+", "") != "°ø±Ş°¡¾×"
-                && RegExReplace(lines[pos], "\s+", "") != "ÇÕ°è")
+                && RegExReplace(lines[pos], "\s+", "") != "ê³µê¸‰ê°€ì•¡"
+                && RegExReplace(lines[pos], "\s+", "") != "í•©ê³„")
                 pos++
         }
         expected++
     }
     if (!out.rows.Length())
-        out.error := "PDF °ßÀû¼­¿¡¼­ Ç°¸ñÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "PDF ê²¬ì ì„œì—ì„œ í’ˆëª©ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
     else if (pos <= lines.Length())
     {
         if (supplyMode)
         {
             if (pos + 1 > lines.Length() || !RegExMatch(lines[pos + 1], money))
-                out.error := "PDF °ßÀû¼­ÀÇ °ø±Ş°¡¾× ÇÕ°è¸¦ È®ÀÎÇØ ÁÖ¼¼¿ä."
+                out.error := "PDF ê²¬ì ì„œì˜ ê³µê¸‰ê°€ì•¡ í•©ê³„ë¥¼ í™•ì¸í•´ ì£¼ì„¸ìš”."
             else
             {
                 out.quoteTotal := SSOK_Expense_Number(lines[pos + 1])
                 if (out.quoteTotal != out.total)
-                    out.error := "PDF °ßÀû¼­ÀÇ °ø±Ş°¡¾× ÇÕ°è°¡ Ç°¸ñº° ±İ¾×°ú ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù."
+                    out.error := "PDF ê²¬ì ì„œì˜ ê³µê¸‰ê°€ì•¡ í•©ê³„ê°€ í’ˆëª©ë³„ ê¸ˆì•¡ê³¼ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
             }
         }
         else if (pos + 2 > lines.Length() || !RegExMatch(lines[pos + 1], money) || !RegExMatch(lines[pos + 2], money))
-            out.error := "PDF °ßÀû¼­ÀÇ ÇÕ°è ¼ö·®°ú ±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ í•©ê³„ ìˆ˜ëŸ‰ê³¼ ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
         else
         {
             out.quoteTotal := SSOK_Expense_Number(lines[pos + 2])
             if (SSOK_Expense_Number(lines[pos + 1]) != quantity || out.quoteTotal != out.total)
-                out.error := "PDF °ßÀû¼­ÀÇ ÇÕ°è°¡ Ç°¸ñº° ¼ö·®¡¤±İ¾×°ú ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù."
+                out.error := "PDF ê²¬ì ì„œì˜ í•©ê³„ê°€ í’ˆëª©ë³„ ìˆ˜ëŸ‰Â·ê¸ˆì•¡ê³¼ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
         }
     }
     return out
@@ -1230,7 +1337,7 @@ SSOK_Expense_ParseCraftPdf(text)
 SSOK_Expense_ParseExperiencePdf(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(¹øÈ£ ¾ø´Â Ç°¸í/±Ô°İ/¼ö·®/´Ü°¡/±İ¾×/ºñ°í)"
+    out.source := "PDF ê²¬ì ì„œ(ë²ˆí˜¸ ì—†ëŠ” í’ˆëª…/ê·œê²©/ìˆ˜ëŸ‰/ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³ )"
     lines := []
     for _, raw in StrSplit(StrReplace(text, "`r"), "`n")
     {
@@ -1244,17 +1351,17 @@ SSOK_Expense_ParseExperiencePdf(text)
         i := A_Index, header := ""
         Loop, 6
             header .= RegExReplace(lines[i + A_Index - 1], "\s+", "") . "|"
-        if (header = "Ç°¸í|±Ô°İ|¼ö·®|´Ü°¡|±İ¾×|ºñ°í|" || header = "Ç°¸í|±Ô°İ|¼ö·®|´Ü°¡|°ø±Ş°¡¾×|ºñ°í|" || header = "Ç×¸ñ|±Ô°İ|¼ö·®|´Ü°¡|±İ¾×|ºñ°í|")
+        if (header = "í’ˆëª…|ê·œê²©|ìˆ˜ëŸ‰|ë‹¨ê°€|ê¸ˆì•¡|ë¹„ê³ |" || header = "í’ˆëª…|ê·œê²©|ìˆ˜ëŸ‰|ë‹¨ê°€|ê³µê¸‰ê°€ì•¡|ë¹„ê³ |" || header = "í•­ëª©|ê·œê²©|ìˆ˜ëŸ‰|ë‹¨ê°€|ê¸ˆì•¡|ë¹„ê³ |")
         {
             start := i + 6
             break
         }
-        if (header = "Ç°¸ñ|±Ô°İ|¼ö·®|´Ü°¡|°ø±Ş°¡¾×|¼¼¾×|"
-            && i + 6 <= lines.Length() && RegExReplace(lines[i + 6], "\s+", "") = "ºñ°í")
+        if (header = "í’ˆëª©|ê·œê²©|ìˆ˜ëŸ‰|ë‹¨ê°€|ê³µê¸‰ê°€ì•¡|ì„¸ì•¡|"
+            && i + 6 <= lines.Length() && RegExReplace(lines[i + 6], "\s+", "") = "ë¹„ê³ ")
         {
             start := i + 7
             vatIncludedMode := true
-            out.source := "PDF °ßÀû¼­(Ç°¸ñ/±Ô°İ/°ø±Ş°¡¾×/ºÎ°¡¼¼ Æ÷ÇÔ)"
+            out.source := "PDF ê²¬ì ì„œ(í’ˆëª©/ê·œê²©/ê³µê¸‰ê°€ì•¡/ë¶€ê°€ì„¸ í¬í•¨)"
             break
         }
     }
@@ -1264,12 +1371,12 @@ SSOK_Expense_ParseExperiencePdf(text)
     pos := start
     while (pos <= lines.Length())
     {
-        ; ºó ±Ô°İÀº PDF º¹»ç ½Ã »ı·«µË´Ï´Ù.
+        ; ë¹ˆ ê·œê²©ì€ PDF ë³µì‚¬ ì‹œ ìƒëµë©ë‹ˆë‹¤.
         specMissing := pos + 1 <= lines.Length() && SSOK_Expense_Number(lines[pos + 1]) != ""
         qtyPos := pos + (specMissing ? 1 : 2)
         if (qtyPos + 2 > lines.Length())
         {
-            out.error := "PDF °ßÀû¼­ÀÇ Ç°¸í¡¤±Ô°İ¡¤¼ö·®¡¤´Ü°¡¡¤±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ í’ˆëª…Â·ê·œê²©Â·ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         name := lines[pos], spec := specMissing ? "" : lines[pos + 1]
@@ -1279,7 +1386,7 @@ SSOK_Expense_ParseExperiencePdf(text)
         if (name = "-" || qty = "" || price = "" || amount = "" || qty <= 0
             || Abs(qty * price - amount) > 0.01)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . (out.rows.Length() + 1) . "¹ø ¼ö·® ¡¿ ´Ü°¡¿Í ±İ¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ " . (out.rows.Length() + 1) . "ë²ˆ ìˆ˜ëŸ‰ Ã— ë‹¨ê°€ì™€ ê¸ˆì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         if (spec = "-")
@@ -1288,31 +1395,31 @@ SSOK_Expense_ParseExperiencePdf(text)
         {
             taxPos := qtyPos + 3
             taxText := taxPos <= lines.Length() ? RegExReplace(lines[taxPos], "\s+", "") : ""
-            if (taxText = "ºÎ°¡¼¼" && taxPos + 1 <= lines.Length()
-                && RegExReplace(lines[taxPos + 1], "\s+", "") = "Æ÷ÇÔ")
+            if (taxText = "ë¶€ê°€ì„¸" && taxPos + 1 <= lines.Length()
+                && RegExReplace(lines[taxPos + 1], "\s+", "") = "í¬í•¨")
                 taxEnd := taxPos + 2
-            else if (taxText = "ºÎ°¡¼¼Æ÷ÇÔ")
+            else if (taxText = "ë¶€ê°€ì„¸í¬í•¨")
                 taxEnd := taxPos + 1
             else
             {
-                out.error := "PDF °ßÀû¼­ÀÇ ¼¼¾× Ä­¿¡¼­ 'ºÎ°¡¼¼ Æ÷ÇÔ'À» È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù."
+                out.error := "PDF ê²¬ì ì„œì˜ ì„¸ì•¡ ì¹¸ì—ì„œ 'ë¶€ê°€ì„¸ í¬í•¨'ì„ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
                 return out
             }
         }
         out.rows.Push({name:name, spec:spec, qty:qty, price:price, amount:amount})
         out.total += amount
         pos := vatIncludedMode ? taxEnd : qtyPos + 3
-        ; ºñ°í´Â ÀÔ·Â ÇÊµå¿¡ ºÙÀÌÁö ¾Ê°í, °ıÈ£°¡ ´ÙÀ½ ÁÙ¿¡ ´İÈ÷¸é ÇÔ²² °Ç³Ê¶İ´Ï´Ù.
+        ; ë¹„ê³ ëŠ” ì…ë ¥ í•„ë“œì— ë¶™ì´ì§€ ì•Šê³ , ê´„í˜¸ê°€ ë‹¤ìŒ ì¤„ì— ë‹«íˆë©´ í•¨ê»˜ ê±´ë„ˆëœë‹ˆë‹¤.
         if (pos <= lines.Length())
         {
-            ; ¹Ù·Î ´ÙÀ½ Ç°¸ñÀÌ ½ÃÀÛÇÏ¸é ºó ºñ°í·Î Ã³¸®ÇÕ´Ï´Ù.
+            ; ë°”ë¡œ ë‹¤ìŒ í’ˆëª©ì´ ì‹œì‘í•˜ë©´ ë¹ˆ ë¹„ê³ ë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
             nextQty := pos + 1 <= lines.Length() ? SSOK_Expense_Number(lines[pos + 1]) : ""
             if (nextQty = "")
                 nextQty := pos + 2 <= lines.Length() ? SSOK_Expense_Number(lines[pos + 2]) : ""
             nextMoneyPos := pos + (pos + 1 <= lines.Length() && SSOK_Expense_Number(lines[pos + 1]) != "" ? 2 : 3)
             nextPrice := nextMoneyPos <= lines.Length() ? SSOK_Expense_Number(RegExReplace(lines[nextMoneyPos], "^[\x{FFE6}\x{20A9}\x{005C}]\s*", "")) : ""
             nextAmount := nextMoneyPos + 1 <= lines.Length() ? SSOK_Expense_Number(RegExReplace(lines[nextMoneyPos + 1], "^[\x{FFE6}\x{20A9}\x{005C}]\s*", "")) : ""
-            if (!RegExMatch(lines[pos], "^(¸é¼¼|°ú¼¼|ºÎ°¡¼¼)(?:\s|\(|$)") && nextQty != "" && nextQty > 0 && nextPrice != "" && nextAmount != "" && Abs(nextQty * nextPrice - nextAmount) <= 0.01)
+            if (!RegExMatch(lines[pos], "^(ë©´ì„¸|ê³¼ì„¸|ë¶€ê°€ì„¸)(?:\s|\(|$)") && nextQty != "" && nextQty > 0 && nextPrice != "" && nextAmount != "" && Abs(nextQty * nextPrice - nextAmount) <= 0.01)
                 continue
             remark := lines[pos]
             pos++
@@ -1324,14 +1431,14 @@ SSOK_Expense_ParseExperiencePdf(text)
         }
     }
     if (!out.rows.Length())
-        out.error := "PDF °ßÀû¼­¿¡¼­ Ç°¸ñÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "PDF ê²¬ì ì„œì—ì„œ í’ˆëª©ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
     return out
 }
 
 SSOK_Expense_ParseNumberedVatPdf(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(°ø±Ş°¡¾× + ¼¼¾×)"
+    out.source := "PDF ê²¬ì ì„œ(ê³µê¸‰ê°€ì•¡ + ì„¸ì•¡)"
     lines := []
     for _, raw in StrSplit(StrReplace(text, "`r"), "`n")
     {
@@ -1345,7 +1452,7 @@ SSOK_Expense_ParseNumberedVatPdf(text)
         i := A_Index, header := ""
         Loop, 8
             header .= RegExReplace(lines[i + A_Index - 1], "\s+", "") . "|"
-        if (header = "¹øÈ£|Á¦Ç°¸í|±Ô°İ¹×´ÜÀ§|¼ö·®|°ø±Ş´Ü°¡|°ø±Ş°¡¾×|¼¼¾×|ºñ°í|")
+        if (header = "ë²ˆí˜¸|ì œí’ˆëª…|ê·œê²©ë°ë‹¨ìœ„|ìˆ˜ëŸ‰|ê³µê¸‰ë‹¨ê°€|ê³µê¸‰ê°€ì•¡|ì„¸ì•¡|ë¹„ê³ |")
         {
             start := i + 8
             break
@@ -1359,7 +1466,7 @@ SSOK_Expense_ParseNumberedVatPdf(text)
     {
         if (lines[pos] != expected . "" || pos + 6 > lines.Length())
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø ¹øÈ£¡¤Ç°¸ñ¡¤°ø±Ş°¡¾×¡¤¼¼¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ ë²ˆí˜¸Â·í’ˆëª©Â·ê³µê¸‰ê°€ì•¡Â·ì„¸ì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         name := RegExReplace(lines[pos + 1], "[ `t]+", " ")
@@ -1370,14 +1477,14 @@ SSOK_Expense_ParseNumberedVatPdf(text)
         vat := SSOK_Expense_Number(lines[pos + 6])
         if (name = "-" || qty = "" || qty <= 0 || price = "" || supply = "" || vat = "")
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø ¼ö·®¡¤´Ü°¡¡¤°ø±Ş°¡¾×¡¤¼¼¾×À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê³µê¸‰ê°€ì•¡Â·ì„¸ì•¡ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return out
         }
         amount := supply + vat
-        ; °ø±Ş´Ü°¡°¡ ¼¼±İ Æ÷ÇÔÀÎ ¾ç½ÄÀÎÁö »ê¼ú·Î È®ÀÎÇÕ´Ï´Ù.
+        ; ê³µê¸‰ë‹¨ê°€ê°€ ì„¸ê¸ˆ í¬í•¨ì¸ ì–‘ì‹ì¸ì§€ ì‚°ìˆ ë¡œ í™•ì¸í•©ë‹ˆë‹¤.
         if (Abs(price * qty - amount) > 0.01)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø ´Ü°¡ ¡¿ ¼ö·®ÀÌ °ø±Ş°¡¾× + ¼¼¾×°ú ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ ë‹¨ê°€ Ã— ìˆ˜ëŸ‰ì´ ê³µê¸‰ê°€ì•¡ + ì„¸ì•¡ê³¼ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
             return out
         }
         if (spec = "-")
@@ -1386,12 +1493,12 @@ SSOK_Expense_ParseNumberedVatPdf(text)
         out.total += amount
         pos += 7
         expected++
-        ; ºñ°í°¡ »ı·«µÇ°Å³ª ¿©·¯ ÁÙ·Î º¹»çµÇ¾îµµ ´ÙÀ½ ¹øÈ£¿¡¼­ ¸ØÃä´Ï´Ù.
+        ; ë¹„ê³ ê°€ ìƒëµë˜ê±°ë‚˜ ì—¬ëŸ¬ ì¤„ë¡œ ë³µì‚¬ë˜ì–´ë„ ë‹¤ìŒ ë²ˆí˜¸ì—ì„œ ë©ˆì¶¥ë‹ˆë‹¤.
         while (pos <= lines.Length() && !RegExMatch(lines[pos], "^\d+$"))
             pos++
     }
     if (!out.rows.Length())
-        out.error := "PDF °ßÀû¼­¿¡¼­ Ç°¸ñÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        out.error := "PDF ê²¬ì ì„œì—ì„œ í’ˆëª©ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
     return out
 }
 
@@ -1413,106 +1520,106 @@ SSOK_Expense_ParseGenericTable(text)
     if IsObject(result) && result.recognized
         return result
 
-    ; 0¼øÀ§: S2B À¥º¹»ç °ßÀû/¹°Ç° Ç¥
+    ; 0ìˆœìœ„: S2B ì›¹ë³µì‚¬ ê²¬ì /ë¬¼í’ˆ í‘œ
     result := SSOK_Expense_ParseS2BPaste(text)
     if IsObject(result) && (result.rows.Length() || result.recognized)
         return result
 
-    ; 1¼øÀ§: YES24 À¥ °ßÀû¼­ ºÙ¿©³Ö±â Ç¥
-    ; ¹øÈ£ / ³»¿ë / ±Ô°İ / ¼ö·® / ¿¹»ó´Ü°¡ / ¿¹»ó±İ¾×(Âü°í¿ë)
+    ; 1ìˆœìœ„: YES24 ì›¹ ê²¬ì ì„œ ë¶™ì—¬ë„£ê¸° í‘œ
+    ; ë²ˆí˜¸ / ë‚´ìš© / ê·œê²© / ìˆ˜ëŸ‰ / ì˜ˆìƒë‹¨ê°€ / ì˜ˆìƒê¸ˆì•¡(ì°¸ê³ ìš©)
     result := SSOK_Expense_ParseYes24Paste(text)
     if IsObject(result) && (result.rows.Length() || result.recognized)
         return result
 
-    ; 1¼øÀ§: Excel/½ºÇÁ·¹µå½ÃÆ® Ç¥
+    ; 1ìˆœìœ„: Excel/ìŠ¤í”„ë ˆë“œì‹œíŠ¸ í‘œ
     result := SSOK_Expense_ParseExcelTable(text)
     if IsObject(result) && (result.rows.Length() || result.recognized)
         return result
 
-    ; 2¼øÀ§: PDF - ¹øÈ£/±Ô°İ/¼ö·®/´ÜÀ§/´Ü°¡/±İ¾×ÀÌ ÇÑ ÁÙ·Î ºÙ´Â ¾ç½Ä
+    ; 2ìˆœìœ„: PDF - ë²ˆí˜¸/ê·œê²©/ìˆ˜ëŸ‰/ë‹¨ìœ„/ë‹¨ê°€/ê¸ˆì•¡ì´ í•œ ì¤„ë¡œ ë¶™ëŠ” ì–‘ì‹
     result := SSOK_Expense_ParsePdfQtyUnitPriceAmount(text)
     if IsObject(result) && (result.rows.Length() || result.error != "")
         return result
 
-    ; 3¼øÀ§: PDF - No/Ç°¸ñ¸í/±Ô°İ/´ÜÀ§/ÃÑ¼ö·®/´Ü°¡/±İ¾×/ºñ°í ¾ç½Ä
+    ; 3ìˆœìœ„: PDF - No/í’ˆëª©ëª…/ê·œê²©/ë‹¨ìœ„/ì´ìˆ˜ëŸ‰/ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³  ì–‘ì‹
     result := SSOK_Expense_ParsePdfMaintenanceMixed(text)
     if IsObject(result) && (result.rows.Length() || result.error != "")
         return result
 
-    ; 4¼øÀ§: PDF¿¡¼­ ÇÑ Ç°¸ñ ÀüÃ¼°¡ ÇÑ ÁÙ·Î º¹»çµÇ´Â ÇüÅÂ
+    ; 4ìˆœìœ„: PDFì—ì„œ í•œ í’ˆëª© ì „ì²´ê°€ í•œ ì¤„ë¡œ ë³µì‚¬ë˜ëŠ” í˜•íƒœ
     result := SSOK_Expense_ParseGenericPdfCompact(text)
     if IsObject(result) && result.rows.Length()
         return result
 
-    ; 5¼øÀ§: ±âÁ¸ ÅÇ/À¥ Ç¥
+    ; 5ìˆœìœ„: ê¸°ì¡´ íƒ­/ì›¹ í‘œ
     result := SSOK_Expense_ParseGenericTabbed(text)
     if IsObject(result) && result.rows.Length()
         return result
 
-    ; 6¼øÀ§: PDF¿¡¼­ ¼¿ ÇÏ³ª°¡ ÇÑ ÁÙ¾¿ ³»·Á¿À´Â ÇüÅÂ
+    ; 6ìˆœìœ„: PDFì—ì„œ ì…€ í•˜ë‚˜ê°€ í•œ ì¤„ì”© ë‚´ë ¤ì˜¤ëŠ” í˜•íƒœ
     result := SSOK_Expense_ParseGenericVertical(text)
     if IsObject(result) && result.rows.Length()
         return result
 
     out := SSOK_Expense_NewGenericResult()
-    out.error := "°ßÀû¼­ÀÇ Ç°¸í, ¼ö·®, ´Ü°¡, ±İ¾×ÀÌ ¾ø½À´Ï´Ù. `n°ßÀû¼­ Ç¥¸¦ ¸ÕÀú ¹üÀ§(Block) ÁöÁ¤ÇÑ ÈÄ Ç°ÀÇ(win+1)À» ´­·¯ÁÖ¼¼¿ä."
+    out.error := "ê²¬ì ì„œì˜ í’ˆëª…, ìˆ˜ëŸ‰, ë‹¨ê°€, ê¸ˆì•¡ì´ ì—†ìŠµë‹ˆë‹¤. `nê²¬ì ì„œ í‘œë¥¼ ë¨¼ì € ë²”ìœ„(Block) ì§€ì •í•œ í›„ í’ˆì˜(win+1)ì„ ëˆŒëŸ¬ì£¼ì„¸ìš”."
     return out
 }
 
 
 ; ============================================================================
-; PDF Ãß°¡ ¾ç½Ä 1
-;   ¹øÈ£ / (Ç°¸í) / ±Ô°İ / ¼ö·® / ´ÜÀ§ / ´Ü°¡ / ±İ¾×
+; PDF ì¶”ê°€ ì–‘ì‹ 1
+;   ë²ˆí˜¸ / (í’ˆëª…) / ê·œê²© / ìˆ˜ëŸ‰ / ë‹¨ìœ„ / ë‹¨ê°€ / ê¸ˆì•¡
 ;
-; PDF¿¡¼­ ¼¿ °æ°è°¡ »ç¶óÁ® ¾Æ·¡Ã³·³ ÇÑ ÁÙ·Î ºÙ¾î º¹»çµÇ´Â °æ¿ì¸¦ Ã³¸®ÇÕ´Ï´Ù.
-;   1¸°½ºR(¼¼Ã´±â¸°½º) 18.7L 2Åë62,000 124,000
-;   2ÀÏÈ¸¿ë¸¶½ºÅ©/À¯ÇÑ½Ç²öÇü/50¸Å5°û9,900 49,500
+; PDFì—ì„œ ì…€ ê²½ê³„ê°€ ì‚¬ë¼ì ¸ ì•„ë˜ì²˜ëŸ¼ í•œ ì¤„ë¡œ ë¶™ì–´ ë³µì‚¬ë˜ëŠ” ê²½ìš°ë¥¼ ì²˜ë¦¬í•©ë‹ˆë‹¤.
+;   1ë¦°ìŠ¤R(ì„¸ì²™ê¸°ë¦°ìŠ¤) 18.7L 2í†µ62,000 124,000
+;   2ì¼íšŒìš©ë§ˆìŠ¤í¬/ìœ í•œì‹¤ëˆí˜•/50ë§¤5ê³½9,900 49,500
 ;
-; ÇàÀÇ ¿À¸¥ÂÊ ³¡ "¼ö·® + ´ÜÀ§ + ´Ü°¡ + ±İ¾×"À» ±âÁØÀ¸·Î Ç°¸ñÀ» ºĞ¸®ÇÏ¹Ç·Î
-; ±Ô°İ ¾ÈÀÇ ¼ıÀÚ(50¸Å, 5°³ÀÔ µî)¸¦ ¼ö·®À¸·Î ¿ÀÀÎÇÏÁö ¾Êµµ·Ï ÇÕ´Ï´Ù.
+; í–‰ì˜ ì˜¤ë¥¸ìª½ ë "ìˆ˜ëŸ‰ + ë‹¨ìœ„ + ë‹¨ê°€ + ê¸ˆì•¡"ì„ ê¸°ì¤€ìœ¼ë¡œ í’ˆëª©ì„ ë¶„ë¦¬í•˜ë¯€ë¡œ
+; ê·œê²© ì•ˆì˜ ìˆ«ì(50ë§¤, 5ê°œì… ë“±)ë¥¼ ìˆ˜ëŸ‰ìœ¼ë¡œ ì˜¤ì¸í•˜ì§€ ì•Šë„ë¡ í•©ë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParsePdfQtyUnitPriceAmount(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(¼ö·®/´ÜÀ§/´Ü°¡/±İ¾× ÀÚµ¿ÀÎ½Ä)"
+    out.source := "PDF ê²¬ì ì„œ(ìˆ˜ëŸ‰/ë‹¨ìœ„/ë‹¨ê°€/ê¸ˆì•¡ ìë™ì¸ì‹)"
 
     flat := StrReplace(text, "`r", " ")
     flat := StrReplace(flat, "`n", " ")
     flat := StrReplace(flat, Chr(160), " ")
-    flat := StrReplace(flat, "¡¡", " ")
+    flat := StrReplace(flat, "ã€€", " ")
     flat := RegExReplace(flat, "[ `t]+", " ")
     flat := Trim(flat)
 
-    ; ÀÌ Àü¿ë ¾ç½ÄÀÇ ¸Ó¸®±ÛÀÌ ¾Æ´Ï¸é ±âÁ¸ ÆÄ¼­·Î ³Ñ±é´Ï´Ù.
-    if !RegExMatch(flat, "i)¹øÈ£\s*(?:Ç°\s*¸í\s*)?±Ô°İ\s*¼ö·®\s*´ÜÀ§\s*´Ü°¡\s*±İ¾×", h)
+    ; ì´ ì „ìš© ì–‘ì‹ì˜ ë¨¸ë¦¬ê¸€ì´ ì•„ë‹ˆë©´ ê¸°ì¡´ íŒŒì„œë¡œ ë„˜ê¹ë‹ˆë‹¤.
+    if !RegExMatch(flat, "i)ë²ˆí˜¸\s*(?:í’ˆ\s*ëª…\s*)?ê·œê²©\s*ìˆ˜ëŸ‰\s*ë‹¨ìœ„\s*ë‹¨ê°€\s*ê¸ˆì•¡", h)
         return out
 
-    headerPos := RegExMatch(flat, "i)¹øÈ£\s*(?:Ç°\s*¸í\s*)?±Ô°İ\s*¼ö·®\s*´ÜÀ§\s*´Ü°¡\s*±İ¾×", h)
+    headerPos := RegExMatch(flat, "i)ë²ˆí˜¸\s*(?:í’ˆ\s*ëª…\s*)?ê·œê²©\s*ìˆ˜ëŸ‰\s*ë‹¨ìœ„\s*ë‹¨ê°€\s*ê¸ˆì•¡", h)
     if (!headerPos)
         return out
 
     data := LTrim(SubStr(flat, headerPos + StrLen(h)))
     expected := 1
-    unitPat := "(?:Åë|°û|¹Ú½º|BOX|¹­À½|ÄÓ·¹|°³|´ë|½Ä|¼¼Æ®|SET|EA|º´|±Ç|¸Å)"
+    unitPat := "(?:í†µ|ê³½|ë°•ìŠ¤|BOX|ë¬¶ìŒ|ì¼¤ë ˆ|ê°œ|ëŒ€|ì‹|ì„¸íŠ¸|SET|EA|ë³‘|ê¶Œ|ë§¤)"
 
     while (data != "")
     {
-        ; ¹øÈ£ + Ç°¸í/±Ô°İ + ¼ö·® + ´ÜÀ§ + ´Ü°¡ + ±İ¾×
-        ; ´ÜÀ§¿Í ´Ü°¡´Â PDF¿¡¼­ ºÙ¾î¼­ º¹»çµÉ ¼ö ÀÖÀ¸¹Ç·Î »çÀÌ °ø¹éÀº ¼±ÅÃ»çÇ×ÀÔ´Ï´Ù.
+        ; ë²ˆí˜¸ + í’ˆëª…/ê·œê²© + ìˆ˜ëŸ‰ + ë‹¨ìœ„ + ë‹¨ê°€ + ê¸ˆì•¡
+        ; ë‹¨ìœ„ì™€ ë‹¨ê°€ëŠ” PDFì—ì„œ ë¶™ì–´ì„œ ë³µì‚¬ë  ìˆ˜ ìˆìœ¼ë¯€ë¡œ ì‚¬ì´ ê³µë°±ì€ ì„ íƒì‚¬í•­ì…ë‹ˆë‹¤.
         pat := "is)^\s*" . expected . "\s*(.+?)\s*(\d+(?:\.\d+)?)\s*(" . unitPat . ")\s*([\d,]+)\s+([\d,]+)"
         if !RegExMatch(data, pat, m)
         {
             if (expected = 1)
                 return SSOK_Expense_NewGenericResult()
 
-            ; PDF Ç¥ÀÇ ¸¶Áö¸· ºó Çà(¿¹: "20- 884,300")Àº ½ÇÁ¦ Ç°¸ñÀÌ ¾Æ´Õ´Ï´Ù.
-            ; ÀÌ °æ¿ì ¾Õ ¹øÈ£±îÁö Á¤»ó Ç°¸ñÀ¸·Î ÀÎÁ¤ÇÏ°í ¿©±â¼­ Á¾·áÇÕ´Ï´Ù.
+            ; PDF í‘œì˜ ë§ˆì§€ë§‰ ë¹ˆ í–‰(ì˜ˆ: "20- 884,300")ì€ ì‹¤ì œ í’ˆëª©ì´ ì•„ë‹™ë‹ˆë‹¤.
+            ; ì´ ê²½ìš° ì• ë²ˆí˜¸ê¹Œì§€ ì •ìƒ í’ˆëª©ìœ¼ë¡œ ì¸ì •í•˜ê³  ì—¬ê¸°ì„œ ì¢…ë£Œí•©ë‹ˆë‹¤.
             if RegExMatch(data, "^\s*" . expected . "\s*-\s*(?:[\d,]+\s*)?$")
                 break
 
-            ; ´ÙÀ½ ¹øÈ£°¡ º¸ÀÌ´Âµ¥ ÇàÀ» ¸ø ÀĞ¾ú´Ù¸é ÀÏºÎ¸¸ ÀÔ·ÂÇÏÁö ¾Ê°í Áß´ÜÇÕ´Ï´Ù.
+            ; ë‹¤ìŒ ë²ˆí˜¸ê°€ ë³´ì´ëŠ”ë° í–‰ì„ ëª» ì½ì—ˆë‹¤ë©´ ì¼ë¶€ë§Œ ì…ë ¥í•˜ì§€ ì•Šê³  ì¤‘ë‹¨í•©ë‹ˆë‹¤.
             if RegExMatch(data, "^\s*" . expected . "\s*[^\d\s,]")
-                out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸ñ¿¡¼­ ¼ö·®¡¤´ÜÀ§¡¤´Ü°¡¡¤±İ¾×À» ÀĞÁö ¸øÇß½À´Ï´Ù."
+                out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª©ì—ì„œ ìˆ˜ëŸ‰Â·ë‹¨ìœ„Â·ë‹¨ê°€Â·ê¸ˆì•¡ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             break
         }
 
@@ -1523,14 +1630,14 @@ SSOK_Expense_ParsePdfQtyUnitPriceAmount(text)
 
         if (descriptor = "" || qty = "" || qty <= 0 || unitPrice = "" || finalAmount = "" || finalAmount < 0)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸ñÀ» Á¤È®È÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª©ì„ ì •í™•íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
-        ; ´Ü°¡¡¿¼ö·®°ú ±İ¾×ÀÌ ¸ÂÁö ¾ÊÀ¸¸é Àß¸øµÈ ¼ıÀÚ¸¦ ¼ö·®À¸·Î ÀâÀº °ÍÀÌ¹Ç·Î Áß´ÜÇÕ´Ï´Ù.
+        ; ë‹¨ê°€Ã—ìˆ˜ëŸ‰ê³¼ ê¸ˆì•¡ì´ ë§ì§€ ì•Šìœ¼ë©´ ì˜ëª»ëœ ìˆ«ìë¥¼ ìˆ˜ëŸ‰ìœ¼ë¡œ ì¡ì€ ê²ƒì´ë¯€ë¡œ ì¤‘ë‹¨í•©ë‹ˆë‹¤.
         if (Round(unitPrice * qty) != Round(finalAmount))
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸ñ ±İ¾× °ËÁõ¿¡ ½ÇÆĞÇß½À´Ï´Ù."
+            out.error := "PDF ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª© ê¸ˆì•¡ ê²€ì¦ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -1538,7 +1645,7 @@ SSOK_Expense_ParsePdfQtyUnitPriceAmount(text)
         if (name = "")
             name := descriptor
 
-        ; ¿øº» ´Ü°¡¸¦ ±×´ë·Î »ç¿ëÇÕ´Ï´Ù. ±İ¾×Àº ¿øº» ±İ¾×À¸·Î º¸Á¸ÇÕ´Ï´Ù.
+        ; ì›ë³¸ ë‹¨ê°€ë¥¼ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤. ê¸ˆì•¡ì€ ì›ë³¸ ê¸ˆì•¡ìœ¼ë¡œ ë³´ì¡´í•©ë‹ˆë‹¤.
         out.rows.Push({name:name, spec:spec, qty:qty, amount:finalAmount, price:unitPrice})
         out.total += finalAmount
 
@@ -1554,36 +1661,36 @@ SSOK_Expense_ParsePdfQtyUnitPriceAmount(text)
 
 
 ; ============================================================================
-; PDF Ãß°¡ ¾ç½Ä 2
-;   No / Ç°¸ñ¸í / ±Ô°İ / ´ÜÀ§ / ÃÑ¼ö·® / ´Ü°¡ / ±İ¾× / ºñ°í
+; PDF ì¶”ê°€ ì–‘ì‹ 2
+;   No / í’ˆëª©ëª… / ê·œê²© / ë‹¨ìœ„ / ì´ìˆ˜ëŸ‰ / ë‹¨ê°€ / ê¸ˆì•¡ / ë¹„ê³ 
 ;
-; ÀÏºÎ PDF´Â º¹»ç ¼ø¼­°¡ ½Ã°¢ÀûÀÎ ¿­ ¼ø¼­¿Í ´Ş¶óÁ® Ã¹ ÇàÀÇ ÀÏºÎ°¡
-; ¸Ó¸®±Û "´Ü°¡/±İ¾×/ºñ°í" ¾ÕµÚ·Î °¥¶óÁö´Â °æ¿ì°¡ ÀÖ½À´Ï´Ù.
-; Á¤»ó Çà ¼ø¼­¿Í ÀÌ ¼¯ÀÎ ¼ø¼­¸¦ ¸ğµÎ Ã³¸®ÇÕ´Ï´Ù.
+; ì¼ë¶€ PDFëŠ” ë³µì‚¬ ìˆœì„œê°€ ì‹œê°ì ì¸ ì—´ ìˆœì„œì™€ ë‹¬ë¼ì ¸ ì²« í–‰ì˜ ì¼ë¶€ê°€
+; ë¨¸ë¦¬ê¸€ "ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³ " ì•ë’¤ë¡œ ê°ˆë¼ì§€ëŠ” ê²½ìš°ê°€ ìˆìŠµë‹ˆë‹¤.
+; ì •ìƒ í–‰ ìˆœì„œì™€ ì´ ì„ì¸ ìˆœì„œë¥¼ ëª¨ë‘ ì²˜ë¦¬í•©ë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParsePdfMaintenanceMixed(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(No/Ç°¸ñ¸í/±Ô°İ/ÃÑ¼ö·® ÀÚµ¿ÀÎ½Ä)"
+    out.source := "PDF ê²¬ì ì„œ(No/í’ˆëª©ëª…/ê·œê²©/ì´ìˆ˜ëŸ‰ ìë™ì¸ì‹)"
 
     flat := StrReplace(text, "`r", " ")
     flat := StrReplace(flat, "`n", " ")
     flat := StrReplace(flat, Chr(160), " ")
-    flat := StrReplace(flat, "¡¡", " ")
+    flat := StrReplace(flat, "ã€€", " ")
     flat := RegExReplace(flat, "[ `t]+", " ")
     flat := Trim(flat)
 
     compact := RegExReplace(flat, "\s+", "")
-    if (!RegExMatch(compact, "i)NoÇ°¸ñ¸í±Ô°İ´ÜÀ§ÃÑ¼ö·®")
-        || !RegExMatch(compact, "i)´Ü°¡±İ¾×ºñ°í"))
+    if (!RegExMatch(compact, "i)Noí’ˆëª©ëª…ê·œê²©ë‹¨ìœ„ì´ìˆ˜ëŸ‰")
+        || !RegExMatch(compact, "i)ë‹¨ê°€ê¸ˆì•¡ë¹„ê³ "))
         return out
 
-    unitPat := "(?:Åë|°û|¹Ú½º|BOX|¹­À½|ÄÓ·¹|°³|´ë|½Ä|¼¼Æ®|SET|EA|º´|±Ç|¸Å)"
+    unitPat := "(?:í†µ|ê³½|ë°•ìŠ¤|BOX|ë¬¶ìŒ|ì¼¤ë ˆ|ê°œ|ëŒ€|ì‹|ì„¸íŠ¸|SET|EA|ë³‘|ê¶Œ|ë§¤)"
 
     ; --------------------------------------------------------
-    ; A. ¸Ó¸®±Û µÚ¿¡ °¢ ÇàÀÌ Á¤»ó ¼ø¼­·Î ÀÌ¾îÁö´Â °æ¿ì
+    ; A. ë¨¸ë¦¬ê¸€ ë’¤ì— ê° í–‰ì´ ì •ìƒ ìˆœì„œë¡œ ì´ì–´ì§€ëŠ” ê²½ìš°
     ; --------------------------------------------------------
-    headerPos := RegExMatch(flat, "i)No\s*Ç°\s*¸ñ¸í\s*±Ô°İ\s*´ÜÀ§\s*ÃÑ\s*¼ö·®\s*´Ü°¡\s*±İ¾×\s*ºñ\s*°í", fullHeader)
+    headerPos := RegExMatch(flat, "i)No\s*í’ˆ\s*ëª©ëª…\s*ê·œê²©\s*ë‹¨ìœ„\s*ì´\s*ìˆ˜ëŸ‰\s*ë‹¨ê°€\s*ê¸ˆì•¡\s*ë¹„\s*ê³ ", fullHeader)
     if (headerPos)
     {
         data := LTrim(SubStr(flat, headerPos + StrLen(fullHeader)))
@@ -1620,26 +1727,26 @@ SSOK_Expense_ParsePdfMaintenanceMixed(text)
     }
 
     ; --------------------------------------------------------
-    ; B. ½ÇÁ¦ È®ÀÎµÈ PDF º¹»ç ¼ø¼­:
-    ;   No/Ç°¸ñ¸í/±Ô°İ/´ÜÀ§/ÃÑ¼ö·®
-    ;   1¹ø Ç°¸ñ¸í/±Ô°İ
-    ;   ´Ü°¡/±İ¾×/ºñ°í
-    ;   1¹ø ´ÜÀ§/¼ö·®
-    ;   2¹ø Ç°¸ñ¸í/±Ô°İ
-    ;   1¹ø ´Ü°¡/±İ¾×/ºñ°í
-    ;   2¹ø ´ÜÀ§/¼ö·®/´Ü°¡/±İ¾×/ºñ°í
+    ; B. ì‹¤ì œ í™•ì¸ëœ PDF ë³µì‚¬ ìˆœì„œ:
+    ;   No/í’ˆëª©ëª…/ê·œê²©/ë‹¨ìœ„/ì´ìˆ˜ëŸ‰
+    ;   1ë²ˆ í’ˆëª©ëª…/ê·œê²©
+    ;   ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³ 
+    ;   1ë²ˆ ë‹¨ìœ„/ìˆ˜ëŸ‰
+    ;   2ë²ˆ í’ˆëª©ëª…/ê·œê²©
+    ;   1ë²ˆ ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³ 
+    ;   2ë²ˆ ë‹¨ìœ„/ìˆ˜ëŸ‰/ë‹¨ê°€/ê¸ˆì•¡/ë¹„ê³ 
     ; --------------------------------------------------------
-    header2Pos := RegExMatch(flat, "i)´Ü°¡\s*±İ¾×\s*ºñ\s*°í", header2)
+    header2Pos := RegExMatch(flat, "i)ë‹¨ê°€\s*ê¸ˆì•¡\s*ë¹„\s*ê³ ", header2)
     if (!header2Pos)
         return SSOK_Expense_NewGenericResult()
 
     left := Trim(SubStr(flat, 1, header2Pos - 1))
     right := LTrim(SubStr(flat, header2Pos + StrLen(header2)))
 
-    if !RegExMatch(left, "is)ÃÑ\s*¼ö·®\s*1\s*(.+?)\s+(\S+)\s*$", a)
+    if !RegExMatch(left, "is)ì´\s*ìˆ˜ëŸ‰\s*1\s*(.+?)\s+(\S+)\s*$", a)
         return SSOK_Expense_NewGenericResult()
 
-    ; ÇöÀç È®ÀÎµÈ ÀÌ PDF ¹èÄ¡¿¡¼­´Â 2°³ Ç°¸ñÀÇ ÁÂ/¿ì ¿­ÀÌ À§ ¼ø¼­·Î ¼¯¿© µé¾î¿É´Ï´Ù.
+    ; í˜„ì¬ í™•ì¸ëœ ì´ PDF ë°°ì¹˜ì—ì„œëŠ” 2ê°œ í’ˆëª©ì˜ ì¢Œ/ìš° ì—´ì´ ìœ„ ìˆœì„œë¡œ ì„ì—¬ ë“¤ì–´ì˜µë‹ˆë‹¤.
     pat2 := "is)^\s*(" . unitPat . ")\s+(\d+(?:\.\d+)?)\s+2\s*(.+?)\s+(\S+)\s+([\d,]+)\s+([\d,]+)\s+(.*?)\s+(" . unitPat . ")\s+(\d+(?:\.\d+)?)\s+([\d,]+)\s+([\d,]+)\s*(.*)$"
     if !RegExMatch(right, pat2, b)
         return SSOK_Expense_NewGenericResult()
@@ -1659,7 +1766,7 @@ SSOK_Expense_ParsePdfMaintenanceMixed(text)
     if (name1 = "" || name2 = "" || qty1 <= 0 || qty2 <= 0
         || unitPrice1 = "" || unitPrice2 = "" || amount1 = "" || amount2 = "")
     {
-        out.error := "PDF °ßÀû¼­ÀÇ Ç°¸ñ¸í¡¤¼ö·®¡¤´Ü°¡¡¤±İ¾×À» Á¤È®È÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "PDF ê²¬ì ì„œì˜ í’ˆëª©ëª…Â·ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê¸ˆì•¡ì„ ì •í™•íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return out
     }
 
@@ -1671,8 +1778,8 @@ SSOK_Expense_ParsePdfMaintenanceMixed(text)
 }
 
 
-; Ç°¸í°ú ±Ô°İÀÌ ºÙ¾î¼­ º¹»çµÈ PDF¿ë º¸Á¶ ºĞ¸®±âÀÔ´Ï´Ù.
-; È®½ÇÈ÷ ±¸ºĞµÇ´Â °æ¿ì¸¸ ±Ô°İÀ¸·Î ¶¼°í, ¾Ö¸ÅÇÏ¸é ÀüÃ¼¸¦ Ç°¸íÀ¸·Î º¸Á¸ÇÕ´Ï´Ù.
+; í’ˆëª…ê³¼ ê·œê²©ì´ ë¶™ì–´ì„œ ë³µì‚¬ëœ PDFìš© ë³´ì¡° ë¶„ë¦¬ê¸°ì…ë‹ˆë‹¤.
+; í™•ì‹¤íˆ êµ¬ë¶„ë˜ëŠ” ê²½ìš°ë§Œ ê·œê²©ìœ¼ë¡œ ë–¼ê³ , ì• ë§¤í•˜ë©´ ì „ì²´ë¥¼ í’ˆëª…ìœ¼ë¡œ ë³´ì¡´í•©ë‹ˆë‹¤.
 SSOK_Expense_SplitPdfNameSpec(descriptor, ByRef name, ByRef spec)
 {
     descriptor := Trim(RegExReplace(descriptor, "[ `t]+", " "))
@@ -1682,15 +1789,15 @@ SSOK_Expense_SplitPdfNameSpec(descriptor, ByRef name, ByRef spec)
     if (descriptor = "")
         return
 
-    ; ¿¹: ¹°Æ¼½´100¸Å/Ä¸Çü/10°³ÀÔ, Åõ¸íºñ´ÒºÀÅõ50L*70¸ÅÀÔ
-    if RegExMatch(descriptor, "i)^([°¡-ÆRA-Za-z()]+?)(\d.*(?:¸Å|°³|ÀÔ|L|ml|mL|cm|mm|\*).*)$", m)
+    ; ì˜ˆ: ë¬¼í‹°ìŠˆ100ë§¤/ìº¡í˜•/10ê°œì…, íˆ¬ëª…ë¹„ë‹ë´‰íˆ¬50L*70ë§¤ì…
+    if RegExMatch(descriptor, "i)^([ê°€-í£A-Za-z()]+?)(\d.*(?:ë§¤|ê°œ|ì…|L|ml|mL|cm|mm|\*).*)$", m)
     {
         name := Trim(m1)
         spec := Trim(m2)
         return
     }
 
-    ; ¿¹: ÀÏÈ¸¿ë¸¶½ºÅ©/À¯ÇÑ½Ç²öÇü/50¸Å, Ã»¼ö¼¼¹Ì/3M 5°³ÀÔ
+    ; ì˜ˆ: ì¼íšŒìš©ë§ˆìŠ¤í¬/ìœ í•œì‹¤ëˆí˜•/50ë§¤, ì²­ìˆ˜ì„¸ë¯¸/3M 5ê°œì…
     slashPos := InStr(descriptor, "/")
     spacePos := InStr(descriptor, " ")
     if (slashPos > 1 && (spacePos = 0 || slashPos < spacePos))
@@ -1700,7 +1807,7 @@ SSOK_Expense_SplitPdfNameSpec(descriptor, ByRef name, ByRef spec)
         return
     }
 
-    ; ¿¹: ¸°½ºR(¼¼Ã´±â¸°½º) 18.7L, °í¹«Àå°©(ÅÂÈ­) L/ºĞÈ«
+    ; ì˜ˆ: ë¦°ìŠ¤R(ì„¸ì²™ê¸°ë¦°ìŠ¤) 18.7L, ê³ ë¬´ì¥ê°‘(íƒœí™”) L/ë¶„í™
     if RegExMatch(descriptor, "^(.+?)\s+((?:\d|[A-Za-z]).*)$", m)
     {
         name := Trim(m1)
@@ -1710,47 +1817,47 @@ SSOK_Expense_SplitPdfNameSpec(descriptor, ByRef name, ByRef spec)
 
 
 ; ============================================================================
-; PDF ¾ĞÃàÇü Ç¥ ÆÄ¼­
+; PDF ì••ì¶•í˜• í‘œ íŒŒì„œ
 ;
-; PDF¿¡¼­ ¹üÀ§ ÁöÁ¤ º¹»ç ½Ã ¼¿¸¶´Ù ÁÙ¹Ù²ŞµÇÁö ¾Ê°í ´ÙÀ½Ã³·³ ÇÑ ÇàÀ¸·Î
-; ÇÕÃÄÁö´Â °æ¿ì¸¦ Ã³¸®ÇÕ´Ï´Ù.
+; PDFì—ì„œ ë²”ìœ„ ì§€ì • ë³µì‚¬ ì‹œ ì…€ë§ˆë‹¤ ì¤„ë°”ê¿ˆë˜ì§€ ì•Šê³  ë‹¤ìŒì²˜ëŸ¼ í•œ í–‰ìœ¼ë¡œ
+; í•©ì³ì§€ëŠ” ê²½ìš°ë¥¼ ì²˜ë¦¬í•©ë‹ˆë‹¤.
 ;
-; Çü½Ä A
-; 1 Service Package(ÅëÇÕÀüÇØÁ¶) 1 500,000 50,000 550,000
-;   = ¹øÈ£ / Ç°¸í / ¼ö·® / ±İ¾× / VAT / ÇÕ°è
+; í˜•ì‹ A
+; 1 Service Package(í†µí•©ì „í•´ì¡°) 1 500,000 50,000 550,000
+;   = ë²ˆí˜¸ / í’ˆëª… / ìˆ˜ëŸ‰ / ê¸ˆì•¡ / VAT / í•©ê³„
 ;
-; Çü½Ä B
-; 1 ¸¶¼ú»ç EA 16 13,000 189,091 18,909 208,000
-;   = ¹øÈ£ / Ç°¸ñ¡¤±Ô°İ / ´ÜÀ§ / ¼ö·® / ´Ü°¡ / °ø±Ş°¡ / ¼¼¾× / ÇÕ°è
+; í˜•ì‹ B
+; 1 ë§ˆìˆ ì‚¬ EA 16 13,000 189,091 18,909 208,000
+;   = ë²ˆí˜¸ / í’ˆëª©Â·ê·œê²© / ë‹¨ìœ„ / ìˆ˜ëŸ‰ / ë‹¨ê°€ / ê³µê¸‰ê°€ / ì„¸ì•¡ / í•©ê³„
 ;
-; µÎ Çü½Ä ¸ğµÎ K-¿¡µàÆÄÀÎ ¿¹»ó´Ü°¡´Â VAT Æ÷ÇÔ ÃÖÁ¾ "ÇÕ°è ¡À ¼ö·®"À»
-; ±âÁØÀ¸·Î ¸¸µì´Ï´Ù.
+; ë‘ í˜•ì‹ ëª¨ë‘ K-ì—ë“€íŒŒì¸ ì˜ˆìƒë‹¨ê°€ëŠ” VAT í¬í•¨ ìµœì¢… "í•©ê³„ Ã· ìˆ˜ëŸ‰"ì„
+; ê¸°ì¤€ìœ¼ë¡œ ë§Œë“­ë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParseGenericPdfCompact(text)
 {
     out := SSOK_Expense_NewGenericResult()
-    out.source := "PDF °ßÀû¼­(Çà ÀÚµ¿ÀÎ½Ä)"
+    out.source := "PDF ê²¬ì ì„œ(í–‰ ìë™ì¸ì‹)"
 
     cleanText := StrReplace(text, "`r")
-    flatHeader := RegExReplace(cleanText, "[\s/¡¤¤ı_\-().]+", "")
+    flatHeader := RegExReplace(cleanText, "[\s/Â·ã†_\-().]+", "")
 
     mode := 0
 
-    ; Çü½Ä A: Ç°¸í / ¼ö·® / ±İ¾× / ºÎ°¡¼¼ / ÇÕ°è
-    if ((InStr(cleanText, "ºÎ°¡¼¼") || InStr(cleanText, "VAT"))
-        && (InStr(cleanText, "ÇÕ°è") || InStr(cleanText, "Total"))
-        && (InStr(cleanText, "±İ¾×") || InStr(cleanText, "Amount")))
+    ; í˜•ì‹ A: í’ˆëª… / ìˆ˜ëŸ‰ / ê¸ˆì•¡ / ë¶€ê°€ì„¸ / í•©ê³„
+    if ((InStr(cleanText, "ë¶€ê°€ì„¸") || InStr(cleanText, "VAT"))
+        && (InStr(cleanText, "í•©ê³„") || InStr(cleanText, "Total"))
+        && (InStr(cleanText, "ê¸ˆì•¡") || InStr(cleanText, "Amount")))
     {
         mode := 1
     }
-    ; Çü½Ä B: Ç°¸ñ¡¤±Ô°İ / ´ÜÀ§ / ¼ö·® / ´Ü°¡ / °ø±Ş°¡ / ¼¼¾× / ÇÕ°è
-    else if (InStr(flatHeader, "Ç°¸ñ±Ô°İ")
-        && InStr(flatHeader, "´ÜÀ§")
-        && InStr(flatHeader, "¼ö·®")
-        && InStr(flatHeader, "´Ü°¡")
-        && InStr(flatHeader, "°ø±Ş°¡")
-        && InStr(flatHeader, "¼¼¾×")
-        && InStr(flatHeader, "ÇÕ°è"))
+    ; í˜•ì‹ B: í’ˆëª©Â·ê·œê²© / ë‹¨ìœ„ / ìˆ˜ëŸ‰ / ë‹¨ê°€ / ê³µê¸‰ê°€ / ì„¸ì•¡ / í•©ê³„
+    else if (InStr(flatHeader, "í’ˆëª©ê·œê²©")
+        && InStr(flatHeader, "ë‹¨ìœ„")
+        && InStr(flatHeader, "ìˆ˜ëŸ‰")
+        && InStr(flatHeader, "ë‹¨ê°€")
+        && InStr(flatHeader, "ê³µê¸‰ê°€")
+        && InStr(flatHeader, "ì„¸ì•¡")
+        && InStr(flatHeader, "í•©ê³„"))
     {
         mode := 2
     }
@@ -1767,9 +1874,9 @@ SSOK_Expense_ParseGenericPdfCompact(text)
         if (line = "")
             continue
 
-        ; ¿©·¯ Á¾·ùÀÇ Æ¯¼ö °ø¹éÀ» ÀÏ¹İ °ø¹éÀ¸·Î Á¤¸®
+        ; ì—¬ëŸ¬ ì¢…ë¥˜ì˜ íŠ¹ìˆ˜ ê³µë°±ì„ ì¼ë°˜ ê³µë°±ìœ¼ë¡œ ì •ë¦¬
         line := StrReplace(line, Chr(160), " ")
-        line := StrReplace(line, "¡¡", " ")
+        line := StrReplace(line, "ã€€", " ")
         line := RegExReplace(line, "[ `t]+", " ")
         line := Trim(line)
 
@@ -1777,7 +1884,7 @@ SSOK_Expense_ParseGenericPdfCompact(text)
 
         if (mode = 1)
         {
-            ; ¹øÈ£ + Ç°¸í + ¼ö·® + ±İ¾× + VAT + ÇÕ°è
+            ; ë²ˆí˜¸ + í’ˆëª… + ìˆ˜ëŸ‰ + ê¸ˆì•¡ + VAT + í•©ê³„
             if RegExMatch(line, "^(\d+)\s+(.+?)\s+(\d+(?:\.\d+)?)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s*$", m)
             {
                 rowNo := m1 + 0
@@ -1789,7 +1896,7 @@ SSOK_Expense_ParseGenericPdfCompact(text)
         }
         else if (mode = 2)
         {
-            ; ¹øÈ£ + Ç°¸ñ¡¤±Ô°İ + ´ÜÀ§ + ¼ö·® + ´Ü°¡ + °ø±Ş°¡ + ¼¼¾× + ÇÕ°è
+            ; ë²ˆí˜¸ + í’ˆëª©Â·ê·œê²© + ë‹¨ìœ„ + ìˆ˜ëŸ‰ + ë‹¨ê°€ + ê³µê¸‰ê°€ + ì„¸ì•¡ + í•©ê³„
             if RegExMatch(line, "^(\d+)\s+(.+?)\s+(\S+)\s+(\d+(?:\.\d+)?)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s*$", m)
             {
                 rowNo := m1 + 0
@@ -1803,7 +1910,7 @@ SSOK_Expense_ParseGenericPdfCompact(text)
         if (!matched)
             continue
 
-        ; 1¹øºÎÅÍ ½ÇÁ¦ Ç°¸ñ ½ÃÀÛ
+        ; 1ë²ˆë¶€í„° ì‹¤ì œ í’ˆëª© ì‹œì‘
         if (!started)
         {
             if (rowNo != 1)
@@ -1814,13 +1921,13 @@ SSOK_Expense_ParseGenericPdfCompact(text)
 
         if (rowNo != expected)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ Ç°¸ñ ¹øÈ£°¡ 1¹øºÎÅÍ ¿¬¼ÓµÇÁö ¾Ê½À´Ï´Ù.`n¿¹»ó ¹øÈ£: " . expected . "`nÀÎ½Ä ¹øÈ£: " . rowNo
+            out.error := "PDF ê²¬ì ì„œì˜ í’ˆëª© ë²ˆí˜¸ê°€ 1ë²ˆë¶€í„° ì—°ì†ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤.`nì˜ˆìƒ ë²ˆí˜¸: " . expected . "`nì¸ì‹ ë²ˆí˜¸: " . rowNo
             return out
         }
 
         if (name = "" || qty = "" || qty <= 0 || finalAmount = "" || finalAmount < 0)
         {
-            out.error := "PDF °ßÀû¼­ÀÇ " . rowNo . "¹ø Ç°¸ñ¿¡¼­ Ç°¸í¡¤¼ö·®¡¤ÇÕ°è¸¦ Á¤È®È÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            out.error := "PDF ê²¬ì ì„œì˜ " . rowNo . "ë²ˆ í’ˆëª©ì—ì„œ í’ˆëª…Â·ìˆ˜ëŸ‰Â·í•©ê³„ë¥¼ ì •í™•íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -1840,48 +1947,48 @@ SSOK_Expense_ParseGenericPdfCompact(text)
 
 
 ; ============================================================================
-; S2B À¥º¹»ç °ßÀû/¹°Ç° Ç¥ Àü¿ë ÆÄ¼­
+; S2B ì›¹ë³µì‚¬ ê²¬ì /ë¬¼í’ˆ í‘œ ì „ìš© íŒŒì„œ
 ;
-; À¥¿¡¼­ º¹»çÇÑ S2B Ç¥´Â HTMLÀÇ rowspan/colspan ¶§¹®¿¡ ÇÑ Ç°¸ñÀÌ
-; ¿©·¯ °³ÀÇ Markdown Ç¥/ÇàÀ¸·Î ºĞ¸®µÇ¾î µé¾î¿Ã ¼ö ÀÖ½À´Ï´Ù.
+; ì›¹ì—ì„œ ë³µì‚¬í•œ S2B í‘œëŠ” HTMLì˜ rowspan/colspan ë•Œë¬¸ì— í•œ í’ˆëª©ì´
+; ì—¬ëŸ¬ ê°œì˜ Markdown í‘œ/í–‰ìœ¼ë¡œ ë¶„ë¦¬ë˜ì–´ ë“¤ì–´ì˜¬ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
 ;
-; ÀÎ½Ä ±âÁØ
-;   ¹°Ç°¸í(Ã¹ ¹øÂ° fnGoodsInfo ¸µÅ©) -> Ç°¸í
-;   ¸ğµ¨¸í(°°Àº ÁÙ <br> µÚ µÎ ¹øÂ° ¸µÅ©) -> ±Ô°İ
-;   Á¦½Ã±İ¾× -> ´Ü°¡
-;   ÃÑÁ¦½Ã±İ¾× -> ±İ¾×
-;   ¼ö·® -> À¥º¹»ç¿¡¼­ °ªÀÌ ¾øÀ¸¸é ÃÑÁ¦½Ã±İ¾× / Á¦½Ã±İ¾×À¸·Î º¹¿ø
+; ì¸ì‹ ê¸°ì¤€
+;   ë¬¼í’ˆëª…(ì²« ë²ˆì§¸ fnGoodsInfo ë§í¬) -> í’ˆëª…
+;   ëª¨ë¸ëª…(ê°™ì€ ì¤„ <br> ë’¤ ë‘ ë²ˆì§¸ ë§í¬) -> ê·œê²©
+;   ì œì‹œê¸ˆì•¡ -> ë‹¨ê°€
+;   ì´ì œì‹œê¸ˆì•¡ -> ê¸ˆì•¡
+;   ìˆ˜ëŸ‰ -> ì›¹ë³µì‚¬ì—ì„œ ê°’ì´ ì—†ìœ¼ë©´ ì´ì œì‹œê¸ˆì•¡ / ì œì‹œê¸ˆì•¡ìœ¼ë¡œ ë³µì›
 ;
-; ¿äÃ»ÀÚ/À¯È¿±â°£/¹è¼Ûºñ/°ø±Ş¾÷Ã¼/¼öÀÇ½Ã´ãÀº Ç°¸ñ ÀÔ·Â¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù.
+; ìš”ì²­ì/ìœ íš¨ê¸°ê°„/ë°°ì†¡ë¹„/ê³µê¸‰ì—…ì²´/ìˆ˜ì˜ì‹œë‹´ì€ í’ˆëª© ì…ë ¥ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤.
 ; ============================================================================
 ; ============================================================================
-; S2B À¥º¹»ç Àü¿ë ÆÄ¼­
+; S2B ì›¹ë³µì‚¬ ì „ìš© íŒŒì„œ
 ;
-; ÇÙ½É ¿øÄ¢
-; 1) Ç°¸ñÀº fnGoodsInfoÀÇ "»óÇ° ID" ´ÜÀ§·Î ¹­½À´Ï´Ù.
-;    - ¸ğµ¨¸íÀÌ ¾øÀ¸¸é ¸µÅ© 1°³: Ç°¸í¸¸ »ç¿ë
-;    - ¸ğµ¨¸íÀÌ ÀÖÀ¸¸é °°Àº »óÇ° ID ¸µÅ© 2°³: Ã¹ ¸µÅ©=Ç°¸í, µÑÂ°=±Ô°İ
-; 2) ±İ¾× ÇàÀº ¿­ À§Ä¡ ±âÁØÀ¸·Î ÀĞ½À´Ï´Ù.
-;    ³¯Â¥ ´ÙÀ½ Ä­ = ¼ö·®, ±× ´ÙÀ½ = Á¦½Ã±İ¾×, ±× ´ÙÀ½ = ÃÑÁ¦½Ã±İ¾×
-; 3) ¼ö·®ÀÌ ºñ¾î ÀÖÀ¸¸é ÃÑÁ¦½Ã±İ¾× / Á¦½Ã±İ¾×À¸·Î¸¸ º¹¿øÇÕ´Ï´Ù.
-;    ¹è¼Ûºñ µî µÚÂÊ ¼ıÀÚ´Â ¼ö·®/´Ü°¡·Î »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+; í•µì‹¬ ì›ì¹™
+; 1) í’ˆëª©ì€ fnGoodsInfoì˜ "ìƒí’ˆ ID" ë‹¨ìœ„ë¡œ ë¬¶ìŠµë‹ˆë‹¤.
+;    - ëª¨ë¸ëª…ì´ ì—†ìœ¼ë©´ ë§í¬ 1ê°œ: í’ˆëª…ë§Œ ì‚¬ìš©
+;    - ëª¨ë¸ëª…ì´ ìˆìœ¼ë©´ ê°™ì€ ìƒí’ˆ ID ë§í¬ 2ê°œ: ì²« ë§í¬=í’ˆëª…, ë‘˜ì§¸=ê·œê²©
+; 2) ê¸ˆì•¡ í–‰ì€ ì—´ ìœ„ì¹˜ ê¸°ì¤€ìœ¼ë¡œ ì½ìŠµë‹ˆë‹¤.
+;    ë‚ ì§œ ë‹¤ìŒ ì¹¸ = ìˆ˜ëŸ‰, ê·¸ ë‹¤ìŒ = ì œì‹œê¸ˆì•¡, ê·¸ ë‹¤ìŒ = ì´ì œì‹œê¸ˆì•¡
+; 3) ìˆ˜ëŸ‰ì´ ë¹„ì–´ ìˆìœ¼ë©´ ì´ì œì‹œê¸ˆì•¡ / ì œì‹œê¸ˆì•¡ìœ¼ë¡œë§Œ ë³µì›í•©ë‹ˆë‹¤.
+;    ë°°ì†¡ë¹„ ë“± ë’¤ìª½ ìˆ«ìëŠ” ìˆ˜ëŸ‰/ë‹¨ê°€ë¡œ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParseS2BPaste(text)
 {
     global SSOK_ExpenseCopiedHtml
 
-    out := {rows: [], source: "S2B À¥º¹»ç", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false}
+    out := {rows: [], source: "S2B ì›¹ë³µì‚¬", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false}
 
-    compact := RegExReplace(text, "[\s" . Chr(160) . "¡¡|/¡¤¤ı_\-().]+", "")
+    compact := RegExReplace(text, "[\s" . Chr(160) . "ã€€|/Â·ã†_\-().]+", "")
 
     if !(InStr(compact, "S2B")
-        && InStr(compact, "¹°Ç°¿ë¿ª¸í¸ğµ¨¸í")
-        && InStr(compact, "Á¦½Ã±İ¾×"))
+        && InStr(compact, "ë¬¼í’ˆìš©ì—­ëª…ëª¨ë¸ëª…")
+        && InStr(compact, "ì œì‹œê¸ˆì•¡"))
         return out
 
     out.recognized := true
 
-    ; °¢ ¹æ½ÄÀº µ¶¸³ÀûÀ¸·Î ³¡±îÁö ÀĞ°í, °¡Àå ¸¹Àº Ç°¸ñÀ» ÀĞÀº °á°ú¸¦ »ç¿ëÇÕ´Ï´Ù.
+    ; ê° ë°©ì‹ì€ ë…ë¦½ì ìœ¼ë¡œ ëê¹Œì§€ ì½ê³ , ê°€ì¥ ë§ì€ í’ˆëª©ì„ ì½ì€ ê²°ê³¼ë¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
     best := {rows: [], total: 0}
 
     md := {rows: [], total: 0}
@@ -1894,7 +2001,7 @@ SSOK_Expense_ParseS2BPaste(text)
     if (plain.rows.Length() > best.rows.Length())
         best := plain
 
-    ; Çà/¿­ ±¸Á¶°¡ ±úÁø ½ÇÁ¦ ºê¶ó¿ìÀú Clipboard¿ë ÅäÅ« ½ºÆ®¸² ÆÄ¼­
+    ; í–‰/ì—´ êµ¬ì¡°ê°€ ê¹¨ì§„ ì‹¤ì œ ë¸Œë¼ìš°ì € Clipboardìš© í† í° ìŠ¤íŠ¸ë¦¼ íŒŒì„œ
     token := {rows: [], total: 0}
     SSOK_Expense_S2B_ParseTokenStream(text, token)
     if (token.rows.Length() > best.rows.Length())
@@ -1921,7 +2028,7 @@ SSOK_Expense_ParseS2BPaste(text)
 
     if (!out.rows.Length())
     {
-        out.error := "S2B Ç¥´Â È®ÀÎÇßÁö¸¸ Ç°¸ñÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.`n¹°Ç°(¿ë¿ª)¸í/¸ğµ¨¸í°ú ¼ö·®¡¤Á¦½Ã±İ¾×ÀÌ Æ÷ÇÔµÇµµ·Ï Ç¥¸¦ º¹»çÇØ ÁÖ¼¼¿ä."
+        out.error := "S2B í‘œëŠ” í™•ì¸í–ˆì§€ë§Œ í’ˆëª©ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`në¬¼í’ˆ(ìš©ì—­)ëª…/ëª¨ë¸ëª…ê³¼ ìˆ˜ëŸ‰Â·ì œì‹œê¸ˆì•¡ì´ í¬í•¨ë˜ë„ë¡ í‘œë¥¼ ë³µì‚¬í•´ ì£¼ì„¸ìš”."
         return out
     }
 
@@ -1930,8 +2037,8 @@ SSOK_Expense_ParseS2BPaste(text)
 }
 
 ; ------------------------------------------------------------
-; Markdown Çü½Ä
-; ÇÑ »óÇ° ÁÙ ¾È¿¡¼­ °°Àº »óÇ° IDÀÇ fnGoodsInfo ¸µÅ©¸¦ ¹­½À´Ï´Ù.
+; Markdown í˜•ì‹
+; í•œ ìƒí’ˆ ì¤„ ì•ˆì—ì„œ ê°™ì€ ìƒí’ˆ IDì˜ fnGoodsInfo ë§í¬ë¥¼ ë¬¶ìŠµë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_S2B_ParseMarkdown(text, out)
 {
@@ -1943,7 +2050,7 @@ SSOK_Expense_S2B_ParseMarkdown(text, out)
         line := Trim(rawLine, " `t`r" . Chr(160))
         if (!InStr(line, "fnGoodsInfo"))
         {
-            ; »óÇ° ¸µÅ© ¾øÀÌ Ç°¸í<br>¸ğµ¨¸í¸¸ º¹»çµÈ S2B ºĞ¸® Ç¥ÀÔ´Ï´Ù.
+            ; ìƒí’ˆ ë§í¬ ì—†ì´ í’ˆëª…<br>ëª¨ë¸ëª…ë§Œ ë³µì‚¬ëœ S2B ë¶„ë¦¬ í‘œì…ë‹ˆë‹¤.
             if (!RegExMatch(line, "i)^\s*\|\s*([^|]+)<br\s*/?>\s*([^|]+)\|\s*\|\s*$", product))
                 continue
             name := SSOK_Expense_S2B_CleanCell(product1)
@@ -1957,7 +2064,7 @@ SSOK_Expense_S2B_ParseMarkdown(text, out)
         links := []
         pos := 1
 
-        ; javascript\:fnGoodsInfo / javascript:fnGoodsInfo µÑ ´Ù Çã¿ë
+        ; javascript\:fnGoodsInfo / javascript:fnGoodsInfo ë‘˜ ë‹¤ í—ˆìš©
         while (pos := RegExMatch(line, "\[([^\]]+)\]\((?:<)?javascript\\?:fnGoodsInfo\('([0-9]+)'", m, pos))
         {
             label := Trim(m1, " `t`r`n" . Chr(160))
@@ -1972,8 +2079,8 @@ SSOK_Expense_S2B_ParseMarkdown(text, out)
         if (!links.Length())
             continue
 
-        ; ÇÑ Ç°¸ñ ÁÙÀÇ Ã¹ ¸µÅ©´Â Ç°¸í.
-        ; µÎ ¹øÂ° ¸µÅ©°¡ ÀÖ°í »óÇ° ID°¡ °°À» ¶§¸¸ ±Ô°İÀ¸·Î »ç¿ëÇÕ´Ï´Ù.
+        ; í•œ í’ˆëª© ì¤„ì˜ ì²« ë§í¬ëŠ” í’ˆëª….
+        ; ë‘ ë²ˆì§¸ ë§í¬ê°€ ìˆê³  ìƒí’ˆ IDê°€ ê°™ì„ ë•Œë§Œ ê·œê²©ìœ¼ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
         group := {line:lineNo, id:links[1].id, name:links[1].text, spec:""}
 
         if (links.Length() >= 2 && links[2].id = group.id)
@@ -2033,7 +2140,7 @@ SSOK_Expense_S2B_ParseMarkdownAmountRow(line, ByRef qty, ByRef unitPrice, ByRef 
 
     nums := []
 
-    ; ³¯Â¥ µÚ¿¡¼­ ¸µÅ©/¾÷Ã¼¸íÀÌ ³ª¿À±â ÀüÀÇ ¾ÕÂÊ ¼ıÀÚ¸¸ ¼öÁıÇÕ´Ï´Ù.
+    ; ë‚ ì§œ ë’¤ì—ì„œ ë§í¬/ì—…ì²´ëª…ì´ ë‚˜ì˜¤ê¸° ì „ì˜ ì•ìª½ ìˆ«ìë§Œ ìˆ˜ì§‘í•©ë‹ˆë‹¤.
     Loop, % cells.Length() - datePos
     {
         ci := datePos + A_Index
@@ -2058,8 +2165,8 @@ SSOK_Expense_S2B_ParseMarkdownAmountRow(line, ByRef qty, ByRef unitPrice, ByRef 
 }
 
 ; ------------------------------------------------------------
-; ÀÏ¹İ ÅØ½ºÆ®/ÅÇ Å¬¸³º¸µå
-; S2B ÇàÀ» ¸¸³ª¸é »õ Ç°¸ñ ½ÃÀÛÀ¸·Î º¸°í ±× ´ÙÀ½ Ç°¸í/±Ô°İÀ» ¼öÁıÇÕ´Ï´Ù.
+; ì¼ë°˜ í…ìŠ¤íŠ¸/íƒ­ í´ë¦½ë³´ë“œ
+; S2B í–‰ì„ ë§Œë‚˜ë©´ ìƒˆ í’ˆëª© ì‹œì‘ìœ¼ë¡œ ë³´ê³  ê·¸ ë‹¤ìŒ í’ˆëª…/ê·œê²©ì„ ìˆ˜ì§‘í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_S2B_ParsePlain(text, out)
 {
@@ -2090,7 +2197,7 @@ SSOK_Expense_S2B_ParsePlain(text, out)
                 datePos := ci
         }
 
-        ; ¿äÃ»ÀÚ/S2B/ÀÌ¹ÌÁö ÇàÀº Ç°¸ñ µ¥ÀÌÅÍ°¡ ¾Æ´Ï¸ç ´ÙÀ½ Ç°¸ñÀÇ ½ÃÀÛÁ¡ÀÔ´Ï´Ù.
+        ; ìš”ì²­ì/S2B/ì´ë¯¸ì§€ í–‰ì€ í’ˆëª© ë°ì´í„°ê°€ ì•„ë‹ˆë©° ë‹¤ìŒ í’ˆëª©ì˜ ì‹œì‘ì ì…ë‹ˆë‹¤.
         if (hasS2B)
         {
             active := true
@@ -2140,8 +2247,8 @@ SSOK_Expense_S2B_ParsePlain(text, out)
             continue
         }
 
-        ; S2B ½ÃÀÛÇà ´ÙÀ½ºÎÅÍ ³¯Â¥Çà Àü±îÁö º¸ÀÌ´Â ÅØ½ºÆ® Áß
-        ; Ã¹ ¹øÂ°¸¦ Ç°¸í, µÎ ¹øÂ°¸¦ ±Ô°İÀ¸·Î »ç¿ëÇÕ´Ï´Ù.
+        ; S2B ì‹œì‘í–‰ ë‹¤ìŒë¶€í„° ë‚ ì§œí–‰ ì „ê¹Œì§€ ë³´ì´ëŠ” í…ìŠ¤íŠ¸ ì¤‘
+        ; ì²« ë²ˆì§¸ë¥¼ í’ˆëª…, ë‘ ë²ˆì§¸ë¥¼ ê·œê²©ìœ¼ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
         for _, rawCell in row
         {
             cell := SSOK_Expense_S2B_CleanCell(rawCell)
@@ -2160,13 +2267,13 @@ SSOK_Expense_S2B_ParsePlain(text, out)
 }
 
 ; ------------------------------------------------------------
-; CF_HTML Å¬¸³º¸µå
-; fnGoodsInfo ¸µÅ©¸¦ »óÇ° ID·Î ±×·ìÈ­ÇÕ´Ï´Ù.
-; ¸ğµ¨¸íÀÌ ¾ø´Â Ç°¸ñµµ 1°³ÀÇ ¸µÅ©¸¸À¸·Î Á¤»ó Ç°¸ñ Ã³¸®ÇÕ´Ï´Ù.
+; CF_HTML í´ë¦½ë³´ë“œ
+; fnGoodsInfo ë§í¬ë¥¼ ìƒí’ˆ IDë¡œ ê·¸ë£¹í™”í•©ë‹ˆë‹¤.
+; ëª¨ë¸ëª…ì´ ì—†ëŠ” í’ˆëª©ë„ 1ê°œì˜ ë§í¬ë§Œìœ¼ë¡œ ì •ìƒ í’ˆëª© ì²˜ë¦¬í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_S2B_ParseTokenStream(text, out)
 {
-    ; ÅÇ/ÁÙ¹Ù²ŞÀ» ¸ğµÎ µ¿ÀÏÇÑ ÅäÅ« °æ°è·Î º¾´Ï´Ù.
+    ; íƒ­/ì¤„ë°”ê¿ˆì„ ëª¨ë‘ ë™ì¼í•œ í† í° ê²½ê³„ë¡œ ë´…ë‹ˆë‹¤.
     normalized := StrReplace(text, "`r`n", "`n")
     normalized := StrReplace(normalized, "`r", "`n")
     normalized := StrReplace(normalized, "`t", "`n")
@@ -2191,9 +2298,9 @@ SSOK_Expense_S2B_ParseTokenStream(text, out)
     while (i <= tokens.Length())
     {
         tok := tokens[i]
-        compact := RegExReplace(tok, "[\s" . Chr(160) . "¡¡|]", "")
+        compact := RegExReplace(tok, "[\s" . Chr(160) . "ã€€|]", "")
 
-        ; S2B Ç¥ÀÇ »õ Ç°¸ñ ½ÃÀÛ
+        ; S2B í‘œì˜ ìƒˆ í’ˆëª© ì‹œì‘
         if (compact = "S2B")
         {
             active := true
@@ -2210,7 +2317,7 @@ SSOK_Expense_S2B_ParseTokenStream(text, out)
             continue
         }
 
-        ; ³¯Â¥¸¦ ¸¸³ª¸é ±× µÚ ¾ÕÂÊ ¼ıÀÚµé·Î ¼ö·®/´Ü°¡/ÃÑ¾×À» È®Á¤
+        ; ë‚ ì§œë¥¼ ë§Œë‚˜ë©´ ê·¸ ë’¤ ì•ìª½ ìˆ«ìë“¤ë¡œ ìˆ˜ëŸ‰/ë‹¨ê°€/ì´ì•¡ì„ í™•ì •
         if RegExMatch(tok, "^\d{4}-\d{2}-\d{2}$")
         {
             nums := []
@@ -2219,7 +2326,7 @@ SSOK_Expense_S2B_ParseTokenStream(text, out)
             while (j <= tokens.Length() && nums.Length() < 3)
             {
                 t2 := tokens[j]
-                c2 := RegExReplace(t2, "[\s" . Chr(160) . "¡¡]", "")
+                c2 := RegExReplace(t2, "[\s" . Chr(160) . "ã€€]", "")
 
                 if (c2 = "S2B" || c2 = "Y" || c2 = "N")
                     break
@@ -2251,7 +2358,7 @@ SSOK_Expense_S2B_ParseTokenStream(text, out)
             continue
         }
 
-        ; Ã¹ ¹øÂ° ÅØ½ºÆ®´Â ¿äÃ»ÀÚÀÌ¹Ç·Î °Ç³Ê¶İ´Ï´Ù.
+        ; ì²« ë²ˆì§¸ í…ìŠ¤íŠ¸ëŠ” ìš”ì²­ìì´ë¯€ë¡œ ê±´ë„ˆëœë‹ˆë‹¤.
         if (skipRequester)
         {
             if (SSOK_Expense_S2B_IsProductText(tok))
@@ -2281,12 +2388,12 @@ SSOK_Expense_S2B_ParseTokenStream(text, out)
 
 SSOK_Expense_S2B_ExtractVisibleLabel(s)
 {
-    ; Markdown ¸µÅ©¸é [] ¾ÈÀÇ º¸ÀÌ´Â ±ÛÀÚ¸¸ »ç¿ë
+    ; Markdown ë§í¬ë©´ [] ì•ˆì˜ ë³´ì´ëŠ” ê¸€ìë§Œ ì‚¬ìš©
     if RegExMatch(s, "^\[([^\]]+)\]", m)
         return Trim(m1)
 
-    ; <br> µÚ ¸ğµ¨¸íÀÌ ÇÔ²² ºÙÀº °æ¿ì 2°³·Î ³ª´©´Â °ÍÀº Plain ÆÄ¼­°¡ Ã³¸®ÇÏ¸ç,
-    ; ¿©±â¼­´Â ÀüÃ¼ º¸ÀÌ´Â ¹®ÀÚ¿­À» Ç°¸í ÈÄº¸·Î µÓ´Ï´Ù.
+    ; <br> ë’¤ ëª¨ë¸ëª…ì´ í•¨ê»˜ ë¶™ì€ ê²½ìš° 2ê°œë¡œ ë‚˜ëˆ„ëŠ” ê²ƒì€ Plain íŒŒì„œê°€ ì²˜ë¦¬í•˜ë©°,
+    ; ì—¬ê¸°ì„œëŠ” ì „ì²´ ë³´ì´ëŠ” ë¬¸ìì—´ì„ í’ˆëª… í›„ë³´ë¡œ ë‘¡ë‹ˆë‹¤.
     return Trim(s)
 }
 
@@ -2303,8 +2410,8 @@ SSOK_Expense_S2B_ResolveLeadingNumbers(nums, ByRef qty, ByRef unitPrice, ByRef a
     a := nums[1]
     b := nums[2]
 
-    ; ¼ö·®ÀÌ ½ÇÁ¦·Î º¹»çµÈ °æ¿ì:
-    ; ¿¹) 8, 21,000, 168,000  => 8 ¡¿ 21,000 = 168,000
+    ; ìˆ˜ëŸ‰ì´ ì‹¤ì œë¡œ ë³µì‚¬ëœ ê²½ìš°:
+    ; ì˜ˆ) 8, 21,000, 168,000  => 8 Ã— 21,000 = 168,000
     if (count >= 3)
     {
         c := nums[3]
@@ -2320,9 +2427,9 @@ SSOK_Expense_S2B_ResolveLeadingNumbers(nums, ByRef qty, ByRef unitPrice, ByRef a
         }
     }
 
-    ; S2B À¥º¹»ç¿¡¼­ ¼ö·® Ä­ÀÌ ºó °æ¿ì:
-    ; ¾ÕÀÇ µÎ ¼ıÀÚ°¡ Á¦½Ã±İ¾× / ÃÑÁ¦½Ã±İ¾×ÀÔ´Ï´Ù.
-    ; µÚÀÇ ¼¼ ¹øÂ° ¼ıÀÚ°¡ ¹è¼Ûºñ¿©µµ ¹«½ÃÇÕ´Ï´Ù.
+    ; S2B ì›¹ë³µì‚¬ì—ì„œ ìˆ˜ëŸ‰ ì¹¸ì´ ë¹ˆ ê²½ìš°:
+    ; ì•ì˜ ë‘ ìˆ«ìê°€ ì œì‹œê¸ˆì•¡ / ì´ì œì‹œê¸ˆì•¡ì…ë‹ˆë‹¤.
+    ; ë’¤ì˜ ì„¸ ë²ˆì§¸ ìˆ«ìê°€ ë°°ì†¡ë¹„ì—¬ë„ ë¬´ì‹œí•©ë‹ˆë‹¤.
     if (a > 0 && b > 0)
     {
         ratio := b / a
@@ -2424,7 +2531,7 @@ SSOK_Expense_S2B_ParseHtmlAmountRow(segment, ByRef qty, ByRef unitPrice, ByRef a
     unitPrice := ""
     amount := ""
 
-    ; ÅÂ±×/URL/ÀÚ¹Ù½ºÅ©¸³Æ® ¼Ó¼ºÀ» Á¦°ÅÇÑ "È­¸é¿¡ º¸ÀÌ´Â ±ÛÀÚ"¸¸ »ç¿ëÇÕ´Ï´Ù.
+    ; íƒœê·¸/URL/ìë°”ìŠ¤í¬ë¦½íŠ¸ ì†ì„±ì„ ì œê±°í•œ "í™”ë©´ì— ë³´ì´ëŠ” ê¸€ì"ë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     visible := SSOK_Expense_S2B_HtmlText(segment)
 
     datePos := RegExMatch(visible, "\b\d{4}-\d{2}-\d{2}\b", dm)
@@ -2435,8 +2542,8 @@ SSOK_Expense_S2B_ParseHtmlAmountRow(segment, ByRef qty, ByRef unitPrice, ByRef a
     nums := []
     pos := 1
 
-    ; ³¯Â¥ µÚ¿¡¼­ Ã³À½ ³ªÅ¸³ª´Â ¼ıÀÚ ÃÖ´ë 3°³¸¸ »ç¿ëÇÕ´Ï´Ù.
-    ; ÀÌÈÄ °ø±Ş¾÷Ã¼¸í/±âÅ¸ ¼ıÀÚ´Â º¸Áö ¾Ê½À´Ï´Ù.
+    ; ë‚ ì§œ ë’¤ì—ì„œ ì²˜ìŒ ë‚˜íƒ€ë‚˜ëŠ” ìˆ«ì ìµœëŒ€ 3ê°œë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; ì´í›„ ê³µê¸‰ì—…ì²´ëª…/ê¸°íƒ€ ìˆ«ìëŠ” ë³´ì§€ ì•ŠìŠµë‹ˆë‹¤.
     while (pos := RegExMatch(tail, "(?<![\d,])(\d[\d,]*(?:\.\d+)?)(?![\d,])", nm, pos))
     {
         val := StrReplace(nm1, ",") + 0
@@ -2452,8 +2559,8 @@ SSOK_Expense_S2B_ParseHtmlAmountRow(segment, ByRef qty, ByRef unitPrice, ByRef a
 }
 
 ; ------------------------------------------------------------
-; ¼ö·®/´Ü°¡/ÃÑ¾× È®Á¤
-; q = ¼ö·®, p = Á¦½Ã±İ¾×, t = ÃÑÁ¦½Ã±İ¾×
+; ìˆ˜ëŸ‰/ë‹¨ê°€/ì´ì•¡ í™•ì •
+; q = ìˆ˜ëŸ‰, p = ì œì‹œê¸ˆì•¡, t = ì´ì œì‹œê¸ˆì•¡
 ; ------------------------------------------------------------
 SSOK_Expense_S2B_ResolveQPT(q, p, t, ByRef qty, ByRef unitPrice, ByRef amount)
 {
@@ -2466,7 +2573,7 @@ SSOK_Expense_S2B_ResolveQPT(q, p, t, ByRef qty, ByRef unitPrice, ByRef amount)
 
     unitPrice := p
 
-    ; ¼ö·®ÀÌ È­¸é¿¡¼­ Á¤»ó º¹»çµÈ °æ¿ì
+    ; ìˆ˜ëŸ‰ì´ í™”ë©´ì—ì„œ ì •ìƒ ë³µì‚¬ëœ ê²½ìš°
     if (q != "" && q > 0 && q = Round(q))
     {
         qty := Round(q)
@@ -2479,7 +2586,7 @@ SSOK_Expense_S2B_ResolveQPT(q, p, t, ByRef qty, ByRef unitPrice, ByRef amount)
         return true
     }
 
-    ; ¼ö·®ÀÌ ºñ¾î ÀÖÀ¸¸é ÃÑÁ¦½Ã±İ¾×/Á¦½Ã±İ¾×À¸·Î¸¸ º¹¿øÇÕ´Ï´Ù.
+    ; ìˆ˜ëŸ‰ì´ ë¹„ì–´ ìˆìœ¼ë©´ ì´ì œì‹œê¸ˆì•¡/ì œì‹œê¸ˆì•¡ìœ¼ë¡œë§Œ ë³µì›í•©ë‹ˆë‹¤.
     if (t != "" && t > 0)
     {
         ratio := t / unitPrice
@@ -2507,7 +2614,7 @@ SSOK_Expense_S2B_NumberAt(cells, index)
 SSOK_Expense_S2B_Number(s)
 {
     s := SSOK_Expense_S2B_CleanCell(s)
-    s := RegExReplace(s, "[\s" . Chr(160) . "¡¡]", "")
+    s := RegExReplace(s, "[\s" . Chr(160) . "ã€€]", "")
 
     if RegExMatch(s, "^\d[\d,]*(?:\.\d+)?$")
         return StrReplace(s, ",") + 0
@@ -2521,7 +2628,7 @@ SSOK_Expense_S2B_CleanCell(s)
     s := StrReplace(s, "`r", " ")
     s := StrReplace(s, "`n", " ")
     s := StrReplace(s, Chr(160), " ")
-    s := StrReplace(s, "¡¡", " ")
+    s := StrReplace(s, "ã€€", " ")
     s := RegExReplace(s, "i)<br\s*/?>", " ")
     s := RegExReplace(s, "[ `t]+", " ")
     return Trim(s, " |")
@@ -2532,16 +2639,16 @@ SSOK_Expense_S2B_IsProductText(s)
     if (s = "")
         return false
 
-    compact := RegExReplace(s, "[\s" . Chr(160) . "¡¡]", "")
+    compact := RegExReplace(s, "[\s" . Chr(160) . "ã€€]", "")
 
     if (compact = "S2B" || compact = "Y" || compact = "N")
         return false
 
-    if (compact = "±¸ºĞ" || compact = "¿äÃ»ÀÚ" || compact = "¹°Ç°(¿ë¿ª)¸í/¸ğµ¨¸í"
-        || compact = "À¯È¿±â°£" || compact = "¼ö·®" || compact = "Á¦½Ã±İ¾×"
-        || compact = "ÃÑÁ¦½Ã±İ¾×" || compact = "¹è¼Ûºñ¹­À½¹è¼Û"
-        || compact = "°ø±Ş¾÷Ã¼" || compact = "¼öÀÇ½Ã´ã"
-        || InStr(compact, "ÃÑ°è¾à±İ¾×"))
+    if (compact = "êµ¬ë¶„" || compact = "ìš”ì²­ì" || compact = "ë¬¼í’ˆ(ìš©ì—­)ëª…/ëª¨ë¸ëª…"
+        || compact = "ìœ íš¨ê¸°ê°„" || compact = "ìˆ˜ëŸ‰" || compact = "ì œì‹œê¸ˆì•¡"
+        || compact = "ì´ì œì‹œê¸ˆì•¡" || compact = "ë°°ì†¡ë¹„ë¬¶ìŒë°°ì†¡"
+        || compact = "ê³µê¸‰ì—…ì²´" || compact = "ìˆ˜ì˜ì‹œë‹´"
+        || InStr(compact, "ì´ê³„ì•½ê¸ˆì•¡"))
         return false
 
     if (InStr(compact, "javascript") || InStr(compact, "http")
@@ -2584,36 +2691,36 @@ SSOK_Expense_S2B_HtmlText(html)
 
     s := StrReplace(s, "`r", " ")
     s := StrReplace(s, "`n", " ")
-    s := RegExReplace(s, "[ `t" . Chr(160) . "¡¡]+", " ")
+    s := RegExReplace(s, "[ `t" . Chr(160) . "ã€€]+", " ")
 
     return Trim(s)
 }
 
 ; ============================================================================
-; YES24 °ßÀû¼­ ºÙ¿©³Ö±â Àü¿ë ÆÄ¼­
-;   ¹øÈ£ / ³»¿ë / ±Ô°İ / ¼ö·® / ¿¹»ó´Ü°¡ / ¿¹»ó±İ¾×(Âü°í¿ë)
+; YES24 ê²¬ì ì„œ ë¶™ì—¬ë„£ê¸° ì „ìš© íŒŒì„œ
+;   ë²ˆí˜¸ / ë‚´ìš© / ê·œê²© / ìˆ˜ëŸ‰ / ì˜ˆìƒë‹¨ê°€ / ì˜ˆìƒê¸ˆì•¡(ì°¸ê³ ìš©)
 ;
-; ºê¶ó¿ìÀú¿¡¼­ Ç¥¸¦ º¹»çÇÏ¸é ½ÇÁ¦ Å¬¸³º¸µå°¡ TSV(ÅÇ) ¶Ç´Â
-; Markdown/ÆÄÀÌÇÁ Ç¥ ÇüÅÂ·Î µé¾î¿Ã ¼ö ÀÖÀ¸¹Ç·Î µÑ ´Ù Ã³¸®ÇÕ´Ï´Ù.
-; °¢ ¼¿ µÚ¿¡ µû¶ó¿À´Â "º¹»ç" ¸µÅ©/¹®±¸´Â ÀÔ·Â µ¥ÀÌÅÍ¿¡¼­ Á¦°ÅÇÕ´Ï´Ù.
+; ë¸Œë¼ìš°ì €ì—ì„œ í‘œë¥¼ ë³µì‚¬í•˜ë©´ ì‹¤ì œ í´ë¦½ë³´ë“œê°€ TSV(íƒ­) ë˜ëŠ”
+; Markdown/íŒŒì´í”„ í‘œ í˜•íƒœë¡œ ë“¤ì–´ì˜¬ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ë‘˜ ë‹¤ ì²˜ë¦¬í•©ë‹ˆë‹¤.
+; ê° ì…€ ë’¤ì— ë”°ë¼ì˜¤ëŠ” "ë³µì‚¬" ë§í¬/ë¬¸êµ¬ëŠ” ì…ë ¥ ë°ì´í„°ì—ì„œ ì œê±°í•©ë‹ˆë‹¤.
 ; ============================================================================
 SSOK_Expense_ParseYes24Paste(text)
 {
-    out := {rows: [], source: "YES24 °ßÀû¼­(ºÙ¿©³Ö±â)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false}
+    out := {rows: [], source: "YES24 ê²¬ì ì„œ(ë¶™ì—¬ë„£ê¸°)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false}
 
-    compactAll := RegExReplace(text, "[\s" . Chr(160) . "¡¡|/¡¤¤ı_\-().]+", "")
+    compactAll := RegExReplace(text, "[\s" . Chr(160) . "ã€€|/Â·ã†_\-().]+", "")
 
-    ; YES24 Çü½Ä A
-    ; ¹øÈ£ / ³»¿ë / ±Ô°İ / ¼ö·® / ¿¹»ó´Ü°¡ / ¿¹»ó±İ¾×(Âü°í¿ë)
-    isSimple := (InStr(compactAll, "¹øÈ£") && InStr(compactAll, "³»¿ë")
-        && InStr(compactAll, "±Ô°İ") && InStr(compactAll, "¼ö·®")
-        && InStr(compactAll, "¿¹»ó´Ü°¡") && InStr(compactAll, "¿¹»ó±İ¾×"))
+    ; YES24 í˜•ì‹ A
+    ; ë²ˆí˜¸ / ë‚´ìš© / ê·œê²© / ìˆ˜ëŸ‰ / ì˜ˆìƒë‹¨ê°€ / ì˜ˆìƒê¸ˆì•¡(ì°¸ê³ ìš©)
+    isSimple := (InStr(compactAll, "ë²ˆí˜¸") && InStr(compactAll, "ë‚´ìš©")
+        && InStr(compactAll, "ê·œê²©") && InStr(compactAll, "ìˆ˜ëŸ‰")
+        && InStr(compactAll, "ì˜ˆìƒë‹¨ê°€") && InStr(compactAll, "ì˜ˆìƒê¸ˆì•¡"))
 
-    ; YES24 µµ¼­ °ßÀû Çü½Ä B
-    ; NO. / À¯Çü / ¼­¸í / ÃâÆÇ»ç / ISBN / ¼ö·® / Á¤°¡ / Á¤°¡ÃÑ¾× / °ø±Ş´Ü°¡ / °ø±ŞÃÑ¾×
-    isBook := (InStr(compactAll, "¼­¸í") && InStr(compactAll, "ÃâÆÇ»ç")
-        && InStr(compactAll, "ISBN") && InStr(compactAll, "¼ö·®")
-        && InStr(compactAll, "°ø±Ş´Ü°¡") && InStr(compactAll, "°ø±ŞÃÑ¾×"))
+    ; YES24 ë„ì„œ ê²¬ì  í˜•ì‹ B
+    ; NO. / ìœ í˜• / ì„œëª… / ì¶œíŒì‚¬ / ISBN / ìˆ˜ëŸ‰ / ì •ê°€ / ì •ê°€ì´ì•¡ / ê³µê¸‰ë‹¨ê°€ / ê³µê¸‰ì´ì•¡
+    isBook := (InStr(compactAll, "ì„œëª…") && InStr(compactAll, "ì¶œíŒì‚¬")
+        && InStr(compactAll, "ISBN") && InStr(compactAll, "ìˆ˜ëŸ‰")
+        && InStr(compactAll, "ê³µê¸‰ë‹¨ê°€") && InStr(compactAll, "ê³µê¸‰ì´ì•¡"))
 
     if (!isSimple && !isBook)
         return out
@@ -2626,9 +2733,9 @@ SSOK_Expense_ParseYes24Paste(text)
     bookMap := ""
 
     ; ------------------------------------------------------------
-    ; Çü½Ä B: YES24 µµ¼­ °ßÀû¼­
-    ; ¼­¸í=Ç°¸ñ, ÃâÆÇ»ç=±Ô°İ, °ø±Ş´Ü°¡=´Ü°¡, °ø±ŞÃÑ¾×=±İ¾×
-    ; À¯Çü/ISBN/Á¤°¡/Á¤°¡ÃÑ¾×Àº K-¿¡µàÆÄÀÎ ÀÔ·Â¿¡¼­ Á¦¿Ü
+    ; í˜•ì‹ B: YES24 ë„ì„œ ê²¬ì ì„œ
+    ; ì„œëª…=í’ˆëª©, ì¶œíŒì‚¬=ê·œê²©, ê³µê¸‰ë‹¨ê°€=ë‹¨ê°€, ê³µê¸‰ì´ì•¡=ê¸ˆì•¡
+    ; ìœ í˜•/ISBN/ì •ê°€/ì •ê°€ì´ì•¡ì€ K-ì—ë“€íŒŒì¸ ì…ë ¥ì—ì„œ ì œì™¸
     ; ------------------------------------------------------------
     if (isBook)
     {
@@ -2642,21 +2749,21 @@ SSOK_Expense_ParseYes24Paste(text)
             for ci, raw in row
             {
                 cell := SSOK_Expense_Yes24CleanCell(raw)
-                key := RegExReplace(cell, "[\s" . Chr(160) . "¡¡.()]+", "")
+                key := RegExReplace(cell, "[\s" . Chr(160) . "ã€€.()]+", "")
                 lower := key
                 StringLower, lower, lower
 
-                if (lower = "no" || key = "¹øÈ£")
+                if (lower = "no" || key = "ë²ˆí˜¸")
                     m.no := ci
-                else if (key = "¼­¸í")
+                else if (key = "ì„œëª…")
                     m.title := ci
-                else if (key = "ÃâÆÇ»ç")
+                else if (key = "ì¶œíŒì‚¬")
                     m.publisher := ci
-                else if (key = "¼ö·®")
+                else if (key = "ìˆ˜ëŸ‰")
                     m.qty := ci
-                else if (key = "°ø±Ş´Ü°¡")
+                else if (key = "ê³µê¸‰ë‹¨ê°€")
                     m.supplyPrice := ci
-                else if (key = "°ø±ŞÃÑ¾×")
+                else if (key = "ê³µê¸‰ì´ì•¡")
                     m.supplyTotal := ci
             }
 
@@ -2672,11 +2779,19 @@ SSOK_Expense_ParseYes24Paste(text)
             return out
 
         out.recognized := true
-        out.source := "YES24 µµ¼­ °ßÀû¼­"
+        out.source := "YES24 ë„ì„œ ê²¬ì ì„œ"
 
         expected := 1
 
-        Loop, % table.Length()
+        feeCol := 0, purposeCol := 0
+    for col, header in table[headerRow] {
+        label := RegExReplace(header, "[\s()]+")
+        if (label = "ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ")
+            feeCol := col
+        if (label = "ìš©ë„ì ìš”" || label = "ìš©ë„" || label = "ì ìš”")
+            purposeCol := col
+    }
+    Loop, % table.Length()
         {
             ri := A_Index
             if (ri <= headerRow)
@@ -2686,7 +2801,7 @@ SSOK_Expense_ParseYes24Paste(text)
             if !IsObject(row)
                 continue
 
-            ; ¹øÈ£ ¿­ÀÌ ÀÖÀ¸¸é 1¹øºÎÅÍ ¿¬¼ÓµÈ ½ÇÁ¦ µµ¼­ Çà¸¸ ÀÎ½Ä
+            ; ë²ˆí˜¸ ì—´ì´ ìˆìœ¼ë©´ 1ë²ˆë¶€í„° ì—°ì†ëœ ì‹¤ì œ ë„ì„œ í–‰ë§Œ ì¸ì‹
             if (bookMap.no)
             {
                 noText := SSOK_Expense_Yes24CleanCell(SSOK_Expense_ExcelCell(row, bookMap.no))
@@ -2696,11 +2811,11 @@ SSOK_Expense_ParseYes24Paste(text)
                 rowNo := noText + 0
                 if (rowNo != expected)
                 {
-                    ; ÇÕ°è/¼³¸í Çà ¶Ç´Â Ç¥ Á¾·á·Î ÆÇ´Ü
+                    ; í•©ê³„/ì„¤ëª… í–‰ ë˜ëŠ” í‘œ ì¢…ë£Œë¡œ íŒë‹¨
                     if (rowNo < expected)
                         continue
 
-                    out.error := "YES24 µµ¼­ °ßÀû¼­ÀÇ ¹øÈ£°¡ ¿¬¼ÓµÇÁö ¾Ê½À´Ï´Ù. ¹®Á¦ ¹øÈ£: " . rowNo
+                    out.error := "YES24 ë„ì„œ ê²¬ì ì„œì˜ ë²ˆí˜¸ê°€ ì—°ì†ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ë¬¸ì œ ë²ˆí˜¸: " . rowNo
                     return out
                 }
             }
@@ -2734,7 +2849,7 @@ SSOK_Expense_ParseYes24Paste(text)
 
         if (!out.rows.Length())
         {
-            out.error := "YES24 µµ¼­ °ßÀû¼­ Ç¥´Â È®ÀÎÇßÁö¸¸ µµ¼­ Ç°¸ñÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.`nNO.ºÎÅÍ °ø±ŞÃÑ¾×±îÁö Ç¥ ÀüÃ¼¸¦ ¼±ÅÃÇÏ¿© ´Ù½Ã º¹»çÇØ ÁÖ¼¼¿ä."
+            out.error := "YES24 ë„ì„œ ê²¬ì ì„œ í‘œëŠ” í™•ì¸í–ˆì§€ë§Œ ë„ì„œ í’ˆëª©ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`nNO.ë¶€í„° ê³µê¸‰ì´ì•¡ê¹Œì§€ í‘œ ì „ì²´ë¥¼ ì„ íƒí•˜ì—¬ ë‹¤ì‹œ ë³µì‚¬í•´ ì£¼ì„¸ìš”."
             return out
         }
 
@@ -2742,7 +2857,7 @@ SSOK_Expense_ParseYes24Paste(text)
     }
 
     ; ------------------------------------------------------------
-    ; Çü½Ä A: ±âÁ¸ YES24 À¥ °ßÀû¼­ ºÙ¿©³Ö±â
+    ; í˜•ì‹ A: ê¸°ì¡´ YES24 ì›¹ ê²¬ì ì„œ ë¶™ì—¬ë„£ê¸°
     ; ------------------------------------------------------------
     for ri, row in table
     {
@@ -2753,9 +2868,9 @@ SSOK_Expense_ParseYes24Paste(text)
         for _, cell in row
             joined .= SSOK_Expense_Yes24CleanCell(cell)
 
-        h := RegExReplace(joined, "[\s" . Chr(160) . "¡¡|/¡¤¤ı_\-().]+", "")
-        if (InStr(h, "¹øÈ£") && InStr(h, "³»¿ë") && InStr(h, "±Ô°İ")
-            && InStr(h, "¼ö·®") && InStr(h, "¿¹»ó´Ü°¡") && InStr(h, "¿¹»ó±İ¾×"))
+        h := RegExReplace(joined, "[\s" . Chr(160) . "ã€€|/Â·ã†_\-().]+", "")
+        if (InStr(h, "ë²ˆí˜¸") && InStr(h, "ë‚´ìš©") && InStr(h, "ê·œê²©")
+            && InStr(h, "ìˆ˜ëŸ‰") && InStr(h, "ì˜ˆìƒë‹¨ê°€") && InStr(h, "ì˜ˆìƒê¸ˆì•¡"))
         {
             headerRow := ri
             break
@@ -2767,8 +2882,8 @@ SSOK_Expense_ParseYes24Paste(text)
 
     out.recognized := true
 
-    ; ±âº» YES24 µ¥ÀÌÅÍ ¿­:
-    ; 1 ¹øÈ£ / 2 ³»¿ë / 3 ±Ô°İ / 4 ¼ö·® / 5 ¿¹»ó´Ü°¡ / 6 ¿¹»ó±İ¾×(Âü°í¿ë)
+    ; ê¸°ë³¸ YES24 ë°ì´í„° ì—´:
+    ; 1 ë²ˆí˜¸ / 2 ë‚´ìš© / 3 ê·œê²© / 4 ìˆ˜ëŸ‰ / 5 ì˜ˆìƒë‹¨ê°€ / 6 ì˜ˆìƒê¸ˆì•¡(ì°¸ê³ ìš©)
     Loop, % table.Length()
     {
         ri := A_Index
@@ -2783,7 +2898,7 @@ SSOK_Expense_ParseYes24Paste(text)
         if !RegExMatch(noText, "^\d+$")
             continue
 
-        ; 6¿­ Á¤»óÇüÀ» ¿ì¼± »ç¿ëÇÕ´Ï´Ù.
+        ; 6ì—´ ì •ìƒí˜•ì„ ìš°ì„  ì‚¬ìš©í•©ë‹ˆë‹¤.
         if (row.Length() >= 6)
         {
             nameText := SSOK_Expense_Yes24CleanCell(row[2])
@@ -2794,7 +2909,7 @@ SSOK_Expense_ParseYes24Paste(text)
         }
         else
         {
-            ; ±Ô°İ ºó ¼¿ÀÌ º¹»ç °úÁ¤¿¡¼­ »ç¶óÁ® 5¿­ÀÌ µÈ °æ¿ìµµ Çã¿ëÇÕ´Ï´Ù.
+            ; ê·œê²© ë¹ˆ ì…€ì´ ë³µì‚¬ ê³¼ì •ì—ì„œ ì‚¬ë¼ì ¸ 5ì—´ì´ ëœ ê²½ìš°ë„ í—ˆìš©í•©ë‹ˆë‹¤.
             nameText := SSOK_Expense_Yes24CleanCell(row[2])
             specText := ""
             qtyText := SSOK_Expense_Yes24CleanCell(row[3])
@@ -2824,7 +2939,7 @@ SSOK_Expense_ParseYes24Paste(text)
 
     if (!out.rows.Length())
     {
-        out.error := "YES24 °ßÀû¼­ Ç¥´Â È®ÀÎÇßÁö¸¸ Ç°¸ñÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.`n¹øÈ£ºÎÅÍ ¿¹»ó±İ¾×(Âü°í¿ë)±îÁö Ç¥ ÀüÃ¼¸¦ ¼±ÅÃÇÏ¿© ´Ù½Ã º¹»çÇØ ÁÖ¼¼¿ä."
+        out.error := "YES24 ê²¬ì ì„œ í‘œëŠ” í™•ì¸í–ˆì§€ë§Œ í’ˆëª©ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`në²ˆí˜¸ë¶€í„° ì˜ˆìƒê¸ˆì•¡(ì°¸ê³ ìš©)ê¹Œì§€ í‘œ ì „ì²´ë¥¼ ì„ íƒí•˜ì—¬ ë‹¤ì‹œ ë³µì‚¬í•´ ì£¼ì„¸ìš”."
         return out
     }
 
@@ -2835,14 +2950,14 @@ SSOK_Expense_Yes24CleanCell(s)
 {
     s := SSOK_Expense_ExcelCleanCell(s)
 
-    ; ChatGPT/Markdown ÇüÅÂ·Î Àü´ŞµÈ º¹»ç ¸µÅ©
-    ; ¿¹: [*º¹»ç*](javascript:void(0))
-    s := RegExReplace(s, "i)\[\*{0,2}º¹»ç\*{0,2}\]\([^`r`n]*\)\s*$", "")
+    ; ChatGPT/Markdown í˜•íƒœë¡œ ì „ë‹¬ëœ ë³µì‚¬ ë§í¬
+    ; ì˜ˆ: [*ë³µì‚¬*](javascript:void(0))
+    s := RegExReplace(s, "i)\[\*{0,2}ë³µì‚¬\*{0,2}\]\([^`r`n]*\)\s*$", "")
 
-    ; ºê¶ó¿ìÀúÀÇ ÀÏ¹İ ÅØ½ºÆ® º¹»ç ¹öÆ°ÀÌ ¼¿ ³¡¿¡ ³²Àº °æ¿ì
-    s := RegExReplace(s, "\s+\*{0,2}º¹»ç\*{0,2}\s*$", "")
+    ; ë¸Œë¼ìš°ì €ì˜ ì¼ë°˜ í…ìŠ¤íŠ¸ ë³µì‚¬ ë²„íŠ¼ì´ ì…€ ëì— ë‚¨ì€ ê²½ìš°
+    s := RegExReplace(s, "\s+\*{0,2}ë³µì‚¬\*{0,2}\s*$", "")
 
-    ; Markdown ÀÌ½ºÄÉÀÌÇÁ°¡ ³²Àº °æ¿ì Á¤¸®
+    ; Markdown ì´ìŠ¤ì¼€ì´í”„ê°€ ë‚¨ì€ ê²½ìš° ì •ë¦¬
     s := StrReplace(s, "\(", "(")
     s := StrReplace(s, "\)", ")")
     s := StrReplace(s, "\:", ":")
@@ -2861,11 +2976,11 @@ SSOK_Expense_Yes24Number(s)
 }
 
 ; ============================================================================
-; Excel / ½ºÇÁ·¹µå½ÃÆ® Ç¥ Àü¿ë ÆÄ¼­
+; Excel / ìŠ¤í”„ë ˆë“œì‹œíŠ¸ í‘œ ì „ìš© íŒŒì„œ
 ; ============================================================================
 SSOK_Expense_ParseExcelTable(text)
 {
-    out := {rows: [], source: "¿¢¼¿ °ßÀû¼­(Çì´õ ÀÚµ¿ÀÎ½Ä)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false, skipped: 0}
+    out := {rows: [], source: "ì—‘ì…€ ê²¬ì ì„œ(í—¤ë” ìë™ì¸ì‹)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: "", recognized: false, skipped: 0}
 
     table := SSOK_Expense_ExcelBuildRows(text)
     if !IsObject(table) || !table.Length()
@@ -2927,21 +3042,21 @@ SSOK_Expense_ParseExcelTable(text)
         unitPrice := SSOK_Expense_ExcelNumber(priceRaw)
         amount := SSOK_Expense_ExcelNumber(amountRaw)
 
-        ; ¼ö·®¡¤´Ü°¡¡¤±İ¾×ÀÌ ÀüºÎ ºó ÇàÀº Á¦¸ñ/±¸ºĞÇàÀ¸·Î Á¦¿Ü
+        ; ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê¸ˆì•¡ì´ ì „ë¶€ ë¹ˆ í–‰ì€ ì œëª©/êµ¬ë¶„í–‰ìœ¼ë¡œ ì œì™¸
         if (qty = "" && unitPrice = "" && amount = "")
         {
             out.skipped++
             continue
         }
 
-        ; ¼ö·®ÀÌ ¾øÀ¸¸é ÇÕ°è/¼³¸íÇà °¡´É¼ºÀÌ ³ôÀ¸¹Ç·Î Á¦¿Ü
+        ; ìˆ˜ëŸ‰ì´ ì—†ìœ¼ë©´ í•©ê³„/ì„¤ëª…í–‰ ê°€ëŠ¥ì„±ì´ ë†’ìœ¼ë¯€ë¡œ ì œì™¸
         if (qty = "" || qty <= 0)
         {
             out.skipped++
             continue
         }
 
-        ; ´Ü°¡¿Í ±İ¾×ÀÌ ¸ğµÎ ¾øÀ¸¸é °¡°İÀ» ¸¸µé ¼ö ¾øÀ¸¹Ç·Î Á¦¿Ü
+        ; ë‹¨ê°€ì™€ ê¸ˆì•¡ì´ ëª¨ë‘ ì—†ìœ¼ë©´ ê°€ê²©ì„ ë§Œë“¤ ìˆ˜ ì—†ìœ¼ë¯€ë¡œ ì œì™¸
         if (unitPrice = "" && amount = "")
         {
             out.skipped++
@@ -2951,12 +3066,12 @@ SSOK_Expense_ParseExcelTable(text)
         content := ""
         spec := ""
 
-        ; Ç°¸ñ/±Ô°İ ÇÏ³ªÀÇ ¿­
+        ; í’ˆëª©/ê·œê²© í•˜ë‚˜ì˜ ì—´
         if (combinedText != "")
         {
             content := combinedText
         }
-        ; Ç°¸ñ+Ç°¸íÀÌ µÑ ´Ù ÀÖ´Â Ç¥
+        ; í’ˆëª©+í’ˆëª…ì´ ë‘˜ ë‹¤ ìˆëŠ” í‘œ
         else if (itemText != "")
         {
             content := itemText
@@ -2978,7 +3093,7 @@ SSOK_Expense_ParseExcelTable(text)
             spec := specText
         }
 
-        ; µµ¼­ °ßÀû¼­ÀÇ ÀúÀÚ/ÃâÆÇ»ç´Â K-¿¡µàÆÄÀÎ ±Ô°İÀ¸·Î ÇÔ²² ÀÔ·ÂÇÕ´Ï´Ù.
+        ; ë„ì„œ ê²¬ì ì„œì˜ ì €ì/ì¶œíŒì‚¬ëŠ” K-ì—ë“€íŒŒì¸ ê·œê²©ìœ¼ë¡œ í•¨ê»˜ ì…ë ¥í•©ë‹ˆë‹¤.
         authorText := SSOK_Expense_ExcelCleanCell(authorText)
         publisherText := SSOK_Expense_ExcelCleanCell(publisherText)
 
@@ -3007,7 +3122,7 @@ SSOK_Expense_ParseExcelTable(text)
             continue
         }
 
-        ; ExcelÀº ¸í½ÃµÈ ´Ü°¡¸¦ ¿ì¼± »ç¿ë
+        ; Excelì€ ëª…ì‹œëœ ë‹¨ê°€ë¥¼ ìš°ì„  ì‚¬ìš©
         if (unitPrice != "")
         {
             price := unitPrice
@@ -3018,18 +3133,20 @@ SSOK_Expense_ParseExcelTable(text)
         else
         {
             price := SSOK_Expense_CalcExpectedPrice(amount, qty, out)
+        if (price = Round(price))
+            price := Round(price)
         }
 
         if (amount = "")
             amount := price * qty
 
-        out.rows.Push({name:content, spec:spec, qty:qty, amount:amount, price:price})
+        out.rows.Push({name:content, spec:spec, qty:qty, amount:amount, price:unitPrice, unit:SSOK_Expense_ExcelCell(row, map.unit), procurementFee:StrReplace(SSOK_Expense_ExcelCell(row, feeCol), ","), purpose:SSOK_Expense_ExcelCell(row, purposeCol)})
         out.total += amount
     }
 
     if (!out.rows.Length())
     {
-        out.error := "¿¢¼¿ Ç¥ÀÇ ¸Ó¸®±ÛÀº Ã£¾ÒÁö¸¸ ÀÔ·ÂÇÒ Ç°¸ñ ÇàÀ» Ã£Áö ¸øÇß½À´Ï´Ù.`n¼ö·®°ú ´Ü°¡ ¶Ç´Â ±İ¾×ÀÌ ÀÖ´Â ÇàÀÌ Æ÷ÇÔµÇµµ·Ï ´Ù½Ã º¹»çÇØ ÁÖ¼¼¿ä."
+        out.error := "ì—‘ì…€ í‘œì˜ ë¨¸ë¦¬ê¸€ì€ ì°¾ì•˜ì§€ë§Œ ì…ë ¥í•  í’ˆëª© í–‰ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`nìˆ˜ëŸ‰ê³¼ ë‹¨ê°€ ë˜ëŠ” ê¸ˆì•¡ì´ ìˆëŠ” í–‰ì´ í¬í•¨ë˜ë„ë¡ ë‹¤ì‹œ ë³µì‚¬í•´ ì£¼ì„¸ìš”."
         return out
     }
 
@@ -3218,52 +3335,52 @@ SSOK_Expense_ExcelHeaderKind(s)
 {
     s := SSOK_Expense_ExcelCleanCell(s)
 
-    compact := RegExReplace(s, "[\s" . Chr(160) . "¡¡/¡¤¤ı_\-().]+", "")
+    compact := RegExReplace(s, "[\s" . Chr(160) . "ã€€/Â·ã†_\-().]+", "")
     lower := compact
     StringLower, lower, lower
 
-    if (lower = "no" || compact = "¹øÈ£" || compact = "¼ø¹ø")
+    if (lower = "no" || compact = "ë²ˆí˜¸" || compact = "ìˆœë²ˆ")
         return "no"
 
-    if (InStr(compact, "Ç°¸ñ±Ô°İ") || InStr(compact, "Ç°¸í±Ô°İ"))
+    if (InStr(compact, "í’ˆëª©ê·œê²©") || InStr(compact, "í’ˆëª…ê·œê²©"))
         return "name_spec"
 
-    if (compact = "Ç°¸ñ" || compact = "»óÇ°" || compact = "¹°Ç°")
+    if (compact = "í’ˆëª©" || compact = "ìƒí’ˆ" || compact = "ë¬¼í’ˆ")
         return "item"
 
-    if (compact = "Ç°¸í" || compact = "»óÇ°¸í" || compact = "³»¿ë" || compact = "µµ¼­¸í")
+    if (compact = "í’ˆëª…" || compact = "ìƒí’ˆëª…" || compact = "ë‚´ìš©" || compact = "ë„ì„œëª…")
         return "name"
 
-    if (compact = "ÀúÀÚ")
+    if (compact = "ì €ì")
         return "author"
 
-    if (compact = "ÃâÆÇ»ç")
+    if (compact = "ì¶œíŒì‚¬")
         return "publisher"
 
-    if (compact = "±Ô°İ" || compact = "»çÀÌÁî"
+    if (compact = "ê·œê²©" || compact = "ì‚¬ì´ì¦ˆ"
         || lower = "spec" || lower = "specification" || lower = "size")
         return "spec"
 
-    if (compact = "¼ö·®" || lower = "quantity" || lower = "qty")
+    if (compact = "ìˆ˜ëŸ‰" || lower = "quantity" || lower = "qty")
         return "qty"
 
-    if (compact = "´ÜÀ§" || lower = "unit")
+    if (compact = "ë‹¨ìœ„" || lower = "unit")
         return "unit"
 
-    if (compact = "´Ü°¡" || compact = "¿¹»ó´Ü°¡"
-        || compact = "ÆÇ¸Å°¡" || compact = "ÆÇ¸Å´Ü°¡" || compact = "°¡°İ"
+    if (compact = "ë‹¨ê°€" || compact = "ì˜ˆìƒë‹¨ê°€"
+        || compact = "íŒë§¤ê°€" || compact = "íŒë§¤ë‹¨ê°€" || compact = "ê°€ê²©"
         || lower = "unitprice" || lower = "price" || lower = "sellingprice")
         return "unitprice"
 
-    if (compact = "±İ¾×" || compact = "ÇÕ°è" || compact = "ÃÑ¾×"
-        || compact = "°ø±ŞÇÕ°è" || compact = "°ø±Ş°¡" || compact = "°ø±Ş°¡¾×"
-        || compact = "°ø±Ş±İ¾×" || lower = "amount" || lower = "total")
+    if (compact = "ê¸ˆì•¡" || compact = "í•©ê³„" || compact = "ì´ì•¡"
+        || compact = "ê³µê¸‰í•©ê³„" || compact = "ê³µê¸‰ê°€" || compact = "ê³µê¸‰ê°€ì•¡"
+        || compact = "ê³µê¸‰ê¸ˆì•¡" || lower = "amount" || lower = "total")
         return "amount"
 
-    if (compact = "ºñ°í" || compact = "Âü°í" || lower = "remark" || lower = "remarks")
+    if (compact = "ë¹„ê³ " || compact = "ì°¸ê³ " || lower = "remark" || lower = "remarks")
         return "remark"
 
-    if (InStr(compact, "G2B") || InStr(compact, "½Äº°¹øÈ£") || InStr(compact, "Á¶´Ş½Äº°¹øÈ£"))
+    if (InStr(compact, "G2B") || InStr(compact, "ì‹ë³„ë²ˆí˜¸") || InStr(compact, "ì¡°ë‹¬ì‹ë³„ë²ˆí˜¸"))
         return "g2b"
 
     return ""
@@ -3287,7 +3404,7 @@ SSOK_Expense_ExcelCleanCell(s)
     s := StrReplace(s, "\:", ":")
     s := StrReplace(s, "\*", "*")
     s := StrReplace(s, Chr(160), " ")
-    s := StrReplace(s, "¡¡", " ")
+    s := StrReplace(s, "ã€€", " ")
     s := RegExReplace(s, "[ `t]+", " ")
 
     return Trim(s)
@@ -3302,7 +3419,7 @@ SSOK_Expense_ExcelNumber(s)
 
     s := StrReplace(s, "*")
     s := StrReplace(s, ",")
-    s := StrReplace(s, "¿ø")
+    s := StrReplace(s, "ì›")
     s := StrReplace(s, Chr(8361))
     s := StrReplace(s, Chr(65510))
     s := StrReplace(s, " ")
@@ -3341,11 +3458,11 @@ SSOK_Expense_ExcelRowBlank(row)
 
 SSOK_Expense_NewGenericResult()
 {
-    return {rows: [], source: "ÀÏ¹İ °ßÀû¼­(Çì´õ ÀÚµ¿ÀÎ½Ä)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: ""}
+    return {rows: [], source: "ì¼ë°˜ ê²¬ì ì„œ(í—¤ë” ìë™ì¸ì‹)", total: 0, shipping: 0, quoteTotal: 0, grandTotal: 0, fractional: false, error: ""}
 }
 
 ; ------------------------------------------------------------
-; ÅÇ/¸¶Å©´Ù¿î Ç¥ ÇüÅÂ
+; íƒ­/ë§ˆí¬ë‹¤ìš´ í‘œ í˜•íƒœ
 ; ------------------------------------------------------------
 SSOK_Expense_ParseGenericTabbed(text)
 {
@@ -3363,7 +3480,7 @@ SSOK_Expense_ParseGenericTabbed(text)
         if (line = "")
             continue
 
-        ; Markdown Ç¥ º¹»çµµ ÅÇÇü½ÄÀ¸·Î º¯È¯
+        ; Markdown í‘œ ë³µì‚¬ë„ íƒ­í˜•ì‹ìœ¼ë¡œ ë³€í™˜
         if (SubStr(line, 1, 1) = "|")
         {
             line := Trim(line, "|")
@@ -3401,7 +3518,7 @@ SSOK_Expense_ParseGenericTabbed(text)
                 hasVat := true
         }
 
-        ; ÇÕ°è°¡ ÀÖÀ¸¸é ÃÖ¿ì¼±. ÇÕ°è°¡ ¾øÀ» ¶§´Â VATµµ ¾ø´Â ´Ü¼ø ±İ¾×Ç¥¸¸ Çã¿ë.
+        ; í•©ê³„ê°€ ìˆìœ¼ë©´ ìµœìš°ì„ . í•©ê³„ê°€ ì—†ì„ ë•ŒëŠ” VATë„ ì—†ëŠ” ë‹¨ìˆœ ê¸ˆì•¡í‘œë§Œ í—ˆìš©.
         finalOK := hasTotal || (hasAmount && !hasVat)
 
         if (hasNo && hasName && hasQty && finalOK)
@@ -3442,7 +3559,7 @@ SSOK_Expense_ParseGenericTabbed(text)
         while (cells.Length() && Trim(cells[cells.Length()]) = "")
             cells.Pop()
 
-        ; Ç¥ ±¸ºĞ¼±Àº °Ç³Ê¶Ü
+        ; í‘œ êµ¬ë¶„ì„ ì€ ê±´ë„ˆëœ€
         if (cells.Length() && RegExMatch(Trim(cells[1]), "^-+$"))
             continue
 
@@ -3460,7 +3577,7 @@ SSOK_Expense_ParseGenericTabbed(text)
 
         if (rowNo != expected)
         {
-            out.error := "ÀÏ¹İ °ßÀû¼­ÀÇ Ç°¸ñ ¹øÈ£°¡ 1¹øºÎÅÍ ¿¬¼ÓµÇÁö ¾Ê½À´Ï´Ù. ¹®Á¦ ¹øÈ£: " . rowNo
+            out.error := "ì¼ë°˜ ê²¬ì ì„œì˜ í’ˆëª© ë²ˆí˜¸ê°€ 1ë²ˆë¶€í„° ì—°ì†ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ë¬¸ì œ ë²ˆí˜¸: " . rowNo
             return out
         }
 
@@ -3539,7 +3656,7 @@ SSOK_Expense_GenericRowFromCells(cells, kinds, ByRef out)
 
     if (name = "" || qty = "" || qty <= 0 || finalAmount = "" || finalAmount < 0)
     {
-        out.error := "ÀÏ¹İ °ßÀû¼­¿¡¼­ Ç°¸í¡¤¼ö·®¡¤ÇÕ°è¸¦ Á¤È®È÷ ÀĞÁö ¸øÇß½À´Ï´Ù."
+        out.error := "ì¼ë°˜ ê²¬ì ì„œì—ì„œ í’ˆëª…Â·ìˆ˜ëŸ‰Â·í•©ê³„ë¥¼ ì •í™•íˆ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return ""
     }
 
@@ -3548,7 +3665,7 @@ SSOK_Expense_GenericRowFromCells(cells, kinds, ByRef out)
 }
 
 ; ------------------------------------------------------------
-; ¼¿ ÇÏ³ª°¡ ÇÑ ÁÙ¾¿ º¹»çµÇ´Â Ç¥ ÇüÅÂ
+; ì…€ í•˜ë‚˜ê°€ í•œ ì¤„ì”© ë³µì‚¬ë˜ëŠ” í‘œ í˜•íƒœ
 ; ------------------------------------------------------------
 SSOK_Expense_ParseGenericVertical(text)
 {
@@ -3563,7 +3680,7 @@ SSOK_Expense_ParseGenericVertical(text)
         if (line = "")
             continue
 
-        ; markdown Àå½Ä Á¦°Å
+        ; markdown ì¥ì‹ ì œê±°
         line := Trim(line, "|")
         if (line = "" || RegExMatch(line, "^[-: |]+$"))
             continue
@@ -3574,7 +3691,7 @@ SSOK_Expense_ParseGenericVertical(text)
     if (lines.Length() < 5)
         return ""
 
-    ; Ã¹ ¹øÂ° µ¥ÀÌÅÍ ¹øÈ£ 1À» Ã£°í, ±× ¾Õ¿¡¼­ °¡Àå °¡±î¿î No/¹øÈ£ Çì´õ¸¦ Ã£½À´Ï´Ù.
+    ; ì²« ë²ˆì§¸ ë°ì´í„° ë²ˆí˜¸ 1ì„ ì°¾ê³ , ê·¸ ì•ì—ì„œ ê°€ì¥ ê°€ê¹Œìš´ No/ë²ˆí˜¸ í—¤ë”ë¥¼ ì°¾ìŠµë‹ˆë‹¤.
     firstData := 0
     Loop, % lines.Length()
     {
@@ -3611,11 +3728,11 @@ SSOK_Expense_ParseGenericVertical(text)
         idx := headerStart + A_Index - 1
         kind := SSOK_Expense_HeaderKind(lines[idx])
 
-        ; ¾Ë ¼ö ¾ø´Â ¸Ó¸®±Ûµµ ½ÇÁ¦ ¿­ÀÏ ¼ö ÀÖÀ¸¹Ç·Î ignore ¿­·Î º¸Á¸
+        ; ì•Œ ìˆ˜ ì—†ëŠ” ë¨¸ë¦¬ê¸€ë„ ì‹¤ì œ ì—´ì¼ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ignore ì—´ë¡œ ë³´ì¡´
         if (kind = "")
             kind := "ignore"
 
-        ; Ç°¸í/Description, ¼ö·®/QuantityÃ³·³ °°Àº ¿­ÀÇ ÇÑ±Û/¿µ¹®ÀÌ ¿¬¼ÓµÇ¸é ÇÏ³ª·Î ÇÕÄ§
+        ; í’ˆëª…/Description, ìˆ˜ëŸ‰/Quantityì²˜ëŸ¼ ê°™ì€ ì—´ì˜ í•œê¸€/ì˜ë¬¸ì´ ì—°ì†ë˜ë©´ í•˜ë‚˜ë¡œ í•©ì¹¨
         if (kind = previousKind)
             continue
 
@@ -3655,7 +3772,7 @@ SSOK_Expense_ParseGenericVertical(text)
             current := Trim(lines[pos], " " . Chr(160))
             nextKind := (si < schema.Length() ? schema[si + 1] : "")
 
-            ; ±Ô°İÀº ¼±ÅÃ»çÇ×. ´ÙÀ½ ¿­ Çü½ÄÀÌ ÀÌ¹Ì ¸ÂÀ¸¸é ±Ô°İÀº ºóÄ­À¸·Î °£ÁÖ.
+            ; ê·œê²©ì€ ì„ íƒì‚¬í•­. ë‹¤ìŒ ì—´ í˜•ì‹ì´ ì´ë¯¸ ë§ìœ¼ë©´ ê·œê²©ì€ ë¹ˆì¹¸ìœ¼ë¡œ ê°„ì£¼.
             if (kind = "spec")
             {
                 if (nextKind != "" && SSOK_Expense_ValueLooksLikeKind(current, nextKind))
@@ -3669,7 +3786,7 @@ SSOK_Expense_ParseGenericVertical(text)
                 continue
             }
 
-            ; ´ÜÀ§µµ ¿øº»¿¡¼­ ºñ¾î ÀÖÀ» ¼ö ÀÖÀ¸¸ç K-¿¡µàÆÄÀÎ¿¡´Â ¾îÂ÷ÇÇ "°³"¸¦ »ç¿ë.
+            ; ë‹¨ìœ„ë„ ì›ë³¸ì—ì„œ ë¹„ì–´ ìˆì„ ìˆ˜ ìˆìœ¼ë©° K-ì—ë“€íŒŒì¸ì—ëŠ” ì–´ì°¨í”¼ "ê°œ"ë¥¼ ì‚¬ìš©.
             if (kind = "unit")
             {
                 if (nextKind = "qty" && SSOK_Expense_ValueLooksLikeKind(current, "qty"))
@@ -3721,7 +3838,7 @@ SSOK_Expense_ParseGenericVertical(text)
 
         if (!parseOK)
         {
-            out.error := "ÀÏ¹İ °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸ñÀ» ÀĞ´Â Áß ¿­ ±¸ºĞ¿¡ ½ÇÆĞÇß½À´Ï´Ù."
+            out.error := "ì¼ë°˜ ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª©ì„ ì½ëŠ” ì¤‘ ì—´ êµ¬ë¶„ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -3738,7 +3855,7 @@ SSOK_Expense_ParseGenericVertical(text)
 
         if (name = "" || qty = "" || finalAmount = "")
         {
-            out.error := "ÀÏ¹İ °ßÀû¼­ÀÇ " . expected . "¹ø Ç°¸ñ¿¡¼­ Ç°¸í¡¤¼ö·®¡¤ÇÕ°è¸¦ Ã£Áö ¸øÇß½À´Ï´Ù."
+            out.error := "ì¼ë°˜ ê²¬ì ì„œì˜ " . expected . "ë²ˆ í’ˆëª©ì—ì„œ í’ˆëª…Â·ìˆ˜ëŸ‰Â·í•©ê³„ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return out
         }
 
@@ -3788,7 +3905,7 @@ SSOK_Expense_ValueLooksLikeKind(value, kind)
         return (SSOK_Expense_Number(value) != "")
 
     if (kind = "unit")
-        return RegExMatch(Trim(value), "i)^(EA|PCS?|SET|°³|½Ä|´ë|±Ç|¸Å|º´|¹Ú½º|BOX)$")
+        return RegExMatch(Trim(value), "i)^(EA|PCS?|SET|ê°œ|ì‹|ëŒ€|ê¶Œ|ë§¤|ë³‘|ë°•ìŠ¤|BOX)$")
 
     return false
 }
@@ -3797,46 +3914,46 @@ SSOK_Expense_HeaderKind(s)
 {
     s := Trim(s, " `t" . Chr(160))
     s := StrReplace(s, "*")
-    compact := RegExReplace(s, "[\s/¡¤¤ı_\-().]+", "")
+    compact := RegExReplace(s, "[\s/Â·ã†_\-().]+", "")
 
-    if RegExMatch(s, "i)^(No\.?|¹øÈ£|¼ø¹ø)$")
+    if RegExMatch(s, "i)^(No\.?|ë²ˆí˜¸|ìˆœë²ˆ)$")
         return "no"
 
-    ; Ç°¸ñ/±Ô°İÀÌ ÇÑ ¼¿¿¡ °°ÀÌ ÀÖ´Â °æ¿ì ³»¿ëÀ¸·Î »ç¿ëÇÏ°í ±Ô°İÀº ºñ¿ö µÓ´Ï´Ù.
-    if (InStr(compact, "Ç°¸ñ±Ô°İ") || InStr(compact, "Ç°¸í±Ô°İ"))
+    ; í’ˆëª©/ê·œê²©ì´ í•œ ì…€ì— ê°™ì´ ìˆëŠ” ê²½ìš° ë‚´ìš©ìœ¼ë¡œ ì‚¬ìš©í•˜ê³  ê·œê²©ì€ ë¹„ì›Œ ë‘¡ë‹ˆë‹¤.
+    if (InStr(compact, "í’ˆëª©ê·œê²©") || InStr(compact, "í’ˆëª…ê·œê²©"))
         return "name_spec"
 
-    if RegExMatch(s, "i)(Ç°¸í|Ç°¸ñ|»óÇ°¸í|³»¿ë|Description\s*of\s*goods)")
+    if RegExMatch(s, "i)(í’ˆëª…|í’ˆëª©|ìƒí’ˆëª…|ë‚´ìš©|Description\s*of\s*goods)")
         return "name"
 
-    if RegExMatch(s, "i)^(±Ô°İ|Spec|Specification)$")
+    if RegExMatch(s, "i)^(ê·œê²©|Spec|Specification)$")
         return "spec"
 
-    if RegExMatch(s, "i)^(¼ö·®|Quantity|Qty\.?)$")
+    if RegExMatch(s, "i)^(ìˆ˜ëŸ‰|Quantity|Qty\.?)$")
         return "qty"
 
-    if RegExMatch(s, "i)^(´ÜÀ§|Unit)$")
+    if RegExMatch(s, "i)^(ë‹¨ìœ„|Unit)$")
         return "unit"
 
-    if RegExMatch(s, "i)^(´Ü°¡|Unit\s*Price)$")
+    if RegExMatch(s, "i)^(ë‹¨ê°€|Unit\s*Price)$")
         return "unitprice"
 
-    if RegExMatch(s, "i)^(°ø±Ş°¡|°ø±Ş°¡¾×|°ø±Ş±İ¾×|Supply\s*Amount)$")
+    if RegExMatch(s, "i)^(ê³µê¸‰ê°€|ê³µê¸‰ê°€ì•¡|ê³µê¸‰ê¸ˆì•¡|Supply\s*Amount)$")
         return "supply"
 
-    if RegExMatch(s, "i)^(ºÎ°¡¼¼|¼¼¾×|VAT)$")
+    if RegExMatch(s, "i)^(ë¶€ê°€ì„¸|ì„¸ì•¡|VAT)$")
         return "vat"
 
-    if RegExMatch(s, "i)^(ÇÕ°è|Total|ÃÑ¾×|°ø±ŞÇÕ°è)$")
+    if RegExMatch(s, "i)^(í•©ê³„|Total|ì´ì•¡|ê³µê¸‰í•©ê³„)$")
         return "total"
 
-    if RegExMatch(s, "i)^(±İ¾×|Amount)$")
+    if RegExMatch(s, "i)^(ê¸ˆì•¡|Amount)$")
         return "amount"
 
     return ""
 }
 
-; ÃÖÁ¾ ÇÕ°è ¡À ¼ö·®À¸·Î K-¿¡µàÆÄÀÎ ¿¹»ó´Ü°¡ »ı¼º
+; ìµœì¢… í•©ê³„ Ã· ìˆ˜ëŸ‰ìœ¼ë¡œ K-ì—ë“€íŒŒì¸ ì˜ˆìƒë‹¨ê°€ ìƒì„±
 SSOK_Expense_CalcExpectedPrice(amount, qty, ByRef out)
 {
     if (Mod(amount, qty) = 0)
@@ -3851,7 +3968,7 @@ SSOK_Expense_CalcExpectedPrice(amount, qty, ByRef out)
 SSOK_Expense_Number(s)
 {
     s := StrReplace(s, "*")
-    s := Trim(StrReplace(StrReplace(s, ","), "¿ø"))
+    s := Trim(StrReplace(StrReplace(s, ","), "ì›"))
     return RegExMatch(s, "^\d+(?:\.\d+)?$") ? s + 0 : ""
 }
 
@@ -3885,9 +4002,9 @@ SSOK_Expense_ShowRegisterProgress()
     Gui, SSOKExpenseRegisterProgress:Margin, 34, 24
     Gui, SSOKExpenseRegisterProgress:Font, s26 Bold c202020, Malgun Gothic
 
-    ; ½ÇÁ¦ Text ÄÁÆ®·Ñ 2°³·Î ºĞ¸®ÇÏ¿© È®½ÇÈ÷ µÎ ÁÙ Ç¥½Ã
-    Gui, SSOKExpenseRegisterProgress:Add, Text, w500 h52 Center c202020, µî·Ï ÀÛ¾÷Áß
-    Gui, SSOKExpenseRegisterProgress:Add, Text, y+4 w500 h44 Center c202020, ¸¶¿ì½º¸¦ ¿òÁ÷ÀÌÁö ¸¶¼¼¿ä
+    ; ì‹¤ì œ Text ì»¨íŠ¸ë¡¤ 2ê°œë¡œ ë¶„ë¦¬í•˜ì—¬ í™•ì‹¤íˆ ë‘ ì¤„ í‘œì‹œ
+    Gui, SSOKExpenseRegisterProgress:Add, Text, w500 h52 Center c202020, ë“±ë¡ ì‘ì—…ì¤‘
+    Gui, SSOKExpenseRegisterProgress:Add, Text, y+4 w500 h44 Center c202020, ë§ˆìš°ìŠ¤ë¥¼ ì›€ì§ì´ì§€ ë§ˆì„¸ìš”
 
     Gui, SSOKExpenseRegisterProgress:Show, AutoSize Center NoActivate
     SSOK_ExpenseRegisterProgressVisible := true
@@ -3907,7 +4024,7 @@ SSOK_Expense_ShowBudgetNotice()
     Gui, SSOKExpenseBudgetNotice:Color, FFE066
     Gui, SSOKExpenseBudgetNotice:Margin, 28, 24
     Gui, SSOKExpenseBudgetNotice:Font, s20 Bold c202020, Malgun Gothic
-    Gui, SSOKExpenseBudgetNotice:Add, Text, w760 h74 Center +0x200, K-¿¡µàÆÄÀÎ Ç°ÀÇµî·Ï ¸Ş´º¿¡¼­ ¿¹»ê¼±ÅÃÀ» ¸ÕÀú ÁøÇàÇØÁÖ¼¼¿ä
+    Gui, SSOKExpenseBudgetNotice:Add, Text, w760 h74 Center +0x200, K-ì—ë“€íŒŒì¸ í’ˆì˜ë“±ë¡ ë©”ë‰´ì—ì„œ ì˜ˆì‚°ì„ íƒì„ ë¨¼ì € ì§„í–‰í•´ì£¼ì„¸ìš”
     Gui, SSOKExpenseBudgetNotice:Show, AutoSize Center NoActivate
     SetTimer, SSOKExpenseBudgetNoticeClose, -3000
 }
@@ -3951,7 +4068,7 @@ SSOK_Expense_Write_Impl()
     SSOK_ExpenseAddButtonCache := ""
     SSOK_ExpenseEdufineRootHwnd := 0
     global SSOK_ExpenseResolvedRowPath, SSOK_ExpenseLastError
-    ; °æ·Î ¹®ÀÚ¿­Àº ´ÙÀ½ ½ÇÇà¿¡µµ À¯ÁöÇÏµÇ, COM °´Ã¼¿Í Ã¢ ÇÚµéÀº À§¿¡¼­ ÃÊ±âÈ­ÇÕ´Ï´Ù.
+    ; ê²½ë¡œ ë¬¸ìì—´ì€ ë‹¤ìŒ ì‹¤í–‰ì—ë„ ìœ ì§€í•˜ë˜, COM ê°ì²´ì™€ ì°½ í•¸ë“¤ì€ ìœ„ì—ì„œ ì´ˆê¸°í™”í•©ë‹ˆë‹¤.
     SSOK_ExpenseLastError := ""
     SSOK_Expense_Log("write-start rows=" . needRows)
 
@@ -3964,8 +4081,8 @@ SSOK_Expense_Write_Impl()
     }
 
     ; --------------------------------------------------------
-    ; ÀÌ ´Ü°è¿¡¼­´Â ¿ÀÁ÷ ÇàÃß°¡ ¹öÆ°¸¸ È®º¸ÇÕ´Ï´Ù.
-    ; °³¿ä/Á¦¸ñ °´Ã¼´Â Ç°¸ñ ÀÔ·ÂÀÌ ¸ğµÎ ³¡³­ µÚ¿¡¸¸ Á¢±ÙÇÕ´Ï´Ù.
+    ; ì´ ë‹¨ê³„ì—ì„œëŠ” ì˜¤ì§ í–‰ì¶”ê°€ ë²„íŠ¼ë§Œ í™•ë³´í•©ë‹ˆë‹¤.
+    ; ê°œìš”/ì œëª© ê°ì²´ëŠ” í’ˆëª© ì…ë ¥ì´ ëª¨ë‘ ëë‚œ ë’¤ì—ë§Œ ì ‘ê·¼í•©ë‹ˆë‹¤.
     ; --------------------------------------------------------
     if (!SSOK_Expense_MSAA_PrepareAddButtonOnly(target))
     {
@@ -3973,14 +4090,14 @@ SSOK_Expense_Write_Impl()
         SSOK_ExpenseReady := true
         SSOK_ExpenseStage := "auto"
         ToolTip
-        MsgBox, 48, °£Æí ÁöÃâÇ°ÀÇ, ÇàÃß°¡ ¹öÆ°À» Ã£Áö ¸øÇß½À´Ï´Ù.`n%SSOK_ExpenseLastError%`nÇ°¸ñ Ç¥¿Í ÇàÃß°¡ ¹öÆ°ÀÌ º¸ÀÌ´Â »óÅÂ¿¡¼­ ´Ù½Ã Win+1À» ´­·¯ ÁÖ¼¼¿ä.`nÁø´Ü ±â·Ï: ssok_expense_diagnostic.log
+        MsgBox, 48, ê°„í¸ ì§€ì¶œí’ˆì˜, í–‰ì¶”ê°€ ë²„íŠ¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n%SSOK_ExpenseLastError%`ní’ˆëª© í‘œì™€ í–‰ì¶”ê°€ ë²„íŠ¼ì´ ë³´ì´ëŠ” ìƒíƒœì—ì„œ ë‹¤ì‹œ Win+1ì„ ëˆŒëŸ¬ ì£¼ì„¸ìš”.`nì§„ë‹¨ ê¸°ë¡: ssok_expense_diagnostic.log
         return
     }
 
     ; --------------------------------------------------------
-    ; ÇàÃß°¡¿Í Ç°¸ñ ÀÔ·ÂÀ» ¸¶Ä£ ´ÙÀ½ °³¿ä, Á¦¸ñ ¼øÀ¸·Î ÀÔ·ÂÇÕ´Ï´Ù.
+    ; í–‰ì¶”ê°€ì™€ í’ˆëª© ì…ë ¥ì„ ë§ˆì¹œ ë‹¤ìŒ ê°œìš”, ì œëª© ìˆœìœ¼ë¡œ ì…ë ¥í•©ë‹ˆë‹¤.
     if (!SSOK_ExpenseRegisterProgressVisible)
-        ToolTip, % needRows . "°³ Çà »ı¼º Áß..."
+        ToolTip, % needRows . "ê°œ í–‰ ìƒì„± ì¤‘..."
 
     currentRows := SSOK_Expense_ItemRowSnapshot(target)
     remaining := needRows
@@ -3989,12 +4106,12 @@ SSOK_Expense_Write_Impl()
         remaining := SSOK_Expense_RemainingRows(SSOK_ExpensePendingAdd.before, currentRows, needRows)
         if (remaining <= 0)
         {
-            ; ÀÌ¹Ì ¸ğµç ÇàÀÌ ÀÖ°Å³ª Çà ¼ö¸¦ È®Á¤ÇÒ ¼ö ¾øÀ¸¸é Ãß°¡ Å¬¸¯À» ÇÏÁö ¾Ê½À´Ï´Ù.
+            ; ì´ë¯¸ ëª¨ë“  í–‰ì´ ìˆê±°ë‚˜ í–‰ ìˆ˜ë¥¼ í™•ì •í•  ìˆ˜ ì—†ìœ¼ë©´ ì¶”ê°€ í´ë¦­ì„ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
             SSOK_ExpenseBusy := false
             SSOK_ExpenseReady := true
             SSOK_ExpenseStage := "resume-input"
             ToolTip
-            MsgBox, 64, °£Æí ÁöÃâÇ°ÀÇ, °ßÀû¼­´Â ±×´ë·Î º¸°ü ÁßÀÔ´Ï´Ù.`nÀÔ·ÂÇÒ ºó ÇàÀ» ÇÊ¿äÇÑ ¼ö¸¸Å­ ÁØºñÇÏ°í Ã¹ ÇàÀÇ 'Ç°¸í' Ä­À» Å¬¸¯ÇÑ µÚ Win+1À» ´©¸£¼¼¿ä.`n´ÙÀ½¿¡´Â ÇàÃß°¡ ¾øÀÌ ÀúÀåµÈ °ßÀû¼­¸¦ ÀÔ·ÂÇÕ´Ï´Ù.
+            MsgBox, 64, ê°„í¸ ì§€ì¶œí’ˆì˜, ê²¬ì ì„œëŠ” ê·¸ëŒ€ë¡œ ë³´ê´€ ì¤‘ì…ë‹ˆë‹¤.`nì…ë ¥í•  ë¹ˆ í–‰ì„ í•„ìš”í•œ ìˆ˜ë§Œí¼ ì¤€ë¹„í•˜ê³  ì²« í–‰ì˜ 'í’ˆëª…' ì¹¸ì„ í´ë¦­í•œ ë’¤ Win+1ì„ ëˆ„ë¥´ì„¸ìš”.`në‹¤ìŒì—ëŠ” í–‰ì¶”ê°€ ì—†ì´ ì €ì¥ëœ ê²¬ì ì„œë¥¼ ì…ë ¥í•©ë‹ˆë‹¤.
             return
         }
         SSOK_Expense_Log("resume-add remaining=" . remaining . " currentRows=" . currentRows)
@@ -4012,12 +4129,12 @@ SSOK_Expense_Write_Impl()
         return
     }
     SSOK_ExpensePendingAdd := ""
-    ; ¸¶Áö¸· Çà »ı¼º ¹× Æ÷Ä¿½º ¹İ¿µ ½Ã°£
+    ; ë§ˆì§€ë§‰ í–‰ ìƒì„± ë° í¬ì»¤ìŠ¤ ë°˜ì˜ ì‹œê°„
     Sleep, 70
 
-    ; N°³ »ı¼º ÈÄ ¸¶Áö¸· »ı¼º Çà¿¡ ÀÖÀ¸¹Ç·Î Ã¹ Çà±îÁö N-1Ä­ À§·Î ÀÌµ¿.
-    ; ´ë·® Çà¿¡¼­´Â {Up 31} °°Àº ¹­À½ Àü¼ÛÀ» Nexacro°¡ ³õÄ¥ ¼ö ÀÖÀ¸¹Ç·Î
-    ; ÇÑ Ä­¾¿ º¸³»¾î Á¤È®ÇÏ°Ô Ã¹ ÇàÀ¸·Î ÀÌµ¿ÇÕ´Ï´Ù.
+    ; Nê°œ ìƒì„± í›„ ë§ˆì§€ë§‰ ìƒì„± í–‰ì— ìˆìœ¼ë¯€ë¡œ ì²« í–‰ê¹Œì§€ N-1ì¹¸ ìœ„ë¡œ ì´ë™.
+    ; ëŒ€ëŸ‰ í–‰ì—ì„œëŠ” {Up 31} ê°™ì€ ë¬¶ìŒ ì „ì†¡ì„ Nexacroê°€ ë†“ì¹  ìˆ˜ ìˆìœ¼ë¯€ë¡œ
+    ; í•œ ì¹¸ì”© ë³´ë‚´ì–´ ì •í™•í•˜ê²Œ ì²« í–‰ìœ¼ë¡œ ì´ë™í•©ë‹ˆë‹¤.
     upCount := needRows - 1
     if (upCount > 0)
     {
@@ -4034,14 +4151,14 @@ SSOK_Expense_Write_Impl()
         }
     }
 
-    ; ½ºÅ©·Ñ/Æ÷Ä¿½º ¹İ¿µ ´ë±â
+    ; ìŠ¤í¬ë¡¤/í¬ì»¤ìŠ¤ ë°˜ì˜ ëŒ€ê¸°
     Sleep, 220
 
     ToolTip
-    ; Busy´Â DoInputÀÇ finally¿¡¼­¸¸ ÇØÁ¦ÇÕ´Ï´Ù.
+    ; BusyëŠ” DoInputì˜ finallyì—ì„œë§Œ í•´ì œí•©ë‹ˆë‹¤.
     SSOK_ExpenseStage := "input"
 
-    ; ´Ù½Ã Win+1À» ´©¸£Áö ¾Ê°í ¹Ù·Î ±âÁ¸ ÀÔ·Â
+    ; ë‹¤ì‹œ Win+1ì„ ëˆ„ë¥´ì§€ ì•Šê³  ë°”ë¡œ ê¸°ì¡´ ì…ë ¥
     SSOK_Expense_DoInput(target)
 }
 
@@ -4058,7 +4175,7 @@ SSOK_Expense_DoInput(target, includeDetails := true)
         SSOK_ExpenseStage := "input"
         if (!SSOK_Expense_InputRows(target))
         {
-            MsgBox, 48, °£Æí ÁöÃâÇ°ÀÇ, ÀÔ·ÂÀÌ Áß´ÜµÇ¾ú½À´Ï´Ù. ÀÌ¹Ì ÀÔ·ÂµÈ ³»¿ëÀº À¯ÁöµË´Ï´Ù.`n´Ù½Ã ÀÚµ¿ÀÔ·ÂÇÏ·Á¸é °ßÀû¼­¸¦ »õ·Î ÀĞ¾î ÁÖ¼¼¿ä.
+            MsgBox, 48, ê°„í¸ ì§€ì¶œí’ˆì˜, ì…ë ¥ì´ ì¤‘ë‹¨ë˜ì—ˆìŠµë‹ˆë‹¤. ì´ë¯¸ ì…ë ¥ëœ ë‚´ìš©ì€ ìœ ì§€ë©ë‹ˆë‹¤.`në‹¤ì‹œ ìë™ì…ë ¥í•˜ë ¤ë©´ ê²¬ì ì„œë¥¼ ìƒˆë¡œ ì½ì–´ ì£¼ì„¸ìš”.
             return false
         }
         if (!includeDetails || SSOK_ExpenseMode = "items" || SSOK_ExpenseMode = "cause")
@@ -4071,7 +4188,7 @@ SSOK_Expense_DoInput(target, includeDetails := true)
         if (!SSOK_Expense_WriteOverviewOnly(target))
         {
             SSOK_Expense_Log("overview-input-failed")
-            ToolTip, Ç°¸ñ ÀÔ·ÂÀº ¿Ï·áÇßÁö¸¸ °³¿ä ÀÚµ¿ÀÔ·Â¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+            ToolTip, í’ˆëª© ì…ë ¥ì€ ì™„ë£Œí–ˆì§€ë§Œ ê°œìš” ìë™ì…ë ¥ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
             SetTimer, SSOKExpenseClearTip, -5000
             return false
         }
@@ -4080,7 +4197,7 @@ SSOK_Expense_DoInput(target, includeDetails := true)
         if (!SSOK_Expense_WriteTitleOnly(target))
         {
             SSOK_Expense_Log("title-input-failed")
-            ToolTip, Ç°¸ñ°ú °³¿ä ÀÔ·ÂÀº ¿Ï·áÇßÁö¸¸ Á¦¸ñ ÀÚµ¿ÀÔ·Â¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+            ToolTip, í’ˆëª©ê³¼ ê°œìš” ì…ë ¥ì€ ì™„ë£Œí–ˆì§€ë§Œ ì œëª© ìë™ì…ë ¥ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
             SetTimer, SSOKExpenseClearTip, -5000
             return false
         }
@@ -4089,14 +4206,14 @@ SSOK_Expense_DoInput(target, includeDetails := true)
     }
     finally
     {
-        ; °³¿ä/Á¦¸ñ ÀÔ·ÂÀÌ ³¡³¯ ¶§±îÁö Busy¸¦ À¯ÁöÇØ Áß°£ Àç½ÇÇàÀ» Â÷´ÜÇÕ´Ï´Ù.
+        ; ê°œìš”/ì œëª© ì…ë ¥ì´ ëë‚  ë•Œê¹Œì§€ Busyë¥¼ ìœ ì§€í•´ ì¤‘ê°„ ì¬ì‹¤í–‰ì„ ì°¨ë‹¨í•©ë‹ˆë‹¤.
         SSOK_ExpenseBusy := false
         SSOK_ExpenseReady := false
         SSOK_ExpenseStage := ""
     }
 }
 
-SSOK_Expense_WriteOverviewOnly(target)
+SSOK_Expense_WriteOverviewOnly(target, textOnly := false)
 {
     global SSOK_ExpenseRows
 
@@ -4117,27 +4234,29 @@ SSOK_Expense_WriteOverviewOnly(target)
         firstItem := SSOK_ExpenseRows[1].name
 
     if (itemCount > 1)
-        calcText := firstItem . " ¿Ü " . (itemCount - 1) . "°Ç"
+        calcText := firstItem . " ì™¸ " . (itemCount - 1) . "ê±´"
     else
         calcText := firstItem
 
     institution := SSOK_Expense_GetInstitutionName(target)
     if (institution = "")
-        institution := "¡Û¡Û¡Û"
+        institution := "â—‹â—‹â—‹"
 
     FormatTime, currentYear,, yyyy
     FormatTime, currentMonth,, M
     yearMonth := currentYear . "." . currentMonth . "."
 
     overviewText := ""
-    overviewText .= "1. °ü·Ã: " . institution . "-¡Û¡Û¡Û(" . yearMonth . ")(´ëÈ£ ¾øÀ»½Ã »ı·«°¡´É)`r`n"
-    overviewText .= "2. ¡Û¡Û¡Û °ü·Ã ¹°Ç°À» ¾Æ·¡¿Í °°ÀÌ ±¸ÀÔÇÏ°íÀÚ ÇÕ´Ï´Ù.`r`n"
-    overviewText .= "  °¡. ¿ëµµ: `r`n"
-    overviewText .= "  ³ª. ¼Ò¿ä¿¹»ê: ±İ" . amountNumber . "¿ø(±İ" . amountKorean . "¿ø)`r`n"
-    overviewText .= "  ´Ù. »êÃâ³»¿ª: " . calcText . "`r`n"
+    overviewText .= "1. ê´€ë ¨: " . institution . "-â—‹â—‹â—‹(" . yearMonth . ")(ëŒ€í˜¸ ì—†ì„ì‹œ ìƒëµê°€ëŠ¥)`r`n"
+    overviewText .= "2. â—‹â—‹â—‹ ê´€ë ¨ ë¬¼í’ˆì„ ì•„ë˜ì™€ ê°™ì´ êµ¬ì…í•˜ê³ ì í•©ë‹ˆë‹¤.`r`n"
+    overviewText .= "  ê°€. ìš©ë„: `r`n"
+    overviewText .= "  ë‚˜. ì†Œìš”ì˜ˆì‚°: ê¸ˆ" . amountNumber . "ì›(ê¸ˆ" . amountKorean . "ì›)`r`n"
+    overviewText .= "  ë‹¤. ì‚°ì¶œë‚´ì—­: " . calcText . "`r`n"
     overviewText .= "`r`n"
-    overviewText .= "ºÙÀÓ  ÁöÃâÇ°ÀÇ¼­ 1ºÎ.  ³¡."
+    overviewText .= "ë¶™ì„  ì§€ì¶œí’ˆì˜ì„œ 1ë¶€.  ë."
 
+    if (textOnly)
+        return overviewText
     return SSOK_Expense_WriteDetailOnce(target, "overview", overviewText)
 }
 
@@ -4146,23 +4265,23 @@ SSOK_Expense_WriteTitleOnly(target)
     if (!SSOK_Expense_Active(target))
         return false
 
-    return SSOK_Expense_WriteDetailOnce(target, "title", "[Ç°ÀÇ] 000 ¿î¿µ ¹°Ç° ±¸ÀÔ")
+    return SSOK_Expense_WriteDetailOnce(target, "title", "[í’ˆì˜] 000 ìš´ì˜ ë¬¼í’ˆ êµ¬ì…")
 }
 
 ; ------------------------------------------------------------
-; Á¤¼ö¸¦ ÇÑ±¹¾î ±İ¾× ÀĞ±â·Î º¯È¯
-; ¿¹: 831770 -> ÆÈ½Ê»ï¸¸ÀÏÃµÄ¥¹éÄ¥½Ê
+; ì •ìˆ˜ë¥¼ í•œêµ­ì–´ ê¸ˆì•¡ ì½ê¸°ë¡œ ë³€í™˜
+; ì˜ˆ: 831770 -> íŒ”ì‹­ì‚¼ë§Œì¼ì²œì¹ ë°±ì¹ ì‹­
 ; ------------------------------------------------------------
 SSOK_Expense_NumberToKorean(value)
 {
     value := Round(value)
 
     if (value = 0)
-        return "¿µ"
+        return "ì˜"
 
-    digitNames := ["", "ÀÏ", "ÀÌ", "»ï", "»ç", "¿À", "À°", "Ä¥", "ÆÈ", "±¸"]
-    smallUnits := ["", "½Ê", "¹é", "Ãµ"]
-    bigUnits := ["", "¸¸", "¾ï", "Á¶", "°æ"]
+    digitNames := ["", "ì¼", "ì´", "ì‚¼", "ì‚¬", "ì˜¤", "ìœ¡", "ì¹ ", "íŒ”", "êµ¬"]
+    smallUnits := ["", "ì‹­", "ë°±", "ì²œ"]
+    bigUnits := ["", "ë§Œ", "ì–µ", "ì¡°", "ê²½"]
 
     s := value . ""
     result := ""
@@ -4215,7 +4334,7 @@ SSOK_Expense_KoreanGroup(value, digitNames, smallUnits)
         if (ch = 0)
             continue
 
-        ; 10, 100, 1000 ´ÜÀ§ÀÇ '1'Àº º¸Åë »ı·«
+        ; 10, 100, 1000 ë‹¨ìœ„ì˜ '1'ì€ ë³´í†µ ìƒëµ
         if (!(ch = 1 && pos > 0))
             out .= digitNames[ch + 1]
 
@@ -4249,21 +4368,21 @@ SSOK_Expense_FormatNumber(value)
 }
 
 ; ------------------------------------------------------------
-; Ç°ÀÇµî·Ï È­¸é »ó´Ü ±â°ü¸í ÃßÃâ
-; ¿¹: "Ç°ÀÇµî·Ï ( µµ´ãÁßÇĞ±³ / A00FAD... )" -> "µµ´ãÁßÇĞ±³"
+; í’ˆì˜ë“±ë¡ í™”ë©´ ìƒë‹¨ ê¸°ê´€ëª… ì¶”ì¶œ
+; ì˜ˆ: "í’ˆì˜ë“±ë¡ ( ë„ë‹´ì¤‘í•™êµ / A00FAD... )" -> "ë„ë‹´ì¤‘í•™êµ"
 ; ------------------------------------------------------------
 SSOK_Expense_GetInstitutionName(topHwnd)
 {
     ; --------------------------------------------------------
-    ; ÀüÃ¼ MSAA Æ®¸®¸¦ Àı´ë °Ë»öÇÏÁö ¾Ê½À´Ï´Ù.
-    ; Ç°ÀÇµî·Ï Á¦¸ñÀÌ ÀÖ´Â È­¸é »ó´Ü °íÁ¤ ¿µ¿ª ¸î Á¡¸¸ Áï½Ã Á¶È¸ÇÕ´Ï´Ù.
+    ; ì „ì²´ MSAA íŠ¸ë¦¬ë¥¼ ì ˆëŒ€ ê²€ìƒ‰í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; í’ˆì˜ë“±ë¡ ì œëª©ì´ ìˆëŠ” í™”ë©´ ìƒë‹¨ ê³ ì • ì˜ì—­ ëª‡ ì ë§Œ ì¦‰ì‹œ ì¡°íšŒí•©ë‹ˆë‹¤.
     ; --------------------------------------------------------
     WinGetPos, wx, wy, ww, wh, ahk_id %topHwnd%
 
     if (ww = "" || wh = "" || ww <= 0 || wh <= 0)
         return ""
 
-    ; Ç°ÀÇµî·Ï(±â°ü¸í / ¹®¼­¹øÈ£) ¿µ¿ª ÁÖº¯ÀÇ °íÁ¤ »ó´ë À§Ä¡
+    ; í’ˆì˜ë“±ë¡(ê¸°ê´€ëª… / ë¬¸ì„œë²ˆí˜¸) ì˜ì—­ ì£¼ë³€ì˜ ê³ ì • ìƒëŒ€ ìœ„ì¹˜
     points := []
     points.Push({rx:0.08, ry:0.025})
     points.Push({rx:0.12, ry:0.025})
@@ -4280,7 +4399,7 @@ SSOK_Expense_GetInstitutionName(topHwnd)
         if !IsObject(hit)
             continue
 
-        ; hit simple child / °´Ã¼ ÀÚÃ¼
+        ; hit simple child / ê°ì²´ ìì²´
         institution := SSOK_Expense_ParseInstitutionText(SSOK_Expense_MSAA_Get(hit.acc, "Name", hit.child))
         if (institution != "")
             return institution
@@ -4297,7 +4416,7 @@ SSOK_Expense_GetInstitutionName(topHwnd)
         if (institution != "")
             return institution
 
-        ; ÀüÃ¼ Æ®¸®°¡ ¾Æ´Ï¶ó ÇöÀç ÁöÁ¡ÀÇ ºÎ¸ğ¸¸ ÃÖ´ë 5´Ü°è È®ÀÎ
+        ; ì „ì²´ íŠ¸ë¦¬ê°€ ì•„ë‹ˆë¼ í˜„ì¬ ì§€ì ì˜ ë¶€ëª¨ë§Œ ìµœëŒ€ 5ë‹¨ê³„ í™•ì¸
         current := hit.acc
 
         Loop, 5
@@ -4336,25 +4455,25 @@ SSOK_Expense_ParseInstitutionText(text)
     if (text = "")
         return ""
 
-    ; ¿¹: Ç°ÀÇµî·Ï ( µµ´ãÁßÇĞ±³ / A00FAD0102002001 )
-    if RegExMatch(text, "Ç°ÀÇµî·Ï\s*\(\s*([^/()]+?)\s*/", m)
+    ; ì˜ˆ: í’ˆì˜ë“±ë¡ ( ë„ë‹´ì¤‘í•™êµ / A00FAD0102002001 )
+    if RegExMatch(text, "í’ˆì˜ë“±ë¡\s*\(\s*([^/()]+?)\s*/", m)
         return Trim(m1)
 
     return ""
 }
 
 ; ------------------------------------------------------------
-; K-¿¡µàÆÄÀÎ Nexacro Grid Çà ¼ö È®ÀÎ - MSAA
+; K-ì—ë“€íŒŒì¸ Nexacro Grid í–‰ ìˆ˜ í™•ì¸ - MSAA
 ;
-; Áø´Ü °á°ú:
-;   0Çà -> Name=[¼±ÅÃ] °´Ã¼ 0°³
-;   1Çà -> Name=[¼±ÅÃ] °´Ã¼ 2°³
-;   2Çà -> Name=[¼±ÅÃ] °´Ã¼ 4°³
+; ì§„ë‹¨ ê²°ê³¼:
+;   0í–‰ -> Name=[ì„ íƒ] ê°ì²´ 0ê°œ
+;   1í–‰ -> Name=[ì„ íƒ] ê°ì²´ 2ê°œ
+;   2í–‰ -> Name=[ì„ íƒ] ê°ì²´ 4ê°œ
 ;
-; µû¶ó¼­ ¾ÆÁ÷ ÀÔ·ÂÇÏÁö ¾ÊÀº ºó Çà¿¡¼­´Â:
-;   ÇöÀç Çà ¼ö = Á¤È®È÷ "¼±ÅÃ"ÀÎ MSAA °´Ã¼ ¼ö / 2
+; ë”°ë¼ì„œ ì•„ì§ ì…ë ¥í•˜ì§€ ì•Šì€ ë¹ˆ í–‰ì—ì„œëŠ”:
+;   í˜„ì¬ í–‰ ìˆ˜ = ì •í™•íˆ "ì„ íƒ"ì¸ MSAA ê°ì²´ ìˆ˜ / 2
 ;
-; °´Ã¼ ¼ö°¡ È¦¼öÀÌ¸é È­¸é ±¸Á¶°¡ ¿¹»ó°ú ´Ù¸£´Ù°í º¸°í -1À» ¹İÈ¯ÇÕ´Ï´Ù.
+; ê°ì²´ ìˆ˜ê°€ í™€ìˆ˜ì´ë©´ í™”ë©´ êµ¬ì¡°ê°€ ì˜ˆìƒê³¼ ë‹¤ë¥´ë‹¤ê³  ë³´ê³  -1ì„ ë°˜í™˜í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_CountRows(target)
 {
@@ -4370,9 +4489,9 @@ SSOK_Expense_CountRows(target)
 }
 
 ; ------------------------------------------------------------
-; ºÎÁ·ÇÑ ÇàÀ» MSAA 'ÇàÃß°¡' PushButtonÀ¸·Î Á÷Á¢ »ı¼º
-; ¸Å Çà¸¶´Ù ¹öÆ° À¯È¿¼ºÀ» È®ÀÎÇÏ°í ½ÇÇàÇÕ´Ï´Ù. ½ÇÇà È½¼ö´Â ½ÇÁ¦ Çà ¼ö¿Í ´Ù¸¦ ¼ö ÀÖ½À´Ï´Ù.
-; ÁÂÇ¥ / ImageSearch / Tab ÀÌµ¿À» »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+; ë¶€ì¡±í•œ í–‰ì„ MSAA 'í–‰ì¶”ê°€' PushButtonìœ¼ë¡œ ì§ì ‘ ìƒì„±
+; ë§¤ í–‰ë§ˆë‹¤ ë²„íŠ¼ ìœ íš¨ì„±ì„ í™•ì¸í•˜ê³  ì‹¤í–‰í•©ë‹ˆë‹¤. ì‹¤í–‰ íšŸìˆ˜ëŠ” ì‹¤ì œ í–‰ ìˆ˜ì™€ ë‹¤ë¥¼ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+; ì¢Œí‘œ / ImageSearch / Tab ì´ë™ì„ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_AddRowsOneClick(target, count)
 {
@@ -4383,21 +4502,21 @@ SSOK_Expense_AddRowsOneClick(target, count)
     {
         if (!SSOK_Expense_Active(target))
         {
-            SSOK_ExpenseLastError := "È­¸é ÀüÈ¯ ¶Ç´Â Ãë¼Ò·Î ÇàÃß°¡¸¦ Áß´ÜÇß½À´Ï´Ù."
+            SSOK_ExpenseLastError := "í™”ë©´ ì „í™˜ ë˜ëŠ” ì·¨ì†Œë¡œ í–‰ì¶”ê°€ë¥¼ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤."
             return false
         }
-        ; Å¬¸¯ Àü ÀÏ½ÃÀûÀÎ °´Ã¼ ±³Ã¼¸¸ º¹±¸ÇÕ´Ï´Ù. Å¬¸¯ ÈÄ ºÒÈ®½ÇÇÑ °á°ú´Â ÀçÅ¬¸¯ÇÏÁö ¾Ê½À´Ï´Ù.
+        ; í´ë¦­ ì „ ì¼ì‹œì ì¸ ê°ì²´ êµì²´ë§Œ ë³µêµ¬í•©ë‹ˆë‹¤. í´ë¦­ í›„ ë¶ˆí™•ì‹¤í•œ ê²°ê³¼ëŠ” ì¬í´ë¦­í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
         if (!SSOK_Expense_MSAA_IsFixedAddButton(SSOK_ExpenseAddButtonCache)
             && !SSOK_Expense_RefreshAddAtKnownPath(target))
         {
-            SSOK_ExpenseLastError := "ÇàÃß°¡ ¹öÆ°ÀÌ ºñÈ°¼ºÈ­µÇ¾ú°Å³ª È­¸éÀÌ º¯°æµÇ¾ú½À´Ï´Ù. ¿¹»ê ¾È³» ¶Ç´Â ÆË¾÷À» È®ÀÎÇØ ÁÖ¼¼¿ä."
+            SSOK_ExpenseLastError := "í–‰ì¶”ê°€ ë²„íŠ¼ì´ ë¹„í™œì„±í™”ë˜ì—ˆê±°ë‚˜ í™”ë©´ì´ ë³€ê²½ë˜ì—ˆìŠµë‹ˆë‹¤. ì˜ˆì‚° ì•ˆë‚´ ë˜ëŠ” íŒì—…ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
             return false
         }
         if (!SSOK_Expense_Active(target))
             return false
         if (!SSOK_Expense_ClickVisibleAddButton(SSOK_ExpenseAddButtonCache, target))
         {
-            SSOK_ExpenseLastError := "ÇàÃß°¡ Å¬¸¯ °á°ú°¡ ºÒÈ®½ÇÇÏ¿© Áßº¹ Å¬¸¯À» Áß´ÜÇß½À´Ï´Ù."
+            SSOK_ExpenseLastError := "í–‰ì¶”ê°€ í´ë¦­ ê²°ê³¼ê°€ ë¶ˆí™•ì‹¤í•˜ì—¬ ì¤‘ë³µ í´ë¦­ì„ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤."
             SSOK_Expense_Log("add-action-uncertain completed=" . SSOK_ExpenseRowsAdded)
             return false
         }
@@ -4418,7 +4537,7 @@ SSOK_Expense_AddRowsOneClick(target, count)
             }
             if (after != before + 1)
             {
-                SSOK_ExpenseLastError := "Çà Áõ°¡¸¦ È®ÀÎÇÏÁö ¸øÇØ Áß´ÜÇß½À´Ï´Ù. ÇöÀç Çà ¼ö¸¦ È®ÀÎÇÑ µÚ Ç°ÀÇ¸ñ·Ï ÀÔ·ÂÇÏ±â¸¦ »ç¿ëÇØ ÁÖ¼¼¿ä."
+                SSOK_ExpenseLastError := "í–‰ ì¦ê°€ë¥¼ í™•ì¸í•˜ì§€ ëª»í•´ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤. í˜„ì¬ í–‰ ìˆ˜ë¥¼ í™•ì¸í•œ ë’¤ í’ˆì˜ëª©ë¡ ì…ë ¥í•˜ê¸°ë¥¼ ì‚¬ìš©í•´ ì£¼ì„¸ìš”."
                 SSOK_Expense_Log("row-growth-unconfirmed before=" . before . " after=" . after)
                 return false
             }
@@ -4426,7 +4545,7 @@ SSOK_Expense_AddRowsOneClick(target, count)
         }
         SSOK_ExpenseRowsAdded++
         if (!SSOK_ExpenseRegisterProgressVisible)
-            ToolTip, % "ÇàÃß°¡ ½ÇÇà Áß... " . SSOK_ExpenseRowsAdded . "/" . count
+            ToolTip, % "í–‰ì¶”ê°€ ì‹¤í–‰ ì¤‘... " . SSOK_ExpenseRowsAdded . "/" . count
     }
     SSOK_Expense_Log("add-actions-completed=" . SSOK_ExpenseRowsAdded . " rowCountVerified=" . (before >= 0 ? 1 : 0))
     return SSOK_Expense_Active(target)
@@ -4466,13 +4585,13 @@ SSOK_Expense_MSAA_IsFixedAddButton(btn)
 }
 
 ; ------------------------------------------------------------
-; È®Á¤µÈ K-¿¡µàÆÄÀÎ MSAA ³»ºÎ °æ·Î
+; í™•ì •ëœ K-ì—ë“€íŒŒì¸ MSAA ë‚´ë¶€ ê²½ë¡œ
 ;
-; 2026-09 Áø´Ü °á°ú:
+; 2026-09 ì§„ë‹¨ ê²°ê³¼:
 ; Root class = Chrome_RenderWidgetHostHWND
-; Root name  = K-¿¡µàÆÄÀÎ ... _WebDRM[85T]
+; Root name  = K-ì—ë“€íŒŒì¸ ... _WebDRM[85T]
 ;
-; °íÁ¤ °æ·Î°¡ ´Ş¶óÁö¸é Ç¥½Ã ÁßÀÎ Á¢±Ù¼º Æ®¸®¿¡¼­ ÀÌ¸§°ú ¿ªÇÒ·Î ´Ù½Ã Ã£½À´Ï´Ù.
+; ê³ ì • ê²½ë¡œê°€ ë‹¬ë¼ì§€ë©´ í‘œì‹œ ì¤‘ì¸ ì ‘ê·¼ì„± íŠ¸ë¦¬ì—ì„œ ì´ë¦„ê³¼ ì—­í• ë¡œ ë‹¤ì‹œ ì°¾ìŠµë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_MSAA_PrepareAddButtonOnly(target, force := false)
 {
@@ -4487,14 +4606,14 @@ SSOK_Expense_MSAA_PrepareAddButtonOnly(target, force := false)
     started := A_TickCount
     if (SSOK_ExpenseResolvedRowPath = "")
         SSOK_ExpenseResolvedRowPath := SSOK_Expense_LoadRowPath()
-    ; ¸ÕÀú ÀúÀåµÈ °æ·Î¸¦ È®ÀÎÇÏ°í, ¼ø¼­°¡ ¹Ù²î¾úÀ¸¸é ÀÌ¸§/¿ªÇÒ·Î ÀçÅ½»öÇÕ´Ï´Ù.
+    ; ë¨¼ì € ì €ì¥ëœ ê²½ë¡œë¥¼ í™•ì¸í•˜ê³ , ìˆœì„œê°€ ë°”ë€Œì—ˆìœ¼ë©´ ì´ë¦„/ì—­í• ë¡œ ì¬íƒìƒ‰í•©ë‹ˆë‹¤.
     oldPath := "/obj[1]/obj[1]/obj[1]/obj[1]/obj[3]/obj[1]/obj[3]/obj[1]/obj[1]/obj[1]/obj[55]/obj[1]/obj[1]/obj[1]/obj[1]/obj[11]/obj[1]/obj[3]/obj[1]/obj[6]/obj[1]/obj[1]/obj[1]/obj[8]"
     Loop, 5
     {
         if (!SSOK_Expense_Active(target))
             return false
         if (!SSOK_ExpenseRegisterProgressVisible)
-            ToolTip, % "K-¿¡µàÆÄÀÎ ÇàÃß°¡ ¹öÆ° È®ÀÎ Áß... (" . A_Index . "/5)"
+            ToolTip, % "K-ì—ë“€íŒŒì¸ í–‰ì¶”ê°€ ë²„íŠ¼ í™•ì¸ ì¤‘... (" . A_Index . "/5)"
         root := SSOK_Expense_MSAA_GetEdufineRoot(target, force || A_Index > 1)
         if IsObject(root)
         {
@@ -4522,8 +4641,8 @@ SSOK_Expense_MSAA_PrepareAddButtonOnly(target, force := false)
                 break
         }
         else
-            SSOK_ExpenseLastError := "K-¿¡µàÆÄÀÎ Á¢±Ù¼º È­¸éÀ» ÀĞÁö ¸øÇß½À´Ï´Ù."
-        ; ÀçºÎÆÃ Á÷ÈÄ ºê¶ó¿ìÀú°¡ Á¢±Ù¼º Æ®¸®¸¦ ÁØºñÇÒ ½Ã°£À» Áİ´Ï´Ù.
+            SSOK_ExpenseLastError := "K-ì—ë“€íŒŒì¸ ì ‘ê·¼ì„± í™”ë©´ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+        ; ì¬ë¶€íŒ… ì§í›„ ë¸Œë¼ìš°ì €ê°€ ì ‘ê·¼ì„± íŠ¸ë¦¬ë¥¼ ì¤€ë¹„í•  ì‹œê°„ì„ ì¤ë‹ˆë‹¤.
         if (A_Index < 5)
             Sleep, % 600 * A_Index
     }
@@ -4544,8 +4663,8 @@ SSOK_Expense_MSAA_IsFixedOverviewText(obj)
         && SSOK_Expense_MSAA_Get(obj, "Role", 0) = 42
 }
 
-; ÇöÀç ´ë»ó Ã¢ÀÇ Ç¥½Ã ÁßÀÎ Chrome renderer root¸¦ Ã£½À´Ï´Ù.
-; ÀüÃ¼ Á¢±Ù¼º Æ®¸®´Â ¼øÈ¸ÇÏÁö ¾Ê½À´Ï´Ù.
+; í˜„ì¬ ëŒ€ìƒ ì°½ì˜ í‘œì‹œ ì¤‘ì¸ Chrome renderer rootë¥¼ ì°¾ìŠµë‹ˆë‹¤.
+; ì „ì²´ ì ‘ê·¼ì„± íŠ¸ë¦¬ëŠ” ìˆœíšŒí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 SSOK_Expense_MSAA_GetEdufineRoot(target, force := false)
 {
     global SSOK_ExpenseEdufineRootHwnd, SSOK_ExpenseRootTarget
@@ -4574,8 +4693,8 @@ SSOK_Expense_MSAA_GetEdufineRoot(target, force := false)
         if !IsObject(root)
             continue
         name := SSOK_Expense_MSAA_Get(root, "Name", 0)
-        ; WebDRM Á¢¹Ì»ç´Â ¼¼¼Ç¿¡ µû¶ó ¾ø¾îÁú ¼ö ÀÖÀ¸¹Ç·Î ÇÊ¼ö Á¶°ÇÀ¸·Î ¾²Áö ¾Ê½À´Ï´Ù.
-        if (InStr(name, "¿¡µàÆÄÀÎ") || (name = "" && InStr(windowTitle, "¿¡µàÆÄÀÎ")))
+        ; WebDRM ì ‘ë¯¸ì‚¬ëŠ” ì„¸ì…˜ì— ë”°ë¼ ì—†ì–´ì§ˆ ìˆ˜ ìˆìœ¼ë¯€ë¡œ í•„ìˆ˜ ì¡°ê±´ìœ¼ë¡œ ì“°ì§€ ì•ŠìŠµë‹ˆë‹¤.
+        if (InStr(name, "ì—ë“€íŒŒì¸") || (name = "" && InStr(windowTitle, "ì—ë“€íŒŒì¸")))
         {
             SSOK_ExpenseEdufineRootHwnd := hwnd
             return root
@@ -4584,8 +4703,8 @@ SSOK_Expense_MSAA_GetEdufineRoot(target, force := false)
     return ""
 }
 
-; /obj[1]/obj[3]... °æ·Î¸¦ ±×´ë·Î µû¶ó°¨.
-; °¢ ´Ü°è¿¡¼­ AccessibleChildren ÇÑ ¹ø¸¸ È£ÃâÇÕ´Ï´Ù.
+; /obj[1]/obj[3]... ê²½ë¡œë¥¼ ê·¸ëŒ€ë¡œ ë”°ë¼ê°.
+; ê° ë‹¨ê³„ì—ì„œ AccessibleChildren í•œ ë²ˆë§Œ í˜¸ì¶œí•©ë‹ˆë‹¤.
 SSOK_Expense_MSAA_FollowFixedPath(root, path)
 {
     current := root
@@ -4638,10 +4757,10 @@ SSOK_Expense_MSAA_FromPointFast(x, y)
 }
 
 ; ------------------------------------------------------------
-; ÇöÀç È°¼º Edge/K-¿¡µàÆÄÀÎ Ã¢°ú ¸ğµç ÀÚ½Ä HWNDÀÇ
-; OBJID_CLIENT MSAA Æ®¸®¸¦ AccessibleChildren()À¸·Î ¼øÈ¸ÇÕ´Ï´Ù.
+; í˜„ì¬ í™œì„± Edge/K-ì—ë“€íŒŒì¸ ì°½ê³¼ ëª¨ë“  ìì‹ HWNDì˜
+; OBJID_CLIENT MSAA íŠ¸ë¦¬ë¥¼ AccessibleChildren()ìœ¼ë¡œ ìˆœíšŒí•©ë‹ˆë‹¤.
 ;
-; mode="count" : NameÀÌ Á¤È®È÷ "¼±ÅÃ"ÀÎ °´Ã¼ °³¼ö °è»ê
+; mode="count" : Nameì´ ì •í™•íˆ "ì„ íƒ"ì¸ ê°ì²´ ê°œìˆ˜ ê³„ì‚°
 ; ------------------------------------------------------------
 SSOK_Expense_MSAA_Scan(topHwnd, mode := "count")
 {
@@ -4680,7 +4799,7 @@ SSOK_Expense_MSAA_WalkCount(acc, depth, state)
     state.nodes++
 
     name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", 0))
-    if (name = "¼±ÅÃ")
+    if (name = "ì„ íƒ")
         state.selectCount++
 
     children := SSOK_Expense_MSAA_GetChildren(acc)
@@ -4697,7 +4816,7 @@ SSOK_Expense_MSAA_WalkCount(acc, depth, state)
             state.nodes++
             cName := Trim(SSOK_Expense_MSAA_Get(acc, "Name", item.id))
 
-            if (cName = "¼±ÅÃ")
+            if (cName = "ì„ íƒ")
                 state.selectCount++
         }
         else if (item.kind = 2)
@@ -4708,7 +4827,7 @@ SSOK_Expense_MSAA_WalkCount(acc, depth, state)
 }
 
 ; ------------------------------------------------------------
-; Name¿¡ "ÇàÃß°¡"°¡ Æ÷ÇÔµÇ°í Role=PushButton(43)ÀÎ °´Ã¼ ÀÚµ¿°Ë»ö
+; Nameì— "í–‰ì¶”ê°€"ê°€ í¬í•¨ë˜ê³  Role=PushButton(43)ì¸ ê°ì²´ ìë™ê²€ìƒ‰
 ; ------------------------------------------------------------
 
 SSOK_Expense_MSAA_WalkFindButton(acc, depth, state)
@@ -4723,7 +4842,7 @@ SSOK_Expense_MSAA_WalkFindButton(acc, depth, state)
     name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", 0))
     role := SSOK_Expense_MSAA_Get(acc, "Role", 0)
 
-    if (InStr(name, "ÇàÃß°¡") && role = 43)
+    if (InStr(name, "í–‰ì¶”ê°€") && role = 43)
         return {acc:acc, child:0}
 
     children := SSOK_Expense_MSAA_GetChildren(acc)
@@ -4741,7 +4860,7 @@ SSOK_Expense_MSAA_WalkFindButton(acc, depth, state)
             cName := Trim(SSOK_Expense_MSAA_Get(acc, "Name", item.id))
             cRole := SSOK_Expense_MSAA_Get(acc, "Role", item.id)
 
-            if (InStr(cName, "ÇàÃß°¡") && cRole = 43)
+            if (InStr(cName, "í–‰ì¶”ê°€") && cRole = 43)
                 return {acc:acc, child:item.id}
         }
         else if (item.kind = 2)
@@ -4910,7 +5029,7 @@ SSOK_Expense_Tab(target, count := 1)
         if (!SSOK_Expense_Active(target))
             return false
 
-        ; Nexacro°¡ ÀÌÀü ¼¿ °ªÀ» È®Á¤ÇÑ ÈÄ ´ÙÀ½ ¼¿·Î ÀÌµ¿ÇÏµµ·Ï ¿©À¯¸¦ µÒ
+        ; Nexacroê°€ ì´ì „ ì…€ ê°’ì„ í™•ì •í•œ í›„ ë‹¤ìŒ ì…€ë¡œ ì´ë™í•˜ë„ë¡ ì—¬ìœ ë¥¼ ë‘ 
         SendInput, {Tab}
         Sleep, 70
     }
@@ -4922,7 +5041,7 @@ SSOK_Expense_Unit(target, mode := "all")
     if (!SSOK_Expense_Active(target))
         return false
 
-    ; ¿øÇà¸ñ·ÏÀº Ã¹ Ç×¸ñÀÌ '°³', Ç°ÀÇ´Â '¼±ÅÃ' ´ÙÀ½ Ç×¸ñÀÌ '°³'ÀÔ´Ï´Ù.
+    ; ì›í–‰ëª©ë¡ì€ ì²« í•­ëª©ì´ 'ê°œ', í’ˆì˜ëŠ” 'ì„ íƒ' ë‹¤ìŒ í•­ëª©ì´ 'ê°œ'ì…ë‹ˆë‹¤.
     SendInput, {Home}
     Sleep, 55
     if (mode != "cause")
@@ -4944,7 +5063,7 @@ SSOK_Expense_Field(value, target, unit := false)
     {
         SendInput, {Home}
         Sleep, 30
-        SendInput, {Text}°³
+        SendInput, {Text}ê°œ
     }
     else if (value = "")
     {
@@ -4966,7 +5085,7 @@ SSOK_Expense_Field(value, target, unit := false)
         SendInput, ^v
     }
 
-    ; ±ä °ßÀû¼­¿¡¼­ ºÙ¿©³Ö±â/¼¿ È®Á¤ÀÌ ³¡³ª±â Àü¿¡ TabÀÌ µé¾î°¡´Â °ÍÀ» ¹æÁö
+    ; ê¸´ ê²¬ì ì„œì—ì„œ ë¶™ì—¬ë„£ê¸°/ì…€ í™•ì •ì´ ëë‚˜ê¸° ì „ì— Tabì´ ë“¤ì–´ê°€ëŠ” ê²ƒì„ ë°©ì§€
     Sleep, 90
     return SSOK_Expense_Active(target)
 }
@@ -4998,14 +5117,14 @@ SSOK_Expense_MSAA_Matches(acc, child, kind)
     if (!SSOK_Expense_MSAA_Usable(acc, child, kind != "add"))
         return false
     role := SSOK_Expense_MSAA_Get(acc, "Role", child)
-    name := RegExReplace(SSOK_Expense_MSAA_Get(acc, "Name", child), "[\s\x{00A0}:£º*]", "")
+    name := RegExReplace(SSOK_Expense_MSAA_Get(acc, "Name", child), "[\s\x{00A0}:ï¼š*]", "")
     if (kind = "add")
-        return role = 43 && RegExMatch(name, "^(ÇàÃß°¡|ÇàÃß°¡¹öÆ°)(\(.*\))?$")
+        return role = 43 && RegExMatch(name, "^(í–‰ì¶”ê°€|í–‰ì¶”ê°€ë²„íŠ¼)(\(.*\))?$")
     if (role != 42)
         return false
     if (kind = "title")
-        return RegExMatch(name, "^(Á¦¸ñ|Ç°ÀÇÁ¦¸ñ|¹®¼­Á¦¸ñ)(ÀÔ·Â)?$")
-    return RegExMatch(name, "^(°³¿ä|Ç°ÀÇ°³¿ä)(ÀÔ·Â)?$")
+        return RegExMatch(name, "^(ì œëª©|í’ˆì˜ì œëª©|ë¬¸ì„œì œëª©)(ì…ë ¥)?$")
+    return RegExMatch(name, "^(ê°œìš”|í’ˆì˜ê°œìš”)(ì…ë ¥)?$")
 }
 
 SSOK_Expense_MSAA_FindNamed(root, kind, target := 0)
@@ -5013,13 +5132,13 @@ SSOK_Expense_MSAA_FindNamed(root, kind, target := 0)
     state := {nodes:0, limit:30000, deadline:A_TickCount + 18000, hits:[], stopped:false, target:target, stack:[]}
     SSOK_Expense_MSAA_WalkNamed(root, 0, "", kind, state)
     n := state.hits.Length()
-    ; ¸ğµç ÈÄº¸¸¦ ÀĞ±â Àü¿¡ ¼±ÅÃÇÏ¸é µÚ¿¡ ÀÖ´Â Ç°¸ñ ¹öÆ°À» ³õÄ¡¹Ç·Î ³¡±îÁö ¼öÁıÇÕ´Ï´Ù.
+    ; ëª¨ë“  í›„ë³´ë¥¼ ì½ê¸° ì „ì— ì„ íƒí•˜ë©´ ë’¤ì— ìˆëŠ” í’ˆëª© ë²„íŠ¼ì„ ë†“ì¹˜ë¯€ë¡œ ëê¹Œì§€ ìˆ˜ì§‘í•©ë‹ˆë‹¤.
     if (state.stopped)
     {
         if (kind = "add")
             SSOK_Expense_MSAA_ChooseItemButton(state.hits) ; diagnostics only; incomplete scans never click
         SSOK_Expense_Log("search-incomplete kind=" . kind . " nodes=" . state.nodes . " candidates=" . n)
-        return {ok:false, retryable:true, nodes:state.nodes, reason:"È­¸é Å½»öÀÌ Áß´ÜµÇ°Å³ª Á¦ÇÑ ½Ã°£À» ÃÊ°úÇß½À´Ï´Ù."}
+        return {ok:false, retryable:true, nodes:state.nodes, reason:"í™”ë©´ íƒìƒ‰ì´ ì¤‘ë‹¨ë˜ê±°ë‚˜ ì œí•œ ì‹œê°„ì„ ì´ˆê³¼í–ˆìŠµë‹ˆë‹¤."}
     }
     if (kind = "add")
     {
@@ -5028,7 +5147,7 @@ SSOK_Expense_MSAA_FindNamed(root, kind, target := 0)
         return result
     }
     if (n != 1)
-        return {ok:false, nodes:state.nodes, reason:(n ? "ÀÔ·Â¶õÀ» ÇÏ³ª·Î ±¸ºĞÇÏÁö ¸øÇß½À´Ï´Ù." : "Ç¥½Ã ÁßÀÎ ´ë»ó ¿ä¼Ò¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.")}
+        return {ok:false, nodes:state.nodes, reason:(n ? "ì…ë ¥ë€ì„ í•˜ë‚˜ë¡œ êµ¬ë¶„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤." : "í‘œì‹œ ì¤‘ì¸ ëŒ€ìƒ ìš”ì†Œë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")}
     return {ok:true, hit:state.hits[1], nodes:state.nodes}
 }
 
@@ -5042,7 +5161,7 @@ SSOK_Expense_MSAA_WalkNamed(acc, depth, path, kind, state)
         state.stopped := true
         return
     }
-    ; °°Àº COM °´Ã¼°¡ ¿©·¯ °æ·Î·Î ³ëÃâµÇ¾îµµ ÇÑ ¹ø¸¸ ÀĞ½À´Ï´Ù.
+    ; ê°™ì€ COM ê°ì²´ê°€ ì—¬ëŸ¬ ê²½ë¡œë¡œ ë…¸ì¶œë˜ì–´ë„ í•œ ë²ˆë§Œ ì½ìŠµë‹ˆë‹¤.
     identity := SSOK_Expense_MSAA_Identity({acc:acc, child:0})
     if (identity != "")
     {
@@ -5060,7 +5179,7 @@ SSOK_Expense_MSAA_WalkNamed(acc, depth, path, kind, state)
     frame := {path:path, mask:0, hits:[]}
     state.stack.Push(frame)
     SSOK_Expense_MSAA_RecordNode(acc, 0, path, kind, state)
-    ; ÀÌ¸§ÀÌ ºÙÀº ÄÁÅ×ÀÌ³Êµµ ÀÚ½ÄÀ» Á¶»çÇÕ´Ï´Ù. Çì´õ³ª µ¿ÀÏ ¹öÆ°ÀÇ ³ëÃâÀÌ ÀÖÀ» ¼ö ÀÖ½À´Ï´Ù.
+    ; ì´ë¦„ì´ ë¶™ì€ ì»¨í…Œì´ë„ˆë„ ìì‹ì„ ì¡°ì‚¬í•©ë‹ˆë‹¤. í—¤ë”ë‚˜ ë™ì¼ ë²„íŠ¼ì˜ ë…¸ì¶œì´ ìˆì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
     children := SSOK_Expense_MSAA_GetChildren(acc)
     for index, item in children
     {
@@ -5089,8 +5208,8 @@ SSOK_Expense_MSAA_ResolveField(target, kind)
     root := SSOK_Expense_MSAA_GetEdufineRoot(target, false)
     if !IsObject(root)
         return ""
-    ; ÇàÃß°¡¿Í °°Àº Ç°ÀÇ ÆûÀ» ±âÁØÀ¸·Î Á¦¸ñ/°³¿äÀÇ »ó´ë °æ·Î¸¦ ´Ù½Ã °è»êÇÕ´Ï´Ù.
-    ; Àç·Î±×ÀÎÀ¸·Î »óÀ§ obj[55], obj[11] ¹øÈ£°¡ ¹Ù²î¾îµµ µû¶ó°©´Ï´Ù.
+    ; í–‰ì¶”ê°€ì™€ ê°™ì€ í’ˆì˜ í¼ì„ ê¸°ì¤€ìœ¼ë¡œ ì œëª©/ê°œìš”ì˜ ìƒëŒ€ ê²½ë¡œë¥¼ ë‹¤ì‹œ ê³„ì‚°í•©ë‹ˆë‹¤.
+    ; ì¬ë¡œê·¸ì¸ìœ¼ë¡œ ìƒìœ„ obj[55], obj[11] ë²ˆí˜¸ê°€ ë°”ë€Œì–´ë„ ë”°ë¼ê°‘ë‹ˆë‹¤.
     suffix := "/obj[6]/obj[1]/obj[1]/obj[1]/obj[8]"
     if (SubStr(SSOK_ExpenseResolvedRowPath, 1 - StrLen(suffix)) = suffix)
     {
@@ -5101,7 +5220,7 @@ SSOK_Expense_MSAA_ResolveField(target, kind)
         if (SSOK_Expense_MSAA_IsFixedTitleText(title) && SSOK_Expense_MSAA_IsFixedOverviewText(overview))
         {
             obj := kind = "title" ? title : overview
-            ; ¸í½ÃÀûÀÎ ´Ù¸¥ ÇÊµå ÀÌ¸§ÀÌ ÀÖÀ¸¸é »ó´ë À§Ä¡¸¸ ¹Ï°í ÀÔ·ÂÇÏÁö ¾Ê½À´Ï´Ù.
+            ; ëª…ì‹œì ì¸ ë‹¤ë¥¸ í•„ë“œ ì´ë¦„ì´ ìˆìœ¼ë©´ ìƒëŒ€ ìœ„ì¹˜ë§Œ ë¯¿ê³  ì…ë ¥í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
             name := Trim(SSOK_Expense_MSAA_Get(obj, "Name", 0))
             if (name = "" || SSOK_Expense_MSAA_Matches(obj, 0, kind))
                 return {acc:obj, child:0}
@@ -5128,7 +5247,7 @@ SSOK_Expense_MSAA_FocusField(field, target)
         Sleep, 70
         state := SSOK_Expense_MSAA_Get(field.acc, "State", field.child)
     }
-    ; Æ÷Ä¿½º°¡ È®ÀÎµÇÁö ¾ÊÀ¸¸é Ctrl+A/Ctrl+V¸¦ º¸³»Áö ¾Ê½À´Ï´Ù.
+    ; í¬ì»¤ìŠ¤ê°€ í™•ì¸ë˜ì§€ ì•Šìœ¼ë©´ Ctrl+A/Ctrl+Vë¥¼ ë³´ë‚´ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (!(state & 4))
         SSOK_Expense_Log("field-focus-not-confirmed")
     return (state & 4) && SSOK_Expense_Active(target)
@@ -5170,33 +5289,33 @@ SSOK_Expense_MSAA_RecordNode(acc, child, path, kind, state)
 
 SSOK_Expense_MSAA_ItemHeaderBit(name)
 {
-    name := RegExReplace(name, "[\s\x{00A0}:£º*]", "")
-    name := RegExReplace(name, "\((¿ø|ÇÊ¼ö)\)$", "")
+    name := RegExReplace(name, "[\s\x{00A0}:ï¼š*]", "")
+    name := RegExReplace(name, "\((ì›|í•„ìˆ˜)\)$", "")
 
-    ; ±¸Çü/½ÅÇü K-¿¡µàÆÄÀÎ ¹°Ç°³»¿ª ¸Ó¸®±ÛÀ» ¸ğµÎ ÀÎÁ¤ÇÕ´Ï´Ù.
-    if (name = "³»¿ë" || name = "Ç°¸ñ¸í" || name = "Ç°¸í")
+    ; êµ¬í˜•/ì‹ í˜• K-ì—ë“€íŒŒì¸ ë¬¼í’ˆë‚´ì—­ ë¨¸ë¦¬ê¸€ì„ ëª¨ë‘ ì¸ì •í•©ë‹ˆë‹¤.
+    if (name = "ë‚´ìš©" || name = "í’ˆëª©ëª…" || name = "í’ˆëª…")
         return 1
-    if (name = "±Ô°İ")
+    if (name = "ê·œê²©")
         return 2
-    if (name = "¼ö·®")
+    if (name = "ìˆ˜ëŸ‰")
         return 4
-    if (name = "´ÜÀ§")
+    if (name = "ë‹¨ìœ„")
         return 8
-    if (name = "¿¹»ó´Ü°¡" || name = "´Ü°¡")
+    if (name = "ì˜ˆìƒë‹¨ê°€" || name = "ë‹¨ê°€")
         return 16
-    if (name = "¿¹»ó±İ¾×" || name = "±İ¾×")
+    if (name = "ì˜ˆìƒê¸ˆì•¡" || name = "ê¸ˆì•¡")
         return 32
-    if (name = "Á¶´Ş¼ö¼ö·á")
+    if (name = "ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ")
         return 64
-    if (name = "¿ëµµ(Àû¿ä)" || name = "¿ëµµ" || name = "Àû¿ä")
+    if (name = "ìš©ë„(ì ìš”)" || name = "ìš©ë„" || name = "ì ìš”")
         return 128
     return 0
 }
 
 SSOK_Expense_MSAA_IsItemHeaderMask(mask)
 {
-    ; Ç°¸í + ¼ö·® + ´Ü°¡°¡ º¸ÀÌ°í, ±Ô°İ/´ÜÀ§/±İ¾× Áß ÇÏ³ª ÀÌ»óÀÌ ÇÔ²² ÀÖÀ¸¸é
-    ; ¹°Ç°³»¿ª Ç¥·Î ÆÇ´ÜÇÕ´Ï´Ù. Á¶´Ş¼ö¼ö·á/¿ëµµ´Â Á¸Àç ¿©ºÎ¿Í ¹«°üÇÕ´Ï´Ù.
+    ; í’ˆëª… + ìˆ˜ëŸ‰ + ë‹¨ê°€ê°€ ë³´ì´ê³ , ê·œê²©/ë‹¨ìœ„/ê¸ˆì•¡ ì¤‘ í•˜ë‚˜ ì´ìƒì´ í•¨ê»˜ ìˆìœ¼ë©´
+    ; ë¬¼í’ˆë‚´ì—­ í‘œë¡œ íŒë‹¨í•©ë‹ˆë‹¤. ì¡°ë‹¬ìˆ˜ìˆ˜ë£Œ/ìš©ë„ëŠ” ì¡´ì¬ ì—¬ë¶€ì™€ ë¬´ê´€í•©ë‹ˆë‹¤.
     return (mask & 21) = 21 && (mask & 42)
 }
 
@@ -5283,7 +5402,7 @@ SSOK_Expense_MSAA_ChooseItemButton(hits)
     ; Retain compatibility with screens exposing only one named button and no header names.
     if (allUnique.Length() = 1)
         return {ok:true, hit:SSOK_Expense_MSAA_PreferRowPath(allUnique[1], hits)}
-    return {ok:false, retryable:!hits.Length(), reason:(hits.Length() ? "ÇàÃß°¡ ÈÄº¸ Áß Ç°¸ñ Ç¥ÀÇ ¹öÆ°À» ±¸ºĞÇÏÁö ¸øÇß½À´Ï´Ù. Áø´Ü ±â·Ï¿¡ ÈÄº¸ °æ·Î¸¦ ³²°å½À´Ï´Ù." : "Ç¥½Ã ÁßÀÎ ÇàÃß°¡ ¹öÆ°À» Ã£Áö ¸øÇß½À´Ï´Ù.")}
+    return {ok:false, retryable:!hits.Length(), reason:(hits.Length() ? "í–‰ì¶”ê°€ í›„ë³´ ì¤‘ í’ˆëª© í‘œì˜ ë²„íŠ¼ì„ êµ¬ë¶„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ì§„ë‹¨ ê¸°ë¡ì— í›„ë³´ ê²½ë¡œë¥¼ ë‚¨ê²¼ìŠµë‹ˆë‹¤." : "í‘œì‹œ ì¤‘ì¸ í–‰ì¶”ê°€ ë²„íŠ¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")}
 }
 SSOK_Expense_MSAA_PreferRowPath(selected, aliases)
 {
@@ -5306,7 +5425,7 @@ SSOK_Expense_PathCacheFile()
     global SSOK_ConfigDir, SSOK_IniFile
     static migrated := false
 
-    ; ÁöÃâÇ°ÀÇ Àü¿ë º°µµ INI¸¦ ¸¸µéÁö ¾Ê°í SSOK °ø¿ë ssok.ini¸¦ »ç¿ëÇÕ´Ï´Ù.
+    ; ì§€ì¶œí’ˆì˜ ì „ìš© ë³„ë„ INIë¥¼ ë§Œë“¤ì§€ ì•Šê³  SSOK ê³µìš© ssok.inië¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
     if (SSOK_IniFile != "")
         file := SSOK_IniFile
     else
@@ -5315,8 +5434,8 @@ SSOK_Expense_PathCacheFile()
         file := dir . "\ssok.ini"
     }
 
-    ; ¿¹Àü ssok_expense_path.ini°¡ ÀÖÀ¸¸é ÃÖÃÊ 1È¸ ±âÁ¸ Ä³½Ã¸¦ ssok.ini·Î ¿Å±é´Ï´Ù.
-    ; ±âÁ¸ ÆÄÀÏÀº ¾ÈÀüÀ» À§ÇØ ÀÚµ¿ »èÁ¦ÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ì˜ˆì „ ssok_expense_path.iniê°€ ìˆìœ¼ë©´ ìµœì´ˆ 1íšŒ ê¸°ì¡´ ìºì‹œë¥¼ ssok.inië¡œ ì˜®ê¹ë‹ˆë‹¤.
+    ; ê¸°ì¡´ íŒŒì¼ì€ ì•ˆì „ì„ ìœ„í•´ ìë™ ì‚­ì œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (!migrated)
     {
         migrated := true
@@ -5340,7 +5459,7 @@ SSOK_Expense_MigratePathCacheToMainIni(mainFile)
 
     for _, key in keys
     {
-        ; ssok.ini¿¡ ÀÌ¹Ì °ªÀÌ ÀÖÀ¸¸é ±âÁ¸ °ªÀ» ¿ì¼±ÇÕ´Ï´Ù.
+        ; ssok.iniì— ì´ë¯¸ ê°’ì´ ìˆìœ¼ë©´ ê¸°ì¡´ ê°’ì„ ìš°ì„ í•©ë‹ˆë‹¤.
         IniRead, current, %mainFile%, ExpenseMSAA, %key%, ERROR
         if (current != "ERROR" && current != "")
             continue
@@ -5349,7 +5468,7 @@ SSOK_Expense_MigratePathCacheToMainIni(mainFile)
         if (oldValue = "ERROR" || oldValue = "")
             continue
 
-        ; RowPath´Â Çü½Ä±îÁö °ËÁõÇÏ°í, ÁÂÇ¥°ªÀº ¼ıÀÚ¸¸ ¿Å±é´Ï´Ù.
+        ; RowPathëŠ” í˜•ì‹ê¹Œì§€ ê²€ì¦í•˜ê³ , ì¢Œí‘œê°’ì€ ìˆ«ìë§Œ ì˜®ê¹ë‹ˆë‹¤.
         if (key = "RowPath")
         {
             if (!SSOK_Expense_IsRowPath(oldValue))
@@ -5379,8 +5498,8 @@ SSOK_Expense_SaveRowPath(path)
     if (!SSOK_Expense_IsRowPath(path))
         return false
     file := SSOK_Expense_PathCacheFile()
-    ; ¾²±â ±ÇÇÑÀÌ ¾ø´õ¶óµµ ¸Ş¸ğ¸® °æ·Î·Î °è¼Ó µ¿ÀÛÇÕ´Ï´Ù.
-    ; ÀúÀåµÈ °æ·Î´Â Å¬¸¯ Àü¿¡ ÇöÀç È­¸éÀÇ ¹öÆ° ÀÌ¸§/¿ªÇÒ/»óÅÂ·Î ´Ù½Ã °ËÁõÇÕ´Ï´Ù.
+    ; ì“°ê¸° ê¶Œí•œì´ ì—†ë”ë¼ë„ ë©”ëª¨ë¦¬ ê²½ë¡œë¡œ ê³„ì† ë™ì‘í•©ë‹ˆë‹¤.
+    ; ì €ì¥ëœ ê²½ë¡œëŠ” í´ë¦­ ì „ì— í˜„ì¬ í™”ë©´ì˜ ë²„íŠ¼ ì´ë¦„/ì—­í• /ìƒíƒœë¡œ ë‹¤ì‹œ ê²€ì¦í•©ë‹ˆë‹¤.
     IniRead, saved, %file%, ExpenseMSAA, RowPath, ERROR
     if (saved = path)
         return true
@@ -5390,7 +5509,7 @@ SSOK_Expense_SaveRowPath(path)
 
 SSOK_Expense_RowFields(row, mode)
 {
-    fields := [row.name, row.spec, row.qty, "°³", row.price, row.amount]
+    fields := [row.name, row.spec, row.qty, "ê°œ", row.price, row.amount]
     if (mode = "cause")
     {
         fields.Push(row.HasKey("procurementFee") ? row.procurementFee : "")
@@ -5403,7 +5522,7 @@ SSOK_Expense_InputRows(target)
 {
     global SSOK_ExpenseRows, SSOK_ExpenseMode
     saved := ClipboardAll
-    ; ½ÃÀÛ ½Ã ¼±ÅÃÇÑ ¸Ş´º¸¦ °íÁ¤: Ç°ÀÇ 6Ä­, ¿øÇà 8Ä­.
+    ; ì‹œì‘ ì‹œ ì„ íƒí•œ ë©”ë‰´ë¥¼ ê³ ì •: í’ˆì˜ 6ì¹¸, ì›í–‰ 8ì¹¸.
     mode := SSOK_ExpenseMode
     try
     {
@@ -5418,9 +5537,9 @@ SSOK_Expense_InputRows(target)
                     ok := SSOK_Expense_Field(value, target)
                 if (!ok)
                     return false
-                ; Ç°ÀÇ È­¸éÀº ±İ¾× µÚ µÎ Tab À§Ä¡¸¦ °Ç³Ê¾ß ´ÙÀ½ Çà Ç°¸íÀÔ´Ï´Ù.
-                ; ¿øÇà¸ñ·ÏÀº ¿ëµµ(Àû¿ä)¿¡¼­ ´ÙÀ½ Çà Ç°¸í±îÁö Tab 2È¸ÀÔ´Ï´Ù.
-                ; °Ç³Ê°¡´Â À§Ä¡¿¡´Â °ªÀ» ¾²°Å³ª Áö¿ìÁö ¾Ê½À´Ï´Ù.
+                ; í’ˆì˜ í™”ë©´ì€ ê¸ˆì•¡ ë’¤ ë‘ Tab ìœ„ì¹˜ë¥¼ ê±´ë„ˆì•¼ ë‹¤ìŒ í–‰ í’ˆëª…ì…ë‹ˆë‹¤.
+                ; ì›í–‰ëª©ë¡ì€ ìš©ë„(ì ìš”)ì—ì„œ ë‹¤ìŒ í–‰ í’ˆëª…ê¹Œì§€ Tab 2íšŒì…ë‹ˆë‹¤.
+                ; ê±´ë„ˆê°€ëŠ” ìœ„ì¹˜ì—ëŠ” ê°’ì„ ì“°ê±°ë‚˜ ì§€ìš°ì§€ ì•ŠìŠµë‹ˆë‹¤.
                 if (column < fields.Length())
                 {
                     if (!SSOK_Expense_Tab(target))
@@ -5448,7 +5567,7 @@ SSOK_Expense_ResetRegistration()
 {
     global SSOK_ExpenseMode, SSOK_ExpenseDetailSent, SSOK_ExpensePendingAdd
     SSOK_ExpensePendingAdd := ""
-    ; »õ °ßÀû¼­ È®ÀÎÀ» ½ÃÀÛÇÒ ¶§¸¸ 1È¸ ÀÔ·Â ±â·ÏÀ» ÃÊ±âÈ­ÇÕ´Ï´Ù.
+    ; ìƒˆ ê²¬ì ì„œ í™•ì¸ì„ ì‹œì‘í•  ë•Œë§Œ 1íšŒ ì…ë ¥ ê¸°ë¡ì„ ì´ˆê¸°í™”í•©ë‹ˆë‹¤.
     SSOK_ExpenseMode := "all"
     SSOK_ExpenseDetailSent := {}
 }
@@ -5468,17 +5587,17 @@ SSOK_Expense_Arm(mode)
     SSOK_ExpenseStage := SSOK_ExpenseMode
     Gui, SSOKExpense:Destroy
 
-    ; ÀÛÀº ToolTip ´ë½Å Å« Áß¾Ó ¾È³»Ã¢À» 3ÃÊ Ç¥½Ã
+    ; ì‘ì€ ToolTip ëŒ€ì‹  í° ì¤‘ì•™ ì•ˆë‚´ì°½ì„ 3ì´ˆ í‘œì‹œ
     SSOK_Expense_ShowModeNotice(SSOK_ExpenseMode)
 }
 
 
 ; ------------------------------------------------------------
-; µî·Ï ¹æ½Ä ¼±ÅÃ ÈÄ ¾È³»
-; - Å« ±Û¾¾
-; - °¡¿îµ¥ Á¤·Ä
-; - È­¸é Áß¾Ó
-; - 2ÃÊ ÈÄ ÀÚµ¿ Á¾·á
+; ë“±ë¡ ë°©ì‹ ì„ íƒ í›„ ì•ˆë‚´
+; - í° ê¸€ì”¨
+; - ê°€ìš´ë° ì •ë ¬
+; - í™”ë©´ ì¤‘ì•™
+; - 2ì´ˆ í›„ ìë™ ì¢…ë£Œ
 ; ------------------------------------------------------------
 SSOK_Expense_ShowModeNotice(mode)
 {
@@ -5490,15 +5609,15 @@ SSOK_Expense_ShowModeNotice(mode)
 
     if (mode = "items" || mode = "cause")
     {
-        ; ÇÑ Text ¾ÈÀÇ `n ´ë½Å µÎ °³ÀÇ Text ÄÁÆ®·Ñ·Î È®½ÇÇÏ°Ô 2ÁÙ Ç¥½Ã
-        Gui, SSOKExpenseModeNotice:Add, Text, w720 h36 Center c222222, ¸ÕÀú Ç°¸ñ³»¿ª¿¡¼­ ÇàÃß°¡·Î ºó Ä­À» ¸¸µç ÈÄ
-        Gui, SSOKExpenseModeNotice:Add, Text, y+2 w720 h36 Center c222222, Win + 1À» ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä
+        ; í•œ Text ì•ˆì˜ `n ëŒ€ì‹  ë‘ ê°œì˜ Text ì»¨íŠ¸ë¡¤ë¡œ í™•ì‹¤í•˜ê²Œ 2ì¤„ í‘œì‹œ
+        Gui, SSOKExpenseModeNotice:Add, Text, w720 h36 Center c222222, ë¨¼ì € í’ˆëª©ë‚´ì—­ì—ì„œ í–‰ì¶”ê°€ë¡œ ë¹ˆ ì¹¸ì„ ë§Œë“  í›„
+        Gui, SSOKExpenseModeNotice:Add, Text, y+2 w720 h36 Center c222222, Win + 1ì„ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”
     }
     else
     {
-        noticeText := "K¿¡µàÆÄÀÎ Ç°¸ñµî·Ï Ã¢¿¡¼­`n"
-        noticeText .= "¿¹»ê³»¿ªÀ» ¼±ÅÃ ÈÄ`n"
-        noticeText .= "´Ù½Ã WIN + 1 À» ´­·¯ÁÖ¼¼¿ä"
+        noticeText := "Kì—ë“€íŒŒì¸ í’ˆëª©ë“±ë¡ ì°½ì—ì„œ`n"
+        noticeText .= "ì˜ˆì‚°ë‚´ì—­ì„ ì„ íƒ í›„`n"
+        noticeText .= "ë‹¤ì‹œ WIN + 1 ì„ ëˆŒëŸ¬ì£¼ì„¸ìš”"
 
         Gui, SSOKExpenseModeNotice:Add, Text, w720 h100 +0x200 Center c222222, %noticeText%
     }
@@ -5542,7 +5661,7 @@ SSOK_Expense_WriteDetailOnce(target, kind, value)
     field := SSOK_Expense_MSAA_ResolveField(target, kind)
     if (!IsObject(field))
         return false
-    ; ÀĞ±â ½ÇÆĞ¸¦ ºóÄ­À¸·Î °£ÁÖÇÏÁö ¾Ê½À´Ï´Ù. ±âÁ¸ ³»¿ëÀº ±×´ë·Î º¸Á¸ÇÕ´Ï´Ù.
+    ; ì½ê¸° ì‹¤íŒ¨ë¥¼ ë¹ˆì¹¸ìœ¼ë¡œ ê°„ì£¼í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ê¸°ì¡´ ë‚´ìš©ì€ ê·¸ëŒ€ë¡œ ë³´ì¡´í•©ë‹ˆë‹¤.
     if (!SSOK_Expense_DetailIsEmpty(field))
     {
         SSOK_ExpenseDetailSent[kind] := true
@@ -5551,15 +5670,15 @@ SSOK_Expense_WriteDetailOnce(target, kind, value)
     }
     if (!SSOK_Expense_MSAA_FocusField(field, target))
         return false
-    ; Æ÷Ä¿½º¸¦ ¾ò´Â µ¿¾È °ªÀÌ ¹Ù²î¾úÀ» ¼ö ÀÖ¾î ºÙ¿©³Ö±â Á÷Àü¿¡ ´Ù½Ã È®ÀÎÇÕ´Ï´Ù.
+    ; í¬ì»¤ìŠ¤ë¥¼ ì–»ëŠ” ë™ì•ˆ ê°’ì´ ë°”ë€Œì—ˆì„ ìˆ˜ ìˆì–´ ë¶™ì—¬ë„£ê¸° ì§ì „ì— ë‹¤ì‹œ í™•ì¸í•©ë‹ˆë‹¤.
     if (!SSOK_Expense_DetailIsEmpty(field))
     {
         SSOK_ExpenseDetailSent[kind] := true
         SSOK_Expense_Log("detail-skip-changed kind=" . kind)
         return true
     }
-    ; È­¸é °ªÀÇ °ø¹é ¿©ºÎ¿Í ¹«°üÇÏ°Ô ÇÑ¹ø ½ÃµµÇÑ °³¿ä/Á¦¸ñÀº ÀçÀÔ·ÂÇÏÁö ¾Ê½À´Ï´Ù.
-    ; ÀüºÎ »èÁ¦ÇÏ°Å³ª ¼öÁ¤ÇÑ »ç¿ëÀÚ ³»¿ëÀ» ±×´ë·Î À¯ÁöÇÕ´Ï´Ù.
+    ; í™”ë©´ ê°’ì˜ ê³µë°± ì—¬ë¶€ì™€ ë¬´ê´€í•˜ê²Œ í•œë²ˆ ì‹œë„í•œ ê°œìš”/ì œëª©ì€ ì¬ì…ë ¥í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ì „ë¶€ ì‚­ì œí•˜ê±°ë‚˜ ìˆ˜ì •í•œ ì‚¬ìš©ì ë‚´ìš©ì„ ê·¸ëŒ€ë¡œ ìœ ì§€í•©ë‹ˆë‹¤.
     SSOK_ExpenseDetailSent[kind] := true
     ok := SSOK_Expense_PasteDetailText(target, value)
     SSOK_Expense_Log("detail-paste-once kind=" . kind . " completed=" . (ok ? 1 : 0))
@@ -5584,7 +5703,7 @@ SSOK_Expense_PasteDetailText(target, value, leaveField := true)
         Sleep, 120
         if (!SSOK_Expense_Active(target))
             return false
-        ; Win+3Àº °°Àº ÀÔ·ÂÄ­¿¡¼­ Win+F2·Î ÀÌ¾îÁö¹Ç·Î TabÀ» º¸³»Áö ¾Ê½À´Ï´Ù.
+        ; Win+2ì€ ê°™ì€ ì…ë ¥ì¹¸ì—ì„œ Win+F2ë¡œ ì´ì–´ì§€ë¯€ë¡œ Tabì„ ë³´ë‚´ì§€ ì•ŠìŠµë‹ˆë‹¤.
         if (leaveField)
         {
             SendInput, {Tab}
@@ -5618,8 +5737,8 @@ SSOK_Expense_RemainingRows(before, current, required)
 SSOK_Expense_ItemRowSnapshot(target)
 {
     global SSOK_ExpenseResolvedRowPath
-    ; ±âÁ¸¿¡ °üÂûÇÑ Nexacro Ç°¸ñ Ç¥¿¡¼­ '¼±ÅÃ' 2°³°¡ ºó Çà 1°³ÀÔ´Ï´Ù.
-    ; ÀüÃ¼ ÆäÀÌÁöÀÇ ´Ù¸¥ Ç¥´Â ¼¼Áö ¾Ê°í ÇàÃß°¡°¡ ¼ÓÇÑ Ç°¸ñ ¿µ¿ª¸¸ È®ÀÎÇÕ´Ï´Ù.
+    ; ê¸°ì¡´ì— ê´€ì°°í•œ Nexacro í’ˆëª© í‘œì—ì„œ 'ì„ íƒ' 2ê°œê°€ ë¹ˆ í–‰ 1ê°œì…ë‹ˆë‹¤.
+    ; ì „ì²´ í˜ì´ì§€ì˜ ë‹¤ë¥¸ í‘œëŠ” ì„¸ì§€ ì•Šê³  í–‰ì¶”ê°€ê°€ ì†í•œ í’ˆëª© ì˜ì—­ë§Œ í™•ì¸í•©ë‹ˆë‹¤.
     tail := "/obj[1]/obj[1]/obj[1]/obj[8]"
     if (SubStr(SSOK_ExpenseResolvedRowPath, 1 - StrLen(tail)) != tail)
         return -1
@@ -5648,7 +5767,7 @@ SSOK_Expense_ScanItemRows(acc, depth, state)
         state.stopped := true
         return
     }
-    ; °°Àº COM °´Ã¼°¡ ¿©·¯ °æ·Î·Î ³ëÃâµÇ¾îµµ ÇÑ ¹ø¸¸ ÀĞ½À´Ï´Ù.
+    ; ê°™ì€ COM ê°ì²´ê°€ ì—¬ëŸ¬ ê²½ë¡œë¡œ ë…¸ì¶œë˜ì–´ë„ í•œ ë²ˆë§Œ ì½ìŠµë‹ˆë‹¤.
     identity := SSOK_Expense_MSAA_Identity({acc:acc, child:0})
     if (identity != "")
     {
@@ -5665,7 +5784,7 @@ SSOK_Expense_ScanItemRows(acc, depth, state)
         return
     name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", 0))
     state.mask |= SSOK_Expense_MSAA_ItemHeaderBit(name)
-    if (name = "¼±ÅÃ")
+    if (name = "ì„ íƒ")
         state.selects++
     for _, child in SSOK_Expense_MSAA_GetChildren(acc)
     {
@@ -5683,22 +5802,22 @@ SSOK_Expense_ScanItemRows(acc, depth, state)
             }
             name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", child.id))
             state.mask |= SSOK_Expense_MSAA_ItemHeaderBit(name)
-            if (name = "¼±ÅÃ")
+            if (name = "ì„ íƒ")
                 state.selects++
         }
     }
 }
 
 ; ============================================================
-; Win+2 ½º¸¶Æ® ¿øÀÎÇàÀ§ ¼³Á¤ Áö¿ø
+; Win+5 ìŠ¤ë§ˆíŠ¸ ì›ì¸í–‰ìœ„ ì„¤ì • ì§€ì›
 ; ------------------------------------------------------------
-; ±âÁ¸ Tab È½¼ö ¹æ½Ä ´ë½Å K-¿¡µàÆÄÀÎ MSAA È­¸éÀ» ½ÇÁ¦·Î ÀĞ¾î Ã³¸®ÇÕ´Ï´Ù.
-; - °Ë¼ö¿©ºÎ      -> ¾Æ´Ï¿À
-; - ÀüÀÚÁ¶´Ş±¸¸Å  -> ÀÚÃ¼
-; - ÃÑ¿øÀÎÇàÀ§¾×À» ÀĞ¾î °³¿äÀÇ ±âÁ¸ ¼Ò¿ä¿¹»ê ±İ¾×À» ±³Ã¼
+; ê¸°ì¡´ Tab íšŸìˆ˜ ë°©ì‹ ëŒ€ì‹  K-ì—ë“€íŒŒì¸ MSAA í™”ë©´ì„ ì‹¤ì œë¡œ ì½ì–´ ì²˜ë¦¬í•©ë‹ˆë‹¤.
+; - ê²€ìˆ˜ì—¬ë¶€      -> ì•„ë‹ˆì˜¤
+; - ì „ìì¡°ë‹¬êµ¬ë§¤  -> ìì²´
+; - ì´ì›ì¸í–‰ìœ„ì•¡ì„ ì½ì–´ ê°œìš”ì˜ ê¸°ì¡´ ì†Œìš”ì˜ˆì‚° ê¸ˆì•¡ì„ êµì²´
 ;
-; ÀÌ ÆÄÀÏ »ó´ÜÀÇ #2:: ÇÖÅ°°¡ ¾Æ·¡ ÇÔ¼ö¸¦ Á÷Á¢ È£ÃâÇÕ´Ï´Ù.
-; Win+2´Â ¿ÜºÎ ¿¬°á ¾øÀÌ ÀÌ ÆÄÀÏ ³»ºÎ¿¡¼­ ¹Ù·Î ½ÇÇàµË´Ï´Ù.
+; ì´ íŒŒì¼ ìƒë‹¨ì˜ #2:: í•«í‚¤ê°€ ì•„ë˜ í•¨ìˆ˜ë¥¼ ì§ì ‘ í˜¸ì¶œí•©ë‹ˆë‹¤.
+; Win+5ëŠ” ì™¸ë¶€ ì—°ê²° ì—†ì´ ì´ íŒŒì¼ ë‚´ë¶€ì—ì„œ ë°”ë¡œ ì‹¤í–‰ë©ë‹ˆë‹¤.
 ; ============================================================
 
 SSOK_Expense_Win2Smart()
@@ -5711,7 +5830,7 @@ SSOK_Expense_Win2Smart()
     SSOK_ExpenseCancel := false
     Sleep, 80
 
-    ; 1. ÇöÀç È°¼ºÈ­µÈ K-¿¡µàÆÄÀÎ È­¸éÀ» MSAA·Î ÀĞÀ½
+    ; 1. í˜„ì¬ í™œì„±í™”ëœ K-ì—ë“€íŒŒì¸ í™”ë©´ì„ MSAAë¡œ ì½ìŒ
     target := WinExist("A")
     if (!target)
         return false
@@ -5719,31 +5838,31 @@ SSOK_Expense_Win2Smart()
     root := SSOK_Expense_MSAA_GetEdufineRoot(target, true)
     if !IsObject(root)
     {
-        MsgBox, 0x40030, °£Æí ¿øÀÎÇàÀ§ Win+2, K-¿¡µàÆÄÀÎ È­¸éÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.`n¿øÀÎÇàÀ§ µî·Ï È­¸éÀ» ¸Ç ¾ÕÀ¸·Î ¿¬ µÚ ´Ù½Ã Win+2¸¦ ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 0x40030, ê°„í¸ ì›ì¸í–‰ìœ„ Win+5, K-ì—ë“€íŒŒì¸ í™”ë©´ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`nì›ì¸í–‰ìœ„ ë“±ë¡ í™”ë©´ì„ ë§¨ ì•ìœ¼ë¡œ ì—° ë’¤ ë‹¤ì‹œ Win+5ë¥¼ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return false
     }
 
-    ToolTip, Win+2 È­¸é È®ÀÎ Áß...`n°Ë¼ö¿©ºÎ / ÀüÀÚÁ¶´Ş±¸¸Å
+    ToolTip, Win+5 í™”ë©´ í™•ì¸ ì¤‘...`nê²€ìˆ˜ì—¬ë¶€ / ì „ìì¡°ë‹¬êµ¬ë§¤
     scan := SSOK_Expense_Win2_Scan(root, target)
 
     if (!IsObject(scan) || scan.stopped)
     {
         ToolTip
-        reasonText := scan.reason = "timeout" ? "È­¸é Å½»ö ½Ã°£ ÃÊ°ú(30ÃÊ)" : scan.reason = "inactive-or-cancelled" ? "È­¸é ÀüÈ¯ ¶Ç´Â Ãë¼Ò" : scan.reason
-        MsgBox, 0x40030, °£Æí ¿øÀÎÇàÀ§ Win+2, % "Win+2 È­¸é Å½»ö Áß´Ü [°³¼± v3]`n»çÀ¯: " . reasonText . "`nÀĞÀº Ç×¸ñ: " . scan.nodes . " / Áßº¹ Á¦¿Ü: " . scan.duplicates
+        reasonText := scan.reason = "timeout" ? "í™”ë©´ íƒìƒ‰ ì‹œê°„ ì´ˆê³¼(30ì´ˆ)" : scan.reason = "inactive-or-cancelled" ? "í™”ë©´ ì „í™˜ ë˜ëŠ” ì·¨ì†Œ" : scan.reason
+        MsgBox, 0x40030, ê°„í¸ ì›ì¸í–‰ìœ„ Win+5, % "Win+5 í™”ë©´ íƒìƒ‰ ì¤‘ë‹¨ [ê°œì„  v3]`nì‚¬ìœ : " . reasonText . "`nì½ì€ í•­ëª©: " . scan.nodes . " / ì¤‘ë³µ ì œì™¸: " . scan.duplicates
         return false
     }
 
-    ; 2. °Ë¼ö¿©ºÎ -> ¾Æ´Ï¿À
+    ; 2. ê²€ìˆ˜ì—¬ë¶€ -> ì•„ë‹ˆì˜¤
     okInspect := SSOK_Expense_Win2_SetInspectionNo(target, scan.items)
     Sleep, 150
 
-    ; 3. ÀüÀÚÁ¶´Ş±¸¸Å -> ÀÚÃ¼
-    ; ÄŞº¸ Á¶ÀÛ °úÁ¤¿¡¼­ MSAA Æ®¸®°¡ ¹Ù²ğ ¼ö ÀÖÀ¸¹Ç·Î ±âÁ¸ ÇÔ¼ö ³»ºÎ ÀçÅ½»ö »ç¿ë
+    ; 3. ì „ìì¡°ë‹¬êµ¬ë§¤ -> ìì²´
+    ; ì½¤ë³´ ì¡°ì‘ ê³¼ì •ì—ì„œ MSAA íŠ¸ë¦¬ê°€ ë°”ë€” ìˆ˜ ìˆìœ¼ë¯€ë¡œ ê¸°ì¡´ í•¨ìˆ˜ ë‚´ë¶€ ì¬íƒìƒ‰ ì‚¬ìš©
     okProcure := SSOK_Expense_Win2_SetProcurementOwn(target, scan.items)
     Sleep, 180
 
-    ; 4. º¯°æµÈ È­¸éÀ» ´Ù½Ã MSAA·Î ÀĞ°í "ÃÑ¿øÀÎÇàÀ§¾×" ±İ¾×À» Ã£À½
+    ; 4. ë³€ê²½ëœ í™”ë©´ì„ ë‹¤ì‹œ MSAAë¡œ ì½ê³  "ì´ì›ì¸í–‰ìœ„ì•¡" ê¸ˆì•¡ì„ ì°¾ìŒ
     totalCauseAmount := ""
     root2 := SSOK_Expense_MSAA_GetEdufineRoot(target, true)
 
@@ -5755,7 +5874,7 @@ SSOK_Expense_Win2Smart()
             totalCauseAmount := SSOK_Expense_Win2_ReadTotalCauseAmount(scan2.items)
     }
 
-    ; 5. °³¿ä¿¡ »çÀü ÀÔ·ÂµÇ¾î ÀÖ´Â ¼Ò¿ä¿¹»ê ±İ¾×À» ÃÑ¿øÀÎÇàÀ§¾×À¸·Î ±³Ã¼
+    ; 5. ê°œìš”ì— ì‚¬ì „ ì…ë ¥ë˜ì–´ ìˆëŠ” ì†Œìš”ì˜ˆì‚° ê¸ˆì•¡ì„ ì´ì›ì¸í–‰ìœ„ì•¡ìœ¼ë¡œ êµì²´
     okOverviewAmount := false
 
     if (totalCauseAmount != "")
@@ -5763,23 +5882,23 @@ SSOK_Expense_Win2Smart()
 
     ToolTip
 
-    ; °è¾à¼³Á¤Àº ÆË¾÷À» ¿­ ¼ö ÀÖÀ¸¹Ç·Î °³¿ä °»½Å ÈÄ ¸¶Áö¸·¿¡ ½ÇÇàÇÕ´Ï´Ù.
+    ; ê³„ì•½ì„¤ì •ì€ íŒì—…ì„ ì—´ ìˆ˜ ìˆìœ¼ë¯€ë¡œ ê°œìš” ê°±ì‹  í›„ ë§ˆì§€ë§‰ì— ì‹¤í–‰í•©ë‹ˆë‹¤.
     okContract := SSOK_Expense_Win2_OpenContract(target)
 
-    ; 6. Ã³¸® °á°ú¸¦ ¾à 3ÃÊ Ç¥½Ã
-    msg := "Win+2 Ã³¸® °á°ú"
-    msg .= "`n°Ë¼ö¿©ºÎ ¡æ ¾Æ´Ï¿À: " . (okInspect ? "¿Ï·á" : "È®ÀÎ ÇÊ¿ä")
-    msg .= "`nÀüÀÚÁ¶´Ş±¸¸Å ¡æ ÀÚÃ¼: " . (okProcure ? "¿Ï·á" : "È®ÀÎ ÇÊ¿ä")
-    msg .= "`n°è¾à¼³Á¤ Å¬¸¯: " . (okContract ? "½ÇÇà" : "È®ÀÎ ÇÊ¿ä")
+    ; 6. ì²˜ë¦¬ ê²°ê³¼ë¥¼ ì•½ 3ì´ˆ í‘œì‹œ
+    msg := "Win+5 ì²˜ë¦¬ ê²°ê³¼"
+    msg .= "`nê²€ìˆ˜ì—¬ë¶€ â†’ ì•„ë‹ˆì˜¤: " . (okInspect ? "ì™„ë£Œ" : "í™•ì¸ í•„ìš”")
+    msg .= "`nì „ìì¡°ë‹¬êµ¬ë§¤ â†’ ìì²´: " . (okProcure ? "ì™„ë£Œ" : "í™•ì¸ í•„ìš”")
+    msg .= "`nê³„ì•½ì„¤ì • í´ë¦­: " . (okContract ? "ì‹¤í–‰" : "í™•ì¸ í•„ìš”")
 
     if (totalCauseAmount = "")
     {
-        msg .= "`nÃÑ¿øÀÎÇàÀ§¾× ¡æ ±İ¾×À» Ã£Áö ¸øÇÔ / È®ÀÎ ÇÊ¿ä"
+        msg .= "`nì´ì›ì¸í–‰ìœ„ì•¡ â†’ ê¸ˆì•¡ì„ ì°¾ì§€ ëª»í•¨ / í™•ì¸ í•„ìš”"
     }
     else
     {
-        msg .= "`nÃÑ¿øÀÎÇàÀ§¾× ¡æ " . SSOK_Expense_FormatNumber(totalCauseAmount) . "¿ø"
-        msg .= " / °³¿ä ±İ¾× ÀÔ·Â: " . (okOverviewAmount ? "¿Ï·á" : "È®ÀÎ ÇÊ¿ä")
+        msg .= "`nì´ì›ì¸í–‰ìœ„ì•¡ â†’ " . SSOK_Expense_FormatNumber(totalCauseAmount) . "ì›"
+        msg .= " / ê°œìš” ê¸ˆì•¡ ì…ë ¥: " . (okOverviewAmount ? "ì™„ë£Œ" : "í™•ì¸ í•„ìš”")
     }
 
     ToolTip, %msg%
@@ -5794,8 +5913,8 @@ SSOK_Expense_Win2Smart()
 }
 
 ; ------------------------------------------------------------
-; È­¸éÀÇ "ÃÑ¿øÀÎÇàÀ§¾×"À» MSAA¿¡¼­ Ã£¾Æ ¼ıÀÚ¸¸ ¹İÈ¯
-; °°Àº °´Ã¼ÀÇ Value/NameÀ» ¸ÕÀú º¸°í, ¾øÀ¸¸é °°Àº Çà ¿À¸¥ÂÊ °ªÀ» Ã£½À´Ï´Ù.
+; í™”ë©´ì˜ "ì´ì›ì¸í–‰ìœ„ì•¡"ì„ MSAAì—ì„œ ì°¾ì•„ ìˆ«ìë§Œ ë°˜í™˜
+; ê°™ì€ ê°ì²´ì˜ Value/Nameì„ ë¨¼ì € ë³´ê³ , ì—†ìœ¼ë©´ ê°™ì€ í–‰ ì˜¤ë¥¸ìª½ ê°’ì„ ì°¾ìŠµë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_Win2_ReadTotalCauseAmount(items)
 {
@@ -5804,7 +5923,7 @@ SSOK_Expense_Win2_ReadTotalCauseAmount(items)
     for _, node in items
     {
         n := SSOK_Expense_Win2_Normalize(node.name)
-        if (!RegExMatch(n, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$"))
+        if (!RegExMatch(n, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$"))
             continue
         labels.Push(node)
         value := SSOK_Expense_StrictAmount(node.value)
@@ -5827,7 +5946,7 @@ SSOK_Expense_Win2_ReadTotalCauseAmount(items)
         if (!IsObject(node.rect))
             continue
         r := node.rect
-        ; °°Àº ÁÙ¿¡¼­ ¶óº§ ¹Ù·Î ¿À¸¥ÂÊ °ª¸¸ Çã¿ëÇÕ´Ï´Ù. ³¯Â¥/¹®Àå ¼ıÀÚ´Â Á¦¿ÜÇÕ´Ï´Ù.
+        ; ê°™ì€ ì¤„ì—ì„œ ë¼ë²¨ ë°”ë¡œ ì˜¤ë¥¸ìª½ ê°’ë§Œ í—ˆìš©í•©ë‹ˆë‹¤. ë‚ ì§œ/ë¬¸ì¥ ìˆ«ìëŠ” ì œì™¸í•©ë‹ˆë‹¤.
         gap := r.x - (label.x + label.w)
         if (Abs(r.cy - label.cy) > 8 || gap < -2 || gap > 120)
             continue
@@ -5850,7 +5969,7 @@ SSOK_Expense_Win2_ReadTotalCauseAmount(items)
 SSOK_Expense_StrictAmount(text)
 {
     text := Trim(text, " `t`r`n" . Chr(160))
-    if (!RegExMatch(text, "^([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*¿ø?$", m))
+    if (!RegExMatch(text, "^([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*ì›?$", m))
         return ""
     return StrReplace(m1, ",") + 0
 }
@@ -5860,20 +5979,20 @@ SSOK_Expense_Win2_ExtractNumericAmount(text)
     if (text = "")
         return ""
 
-    ; 1,234,567¿ø / 1,234,567 / 1234567 ¸ğµÎ Çã¿ë
-    if RegExMatch(text, "([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{4,})\s*¿ø?", m)
+    ; 1,234,567ì› / 1,234,567 / 1234567 ëª¨ë‘ í—ˆìš©
+    if RegExMatch(text, "([0-9]{1,3}(?:,[0-9]{3})+|[0-9]{4,})\s*ì›?", m)
         return RegExReplace(m1, "[^0-9]", "")
 
-    ; ¼Ò¾×µµ Çã¿ëÇÏµÇ 0Àº Á¦¿Ü
-    if RegExMatch(text, "(?:^|[^0-9])([1-9][0-9]{0,2})\s*¿ø(?:$|[^0-9])", m)
+    ; ì†Œì•¡ë„ í—ˆìš©í•˜ë˜ 0ì€ ì œì™¸
+    if RegExMatch(text, "(?:^|[^0-9])([1-9][0-9]{0,2})\s*ì›(?:$|[^0-9])", m)
         return m1 + 0
 
     return ""
 }
 
 ; ------------------------------------------------------------
-; °³¿äÀÇ »çÀüÀÔ·ÂµÈ "¼Ò¿ä¿¹»ê" ±İ¾× ºÎºĞ¸¸ ÃÑ¿øÀÎÇàÀ§¾×À¸·Î ±³Ã¼
-; °³¿äÀÇ ³ª¸ÓÁö ¹®±¸´Â ±×´ë·Î À¯ÁöÇÕ´Ï´Ù.
+; ê°œìš”ì˜ ì‚¬ì „ì…ë ¥ëœ "ì†Œìš”ì˜ˆì‚°" ê¸ˆì•¡ ë¶€ë¶„ë§Œ ì´ì›ì¸í–‰ìœ„ì•¡ìœ¼ë¡œ êµì²´
+; ê°œìš”ì˜ ë‚˜ë¨¸ì§€ ë¬¸êµ¬ëŠ” ê·¸ëŒ€ë¡œ ìœ ì§€í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_Win2_ReplaceOverviewAmount(target, amount)
 {
@@ -5889,24 +6008,24 @@ SSOK_Expense_Win2_ReplaceOverviewAmount(target, amount)
     if (currentText = "")
         currentText := SSOK_Expense_MSAA_Get(field.acc, "Name", field.child)
 
-    if (currentText = "" || !InStr(currentText, "¼Ò¿ä¿¹»ê"))
+    if (currentText = "" || !InStr(currentText, "ì†Œìš”ì˜ˆì‚°"))
         return false
 
     amountNumber := SSOK_Expense_FormatNumber(amount)
     amountKorean := SSOK_Expense_NumberToKorean(amount)
-    newAmountText := "±İ" . amountNumber . "¿ø(±İ" . amountKorean . "¿ø)"
+    newAmountText := "ê¸ˆ" . amountNumber . "ì›(ê¸ˆ" . amountKorean . "ì›)"
 
-    ; ±âÁ¸:
-    ;   ³ª. ¼Ò¿ä¿¹»ê: ±İ935,000¿ø(±İ±¸½Ê»ï¸¸¿ÀÃµ¿ø)
-    ; ±İ¾× ºÎºĞ¸¸ ±³Ã¼ÇÏ°í ¾ÕµÚ ¹®±¸´Â ±×´ë·Î µÓ´Ï´Ù.
-    pattern := "(¼Ò¿ä¿¹»ê\s*:\s*)±İ?\s*[0-9][0-9,]*\s*¿ø(?:\s*\(±İ[^)\r\n]*¿ø\))?"
+    ; ê¸°ì¡´:
+    ;   ë‚˜. ì†Œìš”ì˜ˆì‚°: ê¸ˆ935,000ì›(ê¸ˆêµ¬ì‹­ì‚¼ë§Œì˜¤ì²œì›)
+    ; ê¸ˆì•¡ ë¶€ë¶„ë§Œ êµì²´í•˜ê³  ì•ë’¤ ë¬¸êµ¬ëŠ” ê·¸ëŒ€ë¡œ ë‘¡ë‹ˆë‹¤.
+    pattern := "(ì†Œìš”ì˜ˆì‚°\s*:\s*)ê¸ˆ?\s*[0-9][0-9,]*\s*ì›(?:\s*\(ê¸ˆ[^)\r\n]*ì›\))?"
     replacement := "$1" . newAmountText
     changedText := RegExReplace(currentText, pattern, replacement, replacedCount, 1)
 
-    ; È­¸é ¹®±¸°¡ Á¶±İ ´Ù¸¥ °æ¿ì: ¼Ò¿ä¿¹»ê: µÚÀÇ ÇÑ ÁÙ¸¸ ±³Ã¼
+    ; í™”ë©´ ë¬¸êµ¬ê°€ ì¡°ê¸ˆ ë‹¤ë¥¸ ê²½ìš°: ì†Œìš”ì˜ˆì‚°: ë’¤ì˜ í•œ ì¤„ë§Œ êµì²´
     if (replacedCount = 0)
     {
-        pattern2 := "(¼Ò¿ä¿¹»ê\s*:\s*)[^\r\n]*"
+        pattern2 := "(ì†Œìš”ì˜ˆì‚°\s*:\s*)[^\r\n]*"
         changedText := RegExReplace(currentText, pattern2, "$1" . newAmountText, replacedCount, 1)
     }
 
@@ -5937,7 +6056,7 @@ SSOK_Expense_Win2_ReplaceOverviewAmount(target, amount)
         if (!WinActive("ahk_id " . target))
             return false
 
-        ; °¡´ÉÇÑ °æ¿ì ½ÇÁ¦ ¹İ¿µ°ª±îÁö È®ÀÎ
+        ; ê°€ëŠ¥í•œ ê²½ìš° ì‹¤ì œ ë°˜ì˜ê°’ê¹Œì§€ í™•ì¸
         verify := SSOK_Expense_MSAA_Get(field.acc, "Value", field.child)
 
         if (verify = "")
@@ -5963,10 +6082,10 @@ SSOK_Expense_Win2_OpenContract(target)
     scan := SSOK_Expense_Win2_Scan(root, target)
     if (scan.stopped)
         return false
-    hits := SSOK_Expense_Win2_FindExact(scan.items, ["°è¾à¼³Á¤"], "43")
+    hits := SSOK_Expense_Win2_FindExact(scan.items, ["ê³„ì•½ì„¤ì •"], "43")
     if (hits.Length() != 1)
         return false
-    ; Æ÷Ä¿½º¸¸ ¿Å±â´Â µ¿ÀÛÀ» Å¬¸¯ ¼º°øÀ¸·Î Ã³¸®ÇÏÁö ¾Ê½À´Ï´Ù.
+    ; í¬ì»¤ìŠ¤ë§Œ ì˜®ê¸°ëŠ” ë™ì‘ì„ í´ë¦­ ì„±ê³µìœ¼ë¡œ ì²˜ë¦¬í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     try
     {
         hits[1].acc.accDoDefaultAction(hits[1].child)
@@ -5997,7 +6116,7 @@ SSOK_Expense_Win2_Walk(acc, depth, state)
         return
     }
 
-    ; °°Àº COM °´Ã¼°¡ ¿©·¯ °æ·Î·Î ³ëÃâµÇ¾îµµ ÇÑ ¹ø¸¸ ÀĞ½À´Ï´Ù.
+    ; ê°™ì€ COM ê°ì²´ê°€ ì—¬ëŸ¬ ê²½ë¡œë¡œ ë…¸ì¶œë˜ì–´ë„ í•œ ë²ˆë§Œ ì½ìŠµë‹ˆë‹¤.
     identity := SSOK_Expense_MSAA_Identity({acc:acc, child:0})
     if (identity != "")
     {
@@ -6010,7 +6129,7 @@ SSOK_Expense_Win2_Walk(acc, depth, state)
     }
     state.nodes++
     status := SSOK_Expense_MSAA_Get(acc, "State", 0)
-    ; ·çÆ® ¾Æ·¡ ¼û±è/È­¸é ¹Û ºĞ±â´Â ÇöÀç Ç¥½ÃµÈ Ç×¸ñ Å½»ö¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù.
+    ; ë£¨íŠ¸ ì•„ë˜ ìˆ¨ê¹€/í™”ë©´ ë°– ë¶„ê¸°ëŠ” í˜„ì¬ í‘œì‹œëœ í•­ëª© íƒìƒ‰ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤.
     if (status != "" && ((status & 0x8000) || (depth > 0 && (status & 0x10000))))
         return
 
@@ -6044,7 +6163,7 @@ SSOK_Expense_Win2_Walk(acc, depth, state)
 SSOK_Expense_Win2_Record(acc, child, state, status := "")
 {
     role := SSOK_Expense_MSAA_Get(acc, "Role", child)
-    ; ±¸Á¶¿ë ÄÁÅ×ÀÌ³ÊÀÇ ÀÌ¸§/°ª/ÁÂÇ¥´Â ÀÔ·Â Ç×¸ñ ¸ÅÄª¿¡ »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; êµ¬ì¡°ìš© ì»¨í…Œì´ë„ˆì˜ ì´ë¦„/ê°’/ì¢Œí‘œëŠ” ì…ë ¥ í•­ëª© ë§¤ì¹­ì— ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (InStr(",9,10,15,16,18,20,24,25,26,", "," . role . ","))
         return
     name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", child))
@@ -6054,16 +6173,16 @@ SSOK_Expense_Win2_Record(acc, child, state, status := "")
     if (status != "" && (status & 0x8000))
         return
 
-    ; ÅØ½ºÆ®°¡ ¾ø´Â ÀÔ·Â/ÄŞº¸/¶óµğ¿Àµµ ¶óº§ ±ÙÁ¢ Å½»ö¿¡ ÇÊ¿äÇÕ´Ï´Ù.
+    ; í…ìŠ¤íŠ¸ê°€ ì—†ëŠ” ì…ë ¥/ì½¤ë³´/ë¼ë””ì˜¤ë„ ë¼ë²¨ ê·¼ì ‘ íƒìƒ‰ì— í•„ìš”í•©ë‹ˆë‹¤.
     if (name = "" && value = "" && role != 42 && role != 43 && role != 44 && role != 45 && role != 46)
         return
 
-    ; Win+3Àº ÃÑ¾×/°³¿ä ÈÄº¸¿¡¸¸ ÁÂÇ¥¸¦ ¿äÃ»ÇÕ´Ï´Ù.
-    ; ÀüÃ¼ ÄÁÆ®·ÑÀÇ accLocation È£ÃâÀ» ÇÇÇÏµÇ Å½»ö ÀÚÃ¼´Â ³¡±îÁö ¼öÇàÇÕ´Ï´Ù.
+    ; Win+2ì€ ì´ì•¡/ê°œìš” í›„ë³´ì—ë§Œ ì¢Œí‘œë¥¼ ìš”ì²­í•©ë‹ˆë‹¤.
+    ; ì „ì²´ ì»¨íŠ¸ë¡¤ì˜ accLocation í˜¸ì¶œì„ í”¼í•˜ë˜ íƒìƒ‰ ìì²´ëŠ” ëê¹Œì§€ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     if (state.overviewOnly)
     {
         n := SSOK_Expense_Win2_Normalize(name)
-        relevant := RegExMatch(n, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$")
+        relevant := RegExMatch(n, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$")
             || (role = 42 && RegExMatch(value, SSOK_Expense_Win3AmountPattern()))
             || SSOK_Expense_StrictAmount(value) != "" || SSOK_Expense_StrictAmount(name) != ""
         if (!relevant)
@@ -6092,7 +6211,7 @@ SSOK_Expense_Win2_GetRect(acc, child)
 SSOK_Expense_Win2_Normalize(text)
 {
     text := Trim(text)
-    text := RegExReplace(text, "[\s\x{00A0}:£º*¡¤]", "")
+    text := RegExReplace(text, "[\s\x{00A0}:ï¼š*Â·]", "")
     return text
 }
 
@@ -6128,7 +6247,7 @@ SSOK_Expense_Win2_FindLabel(items, names)
     if (!hits.Length())
         return ""
 
-    ; È­¸é¿¡ ½ÇÁ¦ À§Ä¡°¡ ÀÖ´Â ÅØ½ºÆ® ¶óº§À» ¿ì¼±ÇÕ´Ï´Ù.
+    ; í™”ë©´ì— ì‹¤ì œ ìœ„ì¹˜ê°€ ìˆëŠ” í…ìŠ¤íŠ¸ ë¼ë²¨ì„ ìš°ì„ í•©ë‹ˆë‹¤.
     for _, node in hits
     {
         if (IsObject(node.rect) && node.role = 42)
@@ -6178,7 +6297,7 @@ SSOK_Expense_Win2_FindNear(items, anchor, roles, exactNames := "", maxY := 95)
         if (dy > maxY)
             continue
 
-        ; °°Àº Çà¿¡¼­ ¶óº§ ¿À¸¥ÂÊÀÇ ÄÁÆ®·ÑÀ» °¡Àå ¿ì¼±ÇÕ´Ï´Ù.
+        ; ê°™ì€ í–‰ì—ì„œ ë¼ë²¨ ì˜¤ë¥¸ìª½ì˜ ì»¨íŠ¸ë¡¤ì„ ê°€ì¥ ìš°ì„ í•©ë‹ˆë‹¤.
         dx := node.rect.cx - anchor.rect.cx
         if (dx < -60)
             continue
@@ -6222,15 +6341,15 @@ SSOK_Expense_Win2_ActivateNode(node, target)
 
 SSOK_Expense_Win2_SetInspectionNo(target, items)
 {
-    label := SSOK_Expense_Win2_FindLabel(items, ["°Ë¼ö¿©ºÎ", "°Ë¼ö ¿©ºÎ"])
+    label := SSOK_Expense_Win2_FindLabel(items, ["ê²€ìˆ˜ì—¬ë¶€", "ê²€ìˆ˜ ì—¬ë¶€"])
     noNode := ""
 
     if IsObject(label)
-        noNode := SSOK_Expense_Win2_FindNear(items, label, "45,44,43,42", ["¾Æ´Ï¿À", "¾Æ´Ï¿ä"], 80)
+        noNode := SSOK_Expense_Win2_FindNear(items, label, "45,44,43,42", ["ì•„ë‹ˆì˜¤", "ì•„ë‹ˆìš”"], 80)
 
     if !IsObject(noNode)
     {
-        hits := SSOK_Expense_Win2_FindExact(items, ["¾Æ´Ï¿À", "¾Æ´Ï¿ä"], "45,44,43")
+        hits := SSOK_Expense_Win2_FindExact(items, ["ì•„ë‹ˆì˜¤", "ì•„ë‹ˆìš”"], "45,44,43")
         if (hits.Length() = 1)
             noNode := hits[1]
     }
@@ -6238,7 +6357,7 @@ SSOK_Expense_Win2_SetInspectionNo(target, items)
     if !IsObject(noNode)
         return false
 
-    ; MSAA checked »óÅÂ(0x10)ÀÌ¸é ÀÌ¹Ì ¾Æ´Ï¿À°¡ ¼±ÅÃµÈ »óÅÂÀÔ´Ï´Ù.
+    ; MSAA checked ìƒíƒœ(0x10)ì´ë©´ ì´ë¯¸ ì•„ë‹ˆì˜¤ê°€ ì„ íƒëœ ìƒíƒœì…ë‹ˆë‹¤.
     if (noNode.state != "" && (noNode.state & 0x10))
         return true
 
@@ -6270,20 +6389,20 @@ SSOK_Expense_Win2_SelectOwnKeys(target)
 }
 SSOK_Expense_Win2_SetProcurementOwn(target, items)
 {
-    labelNames := ["ÀüÀÚÁ¶´Ş±¸¸Å", "ÀüÀÚµµ´Ş±¸¸Å"]
+    labelNames := ["ì „ìì¡°ë‹¬êµ¬ë§¤", "ì „ìë„ë‹¬êµ¬ë§¤"]
     label := SSOK_Expense_Win2_FindLabel(items, labelNames)
     combo := ""
 
-    ; ¶óº§ ÀÚÃ¼°¡ ComboBox·Î ³ëÃâµÇ´Â °æ¿ì
+    ; ë¼ë²¨ ìì²´ê°€ ComboBoxë¡œ ë…¸ì¶œë˜ëŠ” ê²½ìš°
     hits := SSOK_Expense_Win2_FindExact(items, labelNames, "46")
     if (hits.Length())
         combo := hits[1]
 
-    ; ¶óº§°ú º°µµÀÇ ComboBoxÀÎ °æ¿ì
+    ; ë¼ë²¨ê³¼ ë³„ë„ì˜ ComboBoxì¸ ê²½ìš°
     if (!IsObject(combo) && IsObject(label))
         combo := SSOK_Expense_Win2_FindNear(items, label, "46", "", 90)
 
-    ; ÀÏºÎ Nexacro È­¸éÀº ComboBox¸¦ editable text(role 42)·Î ³ëÃâÇÕ´Ï´Ù.
+    ; ì¼ë¶€ Nexacro í™”ë©´ì€ ComboBoxë¥¼ editable text(role 42)ë¡œ ë…¸ì¶œí•©ë‹ˆë‹¤.
     if (!IsObject(combo) && IsObject(label))
     {
         candidate := SSOK_Expense_Win2_FindNear(items, label, "42", "", 90)
@@ -6294,12 +6413,12 @@ SSOK_Expense_Win2_SetProcurementOwn(target, items)
     if !IsObject(combo)
         return false
 
-    if (SSOK_Expense_Win2_Normalize(combo.value) = "ÀÚÃ¼"
-        || SSOK_Expense_Win2_Normalize(combo.name) = "ÀÚÃ¼")
+    if (SSOK_Expense_Win2_Normalize(combo.value) = "ìì²´"
+        || SSOK_Expense_Win2_Normalize(combo.name) = "ìì²´")
         return true
 
-    ; ¸ñ·Ï: ¼±ÅÃ / G2B(Áß¾ÓÁ¶´Ş) / S2B / eaT / ÀÚÃ¼ / G2B(ÀÚÃ¼Á¶´Ş)
-    ; ±âº»µ¿ÀÛÀÌ Æ÷Ä¿½º¸¸ ¿Å±â´Â Nexacro ÄŞº¸µµ ¸í½ÃÀûÀ¸·Î ÆîÄ¨´Ï´Ù.
+    ; ëª©ë¡: ì„ íƒ / G2B(ì¤‘ì•™ì¡°ë‹¬) / S2B / eaT / ìì²´ / G2B(ìì²´ì¡°ë‹¬)
+    ; ê¸°ë³¸ë™ì‘ì´ í¬ì»¤ìŠ¤ë§Œ ì˜®ê¸°ëŠ” Nexacro ì½¤ë³´ë„ ëª…ì‹œì ìœ¼ë¡œ í¼ì¹©ë‹ˆë‹¤.
     if (!SSOK_Expense_MSAA_FocusField(combo, target))
     {
         SSOK_Expense_Log("win2-procurement-focus-failed")
@@ -6307,13 +6426,13 @@ SSOK_Expense_Win2_SetProcurementOwn(target, items)
     }
     if (!SSOK_Expense_Win2_SelectOwnKeys(target))
         return false
-    ; Å° Àü¼Û ¼º°ø¸¸À¸·Î ¿Ï·á·Î º¸°íÇÏÁö ¾Ê½À´Ï´Ù.
+    ; í‚¤ ì „ì†¡ ì„±ê³µë§Œìœ¼ë¡œ ì™„ë£Œë¡œ ë³´ê³ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     Loop, 4
     {
         if (!SSOK_Expense_Active(target))
             return false
         current := SSOK_Expense_MSAA_Get(combo.acc, "Value", combo.child)
-        if (SSOK_Expense_Win2_Normalize(current) = "ÀÚÃ¼")
+        if (SSOK_Expense_Win2_Normalize(current) = "ìì²´")
         {
             SSOK_Expense_Log("win2-procurement-own-verified")
             return true
@@ -6326,7 +6445,7 @@ SSOK_Expense_Win2_SetProcurementOwn(target, items)
 
 SSOK_Expense_Win2_ReadOverviewAmount(target, items := "")
 {
-    ; Win+1¿¡¼­ ÀÌ¹Ì °ËÁõÇÑ °³¿ä ÇÊµå Å½»ö ·ÎÁ÷À» ¿ì¼± Àç»ç¿ëÇÕ´Ï´Ù.
+    ; Win+1ì—ì„œ ì´ë¯¸ ê²€ì¦í•œ ê°œìš” í•„ë“œ íƒìƒ‰ ë¡œì§ì„ ìš°ì„  ì¬ì‚¬ìš©í•©ë‹ˆë‹¤.
     field := SSOK_Expense_MSAA_ResolveField(target, "overview")
     if IsObject(field)
     {
@@ -6338,13 +6457,13 @@ SSOK_Expense_Win2_ReadOverviewAmount(target, items := "")
             return amount
     }
 
-    ; °³¿ä ÇÊµå ÀÌ¸§ÀÌ ¼¼¼Ç¿¡ µû¶ó ´Ù¸£°Ô ³ëÃâµÇ´Â °æ¿ì ÀüÃ¼ Ç¥½Ã ÅØ½ºÆ®¿¡¼­ º¸Á¶ Å½»öÇÕ´Ï´Ù.
+    ; ê°œìš” í•„ë“œ ì´ë¦„ì´ ì„¸ì…˜ì— ë”°ë¼ ë‹¤ë¥´ê²Œ ë…¸ì¶œë˜ëŠ” ê²½ìš° ì „ì²´ í‘œì‹œ í…ìŠ¤íŠ¸ì—ì„œ ë³´ì¡° íƒìƒ‰í•©ë‹ˆë‹¤.
     if IsObject(items)
     {
         for _, node in items
         {
             text := node.value != "" ? node.value : node.name
-            if (!InStr(text, "¼Ò¿ä¿¹»ê") && !InStr(text, "±İ¾×"))
+            if (!InStr(text, "ì†Œìš”ì˜ˆì‚°") && !InStr(text, "ê¸ˆì•¡"))
                 continue
             amount := SSOK_Expense_Win2_ExtractAmount(text)
             if (amount != "")
@@ -6359,14 +6478,14 @@ SSOK_Expense_Win2_ExtractAmount(text)
     if (text = "")
         return ""
 
-    if RegExMatch(text, "¼Ò¿ä¿¹»ê\s*[:£º]?\s*±İ?\s*([0-9][0-9,]*)\s*¿ø", m)
+    if RegExMatch(text, "ì†Œìš”ì˜ˆì‚°\s*[:ï¼š]?\s*ê¸ˆ?\s*([0-9][0-9,]*)\s*ì›", m)
         return RegExReplace(m1, "[^0-9]", "")
 
-    if RegExMatch(text, "±İ¾×\s*[:£º]?\s*±İ?\s*([0-9][0-9,]*)\s*¿ø", m)
+    if RegExMatch(text, "ê¸ˆì•¡\s*[:ï¼š]?\s*ê¸ˆ?\s*([0-9][0-9,]*)\s*ì›", m)
         return RegExReplace(m1, "[^0-9]", "")
 
-    ; °³¿ä ¾È¿¡ ±İ¾× Ç¥±â°¡ ÇÏ³ª»ÓÀÎ °æ¿ì¸¦ À§ÇÑ ÃÖÁ¾ º¸Á¶ ÆĞÅÏ
-    if RegExMatch(text, "±İ\s*([0-9][0-9,]*)\s*¿ø", m)
+    ; ê°œìš” ì•ˆì— ê¸ˆì•¡ í‘œê¸°ê°€ í•˜ë‚˜ë¿ì¸ ê²½ìš°ë¥¼ ìœ„í•œ ìµœì¢… ë³´ì¡° íŒ¨í„´
+    if RegExMatch(text, "ê¸ˆ\s*([0-9][0-9,]*)\s*ì›", m)
         return RegExReplace(m1, "[^0-9]", "")
 
     return ""
@@ -6374,14 +6493,14 @@ SSOK_Expense_Win2_ExtractAmount(text)
 
 SSOK_Expense_Win2_SetCauseAmount(target, items, amount)
 {
-    label := SSOK_Expense_Win2_FindLabel(items, ["¿øÀÎÇàÀ§¾×", "¿øÀÎ ÇàÀ§¾×"])
+    label := SSOK_Expense_Win2_FindLabel(items, ["ì›ì¸í–‰ìœ„ì•¡", "ì›ì¸ í–‰ìœ„ì•¡"])
     field := ""
 
-    ; ¿øÀÎÇàÀ§¾×ÀÌ¶ó´Â ÀÌ¸§ ÀÚÃ¼¸¦ °¡Áø ÆíÁı ÄÁÆ®·ÑÀ» ¸ÕÀú Ã£½À´Ï´Ù.
+    ; ì›ì¸í–‰ìœ„ì•¡ì´ë¼ëŠ” ì´ë¦„ ìì²´ë¥¼ ê°€ì§„ í¸ì§‘ ì»¨íŠ¸ë¡¤ì„ ë¨¼ì € ì°¾ìŠµë‹ˆë‹¤.
     for _, node in items
     {
         n := SSOK_Expense_Win2_Normalize(node.name)
-        if (!RegExMatch(n, "^¿øÀÎÇàÀ§¾×(ÀÔ·Â)?$") || node.role != 42)
+        if (!RegExMatch(n, "^ì›ì¸í–‰ìœ„ì•¡(ì…ë ¥)?$") || node.role != 42)
             continue
         if (SSOK_Expense_MSAA_Usable(node.acc, node.child, true))
         {
@@ -6390,7 +6509,7 @@ SSOK_Expense_Win2_SetCauseAmount(target, items, amount)
         }
     }
 
-    ; ¶óº§ ¿À¸¥ÂÊÀÇ ÆíÁı °¡´ÉÇÑ ÀÔ·ÂÄ­À» Ã£½À´Ï´Ù.
+    ; ë¼ë²¨ ì˜¤ë¥¸ìª½ì˜ í¸ì§‘ ê°€ëŠ¥í•œ ì…ë ¥ì¹¸ì„ ì°¾ìŠµë‹ˆë‹¤.
     if (!IsObject(field) && IsObject(label))
     {
         near := SSOK_Expense_Win2_FindNear(items, label, "42", "", 80)
@@ -6427,25 +6546,17 @@ SSOK_Expense_Win2_SetCauseAmount(target, items, amount)
 }
 
 ; =========================================================
-; Win + 1 / Win + 3 K-¿¡µàÆÄÀÎ º¸Á¶ ½ÇÇà ·çÆ¾
-; - ±âÁ¸ ssok_tool.ahk¿¡ ÀÖ´ø ±â´ÉÀ» ±×´ë·Î ÀÌµ¿
-; - Win+1 / Win+2 / Win+3 °ü·Ã ±â´ÉÀ» expense ¸ğµâ¿¡¼­ ÀÏ°ı °ü¸®
+; Win + 1 / Win + 3 K-ì—ë“€íŒŒì¸ ë³´ì¡° ì‹¤í–‰ ë£¨í‹´
+; - ê¸°ì¡´ ssok_tool.ahkì— ìˆë˜ ê¸°ëŠ¥ì„ ê·¸ëŒ€ë¡œ ì´ë™
+; - Win+1 / Win+5 / Win+2 ê´€ë ¨ ê¸°ëŠ¥ì„ expense ëª¨ë“ˆì—ì„œ ì¼ê´„ ê´€ë¦¬
 ; =========================================================
 ; =========================================================
-; Win + 4 : K-¿¡µàÆÄÀÎ »ç¿ëÀÚ ÁöÁ¤ Tab ¼ø¼­ ½ÇÇà
+; Win + 4 : K-ì—ë“€íŒŒì¸ ì‚¬ìš©ì ì§€ì • Tab ìˆœì„œ ì‹¤í–‰
 ; ---------------------------------------------------------
-; ¼ø¼­: Tab 12 ¡æ Left 1 ¡æ Tab 7 ¡æ Space ¡æ Tab 1 ¡æ Space ¡æ Tab 16 ¡æ Down 1 ¡æ 3ÃÊ ´ë±â ¡æ Shift+Tab 42 ¡æ Enter ¡æ Enter
+; ìˆœì„œ: Tab 12 â†’ Left 1 â†’ Tab 7 â†’ Space â†’ Tab 1 â†’ Space â†’ Tab 16 â†’ Down 1 â†’ 3ì´ˆ ëŒ€ê¸° â†’ Shift+Tab 42 â†’ Enter â†’ Enter
 ; =========================================================
 #If SSOK_Expense_HotkeyContext()
-#3::
-    KeyWait, LWin
-    KeyWait, RWin
-    SSOK_Expense_Win3Overview()
-return
 
-#4::
-    Gosub, SSOK_Expense_DoWin4_KEdufine_TabSeq
-return
 #If
 
 SSOK_Expense_HotkeyContext()
@@ -6456,14 +6567,14 @@ SSOK_Expense_HotkeyContext()
 
 ; =========================================================
 ; =========================================================
-; ¿øÀÎÇàÀ§À¯Çü¼±ÅÃ È®ÀÎ ÈÄ Win+2 µŞºÎºĞ ÀÚµ¿ ½ÇÇà
+; ì›ì¸í–‰ìœ„ìœ í˜•ì„ íƒ í™•ì¸ í›„ Win+5 ë’·ë¶€ë¶„ ìë™ ì‹¤í–‰
 ; ---------------------------------------------------------
-; ÇöÀç ºñÈ°¼ºÈ­: SSOK_EnableCauseTypeAutoAfter := 1 ·Î ÄÑ±â Àü±îÁö ½ÇÇàµÇÁö ¾Ê½À´Ï´Ù.
-; UIA/¸¶¿ì½º À§Ä¡ ÆÇµ¶Àº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
-; º°µµ ¼±ÅÃÃ¢ Á¦¸ñÀÌ ÀâÈ÷´Â °æ¿ì¿¡¸¸, ¼±ÅÃ ÈÄ Ã¢ÀÌ ´İÈ÷¸é Space ¾øÀÌ Tab 10ºÎÅÍ ½ÇÇà
+; í˜„ì¬ ë¹„í™œì„±í™”: SSOK_EnableCauseTypeAutoAfter := 1 ë¡œ ì¼œê¸° ì „ê¹Œì§€ ì‹¤í–‰ë˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+; UIA/ë§ˆìš°ìŠ¤ ìœ„ì¹˜ íŒë…ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+; ë³„ë„ ì„ íƒì°½ ì œëª©ì´ ì¡íˆëŠ” ê²½ìš°ì—ë§Œ, ì„ íƒ í›„ ì°½ì´ ë‹«íˆë©´ Space ì—†ì´ Tab 10ë¶€í„° ì‹¤í–‰
 ; =========================================================
-; ¿øÀÎÇàÀ§À¯Çü¼±ÅÃ ÈÄ Enter/LButton ÀÚµ¿°¨½Ã´Â ÇöÀç ºñÈ°¼ºÈ­ »óÅÂÀÌ¹Ç·Î
-; ´Ù¸¥ ¸ğµâÀÇ µ¿ÀÏ ÇÖÅ°¿Í Ãæµ¹ÇÏÁö ¾Êµµ·Ï ÇÖÅ° µî·ÏÀº ÇÏÁö ¾Ê½À´Ï´Ù.
+; ì›ì¸í–‰ìœ„ìœ í˜•ì„ íƒ í›„ Enter/LButton ìë™ê°ì‹œëŠ” í˜„ì¬ ë¹„í™œì„±í™” ìƒíƒœì´ë¯€ë¡œ
+; ë‹¤ë¥¸ ëª¨ë“ˆì˜ ë™ì¼ í•«í‚¤ì™€ ì¶©ëŒí•˜ì§€ ì•Šë„ë¡ í•«í‚¤ ë“±ë¡ì€ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 SSOK_Expense_Win1_AutoAfterTypeConfirm_Start:
     if (SSOK_Expense_Win1_AutoAfterTypeConfirmPending)
         return
@@ -6523,11 +6634,11 @@ SSOK_Expense_DoWin1_KEdufine_TabSeq_10_1_4:
     SetKeyDelay, 80, 40
     Sleep, 150
 
-    ToolTip, Win+1 K-¿¡µàÆÄÀÎ »ç¿ëÀÚ ÁöÁ¤ Tab ¼ø¼­ ½ÇÇà Áß...
+    ToolTip, Win+1 K-ì—ë“€íŒŒì¸ ì‚¬ìš©ì ì§€ì • Tab ìˆœì„œ ì‹¤í–‰ ì¤‘...
     SetTimer, SSOK_Expense_Win1_TabSeq_ClearTip, -2500
 
-    ; ¿äÃ» ¼ø¼­ ±×´ë·Î ½ÇÇà
-    ; Tab 10¹ø ¡æ ¡é 1¹ø ¡æ Tab 1¹ø ¡æ ¡é 4¹ø ¡æ Tab 2¹ø ¡æ Enter ¡æ 11 ¡æ Enter
+    ; ìš”ì²­ ìˆœì„œ ê·¸ëŒ€ë¡œ ì‹¤í–‰
+    ; Tab 10ë²ˆ â†’ â†“ 1ë²ˆ â†’ Tab 1ë²ˆ â†’ â†“ 4ë²ˆ â†’ Tab 2ë²ˆ â†’ Enter â†’ 11 â†’ Enter
     SendInput, {Space}
     Sleep, 1000
     SendInput, {Tab 10}
@@ -6582,7 +6693,7 @@ return
 SSOK_Expense_IsCauseTypeWindowActive()
 {
     WinGetTitle, SSOK_CauseTypeTitle, A
-    return InStr(SSOK_CauseTypeTitle, "¿øÀÎÇàÀ§À¯Çü¼±ÅÃ")
+    return InStr(SSOK_CauseTypeTitle, "ì›ì¸í–‰ìœ„ìœ í˜•ì„ íƒ")
 }
 
 SSOK_Expense_Win1_TabSeq_ClearTip:
@@ -6592,22 +6703,22 @@ return
 
 SSOK_Expense_Win3AmountPattern()
 {
-    ; °³¿ä Å½»ö°ú ±İ¾× ±³Ã¼°¡ °°Àº ¹®±¸ ¸ñ·ÏÀ» »ç¿ëÇÕ´Ï´Ù.
-    ; ´Ü°¡/°³´ç ±İ¾×Àº ´ë»ó¿¡ Æ÷ÇÔÇÏÁö ¾Ê½À´Ï´Ù.
-    labels := "ÃÑ[ `t]*¼Ò¿ä[ `t]*¿¹»ê[ `t]*¾×|ÃÑ[ `t]*¼Ò¿ä[ `t]*¿¹»ê[ `t]*±İ¾×|ÃÑ[ `t]*¼Ò¿ä[ `t]*¿¹»ê|¼Ò¿ä[ `t]*¿¹»ê[ `t]*ÃÑ¾×|¼Ò¿ä[ `t]*¿¹»ê[ `t]*±İ¾×|¼Ò¿ä[ `t]*¿¹»ê[ `t]*¾×|¼Ò¿ä[ `t]*¿¹»ê|¿¹»ê[ `t]*ÃÑ¾×|ÃÑ[ `t]*¿¹»ê[ `t]*±İ¾×|ÃÑ[ `t]*¿¹»ê[ `t]*¾×|ÃÑ[ `t]*¿¹»ê|¿¹»ê[ `t]*±İ¾×|¿¹»ê[ `t]*¾×|¿¹»ê|ÃÑ[ `t]*ÁöÃâ[ `t]*±İ¾×|ÁöÃâ[ `t]*ÃÑ¾×|ÁöÃâ[ `t]*±İ¾×|ÁöÃâ[ `t]*¾×|ÃÑ[ `t]*ÁıÇà[ `t]*±İ¾×|ÁıÇà[ `t]*ÃÑ¾×|ÁıÇà[ `t]*±İ¾×|ÁıÇà[ `t]*¾×|ÃÑ[ `t]*±¸¸Å[ `t]*±İ¾×|ÃÑ[ `t]*±¸¸Å[ `t]*¾×|±¸¸Å[ `t]*ÃÑ¾×|±¸¸Å[ `t]*±İ¾×|±¸¸Å[ `t]*¾×|ÃÑ[ `t]*±¸ÀÔ[ `t]*±İ¾×|ÃÑ[ `t]*±¸ÀÔ[ `t]*¾×|±¸ÀÔ[ `t]*¿¹»ê|±¸ÀÔ[ `t]*ÃÑ¾×|±¸ÀÔ[ `t]*±İ¾×|±¸ÀÔ[ `t]*¾×|ÃÑ[ `t]*Áö±Ş[ `t]*±İ¾×|ÃÑ[ `t]*Áö±Ş[ `t]*¾×|Áö±Ş[ `t]*ÃÑ¾×|Áö±Ş[ `t]*±İ¾×|Áö±Ş[ `t]*¾×|ÃÑ[ `t]*°è¾à[ `t]*±İ¾×|°è¾à[ `t]*ÃÑ¾×|°è¾à[ `t]*±İ¾×|°è¾à[ `t]*¾×|¿øÀÎÇàÀ§[ `t]*ÃÑ¾×|¿øÀÎÇàÀ§[ `t]*±İ¾×|¿øÀÎÇàÀ§[ `t]*¾×|ÃÑ[ `t]*»ç¿ë[ `t]*±İ¾×|»ç¿ë[ `t]*ÃÑ¾×|»ç¿ë[ `t]*±İ¾×|»ç¿ë[ `t]*¾×|ÃÑ[ `t]*°áÁ¦[ `t]*±İ¾×|°áÁ¦[ `t]*ÃÑ¾×|°áÁ¦[ `t]*±İ¾×|°áÁ¦[ `t]*¾×|ÃÑ[ `t]*Ã»±¸[ `t]*±İ¾×|Ã»±¸[ `t]*ÃÑ¾×|Ã»±¸[ `t]*±İ¾×|Ã»±¸[ `t]*¾×|ÇÕ°è[ `t]*±İ¾×|ÇÕ°è[ `t]*¾×|ÇÕ°è|ÃÑ[ `t]*±İ¾×|ÃÑ¾×|¼Ò¿ä[ `t]*±İ¾×|¼Ò¿ä[ `t]*¾×|°­»çºñ|°­»ç·á|¿©ºñ|±İ[ `t]*¾×"
+    ; ê°œìš” íƒìƒ‰ê³¼ ê¸ˆì•¡ êµì²´ê°€ ê°™ì€ ë¬¸êµ¬ ëª©ë¡ì„ ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; ë‹¨ê°€/ê°œë‹¹ ê¸ˆì•¡ì€ ëŒ€ìƒì— í¬í•¨í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    labels := "ì´[ `t]*ì†Œìš”[ `t]*ì˜ˆì‚°[ `t]*ì•¡|ì´[ `t]*ì†Œìš”[ `t]*ì˜ˆì‚°[ `t]*ê¸ˆì•¡|ì´[ `t]*ì†Œìš”[ `t]*ì˜ˆì‚°|ì†Œìš”[ `t]*ì˜ˆì‚°[ `t]*ì´ì•¡|ì†Œìš”[ `t]*ì˜ˆì‚°[ `t]*ê¸ˆì•¡|ì†Œìš”[ `t]*ì˜ˆì‚°[ `t]*ì•¡|ì†Œìš”[ `t]*ì˜ˆì‚°|ì˜ˆì‚°[ `t]*ì´ì•¡|ì´[ `t]*ì˜ˆì‚°[ `t]*ê¸ˆì•¡|ì´[ `t]*ì˜ˆì‚°[ `t]*ì•¡|ì´[ `t]*ì˜ˆì‚°|ì˜ˆì‚°[ `t]*ê¸ˆì•¡|ì˜ˆì‚°[ `t]*ì•¡|ì˜ˆì‚°|ì´[ `t]*ì§€ì¶œ[ `t]*ê¸ˆì•¡|ì§€ì¶œ[ `t]*ì´ì•¡|ì§€ì¶œ[ `t]*ê¸ˆì•¡|ì§€ì¶œ[ `t]*ì•¡|ì´[ `t]*ì§‘í–‰[ `t]*ê¸ˆì•¡|ì§‘í–‰[ `t]*ì´ì•¡|ì§‘í–‰[ `t]*ê¸ˆì•¡|ì§‘í–‰[ `t]*ì•¡|ì´[ `t]*êµ¬ë§¤[ `t]*ê¸ˆì•¡|ì´[ `t]*êµ¬ë§¤[ `t]*ì•¡|êµ¬ë§¤[ `t]*ì´ì•¡|êµ¬ë§¤[ `t]*ê¸ˆì•¡|êµ¬ë§¤[ `t]*ì•¡|ì´[ `t]*êµ¬ì…[ `t]*ê¸ˆì•¡|ì´[ `t]*êµ¬ì…[ `t]*ì•¡|êµ¬ì…[ `t]*ì˜ˆì‚°|êµ¬ì…[ `t]*ì´ì•¡|êµ¬ì…[ `t]*ê¸ˆì•¡|êµ¬ì…[ `t]*ì•¡|ì´[ `t]*ì§€ê¸‰[ `t]*ê¸ˆì•¡|ì´[ `t]*ì§€ê¸‰[ `t]*ì•¡|ì§€ê¸‰[ `t]*ì´ì•¡|ì§€ê¸‰[ `t]*ê¸ˆì•¡|ì§€ê¸‰[ `t]*ì•¡|ì´[ `t]*ê³„ì•½[ `t]*ê¸ˆì•¡|ê³„ì•½[ `t]*ì´ì•¡|ê³„ì•½[ `t]*ê¸ˆì•¡|ê³„ì•½[ `t]*ì•¡|ì›ì¸í–‰ìœ„[ `t]*ì´ì•¡|ì›ì¸í–‰ìœ„[ `t]*ê¸ˆì•¡|ì›ì¸í–‰ìœ„[ `t]*ì•¡|ì´[ `t]*ì‚¬ìš©[ `t]*ê¸ˆì•¡|ì‚¬ìš©[ `t]*ì´ì•¡|ì‚¬ìš©[ `t]*ê¸ˆì•¡|ì‚¬ìš©[ `t]*ì•¡|ì´[ `t]*ê²°ì œ[ `t]*ê¸ˆì•¡|ê²°ì œ[ `t]*ì´ì•¡|ê²°ì œ[ `t]*ê¸ˆì•¡|ê²°ì œ[ `t]*ì•¡|ì´[ `t]*ì²­êµ¬[ `t]*ê¸ˆì•¡|ì²­êµ¬[ `t]*ì´ì•¡|ì²­êµ¬[ `t]*ê¸ˆì•¡|ì²­êµ¬[ `t]*ì•¡|í•©ê³„[ `t]*ê¸ˆì•¡|í•©ê³„[ `t]*ì•¡|í•©ê³„|ì´[ `t]*ê¸ˆì•¡|ì´ì•¡|ì†Œìš”[ `t]*ê¸ˆì•¡|ì†Œìš”[ `t]*ì•¡|ê°•ì‚¬ë¹„|ê°•ì‚¬ë£Œ|ì—¬ë¹„|ê¸ˆ[ `t]*ì•¡"
 
-    ; ±âÁ¸ ¼ıÀÚ µÚ¿¡ ºÙÀº ÇÑ±Û ±İ¾×Àº ¸ğµÎ Áö¿ó´Ï´Ù.
-    ; ¿¹: ±İ207,000¿ø(±İÀÌ½Ê¸¸Ä¥Ãµ¿ø)(ÀÌ½Ê¸¸Ä¥Ãµ¿øÁ¤) -> ±İ151,560¿ø
-    ; ÀÌÈÄ Win+F2°¡ ¼±ÅÃµÈ °³¿ä ÀüÃ¼¸¦ ´Ù½Ã Á¤¸®ÇÏ¸é¼­ »õ ¼ıÀÚ ±âÁØ ÇÑ±Û±İ¾×À» ÀÛ¼ºÇÕ´Ï´Ù.
-    oldKoreanAmount := "(?:±İ[ `t]*[¿µÀÏÀÌ»ï»ç¿ÀÀ°Ä¥ÆÈ±¸½Ê¹éÃµ¸¸¾ïÁ¶°æ0-9, `t]+[ `t]*¿ø(?:Á¤)?|[¿µÀÏÀÌ»ï»ç¿ÀÀ°Ä¥ÆÈ±¸½Ê¹éÃµ¸¸¾ïÁ¶°æ0-9, `t]+[ `t]*¿ø(?:Á¤)?)"
-    return "(?<![°¡-ÆRA-Za-z0-9])(?<!°³´ç[ `t])(?<!´ÜÀ§´ç[ `t])((?:" . labels . ")[ `t]*[:£º]?[ `t]*)±İ?[ `t]*[0-9][0-9,]*[ `t]*¿ø?(?:[ `t]*\(" . oldKoreanAmount . "\))*"
+    ; ê¸°ì¡´ ìˆ«ì ë’¤ì— ë¶™ì€ í•œê¸€ ê¸ˆì•¡ì€ ëª¨ë‘ ì§€ì›ë‹ˆë‹¤.
+    ; ì˜ˆ: ê¸ˆ207,000ì›(ê¸ˆì´ì‹­ë§Œì¹ ì²œì›)(ì´ì‹­ë§Œì¹ ì²œì›ì •) -> ê¸ˆ151,560ì›
+    ; ì´í›„ Win+F2ê°€ ì„ íƒëœ ê°œìš” ì „ì²´ë¥¼ ë‹¤ì‹œ ì •ë¦¬í•˜ë©´ì„œ ìƒˆ ìˆ«ì ê¸°ì¤€ í•œê¸€ê¸ˆì•¡ì„ ì‘ì„±í•©ë‹ˆë‹¤.
+    oldKoreanAmount := "(?:ê¸ˆ[ `t]*[ì˜ì¼ì´ì‚¼ì‚¬ì˜¤ìœ¡ì¹ íŒ”êµ¬ì‹­ë°±ì²œë§Œì–µì¡°ê²½0-9, `t]+[ `t]*ì›(?:ì •)?|[ì˜ì¼ì´ì‚¼ì‚¬ì˜¤ìœ¡ì¹ íŒ”êµ¬ì‹­ë°±ì²œë§Œì–µì¡°ê²½0-9, `t]+[ `t]*ì›(?:ì •)?)"
+    return "(?<![ê°€-í£A-Za-z0-9])(?<!ê°œë‹¹[ `t])(?<!ë‹¨ìœ„ë‹¹[ `t])((?:" . labels . ")[ `t]*[:ï¼š]?[ `t]*)ê¸ˆ?[ `t]*[0-9][0-9,]*[ `t]*ì›?(?:[ `t]*\(" . oldKoreanAmount . "\))*"
 
 }
 
 SSOK_Expense_Win3AmountText(text, amount)
 {
-    ; ¼ıÀÚ ±İ¾×À» ±³Ã¼ÇÏ°í ÇÑ±Û ±İ¾×Àº ¸¶Áö¸· Win+F2¿¡¼­ ÀÛ¼ºÇÕ´Ï´Ù.
-    replacement := "±İ" . SSOK_Expense_FormatNumber(amount) . "¿ø"
+    ; ìˆ«ì ê¸ˆì•¡ì„ êµì²´í•˜ê³  í•œê¸€ ê¸ˆì•¡ì€ ë§ˆì§€ë§‰ Win+F2ì—ì„œ ì‘ì„±í•©ë‹ˆë‹¤.
+    replacement := "ê¸ˆ" . SSOK_Expense_FormatNumber(amount) . "ì›"
     pattern := SSOK_Expense_Win3AmountPattern()
 
     pos := RegExMatch(text, pattern, m)
@@ -6629,27 +6740,27 @@ SSOK_Expense_Win3Overview()
     {
         SSOK_Expense_Win3Progress(target)
 
-        ; ¸Å¹ø ÇöÀç È­¸é¿¡¼­ ¶óº§°ú ±İ¾×À» ÇÔ²² Ã£½À´Ï´Ù. INI ÁÂÇ¥´Â »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+        ; ë§¤ë²ˆ í˜„ì¬ í™”ë©´ì—ì„œ ë¼ë²¨ê³¼ ê¸ˆì•¡ì„ í•¨ê»˜ ì°¾ìŠµë‹ˆë‹¤. INI ì¢Œí‘œëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
         amount := SSOK_Expense_Win3_TryReadTotal(target, false)
 
-        ; ºü¸¥ Å½»ö¿¡¼­ ÀĞÁö ¸øÇÏ¸é ±âÁ¸ ÀüÃ¼ È­¸é Å½»öÀ¸·Î ÀçÈ®ÀÎÇÕ´Ï´Ù.
+        ; ë¹ ë¥¸ íƒìƒ‰ì—ì„œ ì½ì§€ ëª»í•˜ë©´ ê¸°ì¡´ ì „ì²´ í™”ë©´ íƒìƒ‰ìœ¼ë¡œ ì¬í™•ì¸í•©ë‹ˆë‹¤.
         if (amount = "")
         {
             root := SSOK_Expense_MSAA_GetEdufineRoot(target, true)
             if (!IsObject(root))
-                throw Exception("K-¿¡µàÆÄÀÎ È­¸éÀ» Ã£Áö ¸øÇß½À´Ï´Ù.")
+                throw Exception("K-ì—ë“€íŒŒì¸ í™”ë©´ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")
             scan := SSOK_Expense_Win2_Scan(root, target, true)
             if (scan.stopped)
-                throw Exception("È­¸é Å½»öÀÌ Áß´ÜµÇ¾ú½À´Ï´Ù. ¿øÀÎÇàÀ§ÃÑ¾×ÀÌ º¸ÀÌ°Ô ÇÑ µÚ ´Ù½Ã ½ÇÇàÇØ ÁÖ¼¼¿ä.")
+                throw Exception("í™”ë©´ íƒìƒ‰ì´ ì¤‘ë‹¨ë˜ì—ˆìŠµë‹ˆë‹¤. ì›ì¸í–‰ìœ„ì´ì•¡ì´ ë³´ì´ê²Œ í•œ ë’¤ ë‹¤ì‹œ ì‹¤í–‰í•´ ì£¼ì„¸ìš”.")
             amount := SSOK_Expense_Win2_ReadTotalCauseAmount(scan.items)
             if (amount != "")
                 SSOK_Expense_Win3_RememberTotal(scan.items, target)
         }
 
         if (amount = "")
-            throw Exception("¿øÀÎÇàÀ§ÃÑ¾×À» Ã£Áö ¸øÇß½À´Ï´Ù.")
+            throw Exception("ì›ì¸í–‰ìœ„ì´ì•¡ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")
 
-        ; °³¿ä ÀÔ·Â¶õÀº Ã£Áö ¾Ê½À´Ï´Ù. »ç¿ëÀÚ°¡ ÇöÀç Ä¿¼­¸¦ µĞ ÀÔ·ÂÄ­À» ±×´ë·Î »ç¿ëÇÕ´Ï´Ù.
+        ; ê°œìš” ì…ë ¥ë€ì€ ì°¾ì§€ ì•ŠìŠµë‹ˆë‹¤. ì‚¬ìš©ìê°€ í˜„ì¬ ì»¤ì„œë¥¼ ë‘” ì…ë ¥ì¹¸ì„ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
         if (!SSOK_Expense_Active(target))
             return false
 
@@ -6662,23 +6773,23 @@ SSOK_Expense_Win3Overview()
             SendInput, ^c
             ClipWait, 0.5
             if (ErrorLevel)
-                throw Exception("ÇöÀç ÀÔ·Â¶õÀÇ ³»¿ëÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.")
+                throw Exception("í˜„ì¬ ì…ë ¥ë€ì˜ ë‚´ìš©ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")
             current := Clipboard
 
             if (Trim(current) = "")
-                throw Exception("ÇöÀç ÀÔ·Â¶õÀÌ ºñ¾î ÀÖ¾î Á¤¸®ÇÒ ³»¿ëÀÌ ¾ø½À´Ï´Ù.")
+                throw Exception("í˜„ì¬ ì…ë ¥ë€ì´ ë¹„ì–´ ìˆì–´ ì •ë¦¬í•  ë‚´ìš©ì´ ì—†ìŠµë‹ˆë‹¤.")
             if (DOC_FindTableStartLine(current) > 0)
-                throw Exception("ÇöÀç ÀÔ·Â¶õ¿¡ Ç¥°¡ ÀÖ¾î ÀÚµ¿ Á¤¸®¸¦ Áß´ÜÇß½À´Ï´Ù.")
+                throw Exception("í˜„ì¬ ì…ë ¥ë€ì— í‘œê°€ ìˆì–´ ìë™ ì •ë¦¬ë¥¼ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤.")
 
             changed := SSOK_Expense_Win3AmountText(current, amount)
             if (changed = "")
-                throw Exception("ÇöÀç ÀÔ·Â¶õ¿¡¼­ ÃÑ¾×¡¤±İ¾×¡¤±¸¸Å¾×¡¤Áö±Ş¾× µî ÃÑ±İ¾× Ç×¸ñÀ» Ã£Áö ¸øÇß½À´Ï´Ù. ±âÁ¸ ³»¿ëÀº À¯ÁöµË´Ï´Ù.")
+                throw Exception("í˜„ì¬ ì…ë ¥ë€ì—ì„œ ì´ì•¡Â·ê¸ˆì•¡Â·êµ¬ë§¤ì•¡Â·ì§€ê¸‰ì•¡ ë“± ì´ê¸ˆì•¡ í•­ëª©ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ê¸°ì¡´ ë‚´ìš©ì€ ìœ ì§€ë©ë‹ˆë‹¤.")
 
             Clipboard := ""
             Clipboard := changed
             ClipWait, 0.5
             if (ErrorLevel || !SSOK_Expense_Active(target))
-                throw Exception("±İ¾×À» ÀÔ·ÂÇÒ ÁØºñ¸¦ ÇÏÁö ¸øÇß½À´Ï´Ù.")
+                throw Exception("ê¸ˆì•¡ì„ ì…ë ¥í•  ì¤€ë¹„ë¥¼ í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")
 
             SendInput, ^a
             Sleep, 30
@@ -6691,17 +6802,17 @@ SSOK_Expense_Win3Overview()
             saved := ""
         }
 
-        ; ¼ø¼­ °íÁ¤:
-        ; 1) ¼ıÀÚ ÃÑ±İ¾× ±³Ã¼  2) ±âÁ¸ ÇÑ±Û±İ¾× »èÁ¦  3) °³¿ä ÀüÃ¼ ¼±ÅÃ  4) ¸¶Áö¸·¿¡ ±âÁ¸ Win+F2 ½ÇÇà
+        ; ìˆœì„œ ê³ ì •:
+        ; 1) ìˆ«ì ì´ê¸ˆì•¡ êµì²´  2) ê¸°ì¡´ í•œê¸€ê¸ˆì•¡ ì‚­ì œ  3) ê°œìš” ì „ì²´ ì„ íƒ  4) ë§ˆì§€ë§‰ì— ê¸°ì¡´ Win+F2 ì‹¤í–‰
         if (!SSOK_Expense_Active(target))
             return false
         SendInput, ^a
         Sleep, 120
         SSOK_Expense_Win3Progress(0)
 
-        ; Win+3 ÇÔ¼ö ³»ºÎ¿¡¼­ ¹Ù·Î SSOK_DoF2¸¦ È£ÃâÇÏÁö ¾Ê½À´Ï´Ù.
-        ; ÇÔ¼ö°¡ ¿ÏÀüÈ÷ Á¾·áµÈ µÚ º°µµ Å¸ÀÌ¸Ó¿¡¼­ ÇöÀç °³¿ä¸¦ ´Ù½Ã ÀüÃ¼ ¼±ÅÃÇÏ°í
-        ; ±âÁ¸ Win+F2 ·çÆ¾(SSOK_DoF2)À» ½ÇÇàÇÕ´Ï´Ù.
+        ; Win+2 í•¨ìˆ˜ ë‚´ë¶€ì—ì„œ ë°”ë¡œ SSOK_DoF2ë¥¼ í˜¸ì¶œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+        ; í•¨ìˆ˜ê°€ ì™„ì „íˆ ì¢…ë£Œëœ ë’¤ ë³„ë„ íƒ€ì´ë¨¸ì—ì„œ í˜„ì¬ ê°œìš”ë¥¼ ë‹¤ì‹œ ì „ì²´ ì„ íƒí•˜ê³ 
+        ; ê¸°ì¡´ Win+F2 ë£¨í‹´(SSOK_DoF2)ì„ ì‹¤í–‰í•©ë‹ˆë‹¤.
         SetTimer, SSOK_Expense_Win3_RunFinalF2, -180
         return true
     }
@@ -6709,7 +6820,7 @@ SSOK_Expense_Win3Overview()
     {
         SSOK_Expense_Win3Progress(0)
         SSOK_Expense_Log("win3-error message=" . error.Message . " what=" . error.What . " line=" . error.Line . " extra=" . error.Extra)
-        MsgBox, 48, °£Æí ¿øÀÎÇàÀ§ Win+3, % "¿øÀÎÇàÀ§ÃÑ¾× ÀÚµ¿ ÀĞ±â ¶Ç´Â °³¿ä Á¤¸®¸¦ ¿Ï·áÇÏÁö ¸øÇß½À´Ï´Ù.`n°³¿ä ÀÔ·ÂÄ­°ú ¿øÀÎÇàÀ§ÃÑ¾×ÀÌ º¸ÀÌ´ÂÁö È®ÀÎÇØ ÁÖ¼¼¿ä.`n`n¿À·ù: " . error.Message . "`nÀ§Ä¡: " . error.What . " (" . error.Line . ")"
+        MsgBox, 48, ê°„í¸ ì›ì¸í–‰ìœ„ Win+2, % "ì›ì¸í–‰ìœ„ì´ì•¡ ìë™ ì½ê¸° ë˜ëŠ” ê°œìš” ì •ë¦¬ë¥¼ ì™„ë£Œí•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`nê°œìš” ì…ë ¥ì¹¸ê³¼ ì›ì¸í–‰ìœ„ì´ì•¡ì´ ë³´ì´ëŠ”ì§€ í™•ì¸í•´ ì£¼ì„¸ìš”.`n`nì˜¤ë¥˜: " . error.Message . "`nìœ„ì¹˜: " . error.What . " (" . error.Line . ")"
         return false
     }
     finally
@@ -6720,9 +6831,9 @@ SSOK_Expense_Win3Overview()
 }
 
 ; ------------------------------------------------------------
-; Win+3 ¸¶Áö¸· Win+F2 ½ÇÇà
-; - Win+3 ÇÔ¼ö°¡ ¿ÏÀüÈ÷ ³¡³­ µÚ º°µµ ½º·¹µå¿¡¼­ ½ÇÇà
-; - ÇöÀç °³¿ä ÀÔ·ÂÄ­À» ´Ù½Ã ÀüÃ¼ ¼±ÅÃÇÑ ÈÄ ±âÁ¸ SSOK_DoF2¸¦ ±×´ë·Î È£Ãâ
+; Win+2 ë§ˆì§€ë§‰ Win+F2 ì‹¤í–‰
+; - Win+2 í•¨ìˆ˜ê°€ ì™„ì „íˆ ëë‚œ ë’¤ ë³„ë„ ìŠ¤ë ˆë“œì—ì„œ ì‹¤í–‰
+; - í˜„ì¬ ê°œìš” ì…ë ¥ì¹¸ì„ ë‹¤ì‹œ ì „ì²´ ì„ íƒí•œ í›„ ê¸°ì¡´ SSOK_DoF2ë¥¼ ê·¸ëŒ€ë¡œ í˜¸ì¶œ
 ; ------------------------------------------------------------
 SSOK_Expense_Win3_RunFinalF2:
     SendInput, {End}
@@ -6732,14 +6843,14 @@ return
 
 
 ; ------------------------------------------------------------
-; Win+3 ¿øÀÎÇàÀ§ÃÑ¾× À§Ä¡ Ä³½Ã
-; - ÇÑ ¹ø Ã£Àº ¶óº§ À§Ä¡¸¦ Ã¢ ±âÁØ »ó´ëÁÂÇ¥·Î ÀúÀåÇÕ´Ï´Ù.
-; - ´ÙÀ½ ½ÇÇàºÎÅÍ´Â Æ®¸® Å½»ö ¾øÀÌ ÇØ´ç À§Ä¡¸¸ Á÷Á¢ È®ÀÎÇÕ´Ï´Ù.
-; - È­¸é ¹èÄ¡°¡ ´Ş¶óÁ® ÀĞ±â¿¡ ½ÇÆĞÇÏ¸é ±âÁ¸ Fast Å½»öÀ¸·Î ÀÚµ¿ ÀçÇĞ½ÀÇÕ´Ï´Ù.
+; Win+2 ì›ì¸í–‰ìœ„ì´ì•¡ ìœ„ì¹˜ ìºì‹œ
+; - í•œ ë²ˆ ì°¾ì€ ë¼ë²¨ ìœ„ì¹˜ë¥¼ ì°½ ê¸°ì¤€ ìƒëŒ€ì¢Œí‘œë¡œ ì €ì¥í•©ë‹ˆë‹¤.
+; - ë‹¤ìŒ ì‹¤í–‰ë¶€í„°ëŠ” íŠ¸ë¦¬ íƒìƒ‰ ì—†ì´ í•´ë‹¹ ìœ„ì¹˜ë§Œ ì§ì ‘ í™•ì¸í•©ë‹ˆë‹¤.
+; - í™”ë©´ ë°°ì¹˜ê°€ ë‹¬ë¼ì ¸ ì½ê¸°ì— ì‹¤íŒ¨í•˜ë©´ ê¸°ì¡´ Fast íƒìƒ‰ìœ¼ë¡œ ìë™ ì¬í•™ìŠµí•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_Win3_TryReadTotal(target, cached)
 {
-    ; ÀúÀå À§Ä¡°¡ ¾ø°Å³ª Á¶È¸ Áß ¿À·ù°¡ ³ª¸é ´ÙÀ½ Å½»ö ´Ü°è·Î ³Ñ¾î°©´Ï´Ù.
+    ; ì €ì¥ ìœ„ì¹˜ê°€ ì—†ê±°ë‚˜ ì¡°íšŒ ì¤‘ ì˜¤ë¥˜ê°€ ë‚˜ë©´ ë‹¤ìŒ íƒìƒ‰ ë‹¨ê³„ë¡œ ë„˜ì–´ê°‘ë‹ˆë‹¤.
     try
     {
         if (cached)
@@ -6766,7 +6877,7 @@ SSOK_Expense_Win3_ReadTotalCauseCached(target)
     if (rx = "ERROR" || ry = "ERROR" || rw = "ERROR" || rh = "ERROR")
         return ""
 
-    ; ¼Õ»óµÈ ÁÂÇ¥´Â ½ÇÁ¦ È­¸é Á¶È¸¿¡ »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ì†ìƒëœ ì¢Œí‘œëŠ” ì‹¤ì œ í™”ë©´ ì¡°íšŒì— ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     for _, value in [rx, ry, rw, rh]
     {
         if (!RegExMatch(value, "^-?\d+$"))
@@ -6782,7 +6893,7 @@ SSOK_Expense_Win3_ReadTotalCauseCached(target)
     rect.cx := rect.x + rect.w/2
     rect.cy := rect.y + rect.h/2
 
-    ; ¶óº§ °´Ã¼ ÀÚÃ¼¿¡ ±İ¾×ÀÌ °°ÀÌ ³ëÃâµÇ´Â È¯°æÀ» ¸ÕÀú 1È¸ Á¡ Á¶È¸ÇÕ´Ï´Ù.
+    ; ë¼ë²¨ ê°ì²´ ìì²´ì— ê¸ˆì•¡ì´ ê°™ì´ ë…¸ì¶œë˜ëŠ” í™˜ê²½ì„ ë¨¼ì € 1íšŒ ì  ì¡°íšŒí•©ë‹ˆë‹¤.
     hit := SSOK_Expense_Win3ProgressPoint(Round(rect.cx), Round(rect.cy))
     if (!SSOK_Expense_Win3_IsTotalLabel(hit))
         return ""
@@ -6795,7 +6906,7 @@ SSOK_Expense_Win3_ReadTotalCauseCached(target)
             return amount
     }
 
-    ; ÀÏ¹İ Nexacro È­¸éÀº ÀúÀåµÈ ¶óº§ ¹Ù·Î ¿À¸¥ÂÊÀÇ ±İ¾×¸¸ È®ÀÎÇÕ´Ï´Ù.
+    ; ì¼ë°˜ Nexacro í™”ë©´ì€ ì €ì¥ëœ ë¼ë²¨ ë°”ë¡œ ì˜¤ë¥¸ìª½ì˜ ê¸ˆì•¡ë§Œ í™•ì¸í•©ë‹ˆë‹¤.
     return SSOK_Expense_Win3_AmountRightOfLabel(rect, target)
 }
 
@@ -6822,11 +6933,11 @@ SSOK_Expense_Win3_SaveTotalCauseCache(rect, target)
 }
 
 ; ------------------------------------------------------------
-; Win+3 Àü¿ë ¿øÀÎÇàÀ§ÃÑ¾× ºü¸¥ Å½»ö
-; - ±âÁ¸ Win+2 ÀüÃ¼ ½ºÄµ ÇÔ¼ö´Â ¼öÁ¤/»èÁ¦ÇÏÁö ¾Ê½À´Ï´Ù.
-; - Name/Value¸¸ ÃÖ¼Ò Á¶È¸ÇÏ°í ¶óº§ ¹ß°ß Áï½Ã Áß´ÜÇÕ´Ï´Ù.
-; - ¶óº§ ¿À¸¥ÂÊ 120px ¹üÀ§¸¦ AccessibleObjectFromPoint·Î È®ÀÎÇÕ´Ï´Ù.
-; - ½ÇÆĞÇÏ¸é È£ÃâºÎ¿¡¼­ ±âÁ¸ ÀüÃ¼ MSAA ½ºÄµÀ¸·Î ÀÚµ¿ fallback ÇÕ´Ï´Ù.
+; Win+2 ì „ìš© ì›ì¸í–‰ìœ„ì´ì•¡ ë¹ ë¥¸ íƒìƒ‰
+; - ê¸°ì¡´ Win+5 ì „ì²´ ìŠ¤ìº” í•¨ìˆ˜ëŠ” ìˆ˜ì •/ì‚­ì œí•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+; - Name/Valueë§Œ ìµœì†Œ ì¡°íšŒí•˜ê³  ë¼ë²¨ ë°œê²¬ ì¦‰ì‹œ ì¤‘ë‹¨í•©ë‹ˆë‹¤.
+; - ë¼ë²¨ ì˜¤ë¥¸ìª½ 120px ë²”ìœ„ë¥¼ AccessibleObjectFromPointë¡œ í™•ì¸í•©ë‹ˆë‹¤.
+; - ì‹¤íŒ¨í•˜ë©´ í˜¸ì¶œë¶€ì—ì„œ ê¸°ì¡´ ì „ì²´ MSAA ìŠ¤ìº”ìœ¼ë¡œ ìë™ fallback í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_Expense_Win3_FindTotalCauseFast(target)
 {
@@ -6840,8 +6951,8 @@ SSOK_Expense_Win3_FindTotalCauseFast(target)
     if (!IsObject(root))
         return ""
 
-    ; ºü¸¥ °Ë»öµµ ±âÁ¸ ÀüÃ¼ °Ë»ö°ú µ¿ÀÏÇÏ°Ô Áßº¹ °´Ã¼¸¦ Á¦°ÅÇÏ°í ¼û±è/È­¸é ¹Û °¡Áö¸¦ °Ç³Ê¶İ´Ï´Ù.
-    ; ºÒÇÊ¿äÇÑ ¹İº¹ Å½»öÀ» Å©°Ô ÁÙÀÌµÇ, ´À¸° PC¿¡¼­µµ ³Ê¹« ÀÏÂï Á¾·áµÇÁö ¾Êµµ·Ï ÃÖ´ë 6ÃÊ¸¸ Çã¿ëÇÕ´Ï´Ù.
+    ; ë¹ ë¥¸ ê²€ìƒ‰ë„ ê¸°ì¡´ ì „ì²´ ê²€ìƒ‰ê³¼ ë™ì¼í•˜ê²Œ ì¤‘ë³µ ê°ì²´ë¥¼ ì œê±°í•˜ê³  ìˆ¨ê¹€/í™”ë©´ ë°– ê°€ì§€ë¥¼ ê±´ë„ˆëœë‹ˆë‹¤.
+    ; ë¶ˆí•„ìš”í•œ ë°˜ë³µ íƒìƒ‰ì„ í¬ê²Œ ì¤„ì´ë˜, ëŠë¦° PCì—ì„œë„ ë„ˆë¬´ ì¼ì° ì¢…ë£Œë˜ì§€ ì•Šë„ë¡ ìµœëŒ€ 6ì´ˆë§Œ í—ˆìš©í•©ë‹ˆë‹¤.
     state := {target:target, nodes:0, limit:30000, deadline:A_TickCount + 6000
         , found:"", stopped:false, seen:{}, duplicates:0}
     SSOK_Expense_Win3_WalkTotalFast(root, 0, state)
@@ -6852,7 +6963,7 @@ SSOK_Expense_Win3_FindTotalCauseFast(target)
         return ""
     }
 
-    ; ÈÄº¸¸¦ Ã£´Â ´Ü°è¿¡¼­ ½ÇÁ¦ ±İ¾×±îÁö È®ÀÎÇÑ °á°ú¸¸ »ç¿ëÇÕ´Ï´Ù.
+    ; í›„ë³´ë¥¼ ì°¾ëŠ” ë‹¨ê³„ì—ì„œ ì‹¤ì œ ê¸ˆì•¡ê¹Œì§€ í™•ì¸í•œ ê²°ê³¼ë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     SSOK_Expense_Log("win3-fast-total live nodes=" . state.nodes . " duplicates=" . state.duplicates . " elapsedMs=" . (A_TickCount - started))
     return state.found.amount
 }
@@ -6869,7 +6980,7 @@ SSOK_Expense_Win3_WalkTotalFast(acc, depth, state)
         return
     }
 
-    ; °°Àº COM/MSAA °´Ã¼°¡ ¿©·¯ °æ·Î·Î ¹İº¹ ³ëÃâµÇ´Â °æ¿ì ÇÑ ¹ø¸¸ Å½»öÇÕ´Ï´Ù.
+    ; ê°™ì€ COM/MSAA ê°ì²´ê°€ ì—¬ëŸ¬ ê²½ë¡œë¡œ ë°˜ë³µ ë…¸ì¶œë˜ëŠ” ê²½ìš° í•œ ë²ˆë§Œ íƒìƒ‰í•©ë‹ˆë‹¤.
     identity := SSOK_Expense_MSAA_Identity({acc:acc, child:0})
     if (identity != "")
     {
@@ -6881,7 +6992,7 @@ SSOK_Expense_Win3_WalkTotalFast(acc, depth, state)
         state.seen[identity] := acc
     }
 
-    ; ¼û±è ¶Ç´Â È­¸é ¹ÛÀÇ Å« °¡Áö´Â ³»·Á°¡Áö ¾Ê½À´Ï´Ù.
+    ; ìˆ¨ê¹€ ë˜ëŠ” í™”ë©´ ë°–ì˜ í° ê°€ì§€ëŠ” ë‚´ë ¤ê°€ì§€ ì•ŠìŠµë‹ˆë‹¤.
     status := SSOK_Expense_MSAA_Get(acc, "State", 0)
     if (status != "" && ((status & 0x8000) || (depth > 0 && (status & 0x10000))))
         return
@@ -6919,22 +7030,22 @@ SSOK_Expense_Win3_WalkTotalFast(acc, depth, state)
 
 SSOK_Expense_Win3_CheckTotalNode(acc, child, state)
 {
-    ; ¼û±è child´Â ÀÌ¸§/°ª Á¶È¸ ÀÚÃ¼¸¦ »ı·«ÇÕ´Ï´Ù.
+    ; ìˆ¨ê¹€ childëŠ” ì´ë¦„/ê°’ ì¡°íšŒ ìì²´ë¥¼ ìƒëµí•©ë‹ˆë‹¤.
     childState := SSOK_Expense_MSAA_Get(acc, "State", child)
     if (childState != "" && (childState & 0x8000))
         return
 
-    ; ´ëºÎºĞÀÇ ¶óº§Àº Name¿¡ ÀÖÀ¸¹Ç·Î NameÀ» ¸ÕÀú º¸°í,
-    ; NameÀÌ ÀÏÄ¡ÇÏÁö ¾ÊÀ» ¶§¸¸ Value¸¦ Ãß°¡ Á¶È¸ÇÕ´Ï´Ù.
+    ; ëŒ€ë¶€ë¶„ì˜ ë¼ë²¨ì€ Nameì— ìˆìœ¼ë¯€ë¡œ Nameì„ ë¨¼ì € ë³´ê³ ,
+    ; Nameì´ ì¼ì¹˜í•˜ì§€ ì•Šì„ ë•Œë§Œ Valueë¥¼ ì¶”ê°€ ì¡°íšŒí•©ë‹ˆë‹¤.
     name := Trim(SSOK_Expense_MSAA_Get(acc, "Name", child))
     n := SSOK_Expense_Win2_Normalize(name)
     value := ""
 
-    if (!RegExMatch(n, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$"))
+    if (!RegExMatch(n, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$"))
     {
         value := Trim(SSOK_Expense_MSAA_Get(acc, "Value", child))
         v := SSOK_Expense_Win2_Normalize(value)
-        if (!RegExMatch(v, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$"))
+        if (!RegExMatch(v, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$"))
             return
     }
     else
@@ -6942,14 +7053,14 @@ SSOK_Expense_Win3_CheckTotalNode(acc, child, state)
 
     rect := SSOK_Expense_Win2_GetRect(acc, child)
 
-    ; È­¸é ¹Û/¼û±è º¹Á¦ °´Ã¼°¡ ¸ÕÀú ÀâÈ÷¸é ½ÇÁ¦ Ç¥½Ã ¶óº§À» °è¼Ó Ã£½À´Ï´Ù.
+    ; í™”ë©´ ë°–/ìˆ¨ê¹€ ë³µì œ ê°ì²´ê°€ ë¨¼ì € ì¡íˆë©´ ì‹¤ì œ í‘œì‹œ ë¼ë²¨ì„ ê³„ì† ì°¾ìŠµë‹ˆë‹¤.
     if (!IsObject(rect) && SSOK_Expense_StrictAmount(value) = "")
         return
 
     amount := SSOK_Expense_StrictAmount(value)
     if (amount = "" && IsObject(rect))
     {
-        ; ÀÌÀü È£ÃâÀÇ ±İ¾× °´Ã¼µµ »ç¿ëÇÏÁö ¾Ê°í ÇöÀç À§Ä¡¿¡¼­ »õ·Î ÀĞ½À´Ï´Ù.
+        ; ì´ì „ í˜¸ì¶œì˜ ê¸ˆì•¡ ê°ì²´ë„ ì‚¬ìš©í•˜ì§€ ì•Šê³  í˜„ì¬ ìœ„ì¹˜ì—ì„œ ìƒˆë¡œ ì½ìŠµë‹ˆë‹¤.
         global SSOK_ExpenseTotalValueCache
         SSOK_ExpenseTotalValueCache := ""
         try
@@ -6960,7 +7071,7 @@ SSOK_Expense_Win3_CheckTotalNode(acc, child, state)
             return
         }
     }
-    ; ºó °ªÀÌ³ª ÀĞÀ» ¼ö ¾ø´Â º¹Á¦ ¶óº§ÀÌ¸é ´ÙÀ½ ÈÄº¸¸¦ °è¼Ó Ã£½À´Ï´Ù.
+    ; ë¹ˆ ê°’ì´ë‚˜ ì½ì„ ìˆ˜ ì—†ëŠ” ë³µì œ ë¼ë²¨ì´ë©´ ë‹¤ìŒ í›„ë³´ë¥¼ ê³„ì† ì°¾ìŠµë‹ˆë‹¤.
     if (amount = "")
         return
     state.found := {acc:acc, child:child, name:name, value:value, rect:rect, amount:amount}
@@ -6988,7 +7099,7 @@ SSOK_Expense_Win3_AmountRightOfLabel(labelRect, target)
         }
         SSOK_ExpenseTotalValueCache := ""
     }
-    ; ±âÁ¸ ÆÇÁ¤°ú µ¿ÀÏÇÏ°Ô '°°Àº ÁÙ + ¶óº§ ¿À¸¥ÂÊ 120px ÀÌ³»'¸¸ Çã¿ëÇÕ´Ï´Ù.
+    ; ê¸°ì¡´ íŒì •ê³¼ ë™ì¼í•˜ê²Œ 'ê°™ì€ ì¤„ + ë¼ë²¨ ì˜¤ë¥¸ìª½ 120px ì´ë‚´'ë§Œ í—ˆìš©í•©ë‹ˆë‹¤.
     startX := Round(labelRect.x + labelRect.w + 2)
     centerY := Round(labelRect.cy)
     yOffsets := [0, -4, 4]
@@ -7029,8 +7140,8 @@ SSOK_Expense_Win3_AmountRightOfLabel(labelRect, target)
 
 SSOK_Expense_Win3FindOverview(items)
 {
-    ; Nexacro´Â '°³¿ä' ¶óº§°ú ÀÌ¸§ ¾ø´Â ½ÇÁ¦ ÆíÁıÄ­À» º°µµ·Î ³ëÃâÇÕ´Ï´Ù.
-    ; Áö¿øÇÏ´Â ÃÑ±İ¾× ¹®ÀåÀÌ ´ã±ä À¯ÀÏÇÑ ÆíÁıÄ­À» Ã£°í, º¹¼öÀÌ¸é ÃßÃøÇÏÁö ¾Ê½À´Ï´Ù.
+    ; NexacroëŠ” 'ê°œìš”' ë¼ë²¨ê³¼ ì´ë¦„ ì—†ëŠ” ì‹¤ì œ í¸ì§‘ì¹¸ì„ ë³„ë„ë¡œ ë…¸ì¶œí•©ë‹ˆë‹¤.
+    ; ì§€ì›í•˜ëŠ” ì´ê¸ˆì•¡ ë¬¸ì¥ì´ ë‹´ê¸´ ìœ ì¼í•œ í¸ì§‘ì¹¸ì„ ì°¾ê³ , ë³µìˆ˜ì´ë©´ ì¶”ì¸¡í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     found := ""
     seen := {}
     for _, node in items
@@ -7056,8 +7167,8 @@ SSOK_Expense_Win3_IsTotalLabel(hit)
         return false
     name := SSOK_Expense_Win2_Normalize(SSOK_Expense_MSAA_Get(hit.acc, "Name", hit.child))
     value := SSOK_Expense_Win2_Normalize(SSOK_Expense_MSAA_Get(hit.acc, "Value", hit.child))
-    return RegExMatch(name, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$")
-        || RegExMatch(value, "^(ÃÑ¿øÀÎÇàÀ§¾×|¿øÀÎÇàÀ§ÃÑ¾×|ÃÑ¿øÀÎÇàÀ§±İ¾×|¿øÀÎÇàÀ§ÃÑ±İ¾×)(\(¿ø\))?$")
+    return RegExMatch(name, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$")
+        || RegExMatch(value, "^(ì´ì›ì¸í–‰ìœ„ì•¡|ì›ì¸í–‰ìœ„ì´ì•¡|ì´ì›ì¸í–‰ìœ„ê¸ˆì•¡|ì›ì¸í–‰ìœ„ì´ê¸ˆì•¡)(\(ì›\))?$")
 }
 
 SSOK_Expense_Win3_RememberTotal(items, target)
@@ -7083,9 +7194,9 @@ SSOK_Expense_Win3Progress(target)
     Gui, SSOKExpenseProgress:Color, FFE066
     Gui, SSOKExpenseProgress:Margin, 36, 26
     Gui, SSOKExpenseProgress:Font, s28 Bold c202020, Malgun Gothic
-    Gui, SSOKExpenseProgress:Add, Text, w360 h58 Center +0x200, win 3 ÀÛ¾÷Áß
+    Gui, SSOKExpenseProgress:Add, Text, w360 h58 Center +0x200, win 3 ì‘ì—…ì¤‘
     Gui, SSOKExpenseProgress:Font, s11 Norm c404040, Malgun Gothic
-    Gui, SSOKExpenseProgress:Add, Text, y+6 w360 h24 Center, ¸¶¿ì½º¸¦ ¿òÁ÷ÀÌÁö ¸¶¼¼¿ä.
+    Gui, SSOKExpenseProgress:Add, Text, y+6 w360 h24 Center, ë§ˆìš°ìŠ¤ë¥¼ ì›€ì§ì´ì§€ ë§ˆì„¸ìš”.
     WinGetPos, x, y, w, h, ahk_id %target%
     px := Round(x + (w - 432)/2)
     py := Round(y + (h - 140)/2)
@@ -7156,8 +7267,8 @@ SSOK_Expense_ClickVisibleAddButton(button, target)
         return false
     }
 
-    ; Nexacro¿¡¼­ ¹öÆ° Áß¾ÓÁ¡ÀÌ ³»ºÎ ÅØ½ºÆ®/ÀÚ½Ä °´Ã¼·Î ¹İÈ¯µÇ´Â °æ¿ì°¡ ÀÖ¾î
-    ; Á¤Áß¾Ó 1Á¡ ´ë½Å ¹öÆ° ³»ºÎÀÇ 5°³ ¾ÈÀü ÁöÁ¡À» È®ÀÎÇÕ´Ï´Ù.
+    ; Nexacroì—ì„œ ë²„íŠ¼ ì¤‘ì•™ì ì´ ë‚´ë¶€ í…ìŠ¤íŠ¸/ìì‹ ê°ì²´ë¡œ ë°˜í™˜ë˜ëŠ” ê²½ìš°ê°€ ìˆì–´
+    ; ì •ì¤‘ì•™ 1ì  ëŒ€ì‹  ë²„íŠ¼ ë‚´ë¶€ì˜ 5ê°œ ì•ˆì „ ì§€ì ì„ í™•ì¸í•©ë‹ˆë‹¤.
     points := []
     points.Push({x:Round(rect.x + rect.w*0.50), y:Round(rect.y + rect.h*0.50)})
     points.Push({x:Round(rect.x + rect.w*0.30), y:Round(rect.y + rect.h*0.50)})
@@ -7191,7 +7302,7 @@ SSOK_Expense_ClickVisibleAddButton(button, target)
         targetPointSeen := true
         hit := SSOK_Expense_MSAA_FromPointFast(x, y)
 
-        ; Á¡ Á¶È¸ °á°ú°¡ ÇàÃß°¡ ¹öÆ° ÀÚÃ¼ÀÌ°Å³ª ±× ÀÚ½Ä/³»ºÎ °´Ã¼ÀÌ¸é ÀÎÁ¤ÇÕ´Ï´Ù.
+        ; ì  ì¡°íšŒ ê²°ê³¼ê°€ í–‰ì¶”ê°€ ë²„íŠ¼ ìì²´ì´ê±°ë‚˜ ê·¸ ìì‹/ë‚´ë¶€ ê°ì²´ì´ë©´ ì¸ì •í•©ë‹ˆë‹¤.
         if (SSOK_Expense_MSAA_PointBelongsToAddButton(hit))
         {
             clickX := x
@@ -7201,7 +7312,7 @@ SSOK_Expense_ClickVisibleAddButton(button, target)
         }
     }
 
-    ; ¾ÈÀü¼º À¯Áö: 5°³ ÁöÁ¡ ¸ğµÎ ÇàÃß°¡ ¹öÆ°À¸·Î È®ÀÎµÇÁö ¾ÊÀ¸¸é Å¬¸¯ÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ì•ˆì „ì„± ìœ ì§€: 5ê°œ ì§€ì  ëª¨ë‘ í–‰ì¶”ê°€ ë²„íŠ¼ìœ¼ë¡œ í™•ì¸ë˜ì§€ ì•Šìœ¼ë©´ í´ë¦­í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (clickX = "")
     {
         if (!targetPointSeen && coveredSeen)
@@ -7230,9 +7341,9 @@ SSOK_Expense_ClickVisibleAddButton(button, target)
 
 
 ; ============================================================================
-; SSOK ¾÷¹«¿ë µµ±¸ - Å×½ºÆ®¹öÀü Beta (º°µµ ¼ÒÇü Ã¢)
-; ±âÁ¸ Win+1~4 ±â´ÉÀº ¼öÁ¤ÇÏÁö ¾Ê°í ¸µÅ©¸¸ ¿¬°áÇÕ´Ï´Ù.
-; ½Å±Ô 2°³ ±â´ÉÀº ÇöÀç ´Ü°è¿¡¼­ Excel 2°³ ÆÄÀÏ ÀÔ·Â UI¸¸ ±¸ÇöÇÕ´Ï´Ù.
+; SSOK ì—…ë¬´ìš© ë„êµ¬ - í…ŒìŠ¤íŠ¸ë²„ì „ Beta (ë³„ë„ ì†Œí˜• ì°½)
+; ê¸°ì¡´ Win+1~4 ê¸°ëŠ¥ì€ ìˆ˜ì •í•˜ì§€ ì•Šê³  ë§í¬ë§Œ ì—°ê²°í•©ë‹ˆë‹¤.
+; ì‹ ê·œ 2ê°œ ê¸°ëŠ¥ì€ í˜„ì¬ ë‹¨ê³„ì—ì„œ Excel 2ê°œ íŒŒì¼ ì…ë ¥ UIë§Œ êµ¬í˜„í•©ë‹ˆë‹¤.
 ; ============================================================================
 
 SSOK_Expense_Tools_Open:
@@ -7245,23 +7356,51 @@ SSOKExpenseToolsGuiEscape:
 return
 
 SSOK_Expense_Tools_Win1:
-    SSOK_Expense_Tools_ActivateTarget()
-    SSOK_Expense_Run()
+    if (SSOK_CardBusy || SSOK_LegacyBusy)
+        return
+    SSOK_LegacyBusy := true
+    try {
+        SSOK_Expense_Tools_ActivateTarget()
+        SSOK_Expense_Run()
+    } finally {
+        SSOK_LegacyBusy := false
+    }
 return
 
 SSOK_Expense_Tools_Win2:
-    SSOK_Expense_Tools_ActivateTarget()
-    SSOK_Expense_Tools_RunWin2()
+    if (SSOK_CardBusy || SSOK_LegacyBusy)
+        return
+    SSOK_LegacyBusy := true
+    try {
+        SSOK_Expense_Tools_ActivateTarget()
+        SSOK_Expense_Tools_RunWin2()
+    } finally {
+        SSOK_LegacyBusy := false
+    }
 return
 
 SSOK_Expense_Tools_Win3:
-    SSOK_Expense_Tools_ActivateTarget()
-    SSOK_Expense_Win3Overview()
+    if (SSOK_CardBusy || SSOK_LegacyBusy)
+        return
+    SSOK_LegacyBusy := true
+    try {
+        SSOK_Expense_Tools_ActivateTarget()
+        SSOK_Expense_Win3Overview()
+    } finally {
+        SSOK_LegacyBusy := false
+    }
 return
 
 SSOK_Expense_Tools_Win4:
-    SSOK_Expense_Tools_ActivateTarget()
-    Gosub, SSOK_Expense_DoWin4_KEdufine_TabSeq
+    if (SSOK_CardBusy || SSOK_LegacyBusy)
+        return
+    SSOK_LegacyBusy := true
+    try {
+        SSOK_Expense_Tools_ActivateTarget()
+        Gosub, SSOK_Expense_DoWin4_KEdufine_TabSeq
+    } finally {
+        SSOK_LegacyBusy := false
+    }
 return
 
 SSOK_Expense_Tools_BudgetDashboard:
@@ -7269,12 +7408,12 @@ SSOK_Expense_Tools_BudgetDashboard:
 return
 
 SSOK_Expense_Tools_CardCompare:
-    ; Beta ¸Ş´º´Â ´İÁö ¾Ê½À´Ï´Ù.
+    ; Beta ë©”ë‰´ëŠ” ë‹«ì§€ ì•ŠìŠµë‹ˆë‹¤.
     SSOK_Expense_CardCompare_Show()
 return
 
 SSOK_Expense_Tools_WorkPublic:
-    ; Beta ¸Ş´º´Â ´İÁö ¾Ê½À´Ï´Ù.
+    ; Beta ë©”ë‰´ëŠ” ë‹«ì§€ ì•ŠìŠµë‹ˆë‹¤.
     SSOK_Expense_WorkPublic_Show()
 return
 
@@ -7285,11 +7424,11 @@ SSOK_Expense_Tools_Show()
     global SSOK_WorkToolsHwnd, SSOK_SidebarHwnd
 
     Gui, SSOKExpenseTools:Destroy
-    Gui, SSOKExpenseTools:New, +AlwaysOnTop +ToolWindow +HwndSSOK_ExpenseToolsHwnd, Å×½ºÆ®¹öÀü Beta
+    Gui, SSOKExpenseTools:New, +AlwaysOnTop +ToolWindow +HwndSSOK_ExpenseToolsHwnd, í…ŒìŠ¤íŠ¸ë²„ì „ Beta
     Gui, SSOKExpenseTools:Color, F7FBFF
     Gui, SSOKExpenseTools:Font, s6.72 Bold, Malgun Gothic
 
-    ; ±âº»°ªÀº ±âÁ¸ ¾÷¹«¿ë µµ±¸¿Í °°Àº 182px Æø.
+    ; ê¸°ë³¸ê°’ì€ ê¸°ì¡´ ì—…ë¬´ìš© ë„êµ¬ì™€ ê°™ì€ 182px í­.
     betaW := (SSOK_BetaReplaceW != "" && SSOK_BetaReplaceW > 0) ? SSOK_BetaReplaceW : 182
     betaH := (SSOK_BetaReplaceH != "" && SSOK_BetaReplaceH > 0) ? SSOK_BetaReplaceH : 443
 
@@ -7297,18 +7436,18 @@ SSOK_Expense_Tools_Show()
     if (btnW < 130)
         btnW := 166
 
-    Gui, SSOKExpenseTools:Add, Button, x8 y8   w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win1, °£Æí ÁöÃâÇ°ÀÇ(win + 1)
-    Gui, SSOKExpenseTools:Add, Button, x8 y39  w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win2, °£Æí ¿øÀÎÇàÀ§(win + 2)
-    Gui, SSOKExpenseTools:Add, Button, x8 y70  w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win3, °£Æí ¿øÀÎÇàÀ§(win + 3)
-    Gui, SSOKExpenseTools:Add, Button, x8 y101 w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win4, °£Æí ¿øÀÎÇàÀ§(win + 4)
+    Gui, SSOKExpenseTools:Add, Button, x8 y8   w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win1, ê°„í¸ ì§€ì¶œí’ˆì˜(win + 1)
+    Gui, SSOKExpenseTools:Add, Button, x8 y39  w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win2, ê°„í¸ ì›ì¸í–‰ìœ„(win + 2)
+    Gui, SSOKExpenseTools:Add, Button, x8 y70  w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win3, ê°„í¸ ì›ì¸í–‰ìœ„(win + 3)
+    Gui, SSOKExpenseTools:Add, Button, x8 y101 w%btnW% h25 +0x100 gSSOK_Expense_Tools_Win4, ê°„í¸ ì›ì¸í–‰ìœ„(win + 4)
 
-    ; Beta¸¦ ´©¸£±â Á÷Àü ¾÷¹«¿ë µµ±¸ÀÇ ¹Ù·Î ±× ÀÚ¸®/Å©±â »ç¿ë
+    ; Betaë¥¼ ëˆ„ë¥´ê¸° ì§ì „ ì—…ë¬´ìš© ë„êµ¬ì˜ ë°”ë¡œ ê·¸ ìë¦¬/í¬ê¸° ì‚¬ìš©
     x := SSOK_BetaReplaceX
     y := SSOK_BetaReplaceY
 
     if (x = "" || y = "")
     {
-        ; ¿¹¿ÜÀûÀ¸·Î À§Ä¡ ÀúÀåÀÌ ¾È µÆÀ¸¸é ¾÷¹«¿ë µµ±¸ ¶Ç´Â »çÀÌµå¹Ù À§Ä¡ »ç¿ë
+        ; ì˜ˆì™¸ì ìœ¼ë¡œ ìœ„ì¹˜ ì €ì¥ì´ ì•ˆ ëìœ¼ë©´ ì—…ë¬´ìš© ë„êµ¬ ë˜ëŠ” ì‚¬ì´ë“œë°” ìœ„ì¹˜ ì‚¬ìš©
         if (SSOK_WorkToolsHwnd != "")
         {
             WinGetPos, wtX, wtY, wtW, wtH, ahk_id %SSOK_WorkToolsHwnd%
@@ -7349,7 +7488,7 @@ SSOK_Expense_Tools_Show()
     if (y + betaH > betaWorkBottom)
         y := betaWorkBottom - betaH
 
-    Gui, SSOKExpenseTools:Show, x%x% y%y% w%betaW% h%betaH%, Å×½ºÆ®¹öÀü Beta
+    Gui, SSOKExpenseTools:Show, x%x% y%y% w%betaW% h%betaH%, í…ŒìŠ¤íŠ¸ë²„ì „ Beta
     WinSet, AlwaysOnTop, On, ahk_id %SSOK_ExpenseToolsHwnd%
 }
 
@@ -7357,7 +7496,7 @@ SSOK_Expense_Tools_ActivateTarget()
 {
     global SSOK_SidebarTargetHwnd
 
-    ; Beta Ã¢Àº ±×´ë·Î À¯ÁöÇÏ°í ½ÇÁ¦ ¾÷¹« ´ë»ó Ã¢¸¸ È°¼ºÈ­
+    ; Beta ì°½ì€ ê·¸ëŒ€ë¡œ ìœ ì§€í•˜ê³  ì‹¤ì œ ì—…ë¬´ ëŒ€ìƒ ì°½ë§Œ í™œì„±í™”
     if (SSOK_SidebarTargetHwnd != "")
     {
         WinActivate, ahk_id %SSOK_SidebarTargetHwnd%
@@ -7367,7 +7506,7 @@ SSOK_Expense_Tools_ActivateTarget()
 
 SSOK_Expense_Tools_RunWin2()
 {
-    ; ÇöÀç Win+2 µ¿ÀÛÀ» ±×´ë·Î ¿¬°á
+    ; í˜„ì¬ Win+5 ë™ì‘ì„ ê·¸ëŒ€ë¡œ ì—°ê²°
     KeyWait, LWin
     KeyWait, RWin
     SendInput, {LWin up}{RWin up}{Alt up}{Ctrl up}{Shift up}
@@ -7393,14 +7532,14 @@ SSOK_Expense_Tools_RunWin2()
 
 
 ; ============================================================================
-; ¿¹»ê DashBoard
-; - ±Ù°ÅÀÚ·á: ÇĞ±³È¸°è-»ç¾÷°ü¸®-»ç¾÷°ü¸®Ä«µå-»ç¾÷°ü¸®Ä«µåÇö¾×
-; - ¼¿º´ÇÕÇØÁ¦ ÈÄ ´Ù¿î·ÎµåÇÑ Excel ÆÄÀÏÀ» Å½»ö±â¿¡¼­ ¹Ù·Î ²ø¾î ³õ¾Æ ºĞ¼®
-; - ¼¼ºÎ»ç¾÷ / ¼¼ºÎÇ×¸ñ / ¿ø°¡Åë°èºñ¸ñ / »êÃâ³»¿ª / ¼¼ºÎÇ×¸ñ´ã´çÀÚº° Áı°è¡¤Á¤·Ä
-; - ¿øÀÎÇàÀ§¾×¡¤ÁıÇà·ü¡¤¿¹»êÀÜ¾× / ÁöÃâÇ°ÀÇ¾×¡¤ÁıÇà·ü¡¤ÁöÃâÀÜ¾× Ç¥½Ã
-; - »êÃâ³»¿ªÀÇ (¼ö)/(¸ñ)Àº ¸ñÀûÀç¿ø, ³ª¸ÓÁö´Â ÀÏ¹İÀç¿ø, (ÅëÇÕ**)Àº ÅëÇÕ±³ºÎ»ç¾÷À¸·Î º°µµ °ü¸®
-; - ¼Ò°è/ÇÕ°è/ÃÑ°è ÇàÀº Áßº¹ Áı°è¿¡¼­ Á¦¿ÜÇÏ°í ½ÇÁ¦ »êÃâ³»¿ª Çà¸¸ ÇÕ»ê
-; - ¿øº» ÃÑ°è °ËÁõ, ÁıÇàÀÜ¾×, ÃÊ°úÁıÇà ÇÊÅÍ, 0¿ø Á¦¿Ü, °Ë»ö, Á¤·Ä, Ç¥ º¹»ç Áö¿ø
+; ì˜ˆì‚° DashBoard
+; - ê·¼ê±°ìë£Œ: í•™êµíšŒê³„-ì‚¬ì—…ê´€ë¦¬-ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ-ì‚¬ì—…ê´€ë¦¬ì¹´ë“œí˜„ì•¡
+; - ì…€ë³‘í•©í•´ì œ í›„ ë‹¤ìš´ë¡œë“œí•œ Excel íŒŒì¼ì„ íƒìƒ‰ê¸°ì—ì„œ ë°”ë¡œ ëŒì–´ ë†“ì•„ ë¶„ì„
+; - ì„¸ë¶€ì‚¬ì—… / ì„¸ë¶€í•­ëª© / ì›ê°€í†µê³„ë¹„ëª© / ì‚°ì¶œë‚´ì—­ / ì„¸ë¶€í•­ëª©ë‹´ë‹¹ìë³„ ì§‘ê³„Â·ì •ë ¬
+; - ì›ì¸í–‰ìœ„ì•¡Â·ì§‘í–‰ë¥ Â·ì˜ˆì‚°ì”ì•¡ / ì§€ì¶œí’ˆì˜ì•¡Â·ì§‘í–‰ë¥ Â·ì§€ì¶œì”ì•¡ í‘œì‹œ
+; - ì‚°ì¶œë‚´ì—­ì˜ (ìˆ˜)/(ëª©)ì€ ëª©ì ì¬ì›, ë‚˜ë¨¸ì§€ëŠ” ì¼ë°˜ì¬ì›, (í†µí•©**)ì€ í†µí•©êµë¶€ì‚¬ì—…ìœ¼ë¡œ ë³„ë„ ê´€ë¦¬
+; - ì†Œê³„/í•©ê³„/ì´ê³„ í–‰ì€ ì¤‘ë³µ ì§‘ê³„ì—ì„œ ì œì™¸í•˜ê³  ì‹¤ì œ ì‚°ì¶œë‚´ì—­ í–‰ë§Œ í•©ì‚°
+; - ì›ë³¸ ì´ê³„ ê²€ì¦, ì§‘í–‰ì”ì•¡, ì´ˆê³¼ì§‘í–‰ í•„í„°, 0ì› ì œì™¸, ê²€ìƒ‰, ì •ë ¬, í‘œ ë³µì‚¬ ì§€ì›
 ; ============================================================================
 
 SSOKBudgetDashboardGuiDropFiles:
@@ -7416,8 +7555,8 @@ return
 SSOK_Expense_BudgetDashboard_Clear:
     SSOK_BudgetDashboardParsed := ""
     SSOK_BudgetDashboardFilePath := ""
-    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, »ç¾÷°ü¸®Ä«µå(Çö¾×) ¶Ç´Â ÁıÇà½ÇÀû xls / xlsx ÆÄÀÏÀ» ¿©±â¿¡ ºÙ¿© ³õ¾ÆÁÖ¼¼¿ä
-    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardStatus, Å½»ö±â¿¡¼­ ¼¿º´ÇÕÇØÁ¦ÇÑ Excel ÆÄÀÏÀ» À§ ¿µ¿ªÀ¸·Î ²ø¾î ³õ¾ÆÁÖ¼¼¿ä.
+    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) ë˜ëŠ” ì§‘í–‰ì‹¤ì  xls / xlsx íŒŒì¼ì„ ì—¬ê¸°ì— ë¶™ì—¬ ë†“ì•„ì£¼ì„¸ìš”
+    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardStatus, íƒìƒ‰ê¸°ì—ì„œ ì…€ë³‘í•©í•´ì œí•œ Excel íŒŒì¼ì„ ìœ„ ì˜ì—­ìœ¼ë¡œ ëŒì–´ ë†“ì•„ì£¼ì„¸ìš”.
 return
 
 SSOK_Expense_BudgetDashboard_ExportExe:
@@ -7446,11 +7585,11 @@ SSOK_Expense_BudgetDashboard_CreateExe()
     global SSOK_BudgetDashboardParsed, SSOK_BudgetDashboardFilePath
     if (!IsObject(SSOK_BudgetDashboardParsed) || !SSOK_BudgetDashboardParsed.rows.Length())
     {
-        MsgBox, 48, ¿¹»ê Dashboard, ¸ÕÀú ¿¹»ê µ¥ÀÌÅÍ¸¦ ºÒ·¯¿Í ÁÖ¼¼¿ä.
+        MsgBox, 48, ì˜ˆì‚° Dashboard, ë¨¼ì € ì˜ˆì‚° ë°ì´í„°ë¥¼ ë¶ˆëŸ¬ì™€ ì£¼ì„¸ìš”.
         return false
     }
     FormatTime, stamp,, yyyyMMdd_HHmmss
-    FileSelectFile, outputPath, S16, % SSOK_Expense_BudgetDashboard_DownloadsFolder() . "\¿¹»êDashboard_" . stamp . ".exe", ¹èÆ÷¿ë EXE ¸¸µé±â, ½ÇÇà ÆÄÀÏ (*.exe)
+    FileSelectFile, outputPath, S16, % SSOK_Expense_BudgetDashboard_DownloadsFolder() . "\ì˜ˆì‚°Dashboard_" . stamp . ".exe", ë°°í¬ìš© EXE ë§Œë“¤ê¸°, ì‹¤í–‰ íŒŒì¼ (*.exe)
     if (outputPath = "")
         return false
     if !RegExMatch(outputPath, "i)\.exe$")
@@ -7458,12 +7597,12 @@ SSOK_Expense_BudgetDashboard_CreateExe()
     try
     {
         SSOK_Expense_BudgetDashboard_BuildExe(outputPath)
-        MsgBox, 64, ¿¹»ê Dashboard, % "¹èÆ÷¿ë EXE¸¦ ¸¸µé¾ú½À´Ï´Ù.`n`n" . outputPath . "`n`nÀÌ ÆÄÀÏ ÇÏ³ª¸¦ Àü´ŞÇÏ¸é µË´Ï´Ù. »ı¼º ½ÃÁ¡ÀÇ ÀüÃ¼ ¿¹»ê µ¥ÀÌÅÍ°¡ Æ÷ÇÔµÇ¾î ÀÖ½À´Ï´Ù."
+        MsgBox, 64, ì˜ˆì‚° Dashboard, % "ë°°í¬ìš© EXEë¥¼ ë§Œë“¤ì—ˆìŠµë‹ˆë‹¤.`n`n" . outputPath . "`n`nì´ íŒŒì¼ í•˜ë‚˜ë¥¼ ì „ë‹¬í•˜ë©´ ë©ë‹ˆë‹¤. ìƒì„± ì‹œì ì˜ ì „ì²´ ì˜ˆì‚° ë°ì´í„°ê°€ í¬í•¨ë˜ì–´ ìˆìŠµë‹ˆë‹¤."
         return true
     }
     catch e
     {
-        MsgBox, 48, ¿¹»ê Dashboard, % "EXE »ı¼º ½ÇÆĞ:`n" . e.Message
+        MsgBox, 48, ì˜ˆì‚° Dashboard, % "EXE ìƒì„± ì‹¤íŒ¨:`n" . e.Message
         return false
     }
 }
@@ -7503,8 +7642,8 @@ SSOK_Expense_BudgetDashboard_Title()
     }
     if !RegExMatch(p.fiscalYear, "^20\d{2}$")
         p.fiscalYear := A_YYYY
-    title := (p.institution != "" ? p.institution . " " : "") . p.fiscalYear . "³â ÇĞ±³È¸°è ¿¹»ê Dashboard"
-    return title . (p.referenceDate != "" ? "  (±âÁØÀÏÀÚ: " . p.referenceDate . ")" : "")
+    title := (p.institution != "" ? p.institution . " " : "") . p.fiscalYear . "ë…„ í•™êµíšŒê³„ ì˜ˆì‚° Dashboard"
+    return title . (p.referenceDate != "" ? "  (ê¸°ì¤€ì¼ì: " . p.referenceDate . ")" : "")
 }
 
 SSOK_Expense_BudgetDashboard_SnapshotXml()
@@ -7536,9 +7675,9 @@ SSOK_Expense_BudgetDashboard_LoadSnapshot(xml)
     doc.resolveExternals := false
     doc.setProperty("ProhibitDTD", true)
     if !doc.loadXML(xml)
-        throw Exception("³»Àå ¿¹»ê µ¥ÀÌÅÍ¸¦ ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.")
+        throw Exception("ë‚´ì¥ ì˜ˆì‚° ë°ì´í„°ë¥¼ ì½ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
     if (doc.documentElement.nodeName != "budget" || doc.documentElement.getAttribute("version") != "1")
-        throw Exception("Áö¿øÇÏÁö ¾Ê´Â ¿¹»ê µ¥ÀÌÅÍ Çü½ÄÀÔ´Ï´Ù.")
+        throw Exception("ì§€ì›í•˜ì§€ ì•ŠëŠ” ì˜ˆì‚° ë°ì´í„° í˜•ì‹ì…ë‹ˆë‹¤.")
     parsed := {rows:[]}
     for node in doc.selectNodes("/budget/summary/field")
         parsed[node.getAttribute("name")] := node.text
@@ -7547,7 +7686,7 @@ SSOK_Expense_BudgetDashboard_LoadSnapshot(xml)
         row := {}
         for field in node.selectNodes("field")
             row[field.getAttribute("name")] := field.text
-        if (row.resourceType = "ÀÏ¹İÀç¿ø")
+        if (row.resourceType = "ì¼ë°˜ì¬ì›")
         {
             row.generalCategory := SSOK_Expense_BudgetDashboard_GetGeneralCategory(row.calc)
             row.generalGroupName := SSOK_Expense_BudgetDashboard_GetGeneralGroupName(row.calc, row.generalCategory)
@@ -7555,7 +7694,7 @@ SSOK_Expense_BudgetDashboard_LoadSnapshot(xml)
         parsed.rows.Push(row)
     }
     if (!parsed.rows.Length() || parsed.rows.Length() != parsed.rowCount)
-        throw Exception("³»Àå ¿¹»ê µ¥ÀÌÅÍÀÇ Çà ¼ö°¡ ÀÏÄ¡ÇÏÁö ¾Ê½À´Ï´Ù.")
+        throw Exception("ë‚´ì¥ ì˜ˆì‚° ë°ì´í„°ì˜ í–‰ ìˆ˜ê°€ ì¼ì¹˜í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.")
     SSOK_BudgetDashboardParsed := parsed
     ; Keep exports independent of the sender's original folder.
     SSOK_BudgetDashboardFilePath := A_Desktop . "\" . doc.selectSingleNode("/budget/source").text
@@ -7567,12 +7706,12 @@ SSOK_Expense_BudgetDashboard_ReadEmbeddedSnapshot()
     module := DllCall("GetModuleHandle", "Ptr", 0, "Ptr")
     resource := DllCall("FindResourceW", "Ptr", module, "WStr", "SSOK_BUDGET_DATA", "Ptr", 10, "Ptr")
     if (!resource)
-        throw Exception("¿¹»ê µ¥ÀÌÅÍ°¡ ¾ø´Â ½ÇÇà ÆÄÀÏÀÔ´Ï´Ù. Dashboard¿¡¼­ ¹èÆ÷¿ë EXE¸¦ ¸¸µé¾î ÁÖ¼¼¿ä.")
+        throw Exception("ì˜ˆì‚° ë°ì´í„°ê°€ ì—†ëŠ” ì‹¤í–‰ íŒŒì¼ì…ë‹ˆë‹¤. Dashboardì—ì„œ ë°°í¬ìš© EXEë¥¼ ë§Œë“¤ì–´ ì£¼ì„¸ìš”.")
     size := DllCall("SizeofResource", "Ptr", module, "Ptr", resource, "UInt")
     loaded := DllCall("LoadResource", "Ptr", module, "Ptr", resource, "Ptr")
     data := DllCall("LockResource", "Ptr", loaded, "Ptr")
     if (!data || !size)
-        throw Exception("³»Àå ¿¹»ê µ¥ÀÌÅÍ¸¦ ÀĞÀ» ¼ö ¾ø½À´Ï´Ù.")
+        throw Exception("ë‚´ì¥ ì˜ˆì‚° ë°ì´í„°ë¥¼ ì½ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
     return StrGet(data, size, "UTF-8")
 }
 
@@ -7580,63 +7719,63 @@ SSOK_Expense_BudgetDashboard_BuildExe(outputPath)
 {
     global SSOK_BudgetDashboardStandalone
     if (outputPath = A_ScriptFullPath)
-        throw Exception("½ÇÇà ÁßÀÎ ÇÁ·Î±×·¥°ú ´Ù¸¥ ÆÄÀÏ ÀÌ¸§À» ¼±ÅÃÇØ ÁÖ¼¼¿ä.")
+        throw Exception("ì‹¤í–‰ ì¤‘ì¸ í”„ë¡œê·¸ë¨ê³¼ ë‹¤ë¥¸ íŒŒì¼ ì´ë¦„ì„ ì„ íƒí•´ ì£¼ì„¸ìš”.")
     SplitPath, outputPath,, outputDir
     if (!InStr(FileExist(outputDir), "D"))
-        throw Exception("ÀúÀå Æú´õ¸¦ Ã£À» ¼ö ¾ø½À´Ï´Ù.")
+        throw Exception("ì €ì¥ í´ë”ë¥¼ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
     ; Update resources in the local temp folder before publishing the finished EXE.
     staged := A_Temp . "\SSOK_Budget_" . DllCall("GetCurrentProcessId") . "_" . A_TickCount . ".exe"
     update := 0
-    stage := "½ÇÇà ÆÄÀÏ ÁØºñ"
+    stage := "ì‹¤í–‰ íŒŒì¼ ì¤€ë¹„"
     try
     {
         if (SSOK_BudgetDashboardStandalone)
         {
             FileCopy, %A_ScriptFullPath%, %staged%, 0
             if ErrorLevel
-                throw Exception("½ÇÇà ÆÄÀÏÀ» º¹»çÇÒ ¼ö ¾ø½À´Ï´Ù.")
+                throw Exception("ì‹¤í–‰ íŒŒì¼ì„ ë³µì‚¬í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
         }
         else if (!A_IsCompiled)
         {
             viewerPath := A_ScriptDir . "\ssok_budget.exe"
             if !FileExist(viewerPath)
-                throw Exception("Dashboard Àü¿ë ½ÇÇà ÆÄÀÏÀÌ ¾ø½À´Ï´Ù: " . viewerPath)
+                throw Exception("Dashboard ì „ìš© ì‹¤í–‰ íŒŒì¼ì´ ì—†ìŠµë‹ˆë‹¤: " . viewerPath)
             FileCopy, %viewerPath%, %staged%, 0
             if ErrorLevel
-                throw Exception("Dashboard Àü¿ë ½ÇÇà ÆÄÀÏÀ» º¹»çÇÒ ¼ö ¾ø½À´Ï´Ù: " . viewerPath)
+                throw Exception("Dashboard ì „ìš© ì‹¤í–‰ íŒŒì¼ì„ ë³µì‚¬í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤: " . viewerPath)
         }
         else
         {
             FileInstall, ssok_budget.exe, %staged%, 0
             if ErrorLevel
-                throw Exception("Dashboard Àü¿ë ½ÇÇà ÆÄÀÏÀ» Ã£°Å³ª º¹»çÇÒ ¼ö ¾ø½À´Ï´Ù.")
+                throw Exception("Dashboard ì „ìš© ì‹¤í–‰ íŒŒì¼ì„ ì°¾ê±°ë‚˜ ë³µì‚¬í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
         }
-        stage := "¿¹»ê µ¥ÀÌÅÍ º¯È¯"
+        stage := "ì˜ˆì‚° ë°ì´í„° ë³€í™˜"
         xml := SSOK_Expense_BudgetDashboard_SnapshotXml()
         size := StrPut(xml, "UTF-8") - 1
         VarSetCapacity(buffer, size + 1, 0)
         StrPut(xml, &buffer, size + 1, "UTF-8")
-        stage := "EXE µ¥ÀÌÅÍ ¿µ¿ª ¿­±â"
+        stage := "EXE ë°ì´í„° ì˜ì—­ ì—´ê¸°"
         update := DllCall("BeginUpdateResourceW", "WStr", staged, "Int", false, "Ptr")
         if (!update)
-            throw Exception("EXE µ¥ÀÌÅÍ ¿µ¿ªÀ» ¿­ ¼ö ¾ø½À´Ï´Ù. (" . A_LastError . ")")
-        stage := "EXE¿¡ ¿¹»ê µ¥ÀÌÅÍ ³Ö±â"
+            throw Exception("EXE ë°ì´í„° ì˜ì—­ì„ ì—´ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. (" . A_LastError . ")")
+        stage := "EXEì— ì˜ˆì‚° ë°ì´í„° ë„£ê¸°"
         if !DllCall("UpdateResourceW", "Ptr", update, "Ptr", 10, "WStr", "SSOK_BUDGET_DATA", "UShort", 0, "Ptr", &buffer, "UInt", size)
-            throw Exception("EXE¿¡ µ¥ÀÌÅÍ¸¦ ³ÖÀ» ¼ö ¾ø½À´Ï´Ù. (" . A_LastError . ")")
-        stage := "EXE µ¥ÀÌÅÍ ÀúÀå"
+            throw Exception("EXEì— ë°ì´í„°ë¥¼ ë„£ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. (" . A_LastError . ")")
+        stage := "EXE ë°ì´í„° ì €ì¥"
         saved := DllCall("EndUpdateResourceW", "Ptr", update, "Int", false)
         saveError := A_LastError
         update := 0
         if (!saved)
-            throw Exception("EXE µ¥ÀÌÅÍ ÀúÀå¿¡ ½ÇÆĞÇß½À´Ï´Ù. (Windows ¿À·ù " . saveError . ")`n¿¹»ê µ¥ÀÌÅÍ Å©±â: " . size . " bytes`nÀÓ½Ã ÆÄÀÏ: " . staged)
-        stage := "¿Ï¼ºµÈ EXE ÀúÀå"
+            throw Exception("EXE ë°ì´í„° ì €ì¥ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤. (Windows ì˜¤ë¥˜ " . saveError . ")`nì˜ˆì‚° ë°ì´í„° í¬ê¸°: " . size . " bytes`nì„ì‹œ íŒŒì¼: " . staged)
+        stage := "ì™„ì„±ëœ EXE ì €ì¥"
         if !DllCall("MoveFileExW", "WStr", staged, "WStr", outputPath, "UInt", 0xB)
-            throw Exception("EXE¸¦ ÀúÀåÇÒ ¼ö ¾ø½À´Ï´Ù. ÆÄÀÏÀÌ ½ÇÇà ÁßÀÎÁö È®ÀÎÇØ ÁÖ¼¼¿ä. (" . A_LastError . ")")
+            throw Exception("EXEë¥¼ ì €ì¥í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤. íŒŒì¼ì´ ì‹¤í–‰ ì¤‘ì¸ì§€ í™•ì¸í•´ ì£¼ì„¸ìš”. (" . A_LastError . ")")
         return true
     }
     catch e
     {
-        throw Exception(stage . " ´Ü°è ½ÇÆĞ`n" . e.Message . "`nÀ§Ä¡: " . e.What . " (ÁÙ " . e.Line . ")`nÀúÀå ÆÄÀÏ: " . outputPath . "`nÀÛ¾÷ Æú´õ: " . A_WorkingDir, -1, e.Extra)
+        throw Exception(stage . " ë‹¨ê³„ ì‹¤íŒ¨`n" . e.Message . "`nìœ„ì¹˜: " . e.What . " (ì¤„ " . e.Line . ")`nì €ì¥ íŒŒì¼: " . outputPath . "`nì‘ì—… í´ë”: " . A_WorkingDir, -1, e.Extra)
     }
     finally
     {
@@ -7670,86 +7809,86 @@ SSOK_Expense_BudgetDashboard_CopyView:
 return
 
 SSOK_Expense_BudgetDashboard_ExportOverall:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardMainLV", "ÀüÃ¼ÇöÈ²"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|¸ñÀûÀç¿ø|ÀÏ¹İÀç¿ø|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardMainLV", "ì „ì²´í˜„í™©"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ëª©ì ì¬ì›|ì¼ë°˜ì¬ì›|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardListStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportPurposeUser:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeUserLV", "¸ñÀûÀç¿ø_¼öÀÍÀÚ"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeUserLV", "ëª©ì ì¬ì›_ìˆ˜ìµì"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardPurposeUserStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportPurposeAll:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeAllLV", "¸ñÀûÀç¿ø_ÀüÃ¼"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeAllLV", "ëª©ì ì¬ì›_ì „ì²´"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardPurposeAllStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportPurposeProject:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeProjectLV", "¸ñÀûÀç¿ø_¸ñÀû»ç¾÷"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeProjectLV", "ëª©ì ì¬ì›_ëª©ì ì‚¬ì—…"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardPurposeProjectStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportPurposeNational:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeNationalLV", "¸ñÀûÀç¿ø_±¹°íº¸Á¶±İ"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPurposeNationalLV", "ëª©ì ì¬ì›_êµ­ê³ ë³´ì¡°ê¸ˆ"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardPurposeNationalStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportGeneralAll:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardGeneralAllLV", "ÀÏ¹İÀç¿ø_ÀüÃ¼"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardGeneralAllLV", "ì¼ë°˜ì¬ì›_ì „ì²´"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardGeneralAllStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportGeneralFuture:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardFutureLV", "ÀÏ¹İÀç¿ø_¹Ì·¡"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardFutureLV", "ì¼ë°˜ì¬ì›_ë¯¸ë˜"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardFutureStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportGeneralSpecial:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardSpecialLV", "ÀÏ¹İÀç¿ø_Æ¯¼º"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardSpecialLV", "ì¼ë°˜ì¬ì›_íŠ¹ì„±"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardSpecialStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportGeneralIntegrated:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardIntegratedLV", "ÀÏ¹İÀç¿ø_ÅëÇÕ"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardIntegratedLV", "ì¼ë°˜ì¬ì›_í†µí•©"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardIntegratedStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportGeneralPlain:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardGeneralLV", "ÀÏ¹İÀç¿ø_ÀÏ¹İ"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardGeneralLV", "ì¼ë°˜ì¬ì›_ì¼ë°˜"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardGeneralStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportWorkAll:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkAllLV", "¾÷¹«ÃßÁøºñ_ÀüÃ¼"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkAllLV", "ì—…ë¬´ì¶”ì§„ë¹„_ì „ì²´"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardWorkAllStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportWorkGeneral:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkGeneralLV", "¾÷¹«ÃßÁøºñ_ÀÏ¹İÀç¿ø"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkGeneralLV", "ì—…ë¬´ì¶”ì§„ë¹„_ì¼ë°˜ì¬ì›"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardWorkGeneralStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportWorkPurpose:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkPurposeLV", "¾÷¹«ÃßÁøºñ_¸ñÀûÀç¿ø"
-        , "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ"
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardWorkPurposeLV", "ì—…ë¬´ì¶”ì§„ë¹„_ëª©ì ì¬ì›"
+        , "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì"
         , "SSOK_BudgetDashboardWorkPurposeStatus")
 return
 
 SSOK_Expense_BudgetDashboard_ExportOver:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardOverLV", "ÃÊ°úÁıÇà_°ü¸®"
-        , "»óÅÂ|Àç¿ø|¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)", "SSOK_BudgetDashboardOverStatus")
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardOverLV", "ì´ˆê³¼ì§‘í–‰_ê´€ë¦¬"
+        , "ìƒíƒœ|ì¬ì›|ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)", "SSOK_BudgetDashboardOverStatus")
 return
 
 SSOK_Expense_BudgetDashboard_BuildOverEntries()
@@ -7781,7 +7920,7 @@ SSOK_Expense_BudgetDashboard_FillOver()
 {
     GuiControlGet, view, SSOKBudgetDashboard:, SSOK_BudgetDashboardOverView
     details := SSOK_Expense_BudgetDashboard_BuildOverEntries()
-    entries := view = "»êÃâ³»¿ªº°" ? details : SSOK_Expense_BudgetDashboard_BuildEntries(view, "ÀüÃ¼", false, details)
+    entries := view = "ì‚°ì¶œë‚´ì—­ë³„" ? details : SSOK_Expense_BudgetDashboard_BuildEntries(view, "ì „ì²´", false, details)
     Gui, SSOKBudgetDashboard:Default
     Gui, SSOKBudgetDashboard:ListView, SSOK_BudgetDashboardOverLV
     GuiControl, SSOKBudgetDashboard:-Redraw, SSOK_BudgetDashboardOverLV
@@ -7790,11 +7929,11 @@ SSOK_Expense_BudgetDashboard_FillOver()
     for _, row in entries
     {
         isOver := row.commit > row.current
-        LV_Add("", isOver ? "ÃÊ°ú" : "°ü·Ã", row.resourceType
-            , view = "¿ø°¡Åë°èºñ¸ñº°" ? "" : row.business
-            , view = "¼¼ºÎ»ç¾÷º°" || view = "¿ø°¡Åë°èºñ¸ñº°" ? "" : row.subItem
-            , view = "»êÃâ³»¿ªº°" ? row.calc : ""
-            , view = "¿ø°¡Åë°èºñ¸ñº°" || view = "»êÃâ³»¿ªº°" ? row.cost : ""
+        LV_Add("", isOver ? "ì´ˆê³¼" : "ê´€ë ¨", row.resourceType
+            , view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : row.business
+            , view = "ì„¸ë¶€ì‚¬ì—…ë³„" || view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : row.subItem
+            , view = "ì‚°ì¶œë‚´ì—­ë³„" ? row.calc : ""
+            , view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" || view = "ì‚°ì¶œë‚´ì—­ë³„" ? row.cost : ""
             , SSOK_Expense_FormatNumber(row.current), SSOK_Expense_FormatNumber(row.commit), SSOK_Expense_FormatNumber(row.paid), SSOK_Expense_FormatNumber(row.commit - row.paid), SSOK_Expense_FormatNumber(row.current - row.commit), SSOK_Expense_BudgetDashboard_FormatRate(row.current, row.commit))
         current += row.current, commit += row.commit, paid += row.paid
         if (isOver)
@@ -7804,7 +7943,7 @@ SSOK_Expense_BudgetDashboard_FillOver()
     for index, width in widths
         LV_ModifyCol(index, (index >= 7 ? "Right " : "") . width)
     SSOK_Expense_BudgetDashboard_SetTopSummary("SSOK_BudgetDashboardOverLV", 7, current, commit, paid)
-    status := "ÃÊ°ú " . overCount . "°Ç / ÃÊ°ú±İ¾× " . SSOK_Expense_FormatNumber(excess) . "¿ø / °ü·Ã Æ÷ÇÔ " . entries.Length() . "°Ç. »ó´Ü ÇÕ°è´Â °ü·Ã ³»¿ª±îÁö Æ÷ÇÔÇÕ´Ï´Ù."
+    status := "ì´ˆê³¼ " . overCount . "ê±´ / ì´ˆê³¼ê¸ˆì•¡ " . SSOK_Expense_FormatNumber(excess) . "ì› / ê´€ë ¨ í¬í•¨ " . entries.Length() . "ê±´. ìƒë‹¨ í•©ê³„ëŠ” ê´€ë ¨ ë‚´ì—­ê¹Œì§€ í¬í•¨í•©ë‹ˆë‹¤."
     GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardOverStatus, %status%
     GuiControl, SSOKBudgetDashboard:+Redraw, SSOK_BudgetDashboardOverLV
     SSOK_Expense_BudgetDashboard_UpdateColors("SSOK_BudgetDashboardOverLV")
@@ -7815,15 +7954,15 @@ SSOK_Expense_BudgetDashboard_CostRefresh:
 return
 
 SSOK_Expense_BudgetDashboard_ExportCost:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardCostLV", "¿ø°¡Åë°èºñ¸ñº°_ÇÕ°è"
-        , "¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|¸ñÀûÀç¿ø|ÀÏ¹İÀç¿ø", "SSOK_BudgetDashboardCostStatus")
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardCostLV", "ì›ê°€í†µê³„ë¹„ëª©ë³„_í•©ê³„"
+        , "ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ëª©ì ì¬ì›|ì¼ë°˜ì¬ì›", "SSOK_BudgetDashboardCostStatus")
 return
 
 SSOK_Expense_BudgetDashboard_FillCost()
 {
     global SSOK_BudgetDashboardCostResource, SSOK_BudgetDashboardCostSort
     Gui, SSOKBudgetDashboard:Submit, NoHide
-    entries := SSOK_Expense_BudgetDashboard_BuildEntries("¿ø°¡Åë°èºñ¸ñº°", SSOK_BudgetDashboardCostResource, true)
+    entries := SSOK_Expense_BudgetDashboard_BuildEntries("ì›ê°€í†µê³„ë¹„ëª©ë³„", SSOK_BudgetDashboardCostResource, true)
     SSOK_Expense_BudgetDashboard_SortEntries(entries, SSOK_BudgetDashboardCostSort)
     Gui, SSOKBudgetDashboard:Default
     Gui, SSOKBudgetDashboard:ListView, SSOK_BudgetDashboardCostLV
@@ -7843,7 +7982,7 @@ SSOK_Expense_BudgetDashboard_FillCost()
     Loop, 9
         LV_ModifyCol(A_Index + 1, "Right 120")
     GuiControl, SSOKBudgetDashboard:+Redraw, SSOK_BudgetDashboardCostLV
-    summary := SSOK_Expense_BudgetDashboard_MakeDetailedSummary(SSOK_BudgetDashboardCostResource . " ÇÕ°è", entries.Length(), current, commit, paid)
+    summary := SSOK_Expense_BudgetDashboard_MakeDetailedSummary(SSOK_BudgetDashboardCostResource . " í•©ê³„", entries.Length(), current, commit, paid)
     GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardCostStatus, %summary%
     SSOK_Expense_BudgetDashboard_UpdateColors("SSOK_BudgetDashboardCostLV")
 }
@@ -7854,26 +7993,26 @@ SSOK_Expense_BudgetDashboard_Show()
     global SSOK_BudgetDashboardFileDrop, SSOK_BudgetDashboardStatus
 
     Gui, SSOKBudgetDashboard:Destroy
-    Gui, SSOKBudgetDashboard:New, -ToolWindow +MinimizeBox +HwndSSOK_BudgetDashboardHwnd, ¾÷¹«¿ëµµ±¸ - ¿¹»ê DashBoard
+    Gui, SSOKBudgetDashboard:New, -ToolWindow +MinimizeBox +HwndSSOK_BudgetDashboardHwnd, ì—…ë¬´ìš©ë„êµ¬ - ì˜ˆì‚° DashBoard
     SSOK_Expense_BudgetDashboard_SetIcon(SSOK_BudgetDashboardHwnd)
     Gui, SSOKBudgetDashboard:Margin, 20, 18
     Gui, SSOKBudgetDashboard:Color, F7FBFF
 
     Gui, SSOKBudgetDashboard:Font, s13 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x20 y16 w820 h30 c005BAC, ¾÷¹«¿ëµµ±¸ - ¿¹»ê DashBoard
+    Gui, SSOKBudgetDashboard:Add, Text, x20 y16 w820 h30 c005BAC, ì—…ë¬´ìš©ë„êµ¬ - ì˜ˆì‚° DashBoard
 
     Gui, SSOKBudgetDashboard:Font, s10 Bold, Malgun Gothic
-    fileDisplay := FileExist(SSOK_BudgetDashboardFilePath) ? SSOK_BudgetDashboardFilePath : "»ç¾÷°ü¸®Ä«µå(Çö¾×) ¶Ç´Â ÁıÇà½ÇÀû xls / xlsx ÆÄÀÏÀ» ¿©±â¿¡ ºÙ¿© ³õ¾ÆÁÖ¼¼¿ä"
+    fileDisplay := FileExist(SSOK_BudgetDashboardFilePath) ? SSOK_BudgetDashboardFilePath : "ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) ë˜ëŠ” ì§‘í–‰ì‹¤ì  xls / xlsx íŒŒì¼ì„ ì—¬ê¸°ì— ë¶™ì—¬ ë†“ì•„ì£¼ì„¸ìš”"
     Gui, SSOKBudgetDashboard:Add, Text, x20 y58 w820 h116 +Border Center 0x200 vSSOK_BudgetDashboardFileDrop c555555, %fileDisplay%
 
     Gui, SSOKBudgetDashboard:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x20 y194 w820 h24 c555555, ÀÚ·áÃâÃ³: ÇĞ±³È¸°è-»ç¾÷°ü¸®-»ç¾÷°ü¸®Ä«µå-»ç¾÷°ü¸®Ä«µåÇö¾×
-    Gui, SSOKBudgetDashboard:Add, Text, x20 y220 w820 h24 c555555, * ¼¿º´ÇÕÇØÁ¦ÇÑ ¿¢¼¿ ÆÄÀÏÀ» ´Ù¿î·Îµå ÇÕ´Ï´Ù.
+    Gui, SSOKBudgetDashboard:Add, Text, x20 y194 w820 h24 c555555, ìë£Œì¶œì²˜: í•™êµíšŒê³„-ì‚¬ì—…ê´€ë¦¬-ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ-ì‚¬ì—…ê´€ë¦¬ì¹´ë“œí˜„ì•¡
+    Gui, SSOKBudgetDashboard:Add, Text, x20 y220 w820 h24 c555555, * ì…€ë³‘í•©í•´ì œí•œ ì—‘ì…€ íŒŒì¼ì„ ë‹¤ìš´ë¡œë“œ í•©ë‹ˆë‹¤.
     Gui, SSOKBudgetDashboard:Add, Text, x20 y246 w820 h1 Hidden vSSOK_BudgetDashboardStatus,
 
-    Gui, SSOKBudgetDashboard:Add, Button, x20 y258 w150 h38 gSSOK_Expense_BudgetDashboard_Clear, ÃÊ±âÈ­
+    Gui, SSOKBudgetDashboard:Add, Button, x20 y258 w150 h38 gSSOK_Expense_BudgetDashboard_Clear, ì´ˆê¸°í™”
 
-    Gui, SSOKBudgetDashboard:Show, w860 h318 Center, ¾÷¹«¿ëµµ±¸ - ¿¹»ê DashBoard
+    Gui, SSOKBudgetDashboard:Show, w860 h318 Center, ì—…ë¬´ìš©ë„êµ¬ - ì˜ˆì‚° DashBoard
 }
 
 SSOK_Expense_BudgetDashboard_HandleDrop(dropText, targetControl := "")
@@ -7883,12 +8022,12 @@ SSOK_Expense_BudgetDashboard_HandleDrop(dropText, targetControl := "")
     files := SSOK_Expense_BudgetDashboard_DropExcelFiles(dropText)
     if (!IsObject(files) || !files.Length())
     {
-        MsgBox, 48, ¿¹»ê DashBoard, Excel ÆÄÀÏ(.xlsx/.xlsm/.xls)¸¸ ²ø¾î ³õÀ» ¼ö ÀÖ½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, Excel íŒŒì¼(.xlsx/.xlsm/.xls)ë§Œ ëŒì–´ ë†“ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         return
     }
 
     GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, % SSOK_BudgetDashboardFilePath
-    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, ÆÄÀÏÀ» ÀĞ°í ºĞ¼®ÇÏ°í ÀÖ½À´Ï´Ù...
+    GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, íŒŒì¼ì„ ì½ê³  ë¶„ì„í•˜ê³  ìˆìŠµë‹ˆë‹¤...
 
     SSOK_Expense_BudgetDashboard_LoadFile(files[1])
 }
@@ -7919,13 +8058,13 @@ SSOK_Expense_BudgetDashboard_LoadFile(filePath)
 
     if (filePath = "" || !FileExist(filePath))
     {
-        MsgBox, 48, ¿¹»ê DashBoard, »ç¾÷°ü¸®Ä«µå(Çö¾×) Excel ÆÄÀÏÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) Excel íŒŒì¼ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.
         return false
     }
 
     if !RegExMatch(filePath, "i)\.(xlsx|xlsm|xls)$")
     {
-        MsgBox, 48, ¿¹»ê DashBoard, Excel ÆÄÀÏ(.xlsx/.xlsm/.xls)¸¸ »ç¿ëÇÒ ¼ö ÀÖ½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, Excel íŒŒì¼(.xlsx/.xlsm/.xls)ë§Œ ì‚¬ìš©í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         return false
     }
 
@@ -7933,10 +8072,10 @@ SSOK_Expense_BudgetDashboard_LoadFile(filePath)
     errMsg := ""
     if !SSOK_Expense_BudgetDashboard_ReadExcel(filePath, parsed, errMsg)
     {
-        GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, ºĞ¼® ½ÇÆĞ - ´Ù¸¥ ¿¹»ê Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä
+        GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardFileDrop, ë¶„ì„ ì‹¤íŒ¨ - ë‹¤ë¥¸ ì˜ˆì‚° Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš”
         if (errMsg = "")
-            errMsg := "»ç¾÷°ü¸®Ä«µå(Çö¾×) ÆÄÀÏÀ» ºĞ¼®ÇÏÁö ¸øÇß½À´Ï´Ù."
-        MsgBox, 48, ¿¹»ê DashBoard, %errMsg%
+            errMsg := "ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) íŒŒì¼ì„ ë¶„ì„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+        MsgBox, 48, ì˜ˆì‚° DashBoard, %errMsg%
         return false
     }
 
@@ -7953,7 +8092,7 @@ SSOK_Expense_BudgetDashboard_ReadExcel(filePath, ByRef parsed, ByRef errMsg)
     xl := ""
     book := ""
     selectedSheet := ""
-    stage := "Excel ½ÇÇà"
+    stage := "Excel ì‹¤í–‰"
     success := false
 
     try
@@ -7966,10 +8105,10 @@ SSOK_Expense_BudgetDashboard_ReadExcel(filePath, ByRef parsed, ByRef errMsg)
         try xl.ScreenUpdating := false
         try xl.AutomationSecurity := 3
 
-        stage := "ÆÄÀÏ ¿­±â"
+        stage := "íŒŒì¼ ì—´ê¸°"
         book := xl.Workbooks.Open(filePath, 0, true)
 
-        stage := "»ç¾÷°ü¸®Ä«µå ¸Ó¸®±Û Ã£±â"
+        stage := "ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ ë¨¸ë¦¬ê¸€ ì°¾ê¸°"
         sheetCount := book.Worksheets.Count
         Loop, %sheetCount%
         {
@@ -7987,13 +8126,13 @@ SSOK_Expense_BudgetDashboard_ReadExcel(filePath, ByRef parsed, ByRef errMsg)
 
         if !IsObject(selectedSheet)
         {
-            errMsg := "»ç¾÷°ü¸®Ä«µå(Çö¾×) Ç¥ ¸Ó¸®±ÛÀ» Ã£Áö ¸øÇß½À´Ï´Ù.`n`n"
-                . "ÇÊ¼ö ¿­: ¼¼ºÎ»ç¾÷, ¼¼ºÎÇ×¸ñ, ¿ø°¡Åë°èºñ¸ñ, »êÃâ³»¿ª, ¿¹»êÇö¾×(A), ÁöÃâÇ°ÀÇ¾×, ¿øÀÎÇàÀ§¾×(B), Áö±Ş¾×(C)`n"
-                . "* ¼¿º´ÇÕÇØÁ¦ ÈÄ ´Ù¿î·ÎµåÇÑ ÆÄÀÏÀÎÁö È®ÀÎÇØ ÁÖ¼¼¿ä."
+            errMsg := "ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) í‘œ ë¨¸ë¦¬ê¸€ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n"
+                . "í•„ìˆ˜ ì—´: ì„¸ë¶€ì‚¬ì—…, ì„¸ë¶€í•­ëª©, ì›ê°€í†µê³„ë¹„ëª©, ì‚°ì¶œë‚´ì—­, ì˜ˆì‚°í˜„ì•¡(A), ì§€ì¶œí’ˆì˜ì•¡, ì›ì¸í–‰ìœ„ì•¡(B), ì§€ê¸‰ì•¡(C)`n"
+                . "* ì…€ë³‘í•©í•´ì œ í›„ ë‹¤ìš´ë¡œë“œí•œ íŒŒì¼ì¸ì§€ í™•ì¸í•´ ì£¼ì„¸ìš”."
         }
         else
         {
-            stage := "¿¹»ê ÀÚ·á Áı°è"
+            stage := "ì˜ˆì‚° ìë£Œ ì§‘ê³„"
             if SSOK_Expense_BudgetDashboard_ReadSheet(selectedSheet
                 , headerRow, lastRow
                 , colBusiness, colSubItem, colCost, colCalc
@@ -8011,7 +8150,7 @@ SSOK_Expense_BudgetDashboard_ReadExcel(filePath, ByRef parsed, ByRef errMsg)
     }
     catch e
     {
-        errMsg := "¿¹»ê Dashboard ºĞ¼® Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù.`n`n´Ü°è: " . stage . "`n" . e.Message
+        errMsg := "ì˜ˆì‚° Dashboard ë¶„ì„ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤.`n`në‹¨ê³„: " . stage . "`n" . e.Message
     }
 
     if IsObject(book)
@@ -8093,27 +8232,27 @@ SSOK_Expense_BudgetDashboard_FindHeader(ws, ByRef headerRow, ByRef lastRow, ByRe
             cellText := SSOK_Expense_BudgetDashboard_GetCellText(ws, r, c)
             key := SSOK_Expense_BudgetDashboard_HeaderKey(cellText)
 
-            if (key = "¼¼ºÎ»ç¾÷")
+            if (key = "ì„¸ë¶€ì‚¬ì—…")
                 tmpBusiness := c
-            else if (key = "¼¼ºÎÇ×¸ñ")
+            else if (key = "ì„¸ë¶€í•­ëª©")
                 tmpSubItem := c
-            else if ((key = "¿ø°¡Åë°èºñ¸ñ" || key = "¿ø°¡Åë°èºñ¸ñ¸í"))
+            else if ((key = "ì›ê°€í†µê³„ë¹„ëª©" || key = "ì›ê°€í†µê³„ë¹„ëª©ëª…"))
                 tmpCost := c
-            else if (key = "»êÃâ³»¿ª")
+            else if (key = "ì‚°ì¶œë‚´ì—­")
                 tmpCalc := c
-            else if InStr(key, "¿¹»êÇö¾×")
+            else if InStr(key, "ì˜ˆì‚°í˜„ì•¡")
                 tmpCurrent := c
-            else if InStr(key, "ÁöÃâÇ°ÀÇ¾×")
+            else if InStr(key, "ì§€ì¶œí’ˆì˜ì•¡")
                 tmpDraft := c
-            else if (InStr(key, "¿øÀÎÇàÀ§¾×") || InStr(key, "¿øÀÎÇàÀ§±İ¾×"))
+            else if (InStr(key, "ì›ì¸í–‰ìœ„ì•¡") || InStr(key, "ì›ì¸í–‰ìœ„ê¸ˆì•¡"))
                 tmpCommit := c
-            else if (InStr(key, "Áö±Ş¾×") || InStr(key, "ÁöÃâ±İ¾×"))
+            else if (InStr(key, "ì§€ê¸‰ì•¡") || InStr(key, "ì§€ì¶œê¸ˆì•¡"))
                 tmpPaid := c
-            else if (key = "Á¤»êÀç¿ø")
+            else if (key = "ì •ì‚°ì¬ì›")
                 tmpSettle := c
-            else if (key = "ÀÏ¹İÀç¿ø")
+            else if (key = "ì¼ë°˜ì¬ì›")
                 tmpGeneral := c
-            else if InStr(key, "¼¼ºÎÇ×¸ñ´ã´çÀÚ")
+            else if InStr(key, "ì„¸ë¶€í•­ëª©ë‹´ë‹¹ì")
                 tmpManager := c
         }
 
@@ -8154,7 +8293,7 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
     totalGeneralPaid := 0
     overCount := 0
 
-    ; ¸ñÀûÀç¿ø ¼¼ºÎ ±¸ºĞ
+    ; ëª©ì ì¬ì› ì„¸ë¶€ êµ¬ë¶„
     purposeUserCurrent := 0
     purposeUserCommit := 0
     purposeUserPaid := 0
@@ -8165,7 +8304,7 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
     purposeNationalCommit := 0
     purposeNationalPaid := 0
 
-    ; ÀÏ¹İÀç¿ø ¼¼ºÎ ±¸ºĞ
+    ; ì¼ë°˜ì¬ì› ì„¸ë¶€ êµ¬ë¶„
     generalIntegratedCurrent := 0
     generalIntegratedCommit := 0
     generalIntegratedPaid := 0
@@ -8195,7 +8334,7 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
     dataCount := lastRow - headerRow
     if (dataCount < 1)
     {
-        errMsg := "»ç¾÷°ü¸®Ä«µå¿¡ Áı°èÇÒ ÀÚ·á°¡ ¾ø½À´Ï´Ù."
+        errMsg := "ì‚¬ì—…ê´€ë¦¬ì¹´ë“œì— ì§‘ê³„í•  ìë£Œê°€ ì—†ìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -8211,7 +8350,7 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
 
         marker := SSOK_Expense_BudgetDashboard_HeaderKey(rawBusiness . rawSubItem . rawCost . rawCalc)
 
-        if InStr(marker, "ÃÑ°è")
+        if InStr(marker, "ì´ê³„")
         {
             sourceTotalFound := true
             sourceCurrent := SSOK_Expense_BudgetDashboard_ParseNumber(SSOK_Expense_BudgetDashboard_GetCellText(ws, r, colCurrent))
@@ -8222,8 +8361,8 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
             sourceGeneral := colGeneral ? SSOK_Expense_BudgetDashboard_ParseNumber(SSOK_Expense_BudgetDashboard_GetCellText(ws, r, colGeneral)) : 0
         }
 
-        ; ¼Ò°è/ÇÕ°è/ÃÑ°è´Â ½ÇÁ¦ »êÃâ³»¿ªÀ» ´Ù½Ã ÇÕÄ£ ÇàÀÌ¹Ç·Î Áßº¹ Áı°è¿¡¼­ Á¦¿ÜÇÕ´Ï´Ù.
-        if (InStr(marker, "¼Ò°è") || InStr(marker, "ÇÕ°è") || InStr(marker, "ÃÑ°è"))
+        ; ì†Œê³„/í•©ê³„/ì´ê³„ëŠ” ì‹¤ì œ ì‚°ì¶œë‚´ì—­ì„ ë‹¤ì‹œ í•©ì¹œ í–‰ì´ë¯€ë¡œ ì¤‘ë³µ ì§‘ê³„ì—ì„œ ì œì™¸í•©ë‹ˆë‹¤.
+        if (InStr(marker, "ì†Œê³„") || InStr(marker, "í•©ê³„") || InStr(marker, "ì´ê³„"))
             continue
 
         if (rawBusiness != "")
@@ -8241,12 +8380,12 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
         calc := rawCalc
         manager := (rawManager != "") ? rawManager : lastManager
 
-        ; ½ÇÁ¦ »êÃâ³»¿ª Çà¸¸ ´ë½Ãº¸µå ¿øÀÚ·á·Î »ç¿ëÇÕ´Ï´Ù.
+        ; ì‹¤ì œ ì‚°ì¶œë‚´ì—­ í–‰ë§Œ ëŒ€ì‹œë³´ë“œ ì›ìë£Œë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
         if (calc = "" || cost = "")
             continue
 
-        if (SSOK_Expense_BudgetDashboard_HeaderKey(business) = "¼¼ºÎ»ç¾÷"
-            || SSOK_Expense_BudgetDashboard_HeaderKey(calc) = "»êÃâ³»¿ª")
+        if (SSOK_Expense_BudgetDashboard_HeaderKey(business) = "ì„¸ë¶€ì‚¬ì—…"
+            || SSOK_Expense_BudgetDashboard_HeaderKey(calc) = "ì‚°ì¶œë‚´ì—­")
             continue
 
         current := SSOK_Expense_BudgetDashboard_ParseNumber(SSOK_Expense_BudgetDashboard_GetCellText(ws, r, colCurrent))
@@ -8256,29 +8395,29 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
         rate := (current != 0) ? (commit / current * 100) : ((commit > 0) ? 1000000000 : 0)
         paidRate := (current != 0) ? (paid / current * 100) : ((paid > 0) ? 1000000000 : 0)
 
-        ; Àç¿ø ±¸ºĞÀº »êÃâ³»¿ª Ç¥±â¸¦ ±âÁØÀ¸·Î ÇÕ´Ï´Ù.
-        ; ¸ñÀûÀç¿ø: (¼ö), (¸ñ), (¸ñ**) / ±¹°í»ç¾÷Àº ¸ñÀûÀç¿ø Áß ¼¼ºÎ»ç¾÷ ¶Ç´Â ¼¼ºÎÇ×¸ñ¿¡ [±¹°í]°¡ ÀÖ´Â Ç×¸ñ
-        ; ÀÏ¹İÀç¿ø: ¸ñÀûÀç¿ø ¿Ü ÀüÃ¼ / (ÅëÇÕ**), (¹Ì·¡**), (¹Ì), (Æ¯¼º*)´Â °¢°¢ º°µµ ±¸ºĞ
+        ; ì¬ì› êµ¬ë¶„ì€ ì‚°ì¶œë‚´ì—­ í‘œê¸°ë¥¼ ê¸°ì¤€ìœ¼ë¡œ í•©ë‹ˆë‹¤.
+        ; ëª©ì ì¬ì›: (ìˆ˜), (ëª©), (ëª©**) / êµ­ê³ ì‚¬ì—…ì€ ëª©ì ì¬ì› ì¤‘ ì„¸ë¶€ì‚¬ì—… ë˜ëŠ” ì„¸ë¶€í•­ëª©ì— [êµ­ê³ ]ê°€ ìˆëŠ” í•­ëª©
+        ; ì¼ë°˜ì¬ì›: ëª©ì ì¬ì› ì™¸ ì „ì²´ / (í†µí•©**), (ë¯¸ë˜**), (ë¯¸), (íŠ¹ì„±*)ëŠ” ê°ê° ë³„ë„ êµ¬ë¶„
         purposeCategory := SSOK_Expense_BudgetDashboard_GetPurposeCategory(business, subItem, calc)
         if (purposeCategory != "")
         {
-            resourceType := "¸ñÀûÀç¿ø"
+            resourceType := "ëª©ì ì¬ì›"
             generalCategory := ""
             generalGroupName := ""
         }
         else
         {
-            resourceType := "ÀÏ¹İÀç¿ø"
+            resourceType := "ì¼ë°˜ì¬ì›"
             generalCategory := SSOK_Expense_BudgetDashboard_GetGeneralCategory(calc)
             generalGroupName := SSOK_Expense_BudgetDashboard_GetGeneralGroupName(calc, generalCategory)
         }
 
-        purposeCurrent := (resourceType = "¸ñÀûÀç¿ø") ? current : 0
-        generalCurrent := (resourceType = "ÀÏ¹İÀç¿ø") ? current : 0
-        purposeCommit := (resourceType = "¸ñÀûÀç¿ø") ? commit : 0
-        generalCommit := (resourceType = "ÀÏ¹İÀç¿ø") ? commit : 0
-        purposePaid := (resourceType = "¸ñÀûÀç¿ø") ? paid : 0
-        generalPaid := (resourceType = "ÀÏ¹İÀç¿ø") ? paid : 0
+        purposeCurrent := (resourceType = "ëª©ì ì¬ì›") ? current : 0
+        generalCurrent := (resourceType = "ì¼ë°˜ì¬ì›") ? current : 0
+        purposeCommit := (resourceType = "ëª©ì ì¬ì›") ? commit : 0
+        generalCommit := (resourceType = "ì¼ë°˜ì¬ì›") ? commit : 0
+        purposePaid := (resourceType = "ëª©ì ì¬ì›") ? paid : 0
+        generalPaid := (resourceType = "ì¼ë°˜ì¬ì›") ? paid : 0
 
         rows.Push({business:business
             , subItem:subItem
@@ -8313,43 +8452,43 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
         totalPurposePaid += purposePaid
         totalGeneralPaid += generalPaid
 
-        if (purposeCategory = "¼öÀÍÀÚ")
+        if (purposeCategory = "ìˆ˜ìµì")
         {
             purposeUserCurrent += current
             purposeUserCommit += commit
             purposeUserPaid += paid
         }
-        else if (purposeCategory = "±¹°í»ç¾÷")
+        else if (purposeCategory = "êµ­ê³ ì‚¬ì—…")
         {
             purposeNationalCurrent += current
             purposeNationalCommit += commit
             purposeNationalPaid += paid
         }
-        else if (purposeCategory = "¸ñÀû»ç¾÷")
+        else if (purposeCategory = "ëª©ì ì‚¬ì—…")
         {
             purposeProjectCurrent += current
             purposeProjectCommit += commit
             purposeProjectPaid += paid
         }
-        else if (generalCategory = "ÅëÇÕ")
+        else if (generalCategory = "í†µí•©")
         {
             generalIntegratedCurrent += current
             generalIntegratedCommit += commit
             generalIntegratedPaid += paid
         }
-        else if (generalCategory = "¹Ì·¡")
+        else if (generalCategory = "ë¯¸ë˜")
         {
             generalFutureCurrent += current
             generalFutureCommit += commit
             generalFuturePaid += paid
         }
-        else if (generalCategory = "Æ¯¼º")
+        else if (generalCategory = "íŠ¹ì„±")
         {
             generalSpecialCurrent += current
             generalSpecialCommit += commit
             generalSpecialPaid += paid
         }
-        else if (generalCategory = "ÀÏ¹İ")
+        else if (generalCategory = "ì¼ë°˜")
         {
             generalPlainCurrent += current
             generalPlainCommit += commit
@@ -8362,7 +8501,7 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
 
     if (!rows.Length())
     {
-        errMsg := "½ÇÁ¦ »êÃâ³»¿ª ÇàÀ» Ã£Áö ¸øÇß½À´Ï´Ù.`n`n¼¿º´ÇÕÇØÁ¦ ÈÄ ´Ù¿î·ÎµåÇÑ »ç¾÷°ü¸®Ä«µå(Çö¾×) ÆÄÀÏÀÎÁö È®ÀÎÇØ ÁÖ¼¼¿ä."
+        errMsg := "ì‹¤ì œ ì‚°ì¶œë‚´ì—­ í–‰ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`nì…€ë³‘í•©í•´ì œ í›„ ë‹¤ìš´ë¡œë“œí•œ ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) íŒŒì¼ì¸ì§€ í™•ì¸í•´ ì£¼ì„¸ìš”."
         return false
     }
 
@@ -8380,26 +8519,26 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
             && Abs(totalDraft - sourceDraft) < 0.5
             && Abs(totalCommit - sourceCommit) < 0.5
             && Abs(totalPaid - sourcePaid) < 0.5)
-            verifyText := "¿øº» ÃÑ°è ÀÏÄ¡"
+            verifyText := "ì›ë³¸ ì´ê³„ ì¼ì¹˜"
         else
-            verifyText := "¿øº» ÃÑ°è ºÒÀÏÄ¡"
+            verifyText := "ì›ë³¸ ì´ê³„ ë¶ˆì¼ì¹˜"
     }
     else
     {
-        verifyText := "¿øº» ÃÑ°è Çà ¾øÀ½"
+        verifyText := "ì›ë³¸ ì´ê³„ í–‰ ì—†ìŒ"
     }
 
     if (sourceTotalFound && colSettle && colGeneral)
     {
         if (Abs(totalPurpose - sourcePurpose) < 0.5 && Abs(totalGeneral - sourceGeneral) < 0.5)
-            resourceVerifyText := "Àç¿ø ÃÑ°è ÀÏÄ¡"
+            resourceVerifyText := "ì¬ì› ì´ê³„ ì¼ì¹˜"
         else
-            resourceVerifyText := "Àç¿ø ÃÑ°è È®ÀÎ ÇÊ¿ä"
+            resourceVerifyText := "ì¬ì› ì´ê³„ í™•ì¸ í•„ìš”"
     }
     else if (Abs(resourceTotal - totalCurrent) < 0.5)
-        resourceVerifyText := "»êÃâ³»¿ª Àç¿ø±¸ºĞ ÀÏÄ¡"
+        resourceVerifyText := "ì‚°ì¶œë‚´ì—­ ì¬ì›êµ¬ë¶„ ì¼ì¹˜"
     else
-        resourceVerifyText := "»êÃâ³»¿ª Àç¿ø±¸ºĞ È®ÀÎ ÇÊ¿ä"
+        resourceVerifyText := "ì‚°ì¶œë‚´ì—­ ì¬ì›êµ¬ë¶„ í™•ì¸ í•„ìš”"
 
     parsed := {rows:rows
         , rowCount:rows.Length()
@@ -8456,26 +8595,26 @@ SSOK_Expense_BudgetDashboard_ReadSheet(ws, headerRow, lastRow, colBusiness, colS
 
 SSOK_Expense_BudgetDashboard_GetResourceType(calc)
 {
-    ; ±âÁ¸ È£Ãâ È£È¯¿ë: »êÃâ³»¿ª¸¸À¸·Î ¸ñÀû/ÀÏ¹İÀ» ±¸ºĞÇÕ´Ï´Ù.
+    ; ê¸°ì¡´ í˜¸ì¶œ í˜¸í™˜ìš©: ì‚°ì¶œë‚´ì—­ë§Œìœ¼ë¡œ ëª©ì /ì¼ë°˜ì„ êµ¬ë¶„í•©ë‹ˆë‹¤.
     text := calc . ""
-    if RegExMatch(text, "[\(£¨]\s*¼ö\s*[\)£©]")
-        return "¸ñÀûÀç¿ø"
-    if RegExMatch(text, "[\(£¨]\s*¸ñ[^\)£©]*[\)£©]")
-        return "¸ñÀûÀç¿ø"
-    return "ÀÏ¹İÀç¿ø"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*ìˆ˜\s*[\)ï¼‰]")
+        return "ëª©ì ì¬ì›"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*ëª©[^\)ï¼‰]*[\)ï¼‰]")
+        return "ëª©ì ì¬ì›"
+    return "ì¼ë°˜ì¬ì›"
 }
 
 SSOK_Expense_BudgetDashboard_GetPurposeCategory(business, subItem, calc)
 {
     text := calc . ""
-    if RegExMatch(text, "[\(£¨]\s*¼ö\s*[\)£©]")
-        return "¼öÀÍÀÚ"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*ìˆ˜\s*[\)ï¼‰]")
+        return "ìˆ˜ìµì"
 
-    if RegExMatch(text, "[\(£¨]\s*¸ñ[^\)£©]*[\)£©]")
+    if RegExMatch(text, "[\(ï¼ˆ]\s*ëª©[^\)ï¼‰]*[\)ï¼‰]")
     {
-        if (InStr(business . "", "[±¹°í]") || InStr(subItem . "", "[±¹°í]"))
-            return "±¹°í»ç¾÷"
-        return "¸ñÀû»ç¾÷"
+        if (InStr(business . "", "[êµ­ê³ ]") || InStr(subItem . "", "[êµ­ê³ ]"))
+            return "êµ­ê³ ì‚¬ì—…"
+        return "ëª©ì ì‚¬ì—…"
     }
     return ""
 }
@@ -8483,40 +8622,40 @@ SSOK_Expense_BudgetDashboard_GetPurposeCategory(business, subItem, calc)
 SSOK_Expense_BudgetDashboard_GetGeneralCategory(calc)
 {
     text := calc . ""
-    if RegExMatch(text, "[\(£¨]\s*ÅëÇÕ[^\)£©]*(?:[\)£©]|$)")
-        return "ÅëÇÕ"
-    if RegExMatch(text, "[\(£¨]\s*(¹Ì·¡[^\)£©]*|¹Ì\s*\d*)\s*(?:[\)£©]|$)")
-        return "¹Ì·¡"
-    if RegExMatch(text, "[\(£¨]\s*Æ¯¼º[^\)£©]*[\)£©]")
-        return "Æ¯¼º"
-    return "ÀÏ¹İ"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*í†µí•©[^\)ï¼‰]*(?:[\)ï¼‰]|$)")
+        return "í†µí•©"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*(ë¯¸ë˜[^\)ï¼‰]*|ë¯¸\s*\d*)\s*(?:[\)ï¼‰]|$)")
+        return "ë¯¸ë˜"
+    if RegExMatch(text, "[\(ï¼ˆ]\s*íŠ¹ì„±[^\)ï¼‰]*[\)ï¼‰]")
+        return "íŠ¹ì„±"
+    return "ì¼ë°˜"
 }
 
 SSOK_Expense_BudgetDashboard_GetGeneralGroupName(calc, category)
 {
     text := calc . ""
-    if (category = "ÅëÇÕ")
+    if (category = "í†µí•©")
     {
-        if RegExMatch(text, "[\(£¨]\s*(ÅëÇÕ[^\)£©]*)(?:[\)£©]|$)", m)
+        if RegExMatch(text, "[\(ï¼ˆ]\s*(í†µí•©[^\)ï¼‰]*)(?:[\)ï¼‰]|$)", m)
             return "(" . Trim(m1) . ")"
     }
-    else if (category = "¹Ì·¡")
+    else if (category = "ë¯¸ë˜")
     {
-        if RegExMatch(text, "[\(£¨]\s*(¹Ì·¡[^\)£©]*|¹Ì\s*\d*)\s*(?:[\)£©]|$)", m)
+        if RegExMatch(text, "[\(ï¼ˆ]\s*(ë¯¸ë˜[^\)ï¼‰]*|ë¯¸\s*\d*)\s*(?:[\)ï¼‰]|$)", m)
             return "(" . Trim(m1) . ")"
     }
-    else if (category = "Æ¯¼º")
+    else if (category = "íŠ¹ì„±")
     {
-        if RegExMatch(text, "[\(£¨]\s*(Æ¯¼º[^\)£©]*)[\)£©]", m)
+        if RegExMatch(text, "[\(ï¼ˆ]\s*(íŠ¹ì„±[^\)ï¼‰]*)[\)ï¼‰]", m)
             return "(" . Trim(m1) . ")"
     }
-    return "ÀÏ¹İ"
+    return "ì¼ë°˜"
 }
 
 SSOK_Expense_BudgetDashboard_GetIntegratedName(calc)
 {
     text := calc . ""
-    if RegExMatch(text, "[\(£¨]\s*(ÅëÇÕ[^\)£©]*)(?:[\)£©]|$)", m)
+    if RegExMatch(text, "[\(ï¼ˆ]\s*(í†µí•©[^\)ï¼‰]*)(?:[\)ï¼‰]|$)", m)
     {
         name := Trim(m1)
         if (name != "")
@@ -8549,9 +8688,9 @@ SSOK_Expense_BudgetDashboard_HeaderKey(text)
 {
     s := text . ""
     s := StrReplace(s, Chr(160), "")
-    s := StrReplace(s, "¡¡", "")
+    s := StrReplace(s, "ã€€", "")
     s := Trim(s)
-    s := RegExReplace(s, "[\s\[\]\(\)£¨£©{}<>._:/\\\-]+")
+    s := RegExReplace(s, "[\s\[\]\(\)ï¼ˆï¼‰{}<>._:/\\\-]+")
     return s
 }
 
@@ -8570,7 +8709,7 @@ SSOK_Expense_BudgetDashboard_ParseNumber(value)
 
     s := StrReplace(s, ",", "")
     s := StrReplace(s, "%", "")
-    s := StrReplace(s, "¿ø", "")
+    s := StrReplace(s, "ì›", "")
     s := RegExReplace(s, "[^0-9.\-]")
 
     if (s = "" || s = "-" || s = ".")
@@ -8582,8 +8721,114 @@ SSOK_Expense_BudgetDashboard_ParseNumber(value)
     return n
 }
 
+SSOKBudgetDashboardGuiSize:
+    if (A_EventInfo != 1)
+        SSOK_Expense_BudgetDashboard_Scroll()
+return
+
+SSOK_Expense_BudgetDashboard_Scroll(axis := -1, target := 0)
+{
+    global SSOK_BudgetDashboardViewport, SSOK_BudgetDashboardHwnd
+    view := SSOK_BudgetDashboardViewport
+    if (!IsObject(view) || view.hwnd != SSOK_BudgetDashboardHwnd)
+        return
+    hwnd := view.hwnd
+    VarSetCapacity(rect, 16, 0)
+    DllCall("GetClientRect", "Ptr", hwnd, "Ptr", &rect)
+    scale := A_ScreenDPI / 96
+    width := Round(1498 * scale)
+    height := Round(990 * scale)
+    pageX := NumGet(rect, 8, "Int")
+    pageY := NumGet(rect, 12, "Int")
+    x := Max(0, Min(axis = 0 ? target : view.x, width - pageX))
+    y := Max(0, Min(axis = 1 ? target : view.y, height - pageY))
+    dx := view.x - x
+    dy := view.y - y
+    view.x := x
+    view.y := y
+    if (dx || dy)
+    {
+        ; Tab3 has its own child window. Move only direct children of the dashboard.
+        child := DllCall("GetWindow", "Ptr", hwnd, "UInt", 5, "Ptr")
+        while (child)
+        {
+            DllCall("GetWindowRect", "Ptr", child, "Ptr", &rect)
+            DllCall("MapWindowPoints", "Ptr", 0, "Ptr", hwnd, "Ptr", &rect, "UInt", 1)
+            DllCall("SetWindowPos", "Ptr", child, "Ptr", 0
+                , "Int", NumGet(rect, 0, "Int") + dx, "Int", NumGet(rect, 4, "Int") + dy
+                , "Int", 0, "Int", 0, "UInt", 0x1D)
+            child := DllCall("GetWindow", "Ptr", child, "UInt", 2, "Ptr")
+        }
+        DllCall("RedrawWindow", "Ptr", hwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x85)
+    }
+    VarSetCapacity(info, 28, 0)
+    NumPut(28, info, 0, "UInt")
+    NumPut(7, info, 4, "UInt")
+    Loop, 2
+    {
+        bar := A_Index - 1
+        NumPut((bar ? height : width) - 1, info, 12, "Int")
+        NumPut(bar ? pageY : pageX, info, 16, "UInt")
+        NumPut(bar ? y : x, info, 20, "Int")
+        DllCall("SetScrollInfo", "Ptr", hwnd, "Int", bar, "Ptr", &info, "Int", 1)
+    }
+}
+
+SSOK_Expense_BudgetDashboard_ScrollBar(wParam, lParam, msg, hwnd)
+{
+    global SSOK_BudgetDashboardViewport, SSOK_BudgetDashboardHwnd
+    view := SSOK_BudgetDashboardViewport
+    if (lParam || !IsObject(view) || hwnd != view.hwnd || hwnd != SSOK_BudgetDashboardHwnd)
+        return
+    axis := msg = 0x115
+    action := wParam & 0xFFFF
+    VarSetCapacity(info, 28, 0)
+    NumPut(28, info, 0, "UInt")
+    NumPut(0x12, info, 4, "UInt")
+    DllCall("GetScrollInfo", "Ptr", hwnd, "Int", axis, "Ptr", &info)
+    line := Round(32 * A_ScreenDPI / 96)
+    page := Max(line, NumGet(info, 16, "UInt") - line)
+    if (action = 4 || action = 5)
+        target := NumGet(info, 24, "Int")
+    else if (action = 6 || action = 7)
+        target := action = 6 ? 0 : 0x7FFFFFFF
+    else if (action <= 3)
+        target := (axis ? view.y : view.x) + (action < 2 ? line : page) * (Mod(action, 2) ? 1 : -1)
+    else
+        return
+    SSOK_Expense_BudgetDashboard_Scroll(axis, target)
+    return 0
+}
+
+SSOK_Expense_BudgetDashboard_ScrollWheel(wParam, lParam, msg, hwnd)
+{
+    global SSOK_BudgetDashboardViewport, SSOK_BudgetDashboardHwnd
+    view := SSOK_BudgetDashboardViewport
+    if (!IsObject(view) || view.hwnd != SSOK_BudgetDashboardHwnd
+        || (hwnd != view.hwnd && !DllCall("IsChild", "Ptr", view.hwnd, "Ptr", hwnd)))
+        return
+    control := hwnd
+    while (control && control != view.hwnd)
+    {
+        WinGetClass, cls, ahk_id %control%
+        if (cls = "SysListView32" || cls = "ComboBox")
+            return
+        control := DllCall("GetParent", "Ptr", control, "Ptr")
+    }
+    VarSetCapacity(rect, 16, 0)
+    DllCall("GetClientRect", "Ptr", view.hwnd, "Ptr", &rect)
+    if (NumGet(rect, 12, "Int") >= Round(990 * A_ScreenDPI / 96))
+        return
+    delta := (wParam >> 16) & 0xFFFF
+    if (delta >= 0x8000)
+        delta -= 0x10000
+    SSOK_Expense_BudgetDashboard_Scroll(1, view.y - Round(delta * 0.8 * A_ScreenDPI / 96))
+    return 0
+}
+
 SSOK_Expense_BudgetDashboard_ShowDashboard()
 {
+    global SSOK_BudgetDashboardViewport
     global SSOK_BudgetDashboardPurposeAllLabel, SSOK_BudgetDashboardPurposeAllView, SSOK_BudgetDashboardPurposeAllSort, SSOK_BudgetDashboardPurposeAllLV, SSOK_BudgetDashboardPurposeAllStatus, SSOK_BudgetDashboardPurposeAllExport, SSOK_BudgetDashboardGeneralAllLabel, SSOK_BudgetDashboardGeneralAllView, SSOK_BudgetDashboardGeneralAllSort, SSOK_BudgetDashboardGeneralAllLV, SSOK_BudgetDashboardGeneralAllStatus, SSOK_BudgetDashboardGeneralAllExport, SSOK_BudgetDashboardWorkAllLV, SSOK_BudgetDashboardWorkAllStatus, SSOK_BudgetDashboardWorkAllExport, SSOK_BudgetDashboardPurposeTotal, SSOK_BudgetDashboardGeneralTotal, SSOK_BudgetDashboardWorkTotal
     global SSOK_BudgetDashboardPurposeProjectExport, SSOK_BudgetDashboardPurposeProjectLabel, SSOK_BudgetDashboardPurposeNationalExport, SSOK_BudgetDashboardPurposeNationalLabel, SSOK_BudgetDashboardPurposeUserExport, SSOK_BudgetDashboardPurposeUserLabel, SSOK_BudgetDashboardFutureExport, SSOK_BudgetDashboardFutureLabel, SSOK_BudgetDashboardSpecialExport, SSOK_BudgetDashboardSpecialLabel, SSOK_BudgetDashboardIntegratedExport, SSOK_BudgetDashboardIntegratedLabel, SSOK_BudgetDashboardGeneralExport, SSOK_BudgetDashboardGeneralLabel, SSOK_BudgetDashboardWorkGeneralExport, SSOK_BudgetDashboardWorkPurposeExport
     global SSOK_BudgetDashboardFileDrop, SSOK_BudgetDashboardPendingLV, SSOK_BudgetDashboardUnusedLV
@@ -8634,31 +8879,31 @@ SSOK_Expense_BudgetDashboard_ShowDashboard()
     OnMessage(0x4E, Func("SSOK_Expense_BudgetDashboard_CustomDraw"))
     p := SSOK_BudgetDashboardParsed
     dashboardTitle := SSOK_Expense_BudgetDashboard_Title()
-    SSOK_BudgetDashboardViewChoice := "¼¼ºÎÇ×¸ñº°"
+    SSOK_BudgetDashboardViewChoice := "ì„¸ë¶€í•­ëª©ë³„"
     SSOK_BudgetDashboardSearch := ""
     SSOK_BudgetDashboardManagerSearch := ""
     global SSOK_BudgetDashboardKpiControls, SSOK_BudgetDashboardScopeStatus
     SSOK_BudgetDashboardKpiControls := {}
-    SSOK_BudgetDashboardSortChoice := "Çö¾× Å«¼ø"
-    SSOK_BudgetDashboardResourceChoice := "ÀüÃ¼"
+    SSOK_BudgetDashboardSortChoice := "í˜„ì•¡ í°ìˆœ"
+    SSOK_BudgetDashboardResourceChoice := "ì „ì²´"
     SSOK_BudgetDashboardSubtotal := 0
     SSOK_BudgetDashboardHideZero := 0
     SSOK_BudgetDashboardOverOnly := 0
     global SSOK_BudgetDashboardLastSearch, SSOK_BudgetDashboardLastOver
     SSOK_BudgetDashboardLastSearch := Chr(30)
     SSOK_BudgetDashboardLastOver := 0
-    SSOK_BudgetDashboardPurposeProjectView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardPurposeNationalView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardPurposeUserView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardFutureView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardSpecialView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardIntegratedView := "¼¼ºÎ³»¿ªº°"
-    SSOK_BudgetDashboardGeneralView := "¼¼ºÎ³»¿ªº°"
+    SSOK_BudgetDashboardPurposeProjectView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardPurposeNationalView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardPurposeUserView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardFutureView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardSpecialView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardIntegratedView := "ì„¸ë¶€ë‚´ì—­ë³„"
+    SSOK_BudgetDashboardGeneralView := "ì„¸ë¶€ë‚´ì—­ë³„"
 
     SplitPath, SSOK_BudgetDashboardFilePath, sourceName
 
     Gui, SSOKBudgetDashboard:Destroy
-    Gui, SSOKBudgetDashboard:New, -ToolWindow +MinimizeBox +HwndSSOK_BudgetDashboardHwnd, ¿¹»ê DashBoard
+    Gui, SSOKBudgetDashboard:New, -ToolWindow +MinimizeBox +Resize +MinSize420x300 +0x300000 +HwndSSOK_BudgetDashboardHwnd, ì˜ˆì‚° DashBoard
     SSOK_Expense_BudgetDashboard_SetIcon(SSOK_BudgetDashboardHwnd)
     Gui, SSOKBudgetDashboard:Margin, 18, 12
     Gui, SSOKBudgetDashboard:Color, F7FBFF
@@ -8666,273 +8911,284 @@ SSOK_Expense_BudgetDashboard_ShowDashboard()
     Gui, SSOKBudgetDashboard:Font, s13 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Add, Text, x18 y10 w710 h28 c005BAC, %dashboardTitle%
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x18 y32 w900 h18 c555555 vSSOK_BudgetDashboardScopeStatus, % "»êÃâ³»¿ª " . p.rowCount . "Çà  |  ÃÊ°úÁıÇà " . p.overCount . "°Ç  |  " . p.verifyText . "  |  " . p.resourceVerifyText
+    Gui, SSOKBudgetDashboard:Add, Text, x18 y32 w900 h18 c555555 vSSOK_BudgetDashboardScopeStatus, % "ì‚°ì¶œë‚´ì—­ " . p.rowCount . "í–‰  |  ì´ˆê³¼ì§‘í–‰ " . p.overCount . "ê±´  |  " . p.verifyText . "  |  " . p.resourceVerifyText
     Gui, SSOKBudgetDashboard:Add, Text, x940 y32 w540 h18 Right c777777, %sourceName%
 
     balanceColor := (p.balance < 0) ? "C62828" : "555555"
     paidBalanceColor := (p.paidBalance < 0) ? "C62828" : "555555"
 
-    ; °¢ ¹Ú½º: ÀüÃ¼°ª + ÀÏ¹İÀç¿ø/¸ñÀûÀç¿ø °ªÀ» °°Àº Æ² ¾È¿¡ Ç¥½Ã
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(18, 50, 237, "¿¹»êÇö¾×"
-        , SSOK_Expense_FormatNumber(p.current) . "¿ø"
-        , "ÀÏ¹İ " . SSOK_Expense_FormatNumber(p.general) . "¿ø"
-        , "¸ñÀû " . SSOK_Expense_FormatNumber(p.settle) . "¿ø", "005BAC")
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(263, 50, 237, "°è¾à±İ¾× (¿øÀÎÇàÀ§)"
-        , SSOK_Expense_FormatNumber(p.commit) . "¿ø"
-        , "ÀÏ¹İ " . SSOK_Expense_FormatNumber(p.generalCommit) . "¿ø"
-        , "¸ñÀû " . SSOK_Expense_FormatNumber(p.settleCommit) . "¿ø", "6A5ACD")
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(508, 50, 237, "Áö±Ş¾×"
-        , SSOK_Expense_FormatNumber(p.paid) . "¿ø"
-        , "ÀÏ¹İ " . SSOK_Expense_FormatNumber(p.generalPaid) . "¿ø"
-        , "¸ñÀû " . SSOK_Expense_FormatNumber(p.settlePaid) . "¿ø", "3A6EA5")
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(753, 50, 237, "¹ÌÁöÃâ¾× (Áö±Ş´ë±â)"
-        , SSOK_Expense_FormatNumber(p.commit - p.paid) . "¿ø"
-        , "ÀÏ¹İ " . SSOK_Expense_FormatNumber(p.generalCommit - p.generalPaid) . "¿ø"
-        , "¸ñÀû " . SSOK_Expense_FormatNumber(p.settleCommit - p.settlePaid) . "¿ø", "3A6EA5")
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(998, 50, 237, "¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)"
-        , SSOK_Expense_FormatNumber(p.current - p.commit) . "¿ø"
-        , "ÀÏ¹İ " . SSOK_Expense_FormatNumber(p.general - p.generalCommit) . "¿ø"
-        , "¸ñÀû " . SSOK_Expense_FormatNumber(p.settle - p.settleCommit) . "¿ø", "555555")
-    SSOK_Expense_BudgetDashboard_AddSplitKpi(1243, 50, 237, "ÁıÇà·ü (¿øÀÎÇàÀ§)"
+    ; ê° ë°•ìŠ¤: ì „ì²´ê°’ + ì¼ë°˜ì¬ì›/ëª©ì ì¬ì› ê°’ì„ ê°™ì€ í‹€ ì•ˆì— í‘œì‹œ
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(18, 50, 237, "ì˜ˆì‚°í˜„ì•¡"
+        , SSOK_Expense_FormatNumber(p.current) . "ì›"
+        , "ì¼ë°˜ " . SSOK_Expense_FormatNumber(p.general) . "ì›"
+        , "ëª©ì  " . SSOK_Expense_FormatNumber(p.settle) . "ì›", "005BAC")
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(263, 50, 237, "ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)"
+        , SSOK_Expense_FormatNumber(p.commit) . "ì›"
+        , "ì¼ë°˜ " . SSOK_Expense_FormatNumber(p.generalCommit) . "ì›"
+        , "ëª©ì  " . SSOK_Expense_FormatNumber(p.settleCommit) . "ì›", "6A5ACD")
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(508, 50, 237, "ì§€ê¸‰ì•¡"
+        , SSOK_Expense_FormatNumber(p.paid) . "ì›"
+        , "ì¼ë°˜ " . SSOK_Expense_FormatNumber(p.generalPaid) . "ì›"
+        , "ëª©ì  " . SSOK_Expense_FormatNumber(p.settlePaid) . "ì›", "3A6EA5")
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(753, 50, 237, "ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)"
+        , SSOK_Expense_FormatNumber(p.commit - p.paid) . "ì›"
+        , "ì¼ë°˜ " . SSOK_Expense_FormatNumber(p.generalCommit - p.generalPaid) . "ì›"
+        , "ëª©ì  " . SSOK_Expense_FormatNumber(p.settleCommit - p.settlePaid) . "ì›", "3A6EA5")
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(998, 50, 237, "ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)"
+        , SSOK_Expense_FormatNumber(p.current - p.commit) . "ì›"
+        , "ì¼ë°˜ " . SSOK_Expense_FormatNumber(p.general - p.generalCommit) . "ì›"
+        , "ëª©ì  " . SSOK_Expense_FormatNumber(p.settle - p.settleCommit) . "ì›", "555555")
+    SSOK_Expense_BudgetDashboard_AddSplitKpi(1243, 50, 237, "ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)"
         , SSOK_Expense_BudgetDashboard_FormatRate(p.current, p.commit)
-        , "ÀÏ¹İ " . SSOK_Expense_BudgetDashboard_FormatRate(p.general, p.generalCommit)
-        , "¸ñÀû " . SSOK_Expense_BudgetDashboard_FormatRate(p.settle, p.settleCommit), "00856A")
+        , "ì¼ë°˜ " . SSOK_Expense_BudgetDashboard_FormatRate(p.general, p.generalCommit)
+        , "ëª©ì  " . SSOK_Expense_BudgetDashboard_FormatRate(p.settle, p.settleCommit), "00856A")
 
     Gui, SSOKBudgetDashboard:Font, s9 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s9 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x18 y928 w1462 h44 +Border Center 0x200 vSSOK_BudgetDashboardFileDrop gSSOK_Expense_BudgetDashboard_PickFile c005BAC, »ç¾÷°ü¸®Ä«µå(Çö¾×) ¶Ç´Â ÁıÇà½ÇÀû xls / xlsx ÆÄÀÏÀ» ¿©±â¿¡ ºÙ¿© ³õ¾ÆÁÖ¼¼¿ä (Å¬¸¯ÇÏ¿© ¼±ÅÃ)
-    Gui, SSOKBudgetDashboard:Add, Tab3, x18 y174 w1462 h748 vSSOK_BudgetDashboardTab gSSOK_Expense_BudgetDashboard_SelectSection, ÀüÃ¼ ÇöÈ²|¸ñÀûÀç¿ø °ü¸®|ÀÏ¹İÀç¿ø °ü¸®|¾÷¹«ÃßÁøºñ °ü¸®|¹ÌÁöÃâ¾× °ü¸®|ÃÊ°úÁıÇà °ü¸®|ºÒ¿ë¾× °ü¸®|¿ø°¡Åë°èºñ¸ñº° ÇÕ°è
+    Gui, SSOKBudgetDashboard:Add, Text, x18 y928 w1462 h44 +Border Center 0x200 vSSOK_BudgetDashboardFileDrop gSSOK_Expense_BudgetDashboard_PickFile c005BAC, ì‚¬ì—…ê´€ë¦¬ì¹´ë“œ(í˜„ì•¡) ë˜ëŠ” ì§‘í–‰ì‹¤ì  xls / xlsx íŒŒì¼ì„ ì—¬ê¸°ì— ë¶™ì—¬ ë†“ì•„ì£¼ì„¸ìš” (í´ë¦­í•˜ì—¬ ì„ íƒ)
+    Gui, SSOKBudgetDashboard:Add, Tab3, x18 y174 w1462 h748 vSSOK_BudgetDashboardTab gSSOK_Expense_BudgetDashboard_SelectSection, ì „ì²´ í˜„í™©|ëª©ì ì¬ì› ê´€ë¦¬|ì¼ë°˜ì¬ì› ê´€ë¦¬|ì—…ë¬´ì¶”ì§„ë¹„ ê´€ë¦¬|ë¯¸ì§€ì¶œì•¡ ê´€ë¦¬|ì´ˆê³¼ì§‘í–‰ ê´€ë¦¬|ë¶ˆìš©ì•¡ ê´€ë¦¬|ì›ê°€í†µê³„ë¹„ëª©ë³„ í•©ê³„
 
-    ; ÀüÃ¼ ÇöÈ²
+    ; ì „ì²´ í˜„í™©
     Gui, SSOKBudgetDashboard:Tab, 1, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x68 y175 w180 vSSOK_BudgetDashboardViewChoice gSSOK_Expense_BudgetDashboard_Refresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°||»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°|¼¼ºÎÇ×¸ñ´ã´çÀÚº°|Àç¿øº°|Àç¿ø±¸ºĞº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardViewChoice", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 32, 212, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x68 y175 w180 vSSOK_BudgetDashboardViewChoice gSSOK_Expense_BudgetDashboard_Refresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„||ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„|ì„¸ë¶€í•­ëª©ë‹´ë‹¹ìë³„|ì¬ì›ë³„|ì¬ì›êµ¬ë¶„ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardViewChoice", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 32, 212, 116, "view")
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x594 y175 w190 vSSOK_BudgetDashboardSortChoice gSSOK_Expense_BudgetDashboard_Refresh, Çö¾× Å«¼ø||Ç°ÀÇ¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø|¸ñÀûÀç¿ø Å«¼ø|¸ñÀû ÁıÇà·ü ³ôÀº¼ø|ÀÏ¹İÀç¿ø Å«¼ø|ÀÏ¹İ ÁıÇà·ü ³ôÀº¼ø|ÀÌ¸§¼ø
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x594 y175 w190 vSSOK_BudgetDashboardSortChoice gSSOK_Expense_BudgetDashboard_Refresh, í˜„ì•¡ í°ìˆœ||í’ˆì˜ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ|ëª©ì ì¬ì› í°ìˆœ|ëª©ì  ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì¼ë°˜ì¬ì› í°ìˆœ|ì¼ë°˜ ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì´ë¦„ìˆœ
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x832 y175 w105 vSSOK_BudgetDashboardResourceChoice gSSOK_Expense_BudgetDashboard_Refresh, ÀüÃ¼||¸ñÀûÀç¿ø|ÀÏ¹İÀç¿ø
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardResourceChoice", "ÀüÃ¼|ÀÏ¹İÀç¿ø|¸ñÀûÀç¿ø", "ÀüÃ¼|ÀÏ¹İÀç¿ø|¸ñÀûÀç¿ø", 530, 212, 50, "resource")
-    Gui, SSOKBudgetDashboard:Add, CheckBox, x310 y246 w100 h24 vSSOK_BudgetDashboardHideZero gSSOK_Expense_BudgetDashboard_Refresh, 0¿ø Çà Á¦¿Ü
-    Gui, SSOKBudgetDashboard:Add, CheckBox, x430 y246 w105 h24 vSSOK_BudgetDashboardOverOnly gSSOK_Expense_BudgetDashboard_Refresh, ÃÊ°úÁıÇà¸¸
-    Gui, SSOKBudgetDashboard:Add, Button, x1248 y208 w86 h30 gSSOK_Expense_BudgetDashboard_ExportOverall, Excel ÃßÃâ
-    Gui, SSOKBudgetDashboard:Add, Button, x1340 y208 w126 h30 gSSOK_Expense_BudgetDashboard_ExportExe, ¹èÆ÷¿ë EXE ¸¸µé±â
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x832 y175 w105 vSSOK_BudgetDashboardResourceChoice gSSOK_Expense_BudgetDashboard_Refresh, ì „ì²´||ëª©ì ì¬ì›|ì¼ë°˜ì¬ì›
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardResourceChoice", "ì „ì²´|ì¼ë°˜ì¬ì›|ëª©ì ì¬ì›", "ì „ì²´|ì¼ë°˜ì¬ì›|ëª©ì ì¬ì›", 530, 212, 50, "resource")
+    Gui, SSOKBudgetDashboard:Add, CheckBox, x310 y246 w100 h24 vSSOK_BudgetDashboardHideZero gSSOK_Expense_BudgetDashboard_Refresh, 0ì› í–‰ ì œì™¸
+    Gui, SSOKBudgetDashboard:Add, CheckBox, x430 y246 w105 h24 vSSOK_BudgetDashboardOverOnly gSSOK_Expense_BudgetDashboard_Refresh, ì´ˆê³¼ì§‘í–‰ë§Œ
+    Gui, SSOKBudgetDashboard:Add, Button, x1248 y208 w86 h30 gSSOK_Expense_BudgetDashboard_ExportOverall, Excel ì¶”ì¶œ
+    Gui, SSOKBudgetDashboard:Add, Button, x1340 y208 w126 h30 gSSOK_Expense_BudgetDashboard_ExportExe, ë°°í¬ìš© EXE ë§Œë“¤ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, CheckBox, x32 y246 w260 h24 vSSOK_BudgetDashboardSubtotal gSSOK_Expense_BudgetDashboard_Refresh, Àç¿ø±¸ºĞº° ÇÕ°èº¸±â
-    Gui, SSOKBudgetDashboard:Add, ListView, x32 y304 w1434 h528 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardMainLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|¸ñÀûÀç¿ø|ÀÏ¹İÀç¿ø|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, CheckBox, x32 y246 w260 h24 vSSOK_BudgetDashboardSubtotal gSSOK_Expense_BudgetDashboard_Refresh, ì¬ì›êµ¬ë¶„ë³„ í•©ê³„ë³´ê¸°
+    Gui, SSOKBudgetDashboard:Add, ListView, x32 y304 w1434 h528 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardMainLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ëª©ì ì¬ì›|ì¼ë°˜ì¬ì›|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardMainLV", [120,120,165,100,100,100,100,105,110,85,85,85,140], 32, 276, 1434, 556)
     Gui, SSOKBudgetDashboard:Add, Text, x32 y838 w1434 h34 +0x200 vSSOK_BudgetDashboardListStatus Hidden c555555,
 
-    ; ¸ñÀûÀç¿ø: ¸ñÀû»ç¾÷ / ±¹°íº¸Á¶±İ / ¼öÀÍÀÚ
+    ; ëª©ì ì¬ì›: ëª©ì ì‚¬ì—… / êµ­ê³ ë³´ì¡°ê¸ˆ / ìˆ˜ìµì
     Gui, SSOKBudgetDashboard:Tab, 2, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardPurposeSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ÀüÃ¼||¸ñÀû»ç¾÷|±¹°íº¸Á¶±İ|¼öÀÍÀÚ
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeSubTab", "ÀüÃ¼|¸ñÀû»ç¾÷ºñ|±¹°íº¸Á¶±İ|¼öÀÍÀÚºÎ´ã±İ", "ÀüÃ¼|¸ñÀû»ç¾÷|±¹°íº¸Á¶±İ|¼öÀÍÀÚ", 46, 212, 100, "section")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardPurposeSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ì „ì²´||ëª©ì ì‚¬ì—…|êµ­ê³ ë³´ì¡°ê¸ˆ|ìˆ˜ìµì
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeSubTab", "ì „ì²´|ëª©ì ì‚¬ì—…ë¹„|êµ­ê³ ë³´ì¡°ê¸ˆ|ìˆ˜ìµìë¶€ë‹´ê¸ˆ", "ì „ì²´|ëª©ì ì‚¬ì—…|êµ­ê³ ë³´ì¡°ê¸ˆ|ìˆ˜ìµì", 46, 212, 100, "section")
     Gui, SSOKBudgetDashboard:Add, Text, x560 y214 w890 h28 +0x200 c005BAC vSSOK_BudgetDashboardPurposeTotal,
 
-    ; ¸ñÀûÀç¿ø > ¸ñÀû»ç¾÷
+    ; ëª©ì ì¬ì› > ëª©ì ì‚¬ì—…
     Gui, SSOKBudgetDashboard:Tab, 2, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeAllLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeAllLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeAllView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeAllView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeAllSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeAllLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeAllView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeAllView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeAllSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeAllLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardPurposeAllLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardPurposeAllStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeAllExport gSSOK_Expense_BudgetDashboard_ExportPurposeAll, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeAllExport gSSOK_Expense_BudgetDashboard_ExportPurposeAll, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ¸ñÀûÀç¿ø > ±¹°íº¸Á¶±İ
+    ; ëª©ì ì¬ì› > êµ­ê³ ë³´ì¡°ê¸ˆ
     Gui, SSOKBudgetDashboard:Tab, 2, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeProjectLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeProjectLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeProjectView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeProjectView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeProjectSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeProjectLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeProjectView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeProjectView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeProjectSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeProjectLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardPurposeProjectLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardPurposeProjectStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeProjectExport gSSOK_Expense_BudgetDashboard_ExportPurposeProject, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeProjectExport gSSOK_Expense_BudgetDashboard_ExportPurposeProject, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ¸ñÀûÀç¿ø > ±¹°íº¸Á¶±İ
+    ; ëª©ì ì¬ì› > êµ­ê³ ë³´ì¡°ê¸ˆ
     Gui, SSOKBudgetDashboard:Tab, 2, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeNationalLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeNationalLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeNationalView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeNationalView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeNationalSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeNationalLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeNationalView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeNationalView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeNationalSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeNationalLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardPurposeNationalLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardPurposeNationalStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeNationalExport gSSOK_Expense_BudgetDashboard_ExportPurposeNational, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeNationalExport gSSOK_Expense_BudgetDashboard_ExportPurposeNational, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ¸ñÀûÀç¿ø > ¼öÀÍÀÚ
+    ; ëª©ì ì¬ì› > ìˆ˜ìµì
     Gui, SSOKBudgetDashboard:Tab, 2, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeUserLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardPurposeUserLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeUserView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeUserView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeUserSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeUserLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardPurposeUserView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPurposeUserView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardPurposeUserSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPurposeUserLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardPurposeUserLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardPurposeUserStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeUserExport gSSOK_Expense_BudgetDashboard_ExportPurposeUser, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardPurposeUserExport gSSOK_Expense_BudgetDashboard_ExportPurposeUser, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ÀÏ¹İÀç¿ø: ¹Ì·¡ / Æ¯¼º / ÅëÇÕ / ÀÏ¹İ
+    ; ì¼ë°˜ì¬ì›: ë¯¸ë˜ / íŠ¹ì„± / í†µí•© / ì¼ë°˜
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardGeneralSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ÀüÃ¼||¹Ì·¡|Æ¯¼º|ÅëÇÕ|ÀÏ¹İ
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralSubTab", "ÀüÃ¼|¹Ì·¡ÇĞ±³|Æ¯¼º°æºñ|ÅëÇÕ±³ºÎ|ÀÚÃ¼¿¹»ê", "ÀüÃ¼|¹Ì·¡|Æ¯¼º|ÅëÇÕ|ÀÏ¹İ", 46, 212, 100, "section")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardGeneralSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ì „ì²´||ë¯¸ë˜|íŠ¹ì„±|í†µí•©|ì¼ë°˜
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralSubTab", "ì „ì²´|ë¯¸ë˜í•™êµ|íŠ¹ì„±ê²½ë¹„|í†µí•©êµë¶€|ìì²´ì˜ˆì‚°", "ì „ì²´|ë¯¸ë˜|íŠ¹ì„±|í†µí•©|ì¼ë°˜", 46, 212, 100, "section")
     Gui, SSOKBudgetDashboard:Add, Text, x560 y214 w890 h28 +0x200 c005BAC vSSOK_BudgetDashboardGeneralTotal,
 
-    ; ÀÏ¹İÀç¿ø > ¹Ì·¡
+    ; ì¼ë°˜ì¬ì› > ë¯¸ë˜
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardGeneralAllLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardGeneralAllLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardGeneralAllView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralAllView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardGeneralAllSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardGeneralAllLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardGeneralAllView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralAllView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardGeneralAllSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardGeneralAllLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardGeneralAllLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardGeneralAllStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardGeneralAllExport gSSOK_Expense_BudgetDashboard_ExportGeneralAll, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardGeneralAllExport gSSOK_Expense_BudgetDashboard_ExportGeneralAll, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ÀÏ¹İÀç¿ø > Æ¯¼º
+    ; ì¼ë°˜ì¬ì› > íŠ¹ì„±
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardFutureLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardFutureLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardFutureView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardFutureView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardFutureSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardFutureLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardFutureView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardFutureView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardFutureSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardFutureLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardFutureLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardFutureStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardFutureExport gSSOK_Expense_BudgetDashboard_ExportGeneralFuture, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardFutureExport gSSOK_Expense_BudgetDashboard_ExportGeneralFuture, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ÀÏ¹İÀç¿ø > Æ¯¼º
+    ; ì¼ë°˜ì¬ì› > íŠ¹ì„±
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardSpecialLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardSpecialLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardSpecialView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardSpecialView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardSpecialSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardSpecialLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardSpecialView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardSpecialView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardSpecialSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardSpecialLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardSpecialLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardSpecialStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardSpecialExport gSSOK_Expense_BudgetDashboard_ExportGeneralSpecial, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardSpecialExport gSSOK_Expense_BudgetDashboard_ExportGeneralSpecial, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ÀÏ¹İÀç¿ø > ÅëÇÕ
+    ; ì¼ë°˜ì¬ì› > í†µí•©
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardIntegratedLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardIntegratedLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardIntegratedView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardIntegratedView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardIntegratedSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardIntegratedLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardIntegratedView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardIntegratedView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardIntegratedSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardIntegratedLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardIntegratedLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardIntegratedStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardIntegratedExport gSSOK_Expense_BudgetDashboard_ExportGeneralIntegrated, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardIntegratedExport gSSOK_Expense_BudgetDashboard_ExportGeneralIntegrated, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ÀÏ¹İÀç¿ø > ÀÏ¹İ
+    ; ì¼ë°˜ì¬ì› > ì¼ë°˜
     Gui, SSOKBudgetDashboard:Tab, 3, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardGeneralLabel, º¸±â
+    Gui, SSOKBudgetDashboard:Add, Text, x46 y252 w36 h24 +0x200 vSSOK_BudgetDashboardGeneralLabel, ë³´ê¸°
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardGeneralView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|¼¼ºÎ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 84, 248, 116, "view")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardGeneralSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ÀÌ¸§¼ø||Çö¾× Å«¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardGeneralLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x84 y250 w140 vSSOK_BudgetDashboardGeneralView gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardGeneralView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì„¸ë¶€ë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 84, 248, 116, "view")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x560 y250 w190 vSSOK_BudgetDashboardGeneralSort gSSOK_Expense_BudgetDashboard_ResourceViewRefresh, ì´ë¦„ìˆœ||í˜„ì•¡ í°ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y312 w1406 h489 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardGeneralLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardGeneralLV", [130,130,200,115,100,105,100,105,110,100,170], 46, 284, 1406, 517)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y810 w1190 h58 +0x200 vSSOK_BudgetDashboardGeneralStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardGeneralExport gSSOK_Expense_BudgetDashboard_ExportGeneralPlain, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y823 w168 h34 vSSOK_BudgetDashboardGeneralExport gSSOK_Expense_BudgetDashboard_ExportGeneralPlain, ì´ íƒ­ Excel ì¶”ì¶œ
 
-    ; ¾÷¹«ÃßÁøºñ: ÀÏ¹İ / ¸ñÀû
+    ; ì—…ë¬´ì¶”ì§„ë¹„: ì¼ë°˜ / ëª©ì 
     Gui, SSOKBudgetDashboard:Tab, 4, 1
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardWorkSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ÀüÃ¼||ÀÏ¹İ|¸ñÀû
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardWorkSubTab", "ÀüÃ¼|ÀÏ¹İ|¸ñÀû", "ÀüÃ¼|ÀÏ¹İ|¸ñÀû", 46, 212, 100, "section")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x46 y214 w260 vSSOK_BudgetDashboardWorkSubTab gSSOK_Expense_BudgetDashboard_SelectSection, ì „ì²´||ì¼ë°˜|ëª©ì 
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardWorkSubTab", "ì „ì²´|ì¼ë°˜|ëª©ì ", "ì „ì²´|ì¼ë°˜|ëª©ì ", 46, 212, 100, "section")
     Gui, SSOKBudgetDashboard:Add, Text, x560 y214 w890 h28 +0x200 c005BAC vSSOK_BudgetDashboardWorkTotal,
 
     Gui, SSOKBudgetDashboard:Tab, 4, 1
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkAllLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkAllLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardWorkAllLV", [160,160,235,130,95,95,105,95,95,95,95,170], 46, 254, 1406, 557)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y818 w1190 h54 +0x200 vSSOK_BudgetDashboardWorkAllStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkAllExport gSSOK_Expense_BudgetDashboard_ExportWorkAll, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkAllExport gSSOK_Expense_BudgetDashboard_ExportWorkAll, ì´ íƒ­ Excel ì¶”ì¶œ
 
     Gui, SSOKBudgetDashboard:Tab, 4, 1
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkGeneralLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkGeneralLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardWorkGeneralLV", [160,160,235,130,95,95,105,95,95,95,95,170], 46, 254, 1406, 557)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y818 w1190 h54 +0x200 vSSOK_BudgetDashboardWorkGeneralStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkGeneralExport gSSOK_Expense_BudgetDashboard_ExportWorkGeneral, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkGeneralExport gSSOK_Expense_BudgetDashboard_ExportWorkGeneral, ì´ íƒ­ Excel ì¶”ì¶œ
 
     Gui, SSOKBudgetDashboard:Tab, 4, 1
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkPurposeLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, ListView, x46 y282 w1406 h529 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardWorkPurposeLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardWorkPurposeLV", [160,160,235,130,95,95,105,95,95,95,95,170], 46, 254, 1406, 557)
     Gui, SSOKBudgetDashboard:Add, Text, x46 y818 w1190 h54 +0x200 vSSOK_BudgetDashboardWorkPurposeStatus Hidden c555555,
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkPurposeExport gSSOK_Expense_BudgetDashboard_ExportWorkPurpose, ÀÌ ÅÇ Excel ÃßÃâ
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y829 w168 h34 vSSOK_BudgetDashboardWorkPurposeExport gSSOK_Expense_BudgetDashboard_ExportWorkPurpose, ì´ íƒ­ Excel ì¶”ì¶œ
 
     Gui, SSOKBudgetDashboard:Tab, 6, 1
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardOverView gSSOK_Expense_BudgetDashboard_OverViewRefresh, ¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°||¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardOverView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 32, 212, 116, "balanceView")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardOverView gSSOK_Expense_BudgetDashboard_OverViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„||ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardOverView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 32, 212, 116, "balanceView")
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, ÃÊ°úÁıÇà »êÃâ³»¿ª°ú °°Àº ¼¼ºÎ»ç¾÷¡¤¼¼ºÎÇ×¸ñ¡¤¿ø°¡Åë°èºñ¸ñÀÇ ÀüÃ¼ ³»¿ªÀ» ÇÔ²² Ç¥½ÃÇÕ´Ï´Ù.
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportOver, ÀÌ ÅÇ Excel ÃßÃâ
-    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardOverLV, »óÅÂ|Àç¿ø|¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)
+    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, ì´ˆê³¼ì§‘í–‰ ì‚°ì¶œë‚´ì—­ê³¼ ê°™ì€ ì„¸ë¶€ì‚¬ì—…Â·ì„¸ë¶€í•­ëª©Â·ì›ê°€í†µê³„ë¹„ëª©ì˜ ì „ì²´ ë‚´ì—­ì„ í•¨ê»˜ í‘œì‹œí•©ë‹ˆë‹¤.
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportOver, ì´ íƒ­ Excel ì¶”ì¶œ
+    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardOverLV, ìƒíƒœ|ì¬ì›|ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardOverLV", [65,75,120,140,210,110,100,110,100,110,120,105], 32, 250, 1434, 582)
     Gui, SSOKBudgetDashboard:Add, Text, x32 y838 w1434 h54 vSSOK_BudgetDashboardOverStatus Hidden,
 
     Gui, SSOKBudgetDashboard:Tab, 5, 1
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardPendingView gSSOK_Expense_BudgetDashboard_PendingViewRefresh, ¼¼ºÎ»ç¾÷º°||¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPendingView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 32, 212, 116, "balanceView")
-    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, °è¾à±İ¾× - Áö±Ş¾×ÀÌ 0º¸´Ù Å« Áö±Ş´ë±â ³»¿ªÀÔ´Ï´Ù.
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportPending, ÀÌ ÅÇ Excel ÃßÃâ
-    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPendingLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardPendingView gSSOK_Expense_BudgetDashboard_PendingViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„||ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardPendingView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 32, 212, 116, "balanceView")
+    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, ê³„ì•½ê¸ˆì•¡ - ì§€ê¸‰ì•¡ì´ 0ë³´ë‹¤ í° ì§€ê¸‰ëŒ€ê¸° ë‚´ì—­ì…ë‹ˆë‹¤.
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportPending, ì´ íƒ­ Excel ì¶”ì¶œ
+    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardPendingLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardPendingLV", [130,130,200,115,100,105,100,105,110,100,170], 32, 250, 1434, 582)
 
     Gui, SSOKBudgetDashboard:Tab, 7, 1
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardUnusedView gSSOK_Expense_BudgetDashboard_UnusedViewRefresh, ¼¼ºÎ»ç¾÷º°||¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardUnusedView", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", "¼¼ºÎ»ç¾÷º°|¼¼ºÎÇ×¸ñº°|»êÃâ³»¿ªº°|¿ø°¡Åë°èºñ¸ñº°", 32, 212, 116, "balanceView")
-    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, ¿¹»êÇö¾× - °è¾à±İ¾×ÀÌ 0º¸´Ù Å« ³»¿ªÀÔ´Ï´Ù. ÇöÀç ¹Ì°è¾à ÀÜ¾×ÀÌ¸ç È®Á¤ ºÒ¿ë¾×Àº ¾Æ´Õ´Ï´Ù.
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportUnused, ÀÌ ÅÇ Excel ÃßÃâ
-    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardUnusedLV, ¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y212 w180 vSSOK_BudgetDashboardUnusedView gSSOK_Expense_BudgetDashboard_UnusedViewRefresh, ì„¸ë¶€ì‚¬ì—…ë³„||ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardUnusedView", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", "ì„¸ë¶€ì‚¬ì—…ë³„|ì„¸ë¶€í•­ëª©ë³„|ì‚°ì¶œë‚´ì—­ë³„|ì›ê°€í†µê³„ë¹„ëª©ë³„", 32, 212, 116, "balanceView")
+    Gui, SSOKBudgetDashboard:Add, Text, x540 y214 w700 h26, ì˜ˆì‚°í˜„ì•¡ - ê³„ì•½ê¸ˆì•¡ì´ 0ë³´ë‹¤ í° ë‚´ì—­ì…ë‹ˆë‹¤. í˜„ì¬ ë¯¸ê³„ì•½ ì”ì•¡ì´ë©° í™•ì • ë¶ˆìš©ì•¡ì€ ì•„ë‹™ë‹ˆë‹¤.
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportUnused, ì´ íƒ­ Excel ì¶”ì¶œ
+    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardUnusedLV, ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardUnusedLV", [130,130,200,115,100,105,100,105,110,100,170], 32, 250, 1434, 582)
 
     Gui, SSOKBudgetDashboard:Tab, 8, 1
     Gui, SSOKBudgetDashboard:Font, s8 Norm, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y213 w140 vSSOK_BudgetDashboardCostResource gSSOK_Expense_BudgetDashboard_CostRefresh, ÀüÃ¼||ÀÏ¹İÀç¿ø|¸ñÀûÀç¿ø
-    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardCostResource", "ÀüÃ¼|ÀÏ¹İÀç¿ø|¸ñÀûÀç¿ø", "ÀüÃ¼|ÀÏ¹İÀç¿ø|¸ñÀûÀç¿ø", 32, 211, 85, "resource")
-    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x305 y213 w180 vSSOK_BudgetDashboardCostSort gSSOK_Expense_BudgetDashboard_CostRefresh, Çö¾× Å«¼ø||ÀÌ¸§¼ø|¿øÀÎÇàÀ§ Å«¼ø|Áö±Ş¾× Å«¼ø|ÀÜ¾× Å«¼ø|ÁıÇà·ü ³ôÀº¼ø|ÁıÇà·ü ³·Àº¼ø
-    Gui, SSOKBudgetDashboard:Add, Text, x500 y215 w620 h24, ÀÎ°Çºñ ¹× ¹ıÁ¤ºÎ´ã±İÀº ÀÎ°Çºñ·Î ÅëÇÕÇÕ´Ï´Ù.
-    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportCost, ÀÌ ÅÇ Excel ÃßÃâ
-    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardCostLV, ¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|¸ñÀûÀç¿ø|ÀÏ¹İÀç¿ø
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x32 y213 w140 vSSOK_BudgetDashboardCostResource gSSOK_Expense_BudgetDashboard_CostRefresh, ì „ì²´||ì¼ë°˜ì¬ì›|ëª©ì ì¬ì›
+    SSOK_Expense_BudgetDashboard_AddChoiceButtons("SSOK_BudgetDashboardCostResource", "ì „ì²´|ì¼ë°˜ì¬ì›|ëª©ì ì¬ì›", "ì „ì²´|ì¼ë°˜ì¬ì›|ëª©ì ì¬ì›", 32, 211, 85, "resource")
+    Gui, SSOKBudgetDashboard:Add, DropDownList, Hidden x305 y213 w180 vSSOK_BudgetDashboardCostSort gSSOK_Expense_BudgetDashboard_CostRefresh, í˜„ì•¡ í°ìˆœ||ì´ë¦„ìˆœ|ì›ì¸í–‰ìœ„ í°ìˆœ|ì§€ê¸‰ì•¡ í°ìˆœ|ì”ì•¡ í°ìˆœ|ì§‘í–‰ë¥  ë†’ì€ìˆœ|ì§‘í–‰ë¥  ë‚®ì€ìˆœ
+    Gui, SSOKBudgetDashboard:Add, Text, x500 y215 w620 h24, ì¸ê±´ë¹„ ë° ë²•ì •ë¶€ë‹´ê¸ˆì€ ì¸ê±´ë¹„ë¡œ í†µí•©í•©ë‹ˆë‹¤.
+    Gui, SSOKBudgetDashboard:Add, Button, x1270 y210 w168 h30 gSSOK_Expense_BudgetDashboard_ExportCost, ì´ íƒ­ Excel ì¶”ì¶œ
+    Gui, SSOKBudgetDashboard:Add, ListView, x32 y278 w1434 h554 Grid -Multi NoSort gSSOK_Expense_BudgetDashboard_HeaderClick vSSOK_BudgetDashboardCostLV, ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ëª©ì ì¬ì›|ì¼ë°˜ì¬ì›
     SSOK_Expense_BudgetDashboard_AddTopSummary("SSOK_BudgetDashboardCostLV", [300,120,120,120,120,130,120,120,120], 32, 250, 1434, 582)
     Gui, SSOKBudgetDashboard:Add, Text, x32 y838 w1434 h54 vSSOK_BudgetDashboardCostStatus Hidden,
 
     Gui, SSOKBudgetDashboard:Tab
     Gui, SSOKBudgetDashboard:Font, s8 Bold, Malgun Gothic
-    Gui, SSOKBudgetDashboard:Add, Text, x740 y176 w80 h24 +0x200, »ç¾÷¸í °Ë»ö:
+    Gui, SSOKBudgetDashboard:Add, Text, x740 y176 w80 h24 +0x200, ì‚¬ì—…ëª… ê²€ìƒ‰:
     Gui, SSOKBudgetDashboard:Add, Edit, x824 y174 w220 h24 vSSOK_BudgetDashboardSearch gSSOK_Expense_BudgetDashboard_Refresh
-    Gui, SSOKBudgetDashboard:Add, Text, x1060 y176 w124 h24 +0x200, »ç¾÷´ã´çÀÚ¸í °Ë»ö:
+    Gui, SSOKBudgetDashboard:Add, Text, x1060 y176 w124 h24 +0x200, ì‚¬ì—…ë‹´ë‹¹ìëª… ê²€ìƒ‰:
     Gui, SSOKBudgetDashboard:Add, Edit, x1186 y174 w280 h24 vSSOK_BudgetDashboardManagerSearch gSSOK_Expense_BudgetDashboard_Refresh
     Gui, SSOKBudgetDashboard:Default
     SSOK_Expense_BudgetDashboard_RefreshAll()
-    Gui, SSOKBudgetDashboard:Show, w1498 h990 Center, %dashboardTitle%
+    SSOK_BudgetDashboardViewport := {hwnd:SSOK_BudgetDashboardHwnd, x:0, y:0}
+    OnMessage(0x114, "SSOK_Expense_BudgetDashboard_ScrollBar")
+    OnMessage(0x115, "SSOK_Expense_BudgetDashboard_ScrollBar")
+    OnMessage(0x20A, "SSOK_Expense_BudgetDashboard_ScrollWheel")
+    Gui, SSOKBudgetDashboard:Show, Hide w1498 h990 Center
+    WinGetPos,,, outerW, outerH, ahk_id %SSOK_BudgetDashboardHwnd%
+    SysGet, area, MonitorWorkArea
+    scale := A_ScreenDPI / 96
+    width := Max(100, 1498 - Ceil(Max(0, outerW - (areaRight - areaLeft)) / scale))
+    height := Max(100, 990 - Ceil(Max(0, outerH - (areaBottom - areaTop)) / scale))
+    Gui, SSOKBudgetDashboard:Show, w%width% h%height% Center, %dashboardTitle%
+    SSOK_Expense_BudgetDashboard_Scroll()
     ; Refresh again after the opening GUI event and native paint callbacks finish.
     SetTimer, SSOK_Expense_BudgetDashboard_RefreshDeferred, -180
 }
@@ -8982,7 +9238,7 @@ SSOK_Expense_BudgetDashboard_RefreshAll()
     if (searchKey != SSOK_BudgetDashboardLastSearch || SSOK_BudgetDashboardOverOnly != SSOK_BudgetDashboardLastOver)
     {
         detail := searchKey != Chr(30) || SSOK_BudgetDashboardOverOnly
-        GuiControl, SSOKBudgetDashboard:ChooseString, SSOK_BudgetDashboardViewChoice, % detail ? "»êÃâ³»¿ªº°" : "¼¼ºÎÇ×¸ñº°"
+        GuiControl, SSOKBudgetDashboard:ChooseString, SSOK_BudgetDashboardViewChoice, % detail ? "ì‚°ì¶œë‚´ì—­ë³„" : "ì„¸ë¶€í•­ëª©ë³„"
         if (detail)
         {
             SSOK_BudgetDashboardSubtotal := 0
@@ -9000,17 +9256,17 @@ SSOK_Expense_BudgetDashboard_RefreshAll()
     SSOK_Expense_BudgetDashboard_FillOver()
     SSOK_Expense_BudgetDashboard_FillBalance("Pending")
     SSOK_Expense_BudgetDashboard_FillBalance("Unused")
-    for _, resource in ["¸ñÀûÀç¿ø", "ÀÏ¹İÀç¿ø", "¾÷¹«ÃßÁøºñ"]
+    for _, resource in ["ëª©ì ì¬ì›", "ì¼ë°˜ì¬ì›", "ì—…ë¬´ì¶”ì§„ë¹„"]
     {
-        rows := resource = "¾÷¹«ÃßÁøºñ" ? SSOK_Expense_BudgetDashboard_BuildWorkExpenseEntries() : SSOK_Expense_BudgetDashboard_BuildEntries("Àç¿øº°", resource)
+        rows := resource = "ì—…ë¬´ì¶”ì§„ë¹„" ? SSOK_Expense_BudgetDashboard_BuildWorkExpenseEntries() : SSOK_Expense_BudgetDashboard_BuildEntries("ì¬ì›ë³„", resource)
         current := 0, commit := 0, paid := 0
         for _, row in rows
             current += row.current, commit += row.commit, paid += row.paid
-        summary := resource . " Á¶È¸ ÇÕ°è  |  Çö¾× " . SSOK_Expense_FormatNumber(current)
-            . "¿ø  |  ¿øÀÎÇàÀ§ " . SSOK_Expense_FormatNumber(commit)
-            . "¿ø  |  ¿¹»êÀÜ¾× " . SSOK_Expense_FormatNumber(current - commit)
-            . "¿ø  |  Áö±Ş " . SSOK_Expense_FormatNumber(paid) . "¿ø"
-        control := "SSOK_BudgetDashboard" . (resource = "¸ñÀûÀç¿ø" ? "Purpose" : resource = "ÀÏ¹İÀç¿ø" ? "General" : "Work") . "Total"
+        summary := resource . " ì¡°íšŒ í•©ê³„  |  í˜„ì•¡ " . SSOK_Expense_FormatNumber(current)
+            . "ì›  |  ì›ì¸í–‰ìœ„ " . SSOK_Expense_FormatNumber(commit)
+            . "ì›  |  ì˜ˆì‚°ì”ì•¡ " . SSOK_Expense_FormatNumber(current - commit)
+            . "ì›  |  ì§€ê¸‰ " . SSOK_Expense_FormatNumber(paid) . "ì›"
+        control := "SSOK_BudgetDashboard" . (resource = "ëª©ì ì¬ì›" ? "Purpose" : resource = "ì¼ë°˜ì¬ì›" ? "General" : "Work") . "Total"
         GuiControl, SSOKBudgetDashboard:, %control%, %summary%
     }
     SSOK_Expense_BudgetDashboard_UpdateSections()
@@ -9021,11 +9277,11 @@ SSOK_Expense_BudgetDashboard_RefreshScope()
 {
     global SSOK_BudgetDashboardParsed, SSOK_BudgetDashboardSearch, SSOK_BudgetDashboardManagerSearch
     p := SSOK_Expense_BudgetDashboard_FilterTotals()
-    scope := "Á¶È¸ " . p.rowCount . " / ÀüÃ¼ " . SSOK_BudgetDashboardParsed.rowCount . "°Ç  |  ÃÊ°úÁıÇà " . p.overCount . "°Ç"
+    scope := "ì¡°íšŒ " . p.rowCount . " / ì „ì²´ " . SSOK_BudgetDashboardParsed.rowCount . "ê±´  |  ì´ˆê³¼ì§‘í–‰ " . p.overCount . "ê±´"
     if (Trim(SSOK_BudgetDashboardSearch) != "")
-        scope .= "  |  »ç¾÷¸í: " . Trim(SSOK_BudgetDashboardSearch)
+        scope .= "  |  ì‚¬ì—…ëª…: " . Trim(SSOK_BudgetDashboardSearch)
     if (Trim(SSOK_BudgetDashboardManagerSearch) != "")
-        scope .= "  |  ´ã´çÀÚ: " . Trim(SSOK_BudgetDashboardManagerSearch)
+        scope .= "  |  ë‹´ë‹¹ì: " . Trim(SSOK_BudgetDashboardManagerSearch)
     GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardScopeStatus, %scope%
 }
 
@@ -9065,9 +9321,9 @@ SSOK_Expense_BudgetDashboard_UpdateColors(listViewName, entries := "", category 
     GuiControlGet, handle, SSOKBudgetDashboard:Hwnd, %listViewName%
     Gui, SSOKBudgetDashboard:ListView, %listViewName%
     businessBalances := {}
-    if (category = "±¹°í»ç¾÷" || category = "¸ñÀû»ç¾÷")
+    if (category = "êµ­ê³ ì‚¬ì—…" || category = "ëª©ì ì‚¬ì—…")
         for _, row in SSOK_Expense_BudgetDashboard_FilterRows()
-            if (row.resourceType = "¸ñÀûÀç¿ø" && row.purposeCategory = category)
+            if (row.resourceType = "ëª©ì ì¬ì›" && row.purposeCategory = category)
             {
                 if !businessBalances.HasKey(row.business)
                     businessBalances[row.business] := 0
@@ -9088,12 +9344,12 @@ SSOK_Expense_BudgetDashboard_UpdateColors(listViewName, entries := "", category 
         if (listViewName = "SSOK_BudgetDashboardOverLV")
         {
             LV_GetText(value, index, 1)
-            style.red := value = "ÃÊ°ú"
+            style.red := value = "ì´ˆê³¼"
         }
-        if ((category = "±¹°í»ç¾÷" || category = "¸ñÀû»ç¾÷") && viewMode != "¿ø°¡Åë°èºñ¸ñº°")
+        if ((category = "êµ­ê³ ì‚¬ì—…" || category = "ëª©ì ì‚¬ì—…") && viewMode != "ì›ê°€í†µê³„ë¹„ëª©ë³„")
         {
             entry := entries[index]
-            threshold := category = "±¹°í»ç¾÷" ? 10 : 100000
+            threshold := category = "êµ­ê³ ì‚¬ì—…" ? 10 : 100000
             if (businessBalances[entry.business] >= threshold)
                 style.yellow := 9
         }
@@ -9182,7 +9438,7 @@ SSOK_Expense_BudgetDashboard_SetTopSummary(listViewName, firstAmountColumn, curr
     for index, handle in SSOK_BudgetDashboardSummaryControls[listViewName]
     {
         valueIndex := index - firstAmountColumn + 1
-        value := index = 1 ? "Á¶È¸ ÇÕ°è" : (valueIndex >= 1 && valueIndex <= values.Length() ? values[valueIndex] : "")
+        value := index = 1 ? "ì¡°íšŒ í•©ê³„" : (valueIndex >= 1 && valueIndex <= values.Length() ? values[valueIndex] : "")
         color := SubStr(value, 1, 1) = "-" ? "CC0000" : "005BAC"
         GuiControl, SSOKBudgetDashboard:+c%color%, %handle%
         GuiControl, SSOKBudgetDashboard:, %handle%, %value%
@@ -9194,7 +9450,7 @@ SSOK_Expense_BudgetDashboard_CompactResourceText(label, current, commit, paid)
     return label . " A" . SSOK_Expense_FormatNumber(current)
         . " B" . SSOK_Expense_FormatNumber(commit) . "(" . SSOK_Expense_BudgetDashboard_FormatRate(current, commit) . ")"
         . " C" . SSOK_Expense_FormatNumber(paid) . "(" . SSOK_Expense_BudgetDashboard_FormatRate(current, paid) . ")"
-        . " ÀÜ" . SSOK_Expense_FormatNumber(current - paid)
+        . " ì”" . SSOK_Expense_FormatNumber(current - paid)
 }
 
 SSOK_Expense_BudgetDashboard_AddSplitKpi(x, y, w, title, totalText, generalText, purposeText, valueColor)
@@ -9258,7 +9514,7 @@ SSOK_Expense_BudgetDashboard_RefreshList()
     hideZero := SSOK_BudgetDashboardHideZero
     overOnly := SSOK_BudgetDashboardOverOnly
 
-    entries := SSOK_Expense_BudgetDashboard_BuildEntries(SSOK_BudgetDashboardSubtotal ? "Àç¿ø±¸ºĞº°" : viewMode, resourceMode)
+    entries := SSOK_Expense_BudgetDashboard_BuildEntries(SSOK_BudgetDashboardSubtotal ? "ì¬ì›êµ¬ë¶„ë³„" : viewMode, resourceMode)
     SSOK_Expense_BudgetDashboard_SortEntries(entries, sortMode)
 
     Gui, SSOKBudgetDashboard:Default
@@ -9300,20 +9556,20 @@ SSOK_Expense_BudgetDashboard_RefreshList()
         LV_ModifyCol(col, (col >= 5 ? "Right " : "") . width)
 
     GuiControl, SSOKBudgetDashboard:+Redraw, SSOK_BudgetDashboardMainLV
-    status := "Ç¥½Ã " . shown . "°Ç"
-    status .= "  |  ¿¹»êÇö¾× " . SSOK_Expense_FormatNumber(shownCurrent) . "¿ø"
-    status .= "  |  ¿øÀÎÇàÀ§¾× " . SSOK_Expense_FormatNumber(shownCommit) . "¿ø"
-    status .= "  |  ¿øÀÎÇàÀ§ ÁıÇà·ü " . SSOK_Expense_BudgetDashboard_FormatRate(shownCurrent, shownCommit)
-    status .= "  |  ¿¹»êÀÜ¾× " . SSOK_Expense_FormatNumber(shownCurrent - shownCommit) . "¿ø"
-    status .= "  |  Áö±Ş¾× " . SSOK_Expense_FormatNumber(shownPaid) . "¿ø"
-    status .= "  |  Áö±Ş ÁıÇà·ü " . SSOK_Expense_BudgetDashboard_FormatRate(shownCurrent, shownPaid)
-    status .= "  |  ÁöÃâÀÜ¾× " . SSOK_Expense_FormatNumber(shownCurrent - shownPaid) . "¿ø"
-    status .= "  |  ÃÊ°ú " . shownOver . "°Ç"
+    status := "í‘œì‹œ " . shown . "ê±´"
+    status .= "  |  ì˜ˆì‚°í˜„ì•¡ " . SSOK_Expense_FormatNumber(shownCurrent) . "ì›"
+    status .= "  |  ì›ì¸í–‰ìœ„ì•¡ " . SSOK_Expense_FormatNumber(shownCommit) . "ì›"
+    status .= "  |  ì›ì¸í–‰ìœ„ ì§‘í–‰ë¥  " . SSOK_Expense_BudgetDashboard_FormatRate(shownCurrent, shownCommit)
+    status .= "  |  ì˜ˆì‚°ì”ì•¡ " . SSOK_Expense_FormatNumber(shownCurrent - shownCommit) . "ì›"
+    status .= "  |  ì§€ê¸‰ì•¡ " . SSOK_Expense_FormatNumber(shownPaid) . "ì›"
+    status .= "  |  ì§€ê¸‰ ì§‘í–‰ë¥  " . SSOK_Expense_BudgetDashboard_FormatRate(shownCurrent, shownPaid)
+    status .= "  |  ì§€ì¶œì”ì•¡ " . SSOK_Expense_FormatNumber(shownCurrent - shownPaid) . "ì›"
+    status .= "  |  ì´ˆê³¼ " . shownOver . "ê±´"
     GuiControl, SSOKBudgetDashboard:, SSOK_BudgetDashboardListStatus, %status%
     SSOK_Expense_BudgetDashboard_UpdateColors("SSOK_BudgetDashboardMainLV")
 }
 
-SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ÀüÃ¼", mergeLabor := false, sourceRows := "")
+SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ì „ì²´", mergeLabor := false, sourceRows := "")
 {
     global SSOK_BudgetDashboardParsed
     entries := []
@@ -9321,13 +9577,13 @@ SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ÀüÃ¼", merg
     if !IsObject(sourceRows)
         sourceRows := SSOK_Expense_BudgetDashboard_FilterRows()
 
-    if (viewMode = "»êÃâ³»¿ªº°")
+    if (viewMode = "ì‚°ì¶œë‚´ì—­ë³„")
     {
         for _, row in sourceRows
         {
-            if (resourceMode != "ÀüÃ¼" && row.resourceType != resourceMode)
+            if (resourceMode != "ì „ì²´" && row.resourceType != resourceMode)
                 continue
-            managerText := (row.manager != "") ? row.manager : "´ã´çÀÚ ¾øÀ½"
+            managerText := (row.manager != "") ? row.manager : "ë‹´ë‹¹ì ì—†ìŒ"
             detailText := row.business . " / " . row.subItem . " / " . row.cost . " / " . managerText
             entries.Push({label:row.calc, business:row.business, subItem:row.subItem, calc:row.calc, cost:row.cost
                 , manager:row.manager, detail:detailText
@@ -9348,40 +9604,40 @@ SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ÀüÃ¼", merg
     groups := {}
     for _, row in sourceRows
     {
-        if (resourceMode != "ÀüÃ¼" && row.resourceType != resourceMode)
+        if (resourceMode != "ì „ì²´" && row.resourceType != resourceMode)
             continue
-        if (viewMode = "Àç¿øº°" || viewMode = "Àç¿ø±¸ºĞº°")
+        if (viewMode = "ì¬ì›ë³„" || viewMode = "ì¬ì›êµ¬ë¶„ë³„")
         {
             label := row.resourceType
-            if (viewMode = "Àç¿ø±¸ºĞº°")
-                label .= " / " . (row.resourceType = "¸ñÀûÀç¿ø" ? row.purposeCategory : row.generalCategory)
+            if (viewMode = "ì¬ì›êµ¬ë¶„ë³„")
+                label .= " / " . (row.resourceType = "ëª©ì ì¬ì›" ? row.purposeCategory : row.generalCategory)
             key := label
             detailBase := ""
         }
-        else if (viewMode = "¼¼ºÎÇ×¸ñº°")
+        else if (viewMode = "ì„¸ë¶€í•­ëª©ë³„")
         {
             key := row.business . Chr(30) . row.subItem
-            label := (row.subItem != "") ? row.subItem : "(¼¼ºÎÇ×¸ñ ¾øÀ½)"
+            label := (row.subItem != "") ? row.subItem : "(ì„¸ë¶€í•­ëª© ì—†ìŒ)"
             detailBase := row.business
         }
-        else if (viewMode = "¿ø°¡Åë°èºñ¸ñº°")
+        else if (viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„")
         {
-            label := (row.cost != "") ? row.cost : "(¿ø°¡Åë°èºñ¸ñ ¾øÀ½)"
-            if (mergeLabor && (InStr(label, "ÀÎ°Çºñ") || InStr(label, "¹ıÁ¤ºÎ´ã±İ")))
-                label := "ÀÎ°Çºñ"
+            label := (row.cost != "") ? row.cost : "(ì›ê°€í†µê³„ë¹„ëª© ì—†ìŒ)"
+            if (mergeLabor && (InStr(label, "ì¸ê±´ë¹„") || InStr(label, "ë²•ì •ë¶€ë‹´ê¸ˆ")))
+                label := "ì¸ê±´ë¹„"
             key := label
             detailBase := ""
         }
-        else if (viewMode = "¼¼ºÎÇ×¸ñ´ã´çÀÚº°")
+        else if (viewMode = "ì„¸ë¶€í•­ëª©ë‹´ë‹¹ìë³„")
         {
-            key := (row.manager != "") ? row.manager : "´ã´çÀÚ ¾øÀ½"
+            key := (row.manager != "") ? row.manager : "ë‹´ë‹¹ì ì—†ìŒ"
             label := key
             detailBase := ""
         }
         else
         {
             key := row.business
-            label := (row.business != "") ? row.business : "(¼¼ºÎ»ç¾÷ ¾øÀ½)"
+            label := (row.business != "") ? row.business : "(ì„¸ë¶€ì‚¬ì—… ì—†ìŒ)"
             detailBase := ""
         }
 
@@ -9389,7 +9645,7 @@ SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ÀüÃ¼", merg
             continue
 
         if !IsObject(groups[key])
-            groups[key] := {label:label, business:(viewMode = "¿ø°¡Åë°èºñ¸ñº°" ? "" : (viewMode = "¼¼ºÎÇ×¸ñº°" ? row.business : label)), subItem:(viewMode = "¼¼ºÎÇ×¸ñº°" ? row.subItem : ""), calc:"", cost:(viewMode = "¿ø°¡Åë°èºñ¸ñº°" ? label : ""), detailBase:detailBase, detail:"", manager:"", current:0, draft:0, commit:0, paid:0, settle:0, general:0, settleCommit:0, generalCommit:0, settlePaid:0, generalPaid:0, count:0}
+            groups[key] := {label:label, business:(viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : (viewMode = "ì„¸ë¶€í•­ëª©ë³„" ? row.business : label)), subItem:(viewMode = "ì„¸ë¶€í•­ëª©ë³„" ? row.subItem : ""), calc:"", cost:(viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? label : ""), detailBase:detailBase, detail:"", manager:"", current:0, draft:0, commit:0, paid:0, settle:0, general:0, settleCommit:0, generalCommit:0, settlePaid:0, generalPaid:0, count:0}
 
         g := groups[key]
         g.manager := SSOK_Expense_BudgetDashboard_AppendManager(g.manager, row.manager)
@@ -9409,9 +9665,9 @@ SSOK_Expense_BudgetDashboard_BuildEntries(viewMode, resourceMode := "ÀüÃ¼", merg
     for _, g in groups
     {
         if (g.detailBase != "")
-            g.detail := g.detailBase . " / »êÃâ³»¿ª " . g.count . "°Ç"
+            g.detail := g.detailBase . " / ì‚°ì¶œë‚´ì—­ " . g.count . "ê±´"
         else
-            g.detail := "»êÃâ³»¿ª " . g.count . "°Ç"
+            g.detail := "ì‚°ì¶œë‚´ì—­ " . g.count . "ê±´"
         entries.Push(g)
     }
 
@@ -9449,7 +9705,7 @@ SSOK_Expense_BudgetDashboard_MarkChoice(control)
     for _, handle in SSOK_BudgetDashboardButtonGroups[control]
     {
         item := SSOK_BudgetDashboardButtons[handle]
-        caption := (selected = item.value ? "¡Ü " : "") . item.label
+        caption := (selected = item.value ? "â— " : "") . item.label
         GuiControl, SSOKBudgetDashboard:, %handle%, %caption%
     }
 }
@@ -9505,12 +9761,12 @@ SSOK_Expense_BudgetDashboard_SortColumn(control, column, preserveDirection := fa
             cells.Push(value)
         }
         value := cells[column]
-        if !(value = "" || value = "ÃÊ°ú" || RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?%?$"))
+        if !(value = "" || value = "ì´ˆê³¼" || RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?%?$"))
             numeric := false
-        number := value = "ÃÊ°ú" ? 1.0e99 : StrReplace(StrReplace(value, ","), "%") + 0
+        number := value = "ì´ˆê³¼" ? 1.0e99 : StrReplace(StrReplace(value, ","), "%") + 0
         entries.Push({cells:cells, label:value, current:descending ? number : -number, style:SSOK_BudgetDashboardRowColors[handle][row]})
     }
-    SSOK_Expense_BudgetDashboard_SortEntries(entries, numeric ? "Çö¾× Å«¼ø" : (descending ? "¹®ÀÚ ¿ª¼ø" : "ÀÌ¸§¼ø"))
+    SSOK_Expense_BudgetDashboard_SortEntries(entries, numeric ? "í˜„ì•¡ í°ìˆœ" : (descending ? "ë¬¸ì ì—­ìˆœ" : "ì´ë¦„ìˆœ"))
     GuiControl, SSOKBudgetDashboard:-Redraw, %control%
     LV_Delete()
     styles := []
@@ -9534,18 +9790,18 @@ SSOK_Expense_BudgetDashboard_UpdateSections()
     GuiControlGet, purpose, SSOKBudgetDashboard:, SSOK_BudgetDashboardPurposeSubTab
     GuiControlGet, general, SSOKBudgetDashboard:, SSOK_BudgetDashboardGeneralSubTab
     GuiControlGet, work, SSOKBudgetDashboard:, SSOK_BudgetDashboardWorkSubTab
-    groups := [["PurposeAll", "¸ñÀûÀç¿ø °ü¸®", "ÀüÃ¼", purpose]
-        , ["GeneralAll", "ÀÏ¹İÀç¿ø °ü¸®", "ÀüÃ¼", general]
-        , ["WorkAll", "¾÷¹«ÃßÁøºñ °ü¸®", "ÀüÃ¼", work]
-        , ["PurposeProject", "¸ñÀûÀç¿ø °ü¸®", "¸ñÀû»ç¾÷", purpose]
-        , ["PurposeNational", "¸ñÀûÀç¿ø °ü¸®", "±¹°íº¸Á¶±İ", purpose]
-        , ["PurposeUser", "¸ñÀûÀç¿ø °ü¸®", "¼öÀÍÀÚ", purpose]
-        , ["Future", "ÀÏ¹İÀç¿ø °ü¸®", "¹Ì·¡", general]
-        , ["Special", "ÀÏ¹İÀç¿ø °ü¸®", "Æ¯¼º", general]
-        , ["Integrated", "ÀÏ¹İÀç¿ø °ü¸®", "ÅëÇÕ", general]
-        , ["General", "ÀÏ¹İÀç¿ø °ü¸®", "ÀÏ¹İ", general]
-        , ["WorkGeneral", "¾÷¹«ÃßÁøºñ °ü¸®", "ÀÏ¹İ", work]
-        , ["WorkPurpose", "¾÷¹«ÃßÁøºñ °ü¸®", "¸ñÀû", work]]
+    groups := [["PurposeAll", "ëª©ì ì¬ì› ê´€ë¦¬", "ì „ì²´", purpose]
+        , ["GeneralAll", "ì¼ë°˜ì¬ì› ê´€ë¦¬", "ì „ì²´", general]
+        , ["WorkAll", "ì—…ë¬´ì¶”ì§„ë¹„ ê´€ë¦¬", "ì „ì²´", work]
+        , ["PurposeProject", "ëª©ì ì¬ì› ê´€ë¦¬", "ëª©ì ì‚¬ì—…", purpose]
+        , ["PurposeNational", "ëª©ì ì¬ì› ê´€ë¦¬", "êµ­ê³ ë³´ì¡°ê¸ˆ", purpose]
+        , ["PurposeUser", "ëª©ì ì¬ì› ê´€ë¦¬", "ìˆ˜ìµì", purpose]
+        , ["Future", "ì¼ë°˜ì¬ì› ê´€ë¦¬", "ë¯¸ë˜", general]
+        , ["Special", "ì¼ë°˜ì¬ì› ê´€ë¦¬", "íŠ¹ì„±", general]
+        , ["Integrated", "ì¼ë°˜ì¬ì› ê´€ë¦¬", "í†µí•©", general]
+        , ["General", "ì¼ë°˜ì¬ì› ê´€ë¦¬", "ì¼ë°˜", general]
+        , ["WorkGeneral", "ì—…ë¬´ì¶”ì§„ë¹„ ê´€ë¦¬", "ì¼ë°˜", work]
+        , ["WorkPurpose", "ì—…ë¬´ì¶”ì§„ë¹„ ê´€ë¦¬", "ëª©ì ", work]]
     for _, group in groups
     {
         action := (page = group[2] && group[3] = group[4]) ? "Show" : "Hide"
@@ -9565,15 +9821,15 @@ SSOK_Expense_BudgetDashboard_UpdateSections()
 SSOK_Expense_BudgetDashboard_RefreshResourceControl(control)
 {
     configs := {}
-    configs["PurposeAll"] := ["¸ñÀûÀç¿ø", "", "¸ñÀûÀç¿ø ÀüÃ¼"]
-    configs["GeneralAll"] := ["ÀÏ¹İÀç¿ø", "", "ÀÏ¹İÀç¿ø ÀüÃ¼"]
-    configs["PurposeProject"] := ["¸ñÀûÀç¿ø", "¸ñÀû»ç¾÷", "¸ñÀû»ç¾÷"]
-    configs["PurposeNational"] := ["¸ñÀûÀç¿ø", "±¹°í»ç¾÷", "±¹°íº¸Á¶±İ"]
-    configs["PurposeUser"] := ["¸ñÀûÀç¿ø", "¼öÀÍÀÚ", "¼öÀÍÀÚ"]
-    configs["Future"] := ["ÀÏ¹İÀç¿ø", "¹Ì·¡", "¹Ì·¡"]
-    configs["Special"] := ["ÀÏ¹İÀç¿ø", "Æ¯¼º", "Æ¯¼º"]
-    configs["Integrated"] := ["ÀÏ¹İÀç¿ø", "ÅëÇÕ", "ÅëÇÕ"]
-    configs["General"] := ["ÀÏ¹İÀç¿ø", "ÀÏ¹İ", "ÀÏ¹İ"]
+    configs["PurposeAll"] := ["ëª©ì ì¬ì›", "", "ëª©ì ì¬ì› ì „ì²´"]
+    configs["GeneralAll"] := ["ì¼ë°˜ì¬ì›", "", "ì¼ë°˜ì¬ì› ì „ì²´"]
+    configs["PurposeProject"] := ["ëª©ì ì¬ì›", "ëª©ì ì‚¬ì—…", "ëª©ì ì‚¬ì—…"]
+    configs["PurposeNational"] := ["ëª©ì ì¬ì›", "êµ­ê³ ì‚¬ì—…", "êµ­ê³ ë³´ì¡°ê¸ˆ"]
+    configs["PurposeUser"] := ["ëª©ì ì¬ì›", "ìˆ˜ìµì", "ìˆ˜ìµì"]
+    configs["Future"] := ["ì¼ë°˜ì¬ì›", "ë¯¸ë˜", "ë¯¸ë˜"]
+    configs["Special"] := ["ì¼ë°˜ì¬ì›", "íŠ¹ì„±", "íŠ¹ì„±"]
+    configs["Integrated"] := ["ì¼ë°˜ì¬ì›", "í†µí•©", "í†µí•©"]
+    configs["General"] := ["ì¼ë°˜ì¬ì›", "ì¼ë°˜", "ì¼ë°˜"]
     for name, config in configs
     {
         base := "SSOK_BudgetDashboard" . name
@@ -9594,14 +9850,14 @@ SSOK_Expense_BudgetDashboard_RefreshPurposeList()
 
     global SSOK_BudgetDashboardPurposeAllView
     Gui, SSOKBudgetDashboard:Submit, NoHide
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("¸ñÀûÀç¿ø", "", SSOK_BudgetDashboardPurposeAllView
-        , "SSOK_BudgetDashboardPurposeAllLV", "SSOK_BudgetDashboardPurposeAllStatus", "¸ñÀûÀç¿ø ÀüÃ¼")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("¸ñÀûÀç¿ø", "¸ñÀû»ç¾÷", SSOK_BudgetDashboardPurposeProjectView
-        , "SSOK_BudgetDashboardPurposeProjectLV", "SSOK_BudgetDashboardPurposeProjectStatus", "¸ñÀû»ç¾÷")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("¸ñÀûÀç¿ø", "±¹°í»ç¾÷", SSOK_BudgetDashboardPurposeNationalView
-        , "SSOK_BudgetDashboardPurposeNationalLV", "SSOK_BudgetDashboardPurposeNationalStatus", "±¹°íº¸Á¶±İ")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("¸ñÀûÀç¿ø", "¼öÀÍÀÚ", SSOK_BudgetDashboardPurposeUserView
-        , "SSOK_BudgetDashboardPurposeUserLV", "SSOK_BudgetDashboardPurposeUserStatus", "¼öÀÍÀÚ")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ëª©ì ì¬ì›", "", SSOK_BudgetDashboardPurposeAllView
+        , "SSOK_BudgetDashboardPurposeAllLV", "SSOK_BudgetDashboardPurposeAllStatus", "ëª©ì ì¬ì› ì „ì²´")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ëª©ì ì¬ì›", "ëª©ì ì‚¬ì—…", SSOK_BudgetDashboardPurposeProjectView
+        , "SSOK_BudgetDashboardPurposeProjectLV", "SSOK_BudgetDashboardPurposeProjectStatus", "ëª©ì ì‚¬ì—…")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ëª©ì ì¬ì›", "êµ­ê³ ì‚¬ì—…", SSOK_BudgetDashboardPurposeNationalView
+        , "SSOK_BudgetDashboardPurposeNationalLV", "SSOK_BudgetDashboardPurposeNationalStatus", "êµ­ê³ ë³´ì¡°ê¸ˆ")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ëª©ì ì¬ì›", "ìˆ˜ìµì", SSOK_BudgetDashboardPurposeUserView
+        , "SSOK_BudgetDashboardPurposeUserLV", "SSOK_BudgetDashboardPurposeUserStatus", "ìˆ˜ìµì")
 }
 
 SSOK_Expense_BudgetDashboard_RefreshGeneralLists()
@@ -9614,16 +9870,16 @@ SSOK_Expense_BudgetDashboard_RefreshGeneralLists()
 
     global SSOK_BudgetDashboardGeneralAllView
     Gui, SSOKBudgetDashboard:Submit, NoHide
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("ÀÏ¹İÀç¿ø", "", SSOK_BudgetDashboardGeneralAllView
-        , "SSOK_BudgetDashboardGeneralAllLV", "SSOK_BudgetDashboardGeneralAllStatus", "ÀÏ¹İÀç¿ø ÀüÃ¼")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("ÀÏ¹İÀç¿ø", "¹Ì·¡", SSOK_BudgetDashboardFutureView
-        , "SSOK_BudgetDashboardFutureLV", "SSOK_BudgetDashboardFutureStatus", "¹Ì·¡")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("ÀÏ¹İÀç¿ø", "Æ¯¼º", SSOK_BudgetDashboardSpecialView
-        , "SSOK_BudgetDashboardSpecialLV", "SSOK_BudgetDashboardSpecialStatus", "Æ¯¼º")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("ÀÏ¹İÀç¿ø", "ÅëÇÕ", SSOK_BudgetDashboardIntegratedView
-        , "SSOK_BudgetDashboardIntegratedLV", "SSOK_BudgetDashboardIntegratedStatus", "ÅëÇÕ")
-    SSOK_Expense_BudgetDashboard_FillResourceCategory("ÀÏ¹İÀç¿ø", "ÀÏ¹İ", SSOK_BudgetDashboardGeneralView
-        , "SSOK_BudgetDashboardGeneralLV", "SSOK_BudgetDashboardGeneralStatus", "ÀÏ¹İ")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ì¼ë°˜ì¬ì›", "", SSOK_BudgetDashboardGeneralAllView
+        , "SSOK_BudgetDashboardGeneralAllLV", "SSOK_BudgetDashboardGeneralAllStatus", "ì¼ë°˜ì¬ì› ì „ì²´")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ì¼ë°˜ì¬ì›", "ë¯¸ë˜", SSOK_BudgetDashboardFutureView
+        , "SSOK_BudgetDashboardFutureLV", "SSOK_BudgetDashboardFutureStatus", "ë¯¸ë˜")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ì¼ë°˜ì¬ì›", "íŠ¹ì„±", SSOK_BudgetDashboardSpecialView
+        , "SSOK_BudgetDashboardSpecialLV", "SSOK_BudgetDashboardSpecialStatus", "íŠ¹ì„±")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ì¼ë°˜ì¬ì›", "í†µí•©", SSOK_BudgetDashboardIntegratedView
+        , "SSOK_BudgetDashboardIntegratedLV", "SSOK_BudgetDashboardIntegratedStatus", "í†µí•©")
+    SSOK_Expense_BudgetDashboard_FillResourceCategory("ì¼ë°˜ì¬ì›", "ì¼ë°˜", SSOK_BudgetDashboardGeneralView
+        , "SSOK_BudgetDashboardGeneralLV", "SSOK_BudgetDashboardGeneralStatus", "ì¼ë°˜")
 }
 
 SSOK_Expense_BudgetDashboard_FillResourceCategory(resourceType, category, viewChoice, listViewName, statusControlName, displayCategory)
@@ -9646,10 +9902,10 @@ SSOK_Expense_BudgetDashboard_FillResourceCategory(resourceType, category, viewCh
     totalPaid := 0
     for _, entry in entries
     {
-        LV_Add("", viewMode = "¿ø°¡Åë°èºñ¸ñº°" ? "" : entry.business
-            , (viewMode = "Ç×¸ñº°" || viewMode = "³»¿ªº°") ? entry.subItem : ""
-            , viewMode = "³»¿ªº°" ? entry.calc : ""
-            , (viewMode = "³»¿ªº°" || viewMode = "¿ø°¡Åë°èºñ¸ñº°") ? entry.cost : ""
+        LV_Add("", viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : entry.business
+            , (viewMode = "í•­ëª©ë³„" || viewMode = "ë‚´ì—­ë³„") ? entry.subItem : ""
+            , viewMode = "ë‚´ì—­ë³„" ? entry.calc : ""
+            , (viewMode = "ë‚´ì—­ë³„" || viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„") ? entry.cost : ""
             , SSOK_Expense_FormatNumber(entry.current), SSOK_Expense_FormatNumber(entry.commit), SSOK_Expense_FormatNumber(entry.paid), SSOK_Expense_FormatNumber(entry.commit - entry.paid), SSOK_Expense_FormatNumber(entry.current - entry.commit), SSOK_Expense_BudgetDashboard_FormatRate(entry.current, entry.commit)
             , entry.managers)
         totalBudget += entry.current
@@ -9660,7 +9916,7 @@ SSOK_Expense_BudgetDashboard_FillResourceCategory(resourceType, category, viewCh
     SSOK_Expense_BudgetDashboard_SetTopSummary(listViewName, 5, totalBudget, totalCommit, totalPaid)
     SSOK_Expense_BudgetDashboard_FormatResourceManagementColumns()
     GuiControl, SSOKBudgetDashboard:+Redraw, %listViewName%
-    status := SSOK_Expense_BudgetDashboard_MakeDetailedSummary(displayCategory . " ¡¤ " . viewMode . " ÇÕ°è"
+    status := SSOK_Expense_BudgetDashboard_MakeDetailedSummary(displayCategory . " Â· " . viewMode . " í•©ê³„"
         , entries.Length(), totalBudget, totalCommit, totalPaid)
     GuiControl, SSOKBudgetDashboard:, %statusControlName%, %status%
     SSOK_Expense_BudgetDashboard_UpdateColors(listViewName, entries, category, viewMode)
@@ -9668,13 +9924,13 @@ SSOK_Expense_BudgetDashboard_FillResourceCategory(resourceType, category, viewCh
 
 SSOK_Expense_BudgetDashboard_NormalizeManagementView(viewChoice)
 {
-    if (viewChoice = "¼¼ºÎÇ×¸ñº°" || viewChoice = "Ç×¸ñº°")
-        return "Ç×¸ñº°"
-    if (viewChoice = "¼¼ºÎ³»¿ªº°" || viewChoice = "³»¿ªº°")
-        return "³»¿ªº°"
-    if (viewChoice = "¿ø°¡Åë°èºñ¸ñº°")
+    if (viewChoice = "ì„¸ë¶€í•­ëª©ë³„" || viewChoice = "í•­ëª©ë³„")
+        return "í•­ëª©ë³„"
+    if (viewChoice = "ì„¸ë¶€ë‚´ì—­ë³„" || viewChoice = "ë‚´ì—­ë³„")
+        return "ë‚´ì—­ë³„"
+    if (viewChoice = "ì›ê°€í†µê³„ë¹„ëª©ë³„")
         return viewChoice
-    return "»ç¾÷º°"
+    return "ì‚¬ì—…ë³„"
 }
 
 SSOK_Expense_BudgetDashboard_FormatResourceManagementColumns()
@@ -9695,7 +9951,7 @@ SSOK_Expense_BudgetDashboard_BuildResourceManagementEntries(resourceType, catego
         if (row.resourceType != resourceType)
             continue
 
-        if (resourceType = "¸ñÀûÀç¿ø")
+        if (resourceType = "ëª©ì ì¬ì›")
         {
             if (category != "" && row.purposeCategory != category)
                 continue
@@ -9706,21 +9962,21 @@ SSOK_Expense_BudgetDashboard_BuildResourceManagementEntries(resourceType, catego
                 continue
         }
 
-        business := (row.business != "") ? row.business : "(¼¼ºÎ»ç¾÷ ¾øÀ½)"
-        subItem := (row.subItem != "") ? row.subItem : "(¼¼ºÎÇ×¸ñ ¾øÀ½)"
-        calc := (row.calc != "") ? row.calc : "(»êÃâ³»¿ª ¾øÀ½)"
+        business := (row.business != "") ? row.business : "(ì„¸ë¶€ì‚¬ì—… ì—†ìŒ)"
+        subItem := (row.subItem != "") ? row.subItem : "(ì„¸ë¶€í•­ëª© ì—†ìŒ)"
+        calc := (row.calc != "") ? row.calc : "(ì‚°ì¶œë‚´ì—­ ì—†ìŒ)"
 
-        if (viewMode = "³»¿ªº°")
+        if (viewMode = "ë‚´ì—­ë³„")
         {
             key := business . Chr(30) . subItem . Chr(30) . row.cost . Chr(30) . calc
             viewLabel := business . " > " . subItem . " > " . calc . " > " . row.cost
         }
-        else if (viewMode = "¿ø°¡Åë°èºñ¸ñº°")
+        else if (viewMode = "ì›ê°€í†µê³„ë¹„ëª©ë³„")
         {
-            key := row.cost != "" ? row.cost : "(¿ø°¡Åë°èºñ¸ñ ¾øÀ½)"
+            key := row.cost != "" ? row.cost : "(ì›ê°€í†µê³„ë¹„ëª© ì—†ìŒ)"
             viewLabel := key
         }
-        else if (viewMode = "Ç×¸ñº°")
+        else if (viewMode = "í•­ëª©ë³„")
         {
             key := business . Chr(30) . subItem
             viewLabel := business . " > " . subItem
@@ -9733,7 +9989,7 @@ SSOK_Expense_BudgetDashboard_BuildResourceManagementEntries(resourceType, catego
 
         if !IsObject(groups[key])
             groups[key] := {category:category
-                , groupName:(resourceType = "ÀÏ¹İÀç¿ø" ? row.generalGroupName : category)
+                , groupName:(resourceType = "ì¼ë°˜ì¬ì›" ? row.generalGroupName : category)
                 , business:business
                 , subItem:subItem
                 , calc:calc
@@ -9755,7 +10011,7 @@ SSOK_Expense_BudgetDashboard_BuildResourceManagementEntries(resourceType, catego
     for _, g in groups
     {
         if (g.managers = "")
-            g.managers := "´ã´çÀÚ ¾øÀ½"
+            g.managers := "ë‹´ë‹¹ì ì—†ìŒ"
         entries.Push(g)
     }
     return entries
@@ -9768,8 +10024,8 @@ SSOK_Expense_BudgetDashboard_RefreshWorkExpenseList()
         return
 
     SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory("", "SSOK_BudgetDashboardWorkAllLV", "SSOK_BudgetDashboardWorkAllStatus")
-    SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory("ÀÏ¹İÀç¿ø", "SSOK_BudgetDashboardWorkGeneralLV", "SSOK_BudgetDashboardWorkGeneralStatus")
-    SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory("¸ñÀûÀç¿ø", "SSOK_BudgetDashboardWorkPurposeLV", "SSOK_BudgetDashboardWorkPurposeStatus")
+    SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory("ì¼ë°˜ì¬ì›", "SSOK_BudgetDashboardWorkGeneralLV", "SSOK_BudgetDashboardWorkGeneralStatus")
+    SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory("ëª©ì ì¬ì›", "SSOK_BudgetDashboardWorkPurposeLV", "SSOK_BudgetDashboardWorkPurposeStatus")
 }
 
 SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory(resourceType, listViewName, statusControlName)
@@ -9795,7 +10051,7 @@ SSOK_Expense_BudgetDashboard_FillWorkExpenseCategory(resourceType, listViewName,
     SSOK_Expense_BudgetDashboard_SetTopSummary(listViewName, 5, totalBudget, totalCommit, totalPaid)
     SSOK_Expense_BudgetDashboard_FormatResourceManagementColumns()
 
-    label := resourceType = "" ? "¾÷¹«ÃßÁøºñ ÀüÃ¼ ÇÕ°è" : "¾÷¹«ÃßÁøºñ " . resourceType . " ÇÕ°è"
+    label := resourceType = "" ? "ì—…ë¬´ì¶”ì§„ë¹„ ì „ì²´ í•©ê³„" : "ì—…ë¬´ì¶”ì§„ë¹„ " . resourceType . " í•©ê³„"
     status := SSOK_Expense_BudgetDashboard_MakeDetailedSummary(label, entries.Length(), totalBudget, totalCommit, totalPaid)
     GuiControl, SSOKBudgetDashboard:, %statusControlName%, %status%
     SSOK_Expense_BudgetDashboard_UpdateColors(listViewName)
@@ -9808,7 +10064,7 @@ SSOK_Expense_BudgetDashboard_BuildWorkExpenseEntries(resourceType := "")
 
     for _, row in SSOK_Expense_BudgetDashboard_FilterRows()
     {
-        if !InStr(row.cost, "¾÷¹«ÃßÁøºñ")
+        if !InStr(row.cost, "ì—…ë¬´ì¶”ì§„ë¹„")
             continue
         if (resourceType != "" && row.resourceType != resourceType)
             continue
@@ -9819,21 +10075,21 @@ SSOK_Expense_BudgetDashboard_BuildWorkExpenseEntries(resourceType := "")
             , current:row.current
             , commit:row.commit
             , paid:row.paid
-            , manager:(row.manager != "" ? row.manager : "´ã´çÀÚ ¾øÀ½")})
+            , manager:(row.manager != "" ? row.manager : "ë‹´ë‹¹ì ì—†ìŒ")})
     }
     return entries
 }
 
 SSOK_Expense_BudgetDashboard_MakeDetailedSummary(label, count, current, commit, paid)
 {
-    return label . " " . count . "°Ç"
-        . "  |  ¿¹»êÇö¾× " . SSOK_Expense_FormatNumber(current) . "¿ø"
-        . "  |  ¿øÀÎÇàÀ§¾× " . SSOK_Expense_FormatNumber(commit) . "¿ø"
-        . "  |  ¿øÀÎÇàÀ§ ÁıÇà·ü " . SSOK_Expense_BudgetDashboard_FormatRate(current, commit)
-        . "  |  ¿¹»êÀÜ¾× " . SSOK_Expense_FormatNumber(current - commit) . "¿ø"
-        . "  |  Áö±Ş¾× " . SSOK_Expense_FormatNumber(paid) . "¿ø"
-        . "  |  Áö±Ş ÁıÇà·ü " . SSOK_Expense_BudgetDashboard_FormatRate(current, paid)
-        . "  |  ÁöÃâÀÜ¾× " . SSOK_Expense_FormatNumber(current - paid) . "¿ø"
+    return label . " " . count . "ê±´"
+        . "  |  ì˜ˆì‚°í˜„ì•¡ " . SSOK_Expense_FormatNumber(current) . "ì›"
+        . "  |  ì›ì¸í–‰ìœ„ì•¡ " . SSOK_Expense_FormatNumber(commit) . "ì›"
+        . "  |  ì›ì¸í–‰ìœ„ ì§‘í–‰ë¥  " . SSOK_Expense_BudgetDashboard_FormatRate(current, commit)
+        . "  |  ì˜ˆì‚°ì”ì•¡ " . SSOK_Expense_FormatNumber(current - commit) . "ì›"
+        . "  |  ì§€ê¸‰ì•¡ " . SSOK_Expense_FormatNumber(paid) . "ì›"
+        . "  |  ì§€ê¸‰ ì§‘í–‰ë¥  " . SSOK_Expense_BudgetDashboard_FormatRate(current, paid)
+        . "  |  ì§€ì¶œì”ì•¡ " . SSOK_Expense_FormatNumber(current - paid) . "ì›"
 }
 
 SSOK_Expense_BudgetDashboard_AppendManager(currentText, manager)
@@ -9857,7 +10113,7 @@ SSOK_Expense_BudgetDashboard_SortResourceManagementEntries(ByRef entries)
 {
     for _, entry in entries
         entry.label := entry.viewLabel != "" ? entry.viewLabel : entry.category . " / " . entry.groupName . " / " . entry.business . " / " . entry.subItem
-    SSOK_Expense_BudgetDashboard_SortEntries(entries, "ÀÌ¸§¼ø")
+    SSOK_Expense_BudgetDashboard_SortEntries(entries, "ì´ë¦„ìˆœ")
 }
 
 SSOK_Expense_BudgetDashboard_SortEntries(ByRef entries, sortMode)
@@ -9890,17 +10146,17 @@ SSOK_Expense_BudgetDashboard_SortEntries(ByRef entries, sortMode)
 
 SSOK_Expense_BudgetDashboard_ShouldSwap(a, b, sortMode)
 {
-    if (sortMode = "¹®ÀÚ ¿ª¼ø")
+    if (sortMode = "ë¬¸ì ì—­ìˆœ")
         return (a.label < b.label)
-    if (sortMode = "ÀÌ¸§¼ø")
+    if (sortMode = "ì´ë¦„ìˆœ")
         return (a.label > b.label)
 
-    if (sortMode = "¹ÌÁöÃâ¾× Å«¼ø")
+    if (sortMode = "ë¯¸ì§€ì¶œì•¡ í°ìˆœ")
     {
         va := a.commit - a.paid, vb := b.commit - b.paid
         return va = vb ? (a.label > b.label) : (va < vb)
     }
-    if (sortMode = "ºÒ¿ë¾× ¿ì¼±¼ø")
+    if (sortMode = "ë¶ˆìš©ì•¡ ìš°ì„ ìˆœ")
     {
         va := Max(0, SSOK_Expense_BudgetDashboard_RateSortValue(a.current, a.commit))
         vb := Max(0, SSOK_Expense_BudgetDashboard_RateSortValue(b.current, b.commit))
@@ -9909,49 +10165,49 @@ SSOK_Expense_BudgetDashboard_ShouldSwap(a, b, sortMode)
         va := a.current - a.commit, vb := b.current - b.commit
         return va = vb ? (a.label > b.label) : (va < vb)
     }
-    if (sortMode = "Ç°ÀÇ¾× Å«¼ø")
+    if (sortMode = "í’ˆì˜ì•¡ í°ìˆœ")
     {
         va := a.draft
         vb := b.draft
         descending := true
     }
-    else if (sortMode = "¿øÀÎÇàÀ§ Å«¼ø")
+    else if (sortMode = "ì›ì¸í–‰ìœ„ í°ìˆœ")
     {
         va := a.commit
         vb := b.commit
         descending := true
     }
-    else if (sortMode = "ÁıÇà·ü ³ôÀº¼ø" || sortMode = "ÁıÇà·ü ³·Àº¼ø")
+    else if (sortMode = "ì§‘í–‰ë¥  ë†’ì€ìˆœ" || sortMode = "ì§‘í–‰ë¥  ë‚®ì€ìˆœ")
     {
         va := SSOK_Expense_BudgetDashboard_RateSortValue(a.current, a.commit)
         vb := SSOK_Expense_BudgetDashboard_RateSortValue(b.current, b.commit)
-        descending := (sortMode = "ÁıÇà·ü ³ôÀº¼ø")
+        descending := (sortMode = "ì§‘í–‰ë¥  ë†’ì€ìˆœ")
     }
-    else if (sortMode = "Áö±Ş¾× Å«¼ø" || sortMode = "ÀÜ¾× Å«¼ø")
+    else if (sortMode = "ì§€ê¸‰ì•¡ í°ìˆœ" || sortMode = "ì”ì•¡ í°ìˆœ")
     {
-        va := sortMode = "Áö±Ş¾× Å«¼ø" ? a.paid : a.current - a.commit
-        vb := sortMode = "Áö±Ş¾× Å«¼ø" ? b.paid : b.current - b.commit
+        va := sortMode = "ì§€ê¸‰ì•¡ í°ìˆœ" ? a.paid : a.current - a.commit
+        vb := sortMode = "ì§€ê¸‰ì•¡ í°ìˆœ" ? b.paid : b.current - b.commit
         descending := true
     }
-    else if (sortMode = "¸ñÀûÀç¿ø Å«¼ø")
+    else if (sortMode = "ëª©ì ì¬ì› í°ìˆœ")
     {
         va := a.settle
         vb := b.settle
         descending := true
     }
-    else if (sortMode = "¸ñÀû ÁıÇà·ü ³ôÀº¼ø")
+    else if (sortMode = "ëª©ì  ì§‘í–‰ë¥  ë†’ì€ìˆœ")
     {
         va := SSOK_Expense_BudgetDashboard_RateSortValue(a.settle, a.settleCommit)
         vb := SSOK_Expense_BudgetDashboard_RateSortValue(b.settle, b.settleCommit)
         descending := true
     }
-    else if (sortMode = "ÀÏ¹İÀç¿ø Å«¼ø")
+    else if (sortMode = "ì¼ë°˜ì¬ì› í°ìˆœ")
     {
         va := a.general
         vb := b.general
         descending := true
     }
-    else if (sortMode = "ÀÏ¹İ ÁıÇà·ü ³ôÀº¼ø")
+    else if (sortMode = "ì¼ë°˜ ì§‘í–‰ë¥  ë†’ì€ìˆœ")
     {
         va := SSOK_Expense_BudgetDashboard_RateSortValue(a.general, a.generalCommit)
         vb := SSOK_Expense_BudgetDashboard_RateSortValue(b.general, b.generalCommit)
@@ -9988,7 +10244,7 @@ SSOK_Expense_BudgetDashboard_FormatRate(current, commit)
     if (current = 0)
     {
         if (commit > 0)
-            return "ÃÊ°ú"
+            return "ì´ˆê³¼"
         return "0.00%"
     }
     return Format("{:.2f}%", commit / current * 100)
@@ -10006,7 +10262,7 @@ SSOK_Expense_BudgetDashboard_ExportXml(listViewName, headers, outputPath)
     Gui, SSOKBudgetDashboard:ListView, %listViewName%
     columns := StrSplit(headers, "|")
     xml := "<?xml version=""1.0"" encoding=""UTF-8""?><?mso-application progid=""Excel.Sheet""?>"
-        . "<Workbook xmlns=""urn:schemas-microsoft-com:office:spreadsheet"" xmlns:ss=""urn:schemas-microsoft-com:office:spreadsheet""><Worksheet ss:Name=""¿¹»êDashboard""><Table>"
+        . "<Workbook xmlns=""urn:schemas-microsoft-com:office:spreadsheet"" xmlns:ss=""urn:schemas-microsoft-com:office:spreadsheet""><Worksheet ss:Name=""ì˜ˆì‚°Dashboard""><Table>"
     Loop, % LV_GetCount() + 1
     {
         row := A_Index - 1
@@ -10017,7 +10273,7 @@ SSOK_Expense_BudgetDashboard_ExportXml(listViewName, headers, outputPath)
                 value := header
             else
                 LV_GetText(value, row, column)
-            numeric := row > 0 && RegExMatch(header, "¾×$|ÀÜ¾×$|Àç¿ø$") && RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?$")
+            numeric := row > 0 && RegExMatch(header, "ì•¡$|ì”ì•¡$|ì¬ì›$") && RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?$")
             if (numeric)
                 value := StrReplace(value, ",")
             xml .= "<Cell><Data ss:Type=""" . (numeric ? "Number" : "String") . """>" . SSOK_Expense_BudgetDashboard_XmlText(value) . "</Data></Cell>"
@@ -10027,11 +10283,11 @@ SSOK_Expense_BudgetDashboard_ExportXml(listViewName, headers, outputPath)
     xml .= "</Table></Worksheet></Workbook>"
     file := FileOpen(outputPath, "w", "UTF-8")
     if !IsObject(file)
-        throw Exception("ÆÄÀÏÀ» ÀúÀåÇÒ ¼ö ¾ø½À´Ï´Ù: " . outputPath)
+        throw Exception("íŒŒì¼ì„ ì €ì¥í•  ìˆ˜ ì—†ìŠµë‹ˆë‹¤: " . outputPath)
     written := file.Write(xml)
     file.Close()
     if (!written)
-        throw Exception("XML ÆÄÀÏ ¾²±â ½ÇÆĞ")
+        throw Exception("XML íŒŒì¼ ì“°ê¸° ì‹¤íŒ¨")
     return true
 }
 
@@ -10042,7 +10298,7 @@ SSOK_Expense_BudgetDashboard_ExportListView(listViewName, exportName, headers, s
     Gui, SSOKBudgetDashboard:ListView, %listViewName%
     if (LV_GetCount() < 1)
     {
-        MsgBox, 48, ¿¹»ê DashBoard, ÀÌ ÅÇ¿¡ Excel·Î ÃßÃâÇÒ ÀÚ·á°¡ ¾ø½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, ì´ íƒ­ì— Excelë¡œ ì¶”ì¶œí•  ìë£Œê°€ ì—†ìŠµë‹ˆë‹¤.
         return false
     }
     SplitPath, SSOK_BudgetDashboardFilePath,, sourceDir
@@ -10050,18 +10306,18 @@ SSOK_Expense_BudgetDashboard_ExportListView(listViewName, exportName, headers, s
         sourceDir := A_Desktop
     FormatTime, stamp,, yyyyMMdd-HHmmss
     safeName := RegExReplace(exportName, "[\\/:*?<>|""\x00-\x1F]", "_")
-    outputPath := sourceDir . "\¿¹»êDashboard_" . safeName . "_" . stamp . "_" . A_MSec . ".xlsx"
+    outputPath := sourceDir . "\ì˜ˆì‚°Dashboard_" . safeName . "_" . stamp . "_" . A_MSec . ".xlsx"
     try
     {
         SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
         Run, %outputPath%,, UseErrorLevel
-        ToolTip, % "Excel ÃßÃâ ¿Ï·á: " . outputPath
+        ToolTip, % "Excel ì¶”ì¶œ ì™„ë£Œ: " . outputPath
         SetTimer, SSOKExpenseClearTip, -2000
         return true
     }
     catch e
     {
-        MsgBox, 48, ¿¹»ê DashBoard, % "XLSX ÀúÀå ½ÇÆĞ:`n" . e.Message
+        MsgBox, 48, ì˜ˆì‚° DashBoard, % "XLSX ì €ì¥ ì‹¤íŒ¨:`n" . e.Message
         return false
     }
 }
@@ -10075,7 +10331,7 @@ SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
     columns := StrSplit(headers, "|")
     sheet := "<?xml version=""1.0"" encoding=""UTF-8""?><worksheet xmlns=""http://schemas.openxmlformats.org/spreadsheetml/2006/main""><sheetViews><sheetView workbookViewId=""0""><pane ySplit=""1"" topLeftCell=""A2"" activePane=""bottomLeft"" state=""frozen""/></sheetView></sheetViews><cols>"
     for col, header in columns
-        sheet .= "<col min=""" . col . """ max=""" . col . """ width=""" . (RegExMatch(header, "¾×|ÀÜ¾×|ÁıÇà·ü") ? 18 : 30) . """ customWidth=""1""/>"
+        sheet .= "<col min=""" . col . """ max=""" . col . """ width=""" . (RegExMatch(header, "ì•¡|ì”ì•¡|ì§‘í–‰ë¥ ") ? 18 : 30) . """ customWidth=""1""/>"
     sheet .= "</cols><sheetData>"
     rowCount := LV_GetCount()
     Loop, % rowCount + 1
@@ -10092,7 +10348,7 @@ SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
             fill := style.red ? 1 : (style.yellow = col ? 2 : 0)
             negative := style.negative.HasKey(col) ? 1 : 0
             baseStyle := 4 + (fill * 2 + negative) * 3
-            number := row > 0 && RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?%?$") && RegExMatch(header, "¾×|ÀÜ¾×|ÁıÇà·ü|Àç¿ø")
+            number := row > 0 && RegExMatch(value, "^-?\d[\d,]*(?:\.\d+)?%?$") && RegExMatch(header, "ì•¡|ì”ì•¡|ì§‘í–‰ë¥ |ì¬ì›")
             if (number)
             {
                 percent := InStr(value, "%")
@@ -10122,7 +10378,7 @@ SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
     parts := {}
     parts["[Content_Types].xml"] := "<Types xmlns=""http://schemas.openxmlformats.org/package/2006/content-types""><Default Extension=""rels"" ContentType=""application/vnd.openxmlformats-package.relationships+xml""/><Default Extension=""xml"" ContentType=""application/xml""/><Override PartName=""/xl/workbook.xml"" ContentType=""application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml""/><Override PartName=""/xl/worksheets/sheet1.xml"" ContentType=""application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml""/><Override PartName=""/xl/styles.xml"" ContentType=""application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml""/></Types>"
     parts["_rels\.rels"] := "<Relationships xmlns=""http://schemas.openxmlformats.org/package/2006/relationships""><Relationship Id=""rId1"" Type=""http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"" Target=""xl/workbook.xml""/></Relationships>"
-    parts["xl\workbook.xml"] := "<workbook xmlns=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"" xmlns:r=""http://schemas.openxmlformats.org/officeDocument/2006/relationships""><sheets><sheet name=""¿¹»êDashboard"" sheetId=""1"" r:id=""rId1""/></sheets></workbook>"
+    parts["xl\workbook.xml"] := "<workbook xmlns=""http://schemas.openxmlformats.org/spreadsheetml/2006/main"" xmlns:r=""http://schemas.openxmlformats.org/officeDocument/2006/relationships""><sheets><sheet name=""ì˜ˆì‚°Dashboard"" sheetId=""1"" r:id=""rId1""/></sheets></workbook>"
     parts["xl\_rels\workbook.xml.rels"] := "<Relationships xmlns=""http://schemas.openxmlformats.org/package/2006/relationships""><Relationship Id=""rId1"" Type=""http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"" Target=""worksheets/sheet1.xml""/><Relationship Id=""rId2"" Type=""http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"" Target=""styles.xml""/></Relationships>"
     parts["xl\styles.xml"] := SSOK_Expense_BudgetDashboard_XlsxStyles()
     parts["xl\worksheets\sheet1.xml"] := sheet
@@ -10130,7 +10386,7 @@ SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
     {
         file := FileOpen(package . "\" . path, "w", "UTF-8")
         if !IsObject(file)
-            throw Exception("ÀÓ½Ã ÆÄÀÏ »ı¼º ½ÇÆĞ: " . path)
+            throw Exception("ì„ì‹œ íŒŒì¼ ìƒì„± ì‹¤íŒ¨: " . path)
         file.Write(content), file.Close()
     }
     ; Literal PowerShell paths: embedded single quotes are doubled, never interpolated as code.
@@ -10145,7 +10401,7 @@ SSOK_Expense_BudgetDashboard_WriteXlsx(listViewName, headers, outputPath)
     ; root is a unique child of A_Temp assembled solely from our process ID and tick count.
     FileRemoveDir, %root%, 1
     if (result != 0 || !FileExist(outputPath))
-        throw Exception("XLSX ¾ĞÃà ÀúÀå ½ÇÆĞ (" . result . "): " . outputPath)
+        throw Exception("XLSX ì••ì¶• ì €ì¥ ì‹¤íŒ¨ (" . result . "): " . outputPath)
     return true
 }
 
@@ -10156,11 +10412,11 @@ SSOK_Expense_BudgetDashboard_CopyCurrentView()
     rowCount := LV_GetCount()
     if (rowCount < 1)
     {
-        MsgBox, 48, ¿¹»ê DashBoard, º¹»çÇÒ Ç¥½Ã ÇàÀÌ ¾ø½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, ë³µì‚¬í•  í‘œì‹œ í–‰ì´ ì—†ìŠµë‹ˆë‹¤.
         return
     }
 
-    out := "¼¼ºÎ»ç¾÷`t¼¼ºÎÇ×¸ñ`t¼¼ºÎ³»¿ª`t¿ø°¡Åë°èºñ¸ñ`t¿¹»êÇö¾×`t°è¾à±İ¾× (¿øÀÎÇàÀ§)`tÁö±Ş¾×`t¹ÌÁöÃâ¾× (Áö±Ş´ë±â)`t¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)`tÁıÇà·ü (¿øÀÎÇàÀ§)`t¸ñÀûÀç¿ø`tÀÏ¹İÀç¿ø`t´ã´çÀÚ`r`n"
+    out := "ì„¸ë¶€ì‚¬ì—…`tì„¸ë¶€í•­ëª©`tì„¸ë¶€ë‚´ì—­`tì›ê°€í†µê³„ë¹„ëª©`tì˜ˆì‚°í˜„ì•¡`tê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)`tì§€ê¸‰ì•¡`të¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)`tì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)`tì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)`tëª©ì ì¬ì›`tì¼ë°˜ì¬ì›`të‹´ë‹¹ì`r`n"
     Loop, %rowCount%
     {
         rowNo := A_Index
@@ -10180,26 +10436,26 @@ SSOK_Expense_BudgetDashboard_CopyCurrentView()
     ClipWait, 1
     if ErrorLevel
     {
-        MsgBox, 48, ¿¹»ê DashBoard, ÇöÀç Ç¥¸¦ Å¬¸³º¸µå¿¡ º¹»çÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, ì˜ˆì‚° DashBoard, í˜„ì¬ í‘œë¥¼ í´ë¦½ë³´ë“œì— ë³µì‚¬í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return
     }
 
-    ToolTip, ÇöÀç ´ë½Ãº¸µå Ç¥¸¦ Excel ºÙ¿©³Ö±â Çü½ÄÀ¸·Î º¹»çÇß½À´Ï´Ù.
+    ToolTip, í˜„ì¬ ëŒ€ì‹œë³´ë“œ í‘œë¥¼ Excel ë¶™ì—¬ë„£ê¸° í˜•ì‹ìœ¼ë¡œ ë³µì‚¬í–ˆìŠµë‹ˆë‹¤.
     SetTimer, SSOKExpenseClearTip, -1800
 }
 
 SSOK_Expense_BudgetDashboard_PickFile:
-    FileSelectFile, chosen, 3,, ¿¹»ê Excel ÆÄÀÏ ¼±ÅÃ, Excel (*.xls; *.xlsx; *.xlsm)
+    FileSelectFile, chosen, 3,, ì˜ˆì‚° Excel íŒŒì¼ ì„ íƒ, Excel (*.xls; *.xlsx; *.xlsm)
     if (chosen != "")
         SSOK_Expense_BudgetDashboard_LoadFile(chosen)
 return
 
 SSOK_Expense_BudgetDashboard_ExportPending:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPendingLV", "¹ÌÁöÃâ¾×_°ü¸®", "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ")
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardPendingLV", "ë¯¸ì§€ì¶œì•¡_ê´€ë¦¬", "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì")
 return
 
 SSOK_Expense_BudgetDashboard_ExportUnused:
-    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardUnusedLV", "ºÒ¿ë¾×_°ü¸®", "¼¼ºÎ»ç¾÷|¼¼ºÎÇ×¸ñ|¼¼ºÎ³»¿ª|¿ø°¡Åë°èºñ¸ñ|¿¹»êÇö¾×|°è¾à±İ¾× (¿øÀÎÇàÀ§)|Áö±Ş¾×|¹ÌÁöÃâ¾× (Áö±Ş´ë±â)|¿¹»êÀÜ¾× (ºÒ¿ë¿¹»ê¾×)|ÁıÇà·ü (¿øÀÎÇàÀ§)|´ã´çÀÚ")
+    SSOK_Expense_BudgetDashboard_ExportListView("SSOK_BudgetDashboardUnusedLV", "ë¶ˆìš©ì•¡_ê´€ë¦¬", "ì„¸ë¶€ì‚¬ì—…|ì„¸ë¶€í•­ëª©|ì„¸ë¶€ë‚´ì—­|ì›ê°€í†µê³„ë¹„ëª©|ì˜ˆì‚°í˜„ì•¡|ê³„ì•½ê¸ˆì•¡ (ì›ì¸í–‰ìœ„)|ì§€ê¸‰ì•¡|ë¯¸ì§€ì¶œì•¡ (ì§€ê¸‰ëŒ€ê¸°)|ì˜ˆì‚°ì”ì•¡ (ë¶ˆìš©ì˜ˆì‚°ì•¡)|ì§‘í–‰ë¥  (ì›ì¸í–‰ìœ„)|ë‹´ë‹¹ì")
 return
 
 SSOK_Expense_BudgetDashboard_FillBalance(kind)
@@ -10214,18 +10470,18 @@ SSOK_Expense_BudgetDashboard_FillBalance(kind)
         if (amount > 0)
             qualifying.Push(row)
     }
-    entries := view = "»êÃâ³»¿ªº°" ? qualifying : SSOK_Expense_BudgetDashboard_BuildEntries(view, "ÀüÃ¼", false, qualifying)
-    SSOK_Expense_BudgetDashboard_SortEntries(entries, kind = "Pending" ? "¹ÌÁöÃâ¾× Å«¼ø" : "ºÒ¿ë¾× ¿ì¼±¼ø")
+    entries := view = "ì‚°ì¶œë‚´ì—­ë³„" ? qualifying : SSOK_Expense_BudgetDashboard_BuildEntries(view, "ì „ì²´", false, qualifying)
+    SSOK_Expense_BudgetDashboard_SortEntries(entries, kind = "Pending" ? "ë¯¸ì§€ì¶œì•¡ í°ìˆœ" : "ë¶ˆìš©ì•¡ ìš°ì„ ìˆœ")
     Gui, SSOKBudgetDashboard:Default
     Gui, SSOKBudgetDashboard:ListView, %name%
     LV_Delete()
     current := 0, commit := 0, paid := 0
     for _, row in entries
     {
-        LV_Add("", view = "¿ø°¡Åë°èºñ¸ñº°" ? "" : row.business
-            , view = "¼¼ºÎ»ç¾÷º°" || view = "¿ø°¡Åë°èºñ¸ñº°" ? "" : row.subItem
-            , view = "»êÃâ³»¿ªº°" ? row.calc : ""
-            , view = "»êÃâ³»¿ªº°" || view = "¿ø°¡Åë°èºñ¸ñº°" ? row.cost : ""
+        LV_Add("", view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : row.business
+            , view = "ì„¸ë¶€ì‚¬ì—…ë³„" || view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? "" : row.subItem
+            , view = "ì‚°ì¶œë‚´ì—­ë³„" ? row.calc : ""
+            , view = "ì‚°ì¶œë‚´ì—­ë³„" || view = "ì›ê°€í†µê³„ë¹„ëª©ë³„" ? row.cost : ""
             , SSOK_Expense_FormatNumber(row.current), SSOK_Expense_FormatNumber(row.commit)
             , SSOK_Expense_FormatNumber(row.paid), SSOK_Expense_FormatNumber(row.commit - row.paid)
             , SSOK_Expense_FormatNumber(row.current - row.commit), SSOK_Expense_BudgetDashboard_FormatRate(row.current, row.commit), row.manager)
@@ -10304,7 +10560,7 @@ return
 
 SSOK_Expense_G2B_OpenByCode(code)
 {
-    ; »ç¿ëÀÚ°¡ Á¦°øÇÑ ¿ø·¡ ³ª¶óÀåÅÍ ¸µÅ© Çü½Ä ±×´ë·Î ±³À°Ã» ÄÚµå¸¸ ¹Ù²ß´Ï´Ù.
+    ; ì‚¬ìš©ìê°€ ì œê³µí•œ ì›ë˜ ë‚˜ë¼ì¥í„° ë§í¬ í˜•ì‹ ê·¸ëŒ€ë¡œ êµìœ¡ì²­ ì½”ë“œë§Œ ë°”ê¿‰ë‹ˆë‹¤.
     url := "https://www.g2b.go.kr/link/FIUA006_01/single/?untySrchSeCd=BKOB&rowCnt=&instCd="
         . code
         . "&demaInstNm=&hghrkInstCd=" . code
@@ -10321,7 +10577,7 @@ SSOK_Expense_G2B_Show()
     global SSOK_ExpenseG2BOffice, SSOK_ExpenseG2BHwnd
     global SSOK_ExpenseToolsHwnd, SSOK_BetaReplaceX, SSOK_BetaReplaceY, SSOK_BetaReplaceW, SSOK_BetaReplaceH
 
-    ; È£ÃâÇÑ ¾÷¹«¿ë µµ±¸ Ã¢ÀÇ ½ÇÁ¦ À§Ä¡¸¦ »ç¿ëÇØ ±³À°Ã» ¼±ÅÃÃ¢À» Ç¥½ÃÇÕ´Ï´Ù.
+    ; í˜¸ì¶œí•œ ì—…ë¬´ìš© ë„êµ¬ ì°½ì˜ ì‹¤ì œ ìœ„ì¹˜ë¥¼ ì‚¬ìš©í•´ êµìœ¡ì²­ ì„ íƒì°½ì„ í‘œì‹œí•©ë‹ˆë‹¤.
     x := ""
     y := ""
     betaW := ""
@@ -10339,7 +10595,7 @@ SSOK_Expense_G2B_Show()
 
     Gui, SSOKExpenseTools:Destroy
     Gui, SSOKG2B:Destroy
-    Gui, SSOKG2B:New, +AlwaysOnTop +ToolWindow +HwndSSOK_ExpenseG2BHwnd, ±³À°Ã» ¼±ÅÃ
+    Gui, SSOKG2B:New, +AlwaysOnTop +ToolWindow +HwndSSOK_ExpenseG2BHwnd, êµìœ¡ì²­ ì„ íƒ
     Gui, SSOKG2B:Color, F7FBFF
     Gui, SSOKG2B:Font, s8 Bold, Malgun Gothic
 
@@ -10347,76 +10603,76 @@ SSOK_Expense_G2B_Show()
     if (innerW < 154)
         innerW := 166
 
-    Gui, SSOKG2B:Add, Text, x8 y10 w%innerW% h20 +0x200, ±³À°Ã» ¼±ÅÃ
+    Gui, SSOKG2B:Add, Text, x8 y10 w%innerW% h20 +0x200, êµìœ¡ì²­ ì„ íƒ
     Gui, SSOKG2B:Font, s8 Norm, Malgun Gothic
 
-    offices := "±³À°Ã» ¼±ÅÃ||¼­¿ïÆ¯º°½Ã±³À°Ã»|ºÎ»ê±¤¿ª½Ã±³À°Ã»|´ë±¸±¤¿ª½Ã±³À°Ã»|ÀÎÃµ±¤¿ª½Ã±³À°Ã»|±¤ÁÖ±¤¿ª½Ã±³À°Ã»|´ëÀü±¤¿ª½Ã±³À°Ã»|¿ï»ê±¤¿ª½Ã±³À°Ã»|¼¼Á¾Æ¯º°ÀÚÄ¡½Ã±³À°Ã»|°æ±âµµ±³À°Ã»|°­¿øÆ¯º°ÀÚÄ¡µµ±³À°Ã»|ÃæÃ»ºÏµµ±³À°Ã»|ÃæÃ»³²µµ±³À°Ã»|ÀüºÏÆ¯º°ÀÚÄ¡µµ±³À°Ã»|Àü¶ó³²µµ±³À°Ã»|Àü¶ó³²µµ¡¤±¤ÁÖ ÅëÇÕ|°æ»óºÏµµ±³À°Ã»|°æ»ó³²µµ±³À°Ã»|Á¦ÁÖÆ¯º°ÀÚÄ¡µµ±³À°Ã»"
+    offices := "êµìœ¡ì²­ ì„ íƒ||ì„œìš¸íŠ¹ë³„ì‹œêµìœ¡ì²­|ë¶€ì‚°ê´‘ì—­ì‹œêµìœ¡ì²­|ëŒ€êµ¬ê´‘ì—­ì‹œêµìœ¡ì²­|ì¸ì²œê´‘ì—­ì‹œêµìœ¡ì²­|ê´‘ì£¼ê´‘ì—­ì‹œêµìœ¡ì²­|ëŒ€ì „ê´‘ì—­ì‹œêµìœ¡ì²­|ìš¸ì‚°ê´‘ì—­ì‹œêµìœ¡ì²­|ì„¸ì¢…íŠ¹ë³„ìì¹˜ì‹œêµìœ¡ì²­|ê²½ê¸°ë„êµìœ¡ì²­|ê°•ì›íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­|ì¶©ì²­ë¶ë„êµìœ¡ì²­|ì¶©ì²­ë‚¨ë„êµìœ¡ì²­|ì „ë¶íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­|ì „ë¼ë‚¨ë„êµìœ¡ì²­|ì „ë¼ë‚¨ë„Â·ê´‘ì£¼ í†µí•©|ê²½ìƒë¶ë„êµìœ¡ì²­|ê²½ìƒë‚¨ë„êµìœ¡ì²­|ì œì£¼íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­"
     Gui, SSOKG2B:Add, DropDownList, x8 y34 w%innerW% vSSOK_ExpenseG2BOffice gSSOK_Expense_G2B_OfficeChanged, %offices%
 
     Gui, SSOKG2B:Font, s7 Norm, Malgun Gothic
-    Gui, SSOKG2B:Add, Text, x8 y65 w%innerW% h20 c555555, ¼±ÅÃÇÏ¸é ¹Ù·Î ³ª¶óÀåÅÍ°¡ ¿­¸³´Ï´Ù.
+    Gui, SSOKG2B:Add, Text, x8 y65 w%innerW% h20 c555555, ì„ íƒí•˜ë©´ ë°”ë¡œ ë‚˜ë¼ì¥í„°ê°€ ì—´ë¦½ë‹ˆë‹¤.
 
     if (x = "" || y = "")
-        Gui, SSOKG2B:Show, w%betaW% h92 Center, ±³À°Ã» ¼±ÅÃ
+        Gui, SSOKG2B:Show, w%betaW% h92 Center, êµìœ¡ì²­ ì„ íƒ
     else
-        Gui, SSOKG2B:Show, x%x% y%y% w%betaW% h92, ±³À°Ã» ¼±ÅÃ
+        Gui, SSOKG2B:Show, x%x% y%y% w%betaW% h92, êµìœ¡ì²­ ì„ íƒ
 
     WinSet, AlwaysOnTop, On, ahk_id %SSOK_ExpenseG2BHwnd%
 }
 
 SSOK_Expense_G2B_GetOfficeCode(name)
 {
-    ; ½Ãµµ±³À°Ã» ±â°üÄÚµå
-    if (name = "¼­¿ïÆ¯º°½Ã±³À°Ã»")
+    ; ì‹œë„êµìœ¡ì²­ ê¸°ê´€ì½”ë“œ
+    if (name = "ì„œìš¸íŠ¹ë³„ì‹œêµìœ¡ì²­")
         return "7010000"
-    if (name = "ºÎ»ê±¤¿ª½Ã±³À°Ã»")
+    if (name = "ë¶€ì‚°ê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7150000"
-    if (name = "´ë±¸±¤¿ª½Ã±³À°Ã»")
+    if (name = "ëŒ€êµ¬ê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7240000"
-    if (name = "ÀÎÃµ±¤¿ª½Ã±³À°Ã»")
+    if (name = "ì¸ì²œê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7310000"
-    if (name = "±¤ÁÖ±¤¿ª½Ã±³À°Ã»")
+    if (name = "ê´‘ì£¼ê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7380000"
-    if (name = "´ëÀü±¤¿ª½Ã±³À°Ã»")
+    if (name = "ëŒ€ì „ê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7430000"
-    if (name = "¿ï»ê±¤¿ª½Ã±³À°Ã»")
+    if (name = "ìš¸ì‚°ê´‘ì—­ì‹œêµìœ¡ì²­")
         return "7480000"
-    if (name = "¼¼Á¾Æ¯º°ÀÚÄ¡½Ã±³À°Ã»")
+    if (name = "ì„¸ì¢…íŠ¹ë³„ìì¹˜ì‹œêµìœ¡ì²­")
         return "9300000"
-    if (name = "°æ±âµµ±³À°Ã»")
+    if (name = "ê²½ê¸°ë„êµìœ¡ì²­")
         return "7530000"
-    if (name = "°­¿øÆ¯º°ÀÚÄ¡µµ±³À°Ã»")
+    if (name = "ê°•ì›íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­")
         return "7801000"
-    if (name = "ÃæÃ»ºÏµµ±³À°Ã»")
+    if (name = "ì¶©ì²­ë¶ë„êµìœ¡ì²­")
         return "8000000"
-    if (name = "ÃæÃ»³²µµ±³À°Ã»")
+    if (name = "ì¶©ì²­ë‚¨ë„êµìœ¡ì²­")
         return "8140000"
-    if (name = "ÀüºÏÆ¯º°ÀÚÄ¡µµ±³À°Ã»")
+    if (name = "ì „ë¶íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­")
         return "8321000"
-    if (name = "Àü¶ó³²µµ±³À°Ã»")
+    if (name = "ì „ë¼ë‚¨ë„êµìœ¡ì²­")
         return "8490000"
-    if (name = "°æ»óºÏµµ±³À°Ã»")
+    if (name = "ê²½ìƒë¶ë„êµìœ¡ì²­")
         return "8750000"
-    if (name = "°æ»ó³²µµ±³À°Ã»")
+    if (name = "ê²½ìƒë‚¨ë„êµìœ¡ì²­")
         return "9010000"
-    if (name = "Á¦ÁÖÆ¯º°ÀÚÄ¡µµ±³À°Ã»")
+    if (name = "ì œì£¼íŠ¹ë³„ìì¹˜ë„êµìœ¡ì²­")
         return "9290000"
     return ""
 }
 
 
 ; ============================================================================
-; ¹ıÀÎÄ«µå³»¿ªºñ±³ - 1Â÷ ±âº» UI
-; ¨ç ¹ıÀÎÄ«µå»ç¿ëºÎ Excel
-; ¨è ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª Excel
-; »ç¿ëºÎ¿Í ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª Áß ÇÏ³ª¸¦ ºñ±³
+; ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ - 1ì°¨ ê¸°ë³¸ UI
+; â‘  ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ Excel
+; â‘¡ ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ Excel
+; ì‚¬ìš©ë¶€ì™€ ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ ì¤‘ í•˜ë‚˜ë¥¼ ë¹„êµ
 ; ============================================================================
 
 SSOK_Expense_CardCompare_PasteUse:
     path := SSOK_Expense_GetCopiedFilePath()
     if (path = "")
     {
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, Å½»ö±â¿¡¼­ Excel ÆÄÀÏÀ» ¸ÕÀú Ctrl+C·Î º¹»çÇÑ µÚ ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, íƒìƒ‰ê¸°ì—ì„œ Excel íŒŒì¼ì„ ë¨¼ì € Ctrl+Cë¡œ ë³µì‚¬í•œ ë’¤ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return
     }
     SSOK_CardCompareUsePath := path
@@ -10428,7 +10684,7 @@ SSOK_Expense_CardCompare_PasteStatement:
     path := SSOK_Expense_GetCopiedFilePath()
     if (path = "")
     {
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, Å½»ö±â¿¡¼­ Excel ÆÄÀÏÀ» ¸ÕÀú Ctrl+C·Î º¹»çÇÑ µÚ ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, íƒìƒ‰ê¸°ì—ì„œ Excel íŒŒì¼ì„ ë¨¼ì € Ctrl+Cë¡œ ë³µì‚¬í•œ ë’¤ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return
     }
     SSOK_CardCompareStatementPath := path
@@ -10437,7 +10693,7 @@ SSOK_Expense_CardCompare_PasteStatement:
 return
 
 SSOK_Expense_CardCompare_BrowseUse:
-    FileSelectFile, picked, 3,, ¹ıÀÎÄ«µå»ç¿ëºÎ Excel ¼±ÅÃ, Excel ÆÄÀÏ (*.xlsx; *.xls)
+    FileSelectFile, picked, 3,, ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ Excel ì„ íƒ, Excel íŒŒì¼ (*.xlsx; *.xls)
     if (ErrorLevel)
         return
     SSOK_CardCompareUsePath := picked
@@ -10446,7 +10702,7 @@ SSOK_Expense_CardCompare_BrowseUse:
 return
 
 SSOK_Expense_CardCompare_BrowseStatement:
-    FileSelectFile, picked, 3,, ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª Excel ¼±ÅÃ, Excel ÆÄÀÏ (*.xlsx; *.xls)
+    FileSelectFile, picked, 3,, ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ Excel ì„ íƒ, Excel íŒŒì¼ (*.xlsx; *.xls)
     if (ErrorLevel)
         return
     SSOK_CardCompareStatementPath := picked
@@ -10458,11 +10714,11 @@ SSOK_Expense_CardCompare_UpdateStatus:
     Gui, SSOKCardCompare:Submit, NoHide
 
     if (FileExist(SSOK_CardCompareUsePath) && FileExist(SSOK_CardCompareStatementPath))
-        status := "A/B ÀÚ·á ÀÔ·Â ¿Ï·á"
+        status := "A/B ìë£Œ ì…ë ¥ ì™„ë£Œ"
     else if (FileExist(SSOK_CardCompareUsePath))
-        status := "A ÀÚ·á ÀÔ·Â ¿Ï·á"
+        status := "A ìë£Œ ì…ë ¥ ì™„ë£Œ"
     else if (FileExist(SSOK_CardCompareStatementPath))
-        status := "B ÀÚ·á ÀÔ·Â ¿Ï·á"
+        status := "B ìë£Œ ì…ë ¥ ì™„ë£Œ"
     else
         status := ""
 
@@ -10473,8 +10729,8 @@ return
 SSOK_Expense_CardCompare_Reset:
     SSOK_CardCompareUsePath := ""
     SSOK_CardCompareStatementPath := ""
-    GuiControl, SSOKCardCompare:, SSOK_CardCompareUsePath, ¹ıÀÎÄ«µå»ç¿ëºÎ Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä
-    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatementPath, ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä
+    GuiControl, SSOKCardCompare:, SSOK_CardCompareUsePath, ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš”
+    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatementPath, ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš”
     GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus,
 return
 
@@ -10483,31 +10739,31 @@ SSOK_Expense_CardCompare_Check:
 
     if (!FileExist(SSOK_CardCompareUsePath))
     {
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, ¹ıÀÎÄ«µå»ç¿ëºÎ ExcelÀ» ¼±ÅÃÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ Excelì„ ì„ íƒí•´ ì£¼ì„¸ìš”.
         return
     }
 
     if (!FileExist(SSOK_CardCompareStatementPath))
     {
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª ExcelÀ» ¼±ÅÃÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ Excelì„ ì„ íƒí•´ ì£¼ì„¸ìš”.
         return
     }
 
-    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ºñ±³ ÀÛ¾÷ÁßÀÔ´Ï´Ù. Àá½Ã¸¸ ±â´Ù·Á ÁÖ¼¼¿ä.
+    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ë¹„êµ ì‘ì—…ì¤‘ì…ë‹ˆë‹¤. ì ì‹œë§Œ ê¸°ë‹¤ë ¤ ì£¼ì„¸ìš”.
 
     if !SSOK_Expense_CardCompare_Run(SSOK_CardCompareUsePath, SSOK_CardCompareStatementPath, outputPath, report, errMsg)
     {
-        GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ºñ±³ ½ÇÆĞ
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, %errMsg%
+        GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ë¹„êµ ì‹¤íŒ¨
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, %errMsg%
         return
     }
 
-    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ºñ±³ ¿Ï·á - °á°ú ExcelÀ» ¿­¾ú½À´Ï´Ù.
+    GuiControl, SSOKCardCompare:, SSOK_CardCompareStatus, ë¹„êµ ì™„ë£Œ - ê²°ê³¼ Excelì„ ì—´ì—ˆìŠµë‹ˆë‹¤.
     Run, %outputPath%,, UseErrorLevel
 return
 
 SSOKCardCompareGuiDropFiles:
-    ; Å½»ö±â¿¡¼­ Excel ÆÄÀÏÀ» GUI/ÀÔ·ÂÄ­À¸·Î ²ø¾î ³õÀ¸¸é ÀÚµ¿ µî·Ï
+    ; íƒìƒ‰ê¸°ì—ì„œ Excel íŒŒì¼ì„ GUI/ì…ë ¥ì¹¸ìœ¼ë¡œ ëŒì–´ ë†“ìœ¼ë©´ ìë™ ë“±ë¡
     SSOK_Expense_CardCompare_HandleDrop(A_GuiEvent, A_GuiControl)
 return
 
@@ -10530,47 +10786,47 @@ SSOK_Expense_CardCompare_Show()
     global SSOK_CardCompareStatus
 
     Gui, SSOKCardCompare:Destroy
-    Gui, SSOKCardCompare:New, +ToolWindow, ¾÷¹«¿ëµµ±¸ - ¹ıÀÎÄ«µå³»¿ªºñ±³
+    Gui, SSOKCardCompare:New, +ToolWindow, ì—…ë¬´ìš©ë„êµ¬ - ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ
     Gui, SSOKCardCompare:Margin, 20, 18
     Gui, SSOKCardCompare:Color, F7FBFF
 
     Gui, SSOKCardCompare:Font, s13 Bold, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Text, x20 y16 w760 h30 c005BAC, ¾÷¹«¿ëµµ±¸ - ¹ıÀÎÄ«µå³»¿ªºñ±³
+    Gui, SSOKCardCompare:Add, Text, x20 y16 w760 h30 c005BAC, ì—…ë¬´ìš©ë„êµ¬ - ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ
 
     Gui, SSOKCardCompare:Font, s10 Bold, Malgun Gothic
-    useDisplay := FileExist(SSOK_CardCompareUsePath) ? SSOK_CardCompareUsePath : "¹ıÀÎÄ«µå»ç¿ëºÎ Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä"
+    useDisplay := FileExist(SSOK_CardCompareUsePath) ? SSOK_CardCompareUsePath : "ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš”"
     Gui, SSOKCardCompare:Add, Text, x20 y58 w760 h84 +Border Center 0x200 vSSOK_CardCompareUsePath c555555, %useDisplay%
 
     Gui, SSOKCardCompare:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Text, x20 y154 w650 h24 c555555, ÀÚ·áÃâÃ³: ÇĞ±³È¸°è-ÁöÃâ°ü¸®-±âÅ¸°ü¸®-¹ıÀÎÄ«µå»ç¿ëºÎ
+    Gui, SSOKCardCompare:Add, Text, x20 y154 w650 h24 c555555, ìë£Œì¶œì²˜: í•™êµíšŒê³„-ì§€ì¶œê´€ë¦¬-ê¸°íƒ€ê´€ë¦¬-ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€
     Gui, SSOKCardCompare:Font, s9 Underline, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Text, x690 yp w90 h24 +0x200 c0066CC gSSOKCardCompareOpenKEdufine, ¹Ù·Î°¡±â
+    Gui, SSOKCardCompare:Add, Text, x690 yp w90 h24 +0x200 c0066CC gSSOKCardCompareOpenKEdufine, ë°”ë¡œê°€ê¸°
 
     Gui, SSOKCardCompare:Font, s10 Bold, Malgun Gothic
-    statementDisplay := FileExist(SSOK_CardCompareStatementPath) ? SSOK_CardCompareStatementPath : "¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä"
+    statementDisplay := FileExist(SSOK_CardCompareStatementPath) ? SSOK_CardCompareStatementPath : "ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš”"
     Gui, SSOKCardCompare:Add, Text, x20 y190 w760 h84 +Border Center 0x200 vSSOK_CardCompareStatementPath c555555, %statementDisplay%
 
     Gui, SSOKCardCompare:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Text, x20 y286 w650 h24 c555555, ÀÚ·áÃâÃ³: ³óÇù ÀÎÅÍ³İ¹ğÅ· - ¿ùº° ÀÌ¿ë³»¿ª¼­ ¶Ç´Â ½ÂÀÎ³»¿ª ¿¢¼¿ ´Ù¿î·Îµå
+    Gui, SSOKCardCompare:Add, Text, x20 y286 w650 h24 c555555, ìë£Œì¶œì²˜: ë†í˜‘ ì¸í„°ë„·ë±…í‚¹ - ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­ ì—‘ì…€ ë‹¤ìš´ë¡œë“œ
     Gui, SSOKCardCompare:Font, s9 Underline, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Text, x690 yp w90 h24 +0x200 c0066CC gSSOKCardCompareOpenNHBizCard, ¹Ù·Î°¡±â
+    Gui, SSOKCardCompare:Add, Text, x690 yp w90 h24 +0x200 c0066CC gSSOKCardCompareOpenNHBizCard, ë°”ë¡œê°€ê¸°
 
     Gui, SSOKCardCompare:Add, Text, x20 y318 w760 h1 Hidden vSSOK_CardCompareStatus,
 
     Gui, SSOKCardCompare:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKCardCompare:Add, Button, x20 y334 w150 h38 gSSOK_Expense_CardCompare_Reset, ÃÊ±âÈ­
-    Gui, SSOKCardCompare:Add, Button, x184 yp w150 h38 gSSOK_Expense_CardCompare_Check Default, ÀÛ¾÷½ÇÇà
+    Gui, SSOKCardCompare:Add, Button, x20 y334 w150 h38 gSSOK_Expense_CardCompare_Reset, ì´ˆê¸°í™”
+    Gui, SSOKCardCompare:Add, Button, x184 yp w150 h38 gSSOK_Expense_CardCompare_Check Default, ì‘ì—…ì‹¤í–‰
 
-    Gui, SSOKCardCompare:Show, w800 h392 Center, ¾÷¹«¿ëµµ±¸ - ¹ıÀÎÄ«µå³»¿ªºñ±³
+    Gui, SSOKCardCompare:Show, w800 h392 Center, ì—…ë¬´ìš©ë„êµ¬ - ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ
 }
 
 ; ============================================================================
-; ¹ıÀÎÄ«µå³»¿ªºñ±³ - ½ÇÁ¦ ºñ±³ Ã³¸®
-; - ¿øº» Excel 2°³´Â ÀĞ±â Àü¿ëÀ¸·Î ¿­¸ç Àı´ë ¼öÁ¤ÇÏÁö ¾Ê½À´Ï´Ù.
-; - »ç¿ëºÎ: ¿øÀÎÇàÀ§ÀÏÀÚ + ÃÑ»ç¿ë±İ¾×(¾øÀ¸¸é ¿øÀÎÇàÀ§±İ¾×)
-; - Ä«µå³»¿ª: ÀÌ¿ëÀÏÀÚ + ÀÌ¿ëÄ«µå + ÀÌ¿ë°¡¸ÍÁ¡ + Ã»±¸¿ø±İ
-; - 1:1 ±İ¾× ÀÏÄ¡ -> ±ÙÁ¢ÀÏÀÚ(¡¾3ÀÏ) -> µ¿ÀÏ¾÷Ã¼ ÇÕ»ê -> µ¿ÀÏÄ«µå/ÀÏÀÚ ÇÕ»ê
-; - ³²Àº µ¿ÀÏÀÏÀÚ 1:1Àº "±İ¾× »óÀÌ", ³ª¸ÓÁö´Â "ÇÑÂÊ¸¸ ÀÖÀ½"À¸·Î Ç¥½Ã
+; ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ - ì‹¤ì œ ë¹„êµ ì²˜ë¦¬
+; - ì›ë³¸ Excel 2ê°œëŠ” ì½ê¸° ì „ìš©ìœ¼ë¡œ ì—´ë©° ì ˆëŒ€ ìˆ˜ì •í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+; - ì‚¬ìš©ë¶€: ì›ì¸í–‰ìœ„ì¼ì + ì´ì‚¬ìš©ê¸ˆì•¡(ì—†ìœ¼ë©´ ì›ì¸í–‰ìœ„ê¸ˆì•¡)
+; - ì¹´ë“œë‚´ì—­: ì´ìš©ì¼ì + ì´ìš©ì¹´ë“œ + ì´ìš©ê°€ë§¹ì  + ì²­êµ¬ì›ê¸ˆ
+; - 1:1 ê¸ˆì•¡ ì¼ì¹˜ -> ê·¼ì ‘ì¼ì(Â±3ì¼) -> ë™ì¼ì—…ì²´ í•©ì‚° -> ë™ì¼ì¹´ë“œ/ì¼ì í•©ì‚°
+; - ë‚¨ì€ ë™ì¼ì¼ì 1:1ì€ "ê¸ˆì•¡ ìƒì´", ë‚˜ë¨¸ì§€ëŠ” "í•œìª½ë§Œ ìˆìŒ"ìœ¼ë¡œ í‘œì‹œ
 ; ============================================================================
 
 SSOK_Expense_CardCompare_Run(usePath, statementPath, ByRef outputPath, ByRef report, ByRef errMsg)
@@ -10585,11 +10841,11 @@ SSOK_Expense_CardCompare_Run(usePath, statementPath, ByRef outputPath, ByRef rep
     wbOut := ""
     wsResult := ""
     wsDaily := ""
-    stage := "Excel ½ÇÇà"
+    stage := "Excel ì‹¤í–‰"
 
     try
     {
-        stage := "Excel ½ÇÇà"
+        stage := "Excel ì‹¤í–‰"
         xl := ComObjCreate("Excel.Application")
         xl.Visible := false
         xl.DisplayAlerts := false
@@ -10600,27 +10856,27 @@ SSOK_Expense_CardCompare_Run(usePath, statementPath, ByRef outputPath, ByRef rep
         try xl.Calculation := -4135  ; xlCalculationManual
         try xl.AutomationSecurity := 3
 
-        stage := "¹ıÀÎÄ«µå»ç¿ëºÎ ¿­±â"
+        stage := "ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ ì—´ê¸°"
         wbUse := xl.Workbooks.Open(usePath, 0, true)
 
-        stage := "Ä«µå³»¿ª ¿­±â"
+        stage := "ì¹´ë“œë‚´ì—­ ì—´ê¸°"
         wbStatement := xl.Workbooks.Open(statementPath, 0, true)
 
-        stage := "¹ıÀÎÄ«µå»ç¿ëºÎ ÀĞ±â"
+        stage := "ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ ì½ê¸°"
         if !SSOK_Expense_CardCompare_ReadUseBook(wbUse, useRows, useErr)
         {
-            errMsg := "¹ıÀÎÄ«µå»ç¿ëºÎ¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù.`n`n" . useErr
+            errMsg := "ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . useErr
             return false
         }
 
-        stage := "Ä«µå³»¿ª ÀĞ±â"
+        stage := "ì¹´ë“œë‚´ì—­ ì½ê¸°"
         if !SSOK_Expense_CardCompare_ReadStatementBook(wbStatement, statementRows, statementErr)
         {
-            errMsg := "Ä«µå³»¿ª¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù.`n`n" . statementErr
+            errMsg := "ì¹´ë“œë‚´ì—­ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . statementErr
             return false
         }
 
-        stage := "³»¿ª ºñ±³"
+        stage := "ë‚´ì—­ ë¹„êµ"
         SSOK_Expense_CardCompare_SortUseRows(useRows)
         results := SSOK_Expense_CardCompare_Match(useRows, statementRows)
 
@@ -10638,40 +10894,40 @@ SSOK_Expense_CardCompare_Run(usePath, statementPath, ByRef outputPath, ByRef rep
 
         for _, row in results
         {
-            if (row.status != "ÀÏÄ¡")
+            if (row.status != "ì¼ì¹˜")
                 mismatchCount++
 
-            if InStr(row.matchType, "ÇÕ»ê")
+            if InStr(row.matchType, "í•©ì‚°")
                 groupCount++
 
-            if (row.dateDiff > 0 && row.status = "ÀÏÄ¡")
+            if (row.dateDiff > 0 && row.status = "ì¼ì¹˜")
                 nearDateCount++
         }
 
         outputPath := SSOK_Expense_CardCompare_BuildOutputPath(usePath, useRows)
 
-        ; Excel È¯°æº° ±âº» ½ÃÆ® ¼ö ¼³Á¤ÀÇ ¿µÇâÀ» ¹ŞÁö ¾Êµµ·Ï
-        ; ÀÎ¼ö ¾ø´Â Workbooks.Add()·Î »õ ÅëÇÕ¹®¼­¸¦ ¸¸µì´Ï´Ù.
-        stage := "°á°ú ÅëÇÕ¹®¼­ ¸¸µé±â"
+        ; Excel í™˜ê²½ë³„ ê¸°ë³¸ ì‹œíŠ¸ ìˆ˜ ì„¤ì •ì˜ ì˜í–¥ì„ ë°›ì§€ ì•Šë„ë¡
+        ; ì¸ìˆ˜ ì—†ëŠ” Workbooks.Add()ë¡œ ìƒˆ í†µí•©ë¬¸ì„œë¥¼ ë§Œë“­ë‹ˆë‹¤.
+        stage := "ê²°ê³¼ í†µí•©ë¬¸ì„œ ë§Œë“¤ê¸°"
         wbOut := xl.Workbooks.Add()
 
-        stage := "°á°ú ½ÃÆ® ÁØºñ"
+        stage := "ê²°ê³¼ ì‹œíŠ¸ ì¤€ë¹„"
         wsResult := wbOut.Worksheets(1)
-        wsResult.Name := "ºñ±³°á°ú"
+        wsResult.Name := "ë¹„êµê²°ê³¼"
 
         if (wbOut.Worksheets.Count >= 2)
         {
             wsDaily := wbOut.Worksheets(2)
-            wsDaily.Name := "ÀÏÀÚº°¿ä¾à"
+            wsDaily.Name := "ì¼ìë³„ìš”ì•½"
         }
         else
         {
             wsDaily := wbOut.Worksheets.Add()
-            wsDaily.Name := "ÀÏÀÚº°¿ä¾à"
+            wsDaily.Name := "ì¼ìë³„ìš”ì•½"
         }
 
-        ; Excel ¼³Á¤¿¡ µû¶ó ±âº» ½ÃÆ®°¡ 3°³ ÀÌ»ó ¸¸µé¾îÁö´Â °æ¿ì
-        ; ºñ±³°á°ú/ÀÏÀÚº°¿ä¾à ÀÌ¿Ü ½ÃÆ®¸¸ Á¦°ÅÇÕ´Ï´Ù.
+        ; Excel ì„¤ì •ì— ë”°ë¼ ê¸°ë³¸ ì‹œíŠ¸ê°€ 3ê°œ ì´ìƒ ë§Œë“¤ì–´ì§€ëŠ” ê²½ìš°
+        ; ë¹„êµê²°ê³¼/ì¼ìë³„ìš”ì•½ ì´ì™¸ ì‹œíŠ¸ë§Œ ì œê±°í•©ë‹ˆë‹¤.
         while (wbOut.Worksheets.Count > 2)
         {
             extraSheet := wbOut.Worksheets(wbOut.Worksheets.Count)
@@ -10681,40 +10937,40 @@ SSOK_Expense_CardCompare_Run(usePath, statementPath, ByRef outputPath, ByRef rep
         global SSOK_CardCompareWriteStage
         SSOK_CardCompareWriteStage := ""
 
-        stage := "ºñ±³°á°ú ½ÃÆ® ÀÛ¼º"
+        stage := "ë¹„êµê²°ê³¼ ì‹œíŠ¸ ì‘ì„±"
         SSOK_Expense_CardCompare_WriteResultSheet(wsResult, results
             , useTotal, statementTotal, groupCount, nearDateCount, mismatchCount)
 
         SSOK_CardCompareWriteStage := ""
-        stage := "ÀÏÀÚº°¿ä¾à ½ÃÆ® ÀÛ¼º"
+        stage := "ì¼ìë³„ìš”ì•½ ì‹œíŠ¸ ì‘ì„±"
         SSOK_Expense_CardCompare_WriteDailySheet(wsDaily, results
             , useTotal, statementTotal, mismatchCount)
 
         SSOK_CardCompareWriteStage := ""
 
-        stage := "°á°ú Excel ÀúÀå"
+        stage := "ê²°ê³¼ Excel ì €ì¥"
         ; 51 = xlOpenXMLWorkbook (.xlsx)
         wbOut.SaveAs(outputPath, 51)
 
-        stage := "¿Ï·á"
-        report := "ºñ±³°¡ ¿Ï·áµÇ¾ú½À´Ï´Ù."
-        report .= "`n`n»ç¿ëºÎ: " . useRows.Length() . "°Ç / " . SSOK_Expense_CardCompare_FormatMoney(useTotal) . "¿ø"
-        report .= "`nÄ«µå³»¿ª: " . statementRows.Length() . "°Ç / " . SSOK_Expense_CardCompare_FormatMoney(statementTotal) . "¿ø"
-        report .= "`nÇÕ»êÀ¸·Î ¸ÂÃá »ç¿ëºÎ Ç×¸ñ: " . groupCount . "°Ç"
-        report .= "`n±ÙÁ¢ÀÏÀÚ·Î ¸ÂÃá Ç×¸ñ: " . nearDateCount . "°Ç"
-        report .= "`nÈ®ÀÎ ÇÊ¿äÇÑ Ç×¸ñ: " . mismatchCount . "°Ç"
-        report .= "`n`n°á°úÆÄÀÏ:`n" . outputPath
+        stage := "ì™„ë£Œ"
+        report := "ë¹„êµê°€ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤."
+        report .= "`n`nì‚¬ìš©ë¶€: " . useRows.Length() . "ê±´ / " . SSOK_Expense_CardCompare_FormatMoney(useTotal) . "ì›"
+        report .= "`nì¹´ë“œë‚´ì—­: " . statementRows.Length() . "ê±´ / " . SSOK_Expense_CardCompare_FormatMoney(statementTotal) . "ì›"
+        report .= "`ní•©ì‚°ìœ¼ë¡œ ë§ì¶˜ ì‚¬ìš©ë¶€ í•­ëª©: " . groupCount . "ê±´"
+        report .= "`nê·¼ì ‘ì¼ìë¡œ ë§ì¶˜ í•­ëª©: " . nearDateCount . "ê±´"
+        report .= "`ní™•ì¸ í•„ìš”í•œ í•­ëª©: " . mismatchCount . "ê±´"
+        report .= "`n`nê²°ê³¼íŒŒì¼:`n" . outputPath
 
         return true
     }
     catch e
     {
-        errMsg := "ºñ±³ Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù."
-        errMsg .= "`n`n¿À·ù ´Ü°è: " . stage
+        errMsg := "ë¹„êµ ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤."
+        errMsg .= "`n`nì˜¤ë¥˜ ë‹¨ê³„: " . stage
 
         global SSOK_CardCompareWriteStage
         if (SSOK_CardCompareWriteStage != "")
-            errMsg .= "`n¼¼ºÎ ´Ü°è: " . SSOK_CardCompareWriteStage
+            errMsg .= "`nì„¸ë¶€ ë‹¨ê³„: " . SSOK_CardCompareWriteStage
 
         errMsg .= "`n`n" . e.Message
         return false
@@ -10775,7 +11031,7 @@ SSOK_Expense_CardCompare_ReadUseBook(wb, ByRef rows, ByRef errMsg)
             requestVal := SSOK_Expense_CardCompare_CellText(ws.Cells(r, cols.request))
             title := SSOK_Expense_CardCompare_CellText(ws.Cells(r, cols.title))
 
-            if (requestVal = "ÇÕ°è" || title = "ÇÕ°è")
+            if (requestVal = "í•©ê³„" || title = "í•©ê³„")
                 continue
 
             dateKey := SSOK_Expense_CardCompare_DateKey(ws.Cells(r, cols.date).Value2)
@@ -10800,7 +11056,7 @@ SSOK_Expense_CardCompare_ReadUseBook(wb, ByRef rows, ByRef errMsg)
             return true
     }
 
-    errMsg := "¿­ Á¦¸ñ '¿øÀÎÇàÀ§ÀÏÀÚ', 'Á¦¸ñ', 'ÃÑ»ç¿ë±İ¾×'À» Ã£Áö ¸øÇß°Å³ª ºñ±³ÇÒ µ¥ÀÌÅÍ°¡ ¾ø½À´Ï´Ù."
+    errMsg := "ì—´ ì œëª© 'ì›ì¸í–‰ìœ„ì¼ì', 'ì œëª©', 'ì´ì‚¬ìš©ê¸ˆì•¡'ì„ ì°¾ì§€ ëª»í–ˆê±°ë‚˜ ë¹„êµí•  ë°ì´í„°ê°€ ì—†ìŠµë‹ˆë‹¤."
     return false
 }
 
@@ -10831,8 +11087,8 @@ SSOK_Expense_CardCompare_ReadStatementBook(wb, ByRef rows, ByRef errMsg)
             if (amount = "")
                 continue
 
-            ; ½ÂÀÎ³»¿ªÀº Ãë¼Ò±İ¾×À» Â÷°¨ÇÏ¿© ½ÇÁ¦ ÀÌ¿ë±İ¾×À¸·Î ºñ±³ÇÕ´Ï´Ù.
-            ; Ãë¼Ò±İ¾× ¾øÀÌ ÀüÃ¼ Ãë¼Ò Ç¥½Ã¸¸ ÀÖ´Â °Å·¡´Â Á¦¿ÜÇÕ´Ï´Ù.
+            ; ìŠ¹ì¸ë‚´ì—­ì€ ì·¨ì†Œê¸ˆì•¡ì„ ì°¨ê°í•˜ì—¬ ì‹¤ì œ ì´ìš©ê¸ˆì•¡ìœ¼ë¡œ ë¹„êµí•©ë‹ˆë‹¤.
+            ; ì·¨ì†Œê¸ˆì•¡ ì—†ì´ ì „ì²´ ì·¨ì†Œ í‘œì‹œë§Œ ìˆëŠ” ê±°ë˜ëŠ” ì œì™¸í•©ë‹ˆë‹¤.
             if (cols.cancelAmount)
             {
                 canceled := SSOK_Expense_CardCompare_Amount(ws.Cells(r, cols.cancelAmount).Value2)
@@ -10842,7 +11098,7 @@ SSOK_Expense_CardCompare_ReadStatementBook(wb, ByRef rows, ByRef errMsg)
             if (cols.cancelStatus)
             {
                 cancelStatus := SSOK_Expense_CardCompare_HeaderKey(SSOK_Expense_CardCompare_CellText(ws.Cells(r, cols.cancelStatus)))
-                if ((cancelStatus = "Y" || cancelStatus = "Ãë¼Ò" || cancelStatus = "ÀüÃ¼Ãë¼Ò" || cancelStatus = "Àü¾×Ãë¼Ò") && (!cols.cancelAmount || canceled = "" || canceled = 0))
+                if ((cancelStatus = "Y" || cancelStatus = "ì·¨ì†Œ" || cancelStatus = "ì „ì²´ì·¨ì†Œ" || cancelStatus = "ì „ì•¡ì·¨ì†Œ") && (!cols.cancelAmount || canceled = "" || canceled = 0))
                     continue
             }
             if (amount = 0)
@@ -10863,7 +11119,7 @@ SSOK_Expense_CardCompare_ReadStatementBook(wb, ByRef rows, ByRef errMsg)
             return true
     }
 
-    errMsg := "¿ùº° ÀÌ¿ë³»¿ª¼­(ÀÌ¿ëÀÏÀÚ/ÀÌ¿ëÄ«µå/ÀÌ¿ë°¡¸ÍÁ¡/Ã»±¸¿ø±İ) ¶Ç´Â ½ÂÀÎ³»¿ª(ÀÌ¿ëÀÏ½Ã/ÀÌ¿ëÄ«µå/°¡¸ÍÁ¡¸í/ÀÌ¿ë±İ¾×) Çü½ÄÀ» È®ÀÎÇØ ÁÖ¼¼¿ä. ºñ±³ÇÒ µ¥ÀÌÅÍ°¡ ¾øÀ» ¼öµµ ÀÖ½À´Ï´Ù."
+    errMsg := "ì›”ë³„ ì´ìš©ë‚´ì—­ì„œ(ì´ìš©ì¼ì/ì´ìš©ì¹´ë“œ/ì´ìš©ê°€ë§¹ì /ì²­êµ¬ì›ê¸ˆ) ë˜ëŠ” ìŠ¹ì¸ë‚´ì—­(ì´ìš©ì¼ì‹œ/ì´ìš©ì¹´ë“œ/ê°€ë§¹ì ëª…/ì´ìš©ê¸ˆì•¡) í˜•ì‹ì„ í™•ì¸í•´ ì£¼ì„¸ìš”. ë¹„êµí•  ë°ì´í„°ê°€ ì—†ì„ ìˆ˜ë„ ìˆìŠµë‹ˆë‹¤."
     return false
 }
 
@@ -10892,17 +11148,17 @@ SSOK_Expense_CardCompare_FindUseColumns(ws, ByRef headerRow, ByRef cols)
             c := firstCol + A_Index - 1
             key := SSOK_Expense_CardCompare_HeaderKey(SSOK_Expense_CardCompare_CellText(ws.Cells(r, c)))
 
-            if (key = "¿øÀÎÇàÀ§ÀÏÀÚ")
+            if (key = "ì›ì¸í–‰ìœ„ì¼ì")
                 temp.date := c
-            else if (key = "Á¦¸ñ")
+            else if (key = "ì œëª©")
                 temp.title := c
-            else if (key = "ÃÑ»ç¿ë±İ¾×")
+            else if (key = "ì´ì‚¬ìš©ê¸ˆì•¡")
                 temp.amount := c
-            else if (key = "¿øÀÎÇàÀ§±İ¾×")
+            else if (key = "ì›ì¸í–‰ìœ„ê¸ˆì•¡")
                 temp.fallbackAmount := c
-            else if (key = "½ÅÃ»¹øÈ£")
+            else if (key = "ì‹ ì²­ë²ˆí˜¸")
                 temp.request := c
-            else if (key = "¿øÀÎÇàÀ§¹øÈ£")
+            else if (key = "ì›ì¸í–‰ìœ„ë²ˆí˜¸")
                 temp.causeNo := c
         }
 
@@ -10945,17 +11201,17 @@ SSOK_Expense_CardCompare_FindStatementColumns(ws, ByRef headerRow, ByRef cols)
             c := firstCol + A_Index - 1
             key := SSOK_Expense_CardCompare_HeaderKey(SSOK_Expense_CardCompare_CellText(ws.Cells(r, c)))
 
-            if (key = "ÀÌ¿ëÀÏÀÚ" || key = "ÀÌ¿ëÀÏ½Ã" || key = "½ÂÀÎÀÏÀÚ" || key = "½ÂÀÎÀÏ½Ã")
+            if (key = "ì´ìš©ì¼ì" || key = "ì´ìš©ì¼ì‹œ" || key = "ìŠ¹ì¸ì¼ì" || key = "ìŠ¹ì¸ì¼ì‹œ")
                 temp.date := c
-            else if (key = "ÀÌ¿ëÄ«µå" || key = "Ä«µå¹øÈ£")
+            else if (key = "ì´ìš©ì¹´ë“œ" || key = "ì¹´ë“œë²ˆí˜¸")
                 temp.card := c
-            else if (InStr(key, "ÀÌ¿ë°¡¸ÍÁ¡") || key = "°¡¸ÍÁ¡¸í")
+            else if (InStr(key, "ì´ìš©ê°€ë§¹ì ") || key = "ê°€ë§¹ì ëª…")
                 temp.merchant := c
-            else if (key = "Ã»±¸¿ø±İ" || key = "ÀÌ¿ë±İ¾×(¿ø)" || key = "ÀÌ¿ë±İ¾×" || key = "½ÂÀÎ±İ¾×" || key = "½ÂÀÎ±İ¾×(¿ø)")
+            else if (key = "ì²­êµ¬ì›ê¸ˆ" || key = "ì´ìš©ê¸ˆì•¡(ì›)" || key = "ì´ìš©ê¸ˆì•¡" || key = "ìŠ¹ì¸ê¸ˆì•¡" || key = "ìŠ¹ì¸ê¸ˆì•¡(ì›)")
                 temp.amount := c
-            else if (key = "Ãë¼Ò±İ¾×" || key = "Ãë¼Ò±İ¾×(¿ø)")
+            else if (key = "ì·¨ì†Œê¸ˆì•¡" || key = "ì·¨ì†Œê¸ˆì•¡(ì›)")
                 temp.cancelAmount := c
-            else if (key = "Ãë¼Ò¿©ºÎ")
+            else if (key = "ì·¨ì†Œì—¬ë¶€")
                 temp.cancelStatus := c
         }
 
@@ -10981,7 +11237,7 @@ SSOK_Expense_CardCompare_Match(useRows, statementRows)
         if (idx)
         {
             ids := [idx]
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "1:1 ÀÏÄ¡"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "1:1 ì¼ì¹˜"))
             continue
         }
 
@@ -10989,44 +11245,44 @@ SSOK_Expense_CardCompare_Match(useRows, statementRows)
         if (idx)
         {
             ids := [idx]
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "1:1 ÀÏÄ¡(±ÙÁ¢ÀÏÀÚ)"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "1:1 ì¼ì¹˜(ê·¼ì ‘ì¼ì)"))
             continue
         }
 
         ids := SSOK_Expense_CardCompare_FindGroup(statementRows, useRow.date, useRow.amount, "merchant", 0)
         if IsObject(ids)
         {
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "ÇÕ»ê ÀÏÄ¡(µ¿ÀÏ¾÷Ã¼)"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "í•©ì‚° ì¼ì¹˜(ë™ì¼ì—…ì²´)"))
             continue
         }
 
         ids := SSOK_Expense_CardCompare_FindGroup(statementRows, useRow.date, useRow.amount, "card", 0)
         if IsObject(ids)
         {
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "ÇÕ»ê ÀÏÄ¡(µ¿ÀÏÄ«µå/ÀÏÀÚ)"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "í•©ì‚° ì¼ì¹˜(ë™ì¼ì¹´ë“œ/ì¼ì)"))
             continue
         }
 
-        ; »ç¿ëÀÚ°¡ ¿äÃ»ÇÑ "ºñ½ÁÇÑ °áÀçÀÏ" ÇÕ»ê:
-        ; °°Àº ¾÷Ã¼/Ä«µåÀÇ Ä«µå³»¿ª °ÇµéÀÌ ¡¾3ÀÏ ¾È¿¡ ÀÖ°í ÇÕ°è°¡ »ç¿ëºÎ ±İ¾×°ú °°À¸¸é ÀÏÄ¡ Ã³¸®
+        ; ì‚¬ìš©ìê°€ ìš”ì²­í•œ "ë¹„ìŠ·í•œ ê²°ì¬ì¼" í•©ì‚°:
+        ; ê°™ì€ ì—…ì²´/ì¹´ë“œì˜ ì¹´ë“œë‚´ì—­ ê±´ë“¤ì´ Â±3ì¼ ì•ˆì— ìˆê³  í•©ê³„ê°€ ì‚¬ìš©ë¶€ ê¸ˆì•¡ê³¼ ê°™ìœ¼ë©´ ì¼ì¹˜ ì²˜ë¦¬
         ids := SSOK_Expense_CardCompare_FindGroup(statementRows, useRow.date, useRow.amount, "merchant", 3)
         if IsObject(ids)
         {
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "ÇÕ»ê ÀÏÄ¡(µ¿ÀÏ¾÷Ã¼/±ÙÁ¢ÀÏÀÚ)"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "í•©ì‚° ì¼ì¹˜(ë™ì¼ì—…ì²´/ê·¼ì ‘ì¼ì)"))
             continue
         }
 
         ids := SSOK_Expense_CardCompare_FindGroup(statementRows, useRow.date, useRow.amount, "card", 3)
         if IsObject(ids)
         {
-            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "ÇÕ»ê ÀÏÄ¡(µ¿ÀÏÄ«µå/±ÙÁ¢ÀÏÀÚ)"))
+            results.Push(SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "í•©ì‚° ì¼ì¹˜(ë™ì¼ì¹´ë“œ/ê·¼ì ‘ì¼ì)"))
             continue
         }
 
         unmatchedUse.Push(useRow)
     }
 
-    ; °°Àº ³¯Â¥¿¡ ¾çÂÊ¿¡¼­ µü 1°Ç¾¿ ³²À¸¸é ±İ¾× »óÀÌ·Î Á÷Á¢ ºñ±³
+    ; ê°™ì€ ë‚ ì§œì— ì–‘ìª½ì—ì„œ ë”± 1ê±´ì”© ë‚¨ìœ¼ë©´ ê¸ˆì•¡ ìƒì´ë¡œ ì§ì ‘ ë¹„êµ
     handled := {}
 
     for ui, useRow in unmatchedUse
@@ -11053,9 +11309,9 @@ SSOK_Expense_CardCompare_Match(useRows, statementRows)
         if (useSameDateCount = 1 && statementSameDateCount = 1)
         {
             ids := [statementIdx]
-            row := SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "°°Àº ÀÏÀÚ È®ÀÎ")
-            row.status := "±İ¾× »óÀÌ"
-            row.note := "°°Àº ÀÏÀÚ¿¡ ¾çÂÊ 1°Ç¾¿ ³²¾Æ ±İ¾× ºñ±³"
+            row := SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, "ê°™ì€ ì¼ì í™•ì¸")
+            row.status := "ê¸ˆì•¡ ìƒì´"
+            row.note := "ê°™ì€ ì¼ìì— ì–‘ìª½ 1ê±´ì”© ë‚¨ì•„ ê¸ˆì•¡ ë¹„êµ"
             results.Push(row)
             handled[ui] := true
         }
@@ -11066,17 +11322,17 @@ SSOK_Expense_CardCompare_Match(useRows, statementRows)
         if (handled.HasKey(ui))
             continue
 
-        results.Push({status:"»ç¿ëºÎ¸¸ ÀÖÀ½"
+        results.Push({status:"ì‚¬ìš©ë¶€ë§Œ ìˆìŒ"
             , useDate:useRow.date
             , title:useRow.title
             , useAmount:useRow.amount
-            , matchType:"¹Ì¸ÅÄª"
+            , matchType:"ë¯¸ë§¤ì¹­"
             , statementDate:""
             , card:""
             , merchant:""
             , statementAmount:""
             , diff:useRow.amount
-            , note:"Ä«µå³»¿ª¿¡¼­ ´ëÀÀ ±İ¾×À» Ã£Áö ¸øÇÔ"
+            , note:"ì¹´ë“œë‚´ì—­ì—ì„œ ëŒ€ì‘ ê¸ˆì•¡ì„ ì°¾ì§€ ëª»í•¨"
             , dateDiff:0})
     }
 
@@ -11085,17 +11341,17 @@ SSOK_Expense_CardCompare_Match(useRows, statementRows)
         if (statementRow.used)
             continue
 
-        results.Push({status:"Ä«µå³»¿ª¸¸ ÀÖÀ½"
+        results.Push({status:"ì¹´ë“œë‚´ì—­ë§Œ ìˆìŒ"
             , useDate:""
             , title:""
             , useAmount:""
-            , matchType:"¹Ì¸ÅÄª"
+            , matchType:"ë¯¸ë§¤ì¹­"
             , statementDate:statementRow.date
             , card:statementRow.card
             , merchant:statementRow.merchant
             , statementAmount:statementRow.amount
             , diff:0 - statementRow.amount
-            , note:"¹ıÀÎÄ«µå»ç¿ëºÎ¿¡¼­ ´ëÀÀ ±İ¾×À» Ã£Áö ¸øÇÔ"
+            , note:"ë²•ì¸ì¹´ë“œì‚¬ìš©ë¶€ì—ì„œ ëŒ€ì‘ ê¸ˆì•¡ì„ ì°¾ì§€ ëª»í•¨"
             , dateDiff:0})
     }
 
@@ -11131,45 +11387,58 @@ SSOK_Expense_CardCompare_FindSingle(statementRows, targetAmount, targetDate, max
 SSOK_Expense_CardCompare_FindGroup(statementRows, targetDate, targetAmount, mode, maxDays := 0)
 {
     groups := {}
-
     for idx, row in statementRows
     {
-        if (row.used)
+        if (row.used || SSOK_Expense_CardCompare_DateDiff(row.date, targetDate) > maxDays)
             continue
-
-        if (SSOK_Expense_CardCompare_DateDiff(row.date, targetDate) > maxDays)
-            continue
-
-        if (mode = "merchant")
-            key := row.merchantKey
-        else
-            key := row.card
-
+        key := (mode = "merchant" ? row.merchantKey : row.card)
         if (key = "")
             continue
-
         if !groups.HasKey(key)
             groups[key] := []
-
         groups[key].Push(idx)
     }
 
-    for _, ids in groups
+    found := ""
+    for _, candidates in groups
     {
-        if (ids.Length() < 2)
+        if (candidates.Length() < 2)
             continue
-
-        total := 0
-        for _, idx in ids
-            total += statementRows[idx].amount
-
-        if (total = targetAmount)
-            return ids
+        ; 18ê±´ê¹Œì§€ ë¶€ë¶„í•©ì„ ì°¾ê³ , ê°€ëŠ¥í•œ ì¡°í•©ì´ ë‘˜ ì´ìƒì´ë©´ ìë™ í™•ì •í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+        if (candidates.Length() > 18)
+            continue
+        state := {count:0, ids:""}
+        SSOK_Expense_CardCompare_SearchSubset(statementRows, candidates, 1, targetAmount, [], state)
+        if (state.count > 1)
+            return ""
+        if (state.count = 1)
+        {
+            if IsObject(found)
+                return ""
+            found := state.ids
+        }
     }
-
-    return ""
+    return found
 }
 
+SSOK_Expense_CardCompare_SearchSubset(rows, candidates, pos, remaining, selected, ByRef state)
+{
+    if (state.count > 1)
+        return
+    if (remaining = 0 && selected.Length() >= 2)
+    {
+        state.count++
+        state.ids := selected.Clone()
+        return
+    }
+    if (pos > candidates.Length())
+        return
+    idx := candidates[pos]
+    selected.Push(idx)
+    SSOK_Expense_CardCompare_SearchSubset(rows, candidates, pos + 1, remaining - rows[idx].amount, selected, state)
+    selected.Pop()
+    SSOK_Expense_CardCompare_SearchSubset(rows, candidates, pos + 1, remaining, selected, state)
+}
 SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, matchType)
 {
     total := 0
@@ -11197,17 +11466,17 @@ SSOK_Expense_CardCompare_MakeMatch(useRow, statementRows, ids, matchType)
     note := ""
 
     if (ids.Length() > 1)
-        note := "Ä«µå³»¿ª " . ids.Length() . "°Ç ÇÕ»ê"
+        note := "ì¹´ë“œë‚´ì—­ " . ids.Length() . "ê±´ í•©ì‚°"
 
     if (maxDateDiff > 0)
     {
         if (note != "")
             note .= " / "
 
-        note .= "ÀÌ¿ëÀÏÀÚ " . maxDateDiff . "ÀÏ Â÷ÀÌ"
+        note .= "ì´ìš©ì¼ì " . maxDateDiff . "ì¼ ì°¨ì´"
     }
 
-    return {status:(useRow.amount = total ? "ÀÏÄ¡" : "±İ¾× »óÀÌ")
+    return {status:(useRow.amount = total ? "ì¼ì¹˜" : "ê¸ˆì•¡ ìƒì´")
         , useDate:useRow.date
         , title:useRow.title
         , useAmount:useRow.amount
@@ -11225,30 +11494,30 @@ SSOK_Expense_CardCompare_WriteResultSheet(ws, results, useTotal, statementTotal,
 {
     global SSOK_CardCompareWriteStage
 
-    headers := ["»óÅÂ","»ç¿ëºÎÀÏÀÚ","Á¦¸ñ","»ç¿ëºÎ±İ¾×","¸ÅÄªÀ¯Çü","Ä«µå³»¿ªÀÏÀÚ","ÀÌ¿ëÄ«µå","ÀÌ¿ë°¡¸ÍÁ¡","Ä«µå³»¿ª±İ¾×","Â÷¾×","ºñ°í"]
+    headers := ["ìƒíƒœ","ì‚¬ìš©ë¶€ì¼ì","ì œëª©","ì‚¬ìš©ë¶€ê¸ˆì•¡","ë§¤ì¹­ìœ í˜•","ì¹´ë“œë‚´ì—­ì¼ì","ì´ìš©ì¹´ë“œ","ì´ìš©ê°€ë§¹ì ","ì¹´ë“œë‚´ì—­ê¸ˆì•¡","ì°¨ì•¡","ë¹„ê³ "]
 
     ; --------------------------------------------------------
-    ; ÇÙ½É µ¥ÀÌÅÍ ¾²±â
-    ; Excel COM È£È¯¼ºÀ» À§ÇØ ¹®ÀÚ¿­/¼ıÀÚ ¸ğµÎ Value2¸¸ »ç¿ëÇÕ´Ï´Ù.
+    ; í•µì‹¬ ë°ì´í„° ì“°ê¸°
+    ; Excel COM í˜¸í™˜ì„±ì„ ìœ„í•´ ë¬¸ìì—´/ìˆ«ì ëª¨ë‘ Value2ë§Œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     ; --------------------------------------------------------
-    SSOK_CardCompareWriteStage := "Á¦¸ñ ÀÔ·Â"
-    ws.Cells(1,1).Value2 := "¹ıÀÎÄ«µå »ç¿ëºÎ - Ä«µå³»¿ª ºñ±³"
+    SSOK_CardCompareWriteStage := "ì œëª© ì…ë ¥"
+    ws.Cells(1,1).Value2 := "ë²•ì¸ì¹´ë“œ ì‚¬ìš©ë¶€ - ì¹´ë“œë‚´ì—­ ë¹„êµ"
 
-    SSOK_CardCompareWriteStage := "¿ä¾à°ª ÀÔ·Â"
-    ws.Cells(3,1).Value2 := "»ç¿ëºÎ ÃÑ¾×"
+    SSOK_CardCompareWriteStage := "ìš”ì•½ê°’ ì…ë ¥"
+    ws.Cells(3,1).Value2 := "ì‚¬ìš©ë¶€ ì´ì•¡"
     ws.Cells(3,2).Value2 := useTotal
-    ws.Cells(3,3).Value2 := "Ä«µå³»¿ª ÃÑ¾×"
+    ws.Cells(3,3).Value2 := "ì¹´ë“œë‚´ì—­ ì´ì•¡"
     ws.Cells(3,4).Value2 := statementTotal
-    ws.Cells(3,5).Value2 := "ÃÑ¾× Â÷ÀÌ"
+    ws.Cells(3,5).Value2 := "ì´ì•¡ ì°¨ì´"
     ws.Cells(3,6).Value2 := useTotal - statementTotal
-    ws.Cells(3,7).Value2 := "ÇÕ»ê¸ÅÄª"
+    ws.Cells(3,7).Value2 := "í•©ì‚°ë§¤ì¹­"
     ws.Cells(3,8).Value2 := groupCount
-    ws.Cells(3,9).Value2 := "±ÙÁ¢ÀÏÀÚ"
+    ws.Cells(3,9).Value2 := "ê·¼ì ‘ì¼ì"
     ws.Cells(3,10).Value2 := nearDateCount
-    ws.Cells(3,11).Value2 := "È®ÀÎÇÊ¿ä"
+    ws.Cells(3,11).Value2 := "í™•ì¸í•„ìš”"
     ws.Cells(3,12).Value2 := mismatchCount
 
-    SSOK_CardCompareWriteStage := "¿­ Á¦¸ñ ÀÔ·Â"
+    SSOK_CardCompareWriteStage := "ì—´ ì œëª© ì…ë ¥"
     for c, header in headers
         ws.Cells(6,c).Value2 := header
 
@@ -11256,46 +11525,46 @@ SSOK_Expense_CardCompare_WriteResultSheet(ws, results, useTotal, statementTotal,
 
     for _, row in results
     {
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà »óÅÂ"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ìƒíƒœ"
         ws.Cells(r,1).Value2 := row.status
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà »ç¿ëºÎÀÏÀÚ"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì‚¬ìš©ë¶€ì¼ì"
         ws.Cells(r,2).Value2 := SSOK_Expense_CardCompare_DateDisplay(row.useDate)
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà Á¦¸ñ"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì œëª©"
         ws.Cells(r,3).Value2 := row.title . ""
 
         if (row.useAmount != "")
         {
-            SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà »ç¿ëºÎ±İ¾×"
+            SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì‚¬ìš©ë¶€ê¸ˆì•¡"
             ws.Cells(r,4).Value2 := row.useAmount
         }
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà ¸ÅÄªÀ¯Çü"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ë§¤ì¹­ìœ í˜•"
         ws.Cells(r,5).Value2 := row.matchType . ""
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà Ä«µå³»¿ªÀÏÀÚ"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì¹´ë“œë‚´ì—­ì¼ì"
         if (InStr(row.statementDate, " / "))
             ws.Cells(r,6).Value2 := SSOK_Expense_CardCompare_DateListDisplay(row.statementDate)
         else
             ws.Cells(r,6).Value2 := SSOK_Expense_CardCompare_DateDisplay(row.statementDate)
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà ÀÌ¿ëÄ«µå"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì´ìš©ì¹´ë“œ"
         ws.Cells(r,7).Value2 := row.card . ""
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà ÀÌ¿ë°¡¸ÍÁ¡"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì´ìš©ê°€ë§¹ì "
         ws.Cells(r,8).Value2 := row.merchant . ""
 
         if (row.statementAmount != "")
         {
-            SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà Ä«µå³»¿ª±İ¾×"
+            SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì¹´ë“œë‚´ì—­ê¸ˆì•¡"
             ws.Cells(r,9).Value2 := row.statementAmount
         }
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà Â÷¾×"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ì°¨ì•¡"
         ws.Cells(r,10).Value2 := row.diff
 
-        SSOK_CardCompareWriteStage := "ºñ±³°á°ú " . r . "Çà ºñ°í"
+        SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ " . r . "í–‰ ë¹„ê³ "
         ws.Cells(r,11).Value2 := row.note . ""
 
         r++
@@ -11304,9 +11573,9 @@ SSOK_Expense_CardCompare_WriteResultSheet(ws, results, useTotal, statementTotal,
     lastRow := r - 1
 
     ; --------------------------------------------------------
-    ; ¼­½ÄÀº ÇÙ½É ±â´ÉÀÌ ¾Æ´Ï¹Ç·Î Excel ¹öÀü/È¯°æ¿¡ µû¶ó ½ÇÆĞÇØµµ ¹«½Ã
+    ; ì„œì‹ì€ í•µì‹¬ ê¸°ëŠ¥ì´ ì•„ë‹ˆë¯€ë¡œ Excel ë²„ì „/í™˜ê²½ì— ë”°ë¼ ì‹¤íŒ¨í•´ë„ ë¬´ì‹œ
     ; --------------------------------------------------------
-    SSOK_CardCompareWriteStage := "ºñ±³°á°ú ¼­½Ä"
+    SSOK_CardCompareWriteStage := "ë¹„êµê²°ê³¼ ì„œì‹"
 
     try ws.Range("A1:K1").Merge()
     try ws.Range("A1:K1").Interior.ColorIndex := 23
@@ -11340,7 +11609,7 @@ SSOK_Expense_CardCompare_WriteResultSheet(ws, results, useTotal, statementTotal,
         for rr, row in results
         {
             excelRow := rr + 6
-            if (row.status != "ÀÏÄ¡")
+            if (row.status != "ì¼ì¹˜")
                 try ws.Range("A" . excelRow . ":K" . excelRow).Interior.ColorIndex := 38
         }
 
@@ -11389,7 +11658,7 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
         if (row.statementAmount != "")
             item.statementAmount += row.statementAmount
 
-        if (row.status != "ÀÏÄ¡")
+        if (row.status != "ì¼ì¹˜")
             item.issues++
 
         if (row.dateDiff > 0)
@@ -11398,20 +11667,20 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
         daily[key] := item
     }
 
-    SSOK_CardCompareWriteStage := "ÀÏÀÚº°¿ä¾à Á¦¸ñ ÀÔ·Â"
-    ws.Cells(1,1).Value2 := "ÀÏÀÚº° ¹ıÀÎÄ«µå ºñ±³ ¿ä¾à"
+    SSOK_CardCompareWriteStage := "ì¼ìë³„ìš”ì•½ ì œëª© ì…ë ¥"
+    ws.Cells(1,1).Value2 := "ì¼ìë³„ ë²•ì¸ì¹´ë“œ ë¹„êµ ìš”ì•½"
 
-    SSOK_CardCompareWriteStage := "ÀÏÀÚº°¿ä¾à ÃÑ¾× ÀÔ·Â"
-    ws.Cells(3,1).Value2 := "»ç¿ëºÎ ÃÑ¾×"
+    SSOK_CardCompareWriteStage := "ì¼ìë³„ìš”ì•½ ì´ì•¡ ì…ë ¥"
+    ws.Cells(3,1).Value2 := "ì‚¬ìš©ë¶€ ì´ì•¡"
     ws.Cells(3,2).Value2 := useTotal
-    ws.Cells(3,3).Value2 := "Ä«µå³»¿ª ÃÑ¾×"
+    ws.Cells(3,3).Value2 := "ì¹´ë“œë‚´ì—­ ì´ì•¡"
     ws.Cells(3,4).Value2 := statementTotal
-    ws.Cells(3,5).Value2 := "ÃÑ¾× Â÷ÀÌ"
+    ws.Cells(3,5).Value2 := "ì´ì•¡ ì°¨ì´"
     ws.Cells(3,6).Value2 := useTotal - statementTotal
 
-    headers := ["±âÁØÀÏ","»ç¿ëºÎ ÇÕ°è","¸ÅÄª Ä«µå³»¿ª ÇÕ°è","Â÷¾×","»óÅÂ","ÀÏÀÚÂ÷ÀÌ °Ç¼ö"]
+    headers := ["ê¸°ì¤€ì¼","ì‚¬ìš©ë¶€ í•©ê³„","ë§¤ì¹­ ì¹´ë“œë‚´ì—­ í•©ê³„","ì°¨ì•¡","ìƒíƒœ","ì¼ìì°¨ì´ ê±´ìˆ˜"]
 
-    SSOK_CardCompareWriteStage := "ÀÏÀÚº°¿ä¾à ¿­ Á¦¸ñ ÀÔ·Â"
+    SSOK_CardCompareWriteStage := "ì¼ìë³„ìš”ì•½ ì—´ ì œëª© ì…ë ¥"
     for c, header in headers
         ws.Cells(6,c).Value2 := header
 
@@ -11431,9 +11700,9 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
 
         item := daily[key]
         diff := item.useAmount - item.statementAmount
-        status := (diff = 0 && item.issues = 0) ? "ÀÏÄ¡" : "È®ÀÎÇÊ¿ä"
+        status := (diff = 0 && item.issues = 0) ? "ì¼ì¹˜" : "í™•ì¸í•„ìš”"
 
-        SSOK_CardCompareWriteStage := "ÀÏÀÚº°¿ä¾à " . r . "Çà"
+        SSOK_CardCompareWriteStage := "ì¼ìë³„ìš”ì•½ " . r . "í–‰"
         ws.Cells(r,1).Value2 := SSOK_Expense_CardCompare_DateDisplay(key)
         ws.Cells(r,2).Value2 := item.useAmount
         ws.Cells(r,3).Value2 := item.statementAmount
@@ -11446,7 +11715,7 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
 
     lastRow := r - 1
 
-    SSOK_CardCompareWriteStage := "ÀÏÀÚº°¿ä¾à ¼­½Ä"
+    SSOK_CardCompareWriteStage := "ì¼ìë³„ìš”ì•½ ì„œì‹"
 
     try ws.Range("A1:F1").Merge()
     try ws.Range("A1:F1").Interior.ColorIndex := 23
@@ -11472,7 +11741,7 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
         try ws.Range("A6:F" . lastRow).Borders.LineStyle := 1
         try ws.Range("A6:F" . lastRow).VerticalAlignment := -4108
 
-        ; È®ÀÎÇÊ¿ä Çà¸¸ »ö»ó Ç¥½Ã
+        ; í™•ì¸í•„ìš” í–‰ë§Œ ìƒ‰ìƒ í‘œì‹œ
         rr := 7
         Loop, Parse, keyText, `n, `r
         {
@@ -11482,9 +11751,9 @@ SSOK_Expense_CardCompare_WriteDailySheet(ws, results, useTotal, statementTotal, 
 
             item := daily[key]
             diff := item.useAmount - item.statementAmount
-            status := (diff = 0 && item.issues = 0) ? "ÀÏÄ¡" : "È®ÀÎÇÊ¿ä"
+            status := (diff = 0 && item.issues = 0) ? "ì¼ì¹˜" : "í™•ì¸í•„ìš”"
 
-            if (status != "ÀÏÄ¡")
+            if (status != "ì¼ì¹˜")
                 try ws.Range("A" . rr . ":F" . rr).Interior.ColorIndex := 38
 
             rr++
@@ -11523,10 +11792,10 @@ SSOK_Expense_CardCompare_BuildOutputPath(usePath, useRows := "")
     if (latestYM != "")
     {
         monthNum := SubStr(latestYM, 5, 2) + 0
-        return dir . "\¹ıÀÎÄ«µå »ç¿ë³»¿ª ºñ±³(" . monthNum . "¿ù).xlsx"
+        return dir . "\ë²•ì¸ì¹´ë“œ ì‚¬ìš©ë‚´ì—­ ë¹„êµ(" . monthNum . "ì›”).xlsx"
     }
 
-    return dir . "\¹ıÀÎÄ«µå »ç¿ë³»¿ª ºñ±³.xlsx"
+    return dir . "\ë²•ì¸ì¹´ë“œ ì‚¬ìš©ë‚´ì—­ ë¹„êµ.xlsx"
 }
 
 SSOK_Expense_CardCompare_SortUseRows(ByRef rows)
@@ -11683,7 +11952,7 @@ SSOK_Expense_CardCompare_Amount(value)
         return ""
 
     s := StrReplace(s, ",", "")
-    s := StrReplace(s, "¿ø", "")
+    s := StrReplace(s, "ì›", "")
     s := RegExReplace(s, "[^0-9\.-]", "")
 
     if !RegExMatch(s, "^-?\d+(?:\.\d+)?$")
@@ -11707,7 +11976,7 @@ SSOK_Expense_CardCompare_HeaderKey(s)
     s := StrReplace(s, "`r", "")
     s := StrReplace(s, "`n", "")
     s := RegExReplace(s, "\s+", "")
-    ; ¿¢¼¿ ³»º¸³»±âÀÇ ¿­ Á¦¸ñ ³¡ Á¤·Ä Ç¥½Ã(À§/¾Æ·¡ »ï°¢Çü)¸¦ Á¦¿ÜÇÕ´Ï´Ù.
+    ; ì—‘ì…€ ë‚´ë³´ë‚´ê¸°ì˜ ì—´ ì œëª© ë ì •ë ¬ í‘œì‹œ(ìœ„/ì•„ë˜ ì‚¼ê°í˜•)ë¥¼ ì œì™¸í•©ë‹ˆë‹¤.
     s := RegExReplace(s, "[" . Chr(0x25B2) . Chr(0x25BC) . Chr(0x25B3) . Chr(0x25BD) . "]+$", "")
     return s
 }
@@ -11715,9 +11984,9 @@ SSOK_Expense_CardCompare_HeaderKey(s)
 SSOK_Expense_CardCompare_NormalizeMerchant(s)
 {
     s := s . ""
-    s := StrReplace(s, "(ÁÖ)", "")
-    s := StrReplace(s, "¢ß", "")
-    s := StrReplace(s, "ÁÖ½ÄÈ¸»ç", "")
+    s := StrReplace(s, "(ì£¼)", "")
+    s := StrReplace(s, "ãˆœ", "")
+    s := StrReplace(s, "ì£¼ì‹íšŒì‚¬", "")
     s := RegExReplace(s, "[\s\(\)\[\]\{\}\._\-]+", "")
     StringLower, s, s
     return s
@@ -11779,24 +12048,24 @@ SSOK_Expense_CardCompare_FormatMoney(value)
 
 
 ; ============================================================================
-; ¾÷¹«ÃßÁøºñ°ø°³
-; A = °ø°³¿ë ¼­½Ä Excel
-; B = °Å·¡Ã³º° ½ÇÀû Excel
+; ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ
+; A = ê³µê°œìš© ì„œì‹ Excel
+; B = ê±°ë˜ì²˜ë³„ ì‹¤ì  Excel
 ;
-; ÀÛ¼º ¹üÀ§
-; - BÀÇ °¡Àå ÃÖ±Ù »ç¿ë¿ù = ÇØ´ç¿ù
-; - ÇØ´ç¿ù ÁıÇà³»¿ª ÀÛ¼º
-; - »ç¿ë½Ã°£ / ÁıÇà´ë»ó = °ø¶õ
-; - È¸ÀÇºñ / °æÁ¶»ç / À§¹® / °İ·Á / ¹°Ç° ±¸ÀÔ µî ÀÚµ¿ ºĞ·ù
-; - À¯Çüº° »ç¿ëÇöÈ²ÀÇ Àü¿ù±îÁö »ç¿ë½ÇÀû / ´ç¿ù »ç¿ë½ÇÀû / ÇÕ°è ÀÛ¼º
-; - ¿¹»ê¾×Àº ¼öÁ¤ÇÏÁö ¾ÊÀ½
+; ì‘ì„± ë²”ìœ„
+; - Bì˜ ê°€ì¥ ìµœê·¼ ì‚¬ìš©ì›” = í•´ë‹¹ì›”
+; - í•´ë‹¹ì›” ì§‘í–‰ë‚´ì—­ ì‘ì„±
+; - ì‚¬ìš©ì‹œê°„ / ì§‘í–‰ëŒ€ìƒ = ê³µë€
+; - íšŒì˜ë¹„ / ê²½ì¡°ì‚¬ / ìœ„ë¬¸ / ê²©ë ¤ / ë¬¼í’ˆ êµ¬ì… ë“± ìë™ ë¶„ë¥˜
+; - ìœ í˜•ë³„ ì‚¬ìš©í˜„í™©ì˜ ì „ì›”ê¹Œì§€ ì‚¬ìš©ì‹¤ì  / ë‹¹ì›” ì‚¬ìš©ì‹¤ì  / í•©ê³„ ì‘ì„±
+; - ì˜ˆì‚°ì•¡ì€ ìˆ˜ì •í•˜ì§€ ì•ŠìŒ
 ; ============================================================================
 
 SSOK_Expense_WorkPublic_PastePrev:
     path := SSOK_Expense_GetCopiedFilePath()
     if (path = "")
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, Å½»ö±â¿¡¼­ °ø°³ ¼­½Ä ExcelÀ» Ctrl+C·Î º¹»çÇÑ µÚ ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, íƒìƒ‰ê¸°ì—ì„œ ê³µê°œ ì„œì‹ Excelì„ Ctrl+Cë¡œ ë³µì‚¬í•œ ë’¤ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return
     }
     SSOK_WorkPublicPrevPath := path
@@ -11808,7 +12077,7 @@ SSOK_Expense_WorkPublic_PasteCurrent:
     path := SSOK_Expense_GetCopiedFilePath()
     if (path = "")
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, Å½»ö±â¿¡¼­ B ¿øº»ÀÚ·á ExcelÀ» Ctrl+C·Î º¹»çÇÑ µÚ ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, íƒìƒ‰ê¸°ì—ì„œ B ì›ë³¸ìë£Œ Excelì„ Ctrl+Cë¡œ ë³µì‚¬í•œ ë’¤ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return
     }
     SSOK_WorkPublicCurrentPath := path
@@ -11821,7 +12090,7 @@ SSOK_Expense_WorkPublic_PasteCard:
     path := SSOK_Expense_GetCopiedFilePath()
     if (path = "")
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, Å½»ö±â¿¡¼­ Ä«µå½ÂÀÎ³»¿ª ExcelÀ» Ctrl+C·Î º¹»çÇÑ µÚ ´Ù½Ã ´­·¯ ÁÖ¼¼¿ä.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, íƒìƒ‰ê¸°ì—ì„œ ì¹´ë“œìŠ¹ì¸ë‚´ì—­ Excelì„ Ctrl+Cë¡œ ë³µì‚¬í•œ ë’¤ ë‹¤ì‹œ ëˆŒëŸ¬ ì£¼ì„¸ìš”.
         return
     }
     SSOK_WorkPublicCardPath := path
@@ -11830,7 +12099,7 @@ SSOK_Expense_WorkPublic_PasteCard:
 return
 
 SSOK_Expense_WorkPublic_BrowsePrev:
-    FileSelectFile, picked, 3,, °ø°³ ¼­½Ä Excel ¼±ÅÃ, Excel ÆÄÀÏ (*.xlsx; *.xls)
+    FileSelectFile, picked, 3,, ê³µê°œ ì„œì‹ Excel ì„ íƒ, Excel íŒŒì¼ (*.xlsx; *.xls)
     if (ErrorLevel)
         return
     SSOK_WorkPublicPrevPath := picked
@@ -11839,7 +12108,7 @@ SSOK_Expense_WorkPublic_BrowsePrev:
 return
 
 SSOK_Expense_WorkPublic_BrowseCurrent:
-    FileSelectFile, picked, 3,, B ¿øº»ÀÚ·á Excel ¼±ÅÃ, Excel ÆÄÀÏ (*.xlsx; *.xls)
+    FileSelectFile, picked, 3,, B ì›ë³¸ìë£Œ Excel ì„ íƒ, Excel íŒŒì¼ (*.xlsx; *.xls)
     if (ErrorLevel)
         return
     SSOK_WorkPublicCurrentPath := picked
@@ -11848,7 +12117,7 @@ SSOK_Expense_WorkPublic_BrowseCurrent:
 return
 
 SSOK_Expense_WorkPublic_BrowseCard:
-    FileSelectFile, picked, 3,, C Ä«µå ½ÂÀÎ³»¿ª Excel ¼±ÅÃ, Excel ÆÄÀÏ (*.xlsx; *.xls)
+    FileSelectFile, picked, 3,, C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ Excel ì„ íƒ, Excel íŒŒì¼ (*.xlsx; *.xls)
     if (ErrorLevel)
         return
     SSOK_WorkPublicCardPath := picked
@@ -11871,47 +12140,47 @@ SSOK_Expense_WorkPublic_UpdateStatus:
     if (hasC)
         status .= "C "
     if (status != "")
-        status := RTrim(status) . " ÀÚ·á ÀÔ·Â ¿Ï·á"
+        status := RTrim(status) . " ìë£Œ ì…ë ¥ ì™„ë£Œ"
 
     GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, %status%
 return
 
 SSOK_Expense_WorkPublic_Check:
-    ; ÃÊ±âÈ­: ¼±ÅÃÇÑ ÆÄÀÏ °æ·Î¸¸ ºñ¿ó´Ï´Ù.
+    ; ì´ˆê¸°í™”: ì„ íƒí•œ íŒŒì¼ ê²½ë¡œë§Œ ë¹„ì›ë‹ˆë‹¤.
     SSOK_WorkPublicPrevPath := ""
     SSOK_WorkPublicCurrentPath := ""
     SSOK_WorkPublicCardPath := ""
-    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicPrevDrop, Àü¿ù ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (¼±ÅÃ)
-    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicCurrentDrop, ¿øÀÎÇàÀ§ ÁıÇà½ÇÀû Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (ÇÊ¼ö)
-    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicCardDrop, Ä«µå½ÂÀÎ³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (¼±ÅÃ)
+    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicPrevDrop, ì „ì›” ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (ì„ íƒ)
+    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicCurrentDrop, ì›ì¸í–‰ìœ„ ì§‘í–‰ì‹¤ì  Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (í•„ìˆ˜)
+    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicCardDrop, ì¹´ë“œìŠ¹ì¸ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (ì„ íƒ)
     GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus,
 return
 
 SSOK_Expense_WorkPublic_Convert:
     Gui, SSOKWorkPublic:Submit, NoHide
 
-    ; A °ø°³ ¼­½ÄÀº ¼±ÅÃ»çÇ×ÀÔ´Ï´Ù.
-    ; A°¡ ¾øÀ¸¸é ÇÁ·Î±×·¥¿¡ ³»ÀåµÈ ±âº» ¾÷¹«ÃßÁøºñ ¼­½ÄÀ» ÀÚµ¿À¸·Î »ç¿ëÇÕ´Ï´Ù.
+    ; A ê³µê°œ ì„œì‹ì€ ì„ íƒì‚¬í•­ì…ë‹ˆë‹¤.
+    ; Aê°€ ì—†ìœ¼ë©´ í”„ë¡œê·¸ë¨ì— ë‚´ì¥ëœ ê¸°ë³¸ ì—…ë¬´ì¶”ì§„ë¹„ ì„œì‹ì„ ìë™ìœ¼ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     if (!FileExist(SSOK_WorkPublicCurrentPath))
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, B ¿øº»ÀÚ·á ExcelÀ» È®ÀÎÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, B ì›ë³¸ìë£Œ Excelì„ í™•ì¸í•´ ì£¼ì„¸ìš”.
         return
     }
 
     outputPath := SSOK_Expense_WorkPublic_BuildOutputPath(SSOK_WorkPublicPrevPath, SSOK_WorkPublicCurrentPath)
 
-    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ÀÛ¾÷ÁßÀÔ´Ï´Ù. Àá½Ã¸¸ ±â´Ù·Á ÁÖ¼¼¿ä.
+    GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì‘ì—…ì¤‘ì…ë‹ˆë‹¤. ì ì‹œë§Œ ê¸°ë‹¤ë ¤ ì£¼ì„¸ìš”.
 
     if (SSOK_WorkPublicCardPath != "" && !FileExist(SSOK_WorkPublicCardPath))
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, C Ä«µå ½ÂÀÎ³»¿ª ExcelÀ» È®ÀÎÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ Excelì„ í™•ì¸í•´ ì£¼ì„¸ìš”.
         return
     }
 
     if !SSOK_Expense_WorkPublic_ConvertCore(SSOK_WorkPublicPrevPath, SSOK_WorkPublicCurrentPath, SSOK_WorkPublicCardPath, outputPath, resultReport, errMsg)
     {
-        GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ½ÇÆĞ
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, %errMsg%
+        GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì‹¤íŒ¨
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, %errMsg%
         return
     }
 
@@ -11933,20 +12202,20 @@ SSOK_Expense_WorkPublic_Convert:
     if (FileExist(SSOK_WorkPublicCardPath))
     {
         if (openCount > 1)
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - %openCount%°³ ¿ùº° Excel / C ½ÂÀÎ½Ã°£ %SSOK_WorkPublicCardTimeMatched%°Ç ¹İ¿µ
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - %openCount%ê°œ ì›”ë³„ Excel / C ìŠ¹ì¸ì‹œê°„ %SSOK_WorkPublicCardTimeMatched%ê±´ ë°˜ì˜
         else if (openCount = 1)
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - C ½ÂÀÎ½Ã°£ %SSOK_WorkPublicCardTimeMatched%°Ç ¹İ¿µ
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - C ìŠ¹ì¸ì‹œê°„ %SSOK_WorkPublicCardTimeMatched%ê±´ ë°˜ì˜
         else
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - C ½ÂÀÎ½Ã°£ %SSOK_WorkPublicCardTimeMatched%°Ç ¹İ¿µ
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - C ìŠ¹ì¸ì‹œê°„ %SSOK_WorkPublicCardTimeMatched%ê±´ ë°˜ì˜
     }
     else
     {
         if (openCount > 1)
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - %openCount%°³ ¿ùº° ExcelÀ» ¿­¾ú½À´Ï´Ù.
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - %openCount%ê°œ ì›”ë³„ Excelì„ ì—´ì—ˆìŠµë‹ˆë‹¤.
         else if (openCount = 1)
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - °á°ú ExcelÀ» ¿­¾ú½À´Ï´Ù.
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - ê²°ê³¼ Excelì„ ì—´ì—ˆìŠµë‹ˆë‹¤.
         else
-            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ÀÛ¼º ¿Ï·á - °á°úÆÄÀÏÀ» ÀúÀåÇß½À´Ï´Ù.
+            GuiControl, SSOKWorkPublic:, SSOK_WorkPublicStatus, ì‘ì„± ì™„ë£Œ - ê²°ê³¼íŒŒì¼ì„ ì €ì¥í–ˆìŠµë‹ˆë‹¤.
     }
 return
 
@@ -11966,50 +12235,50 @@ SSOK_Expense_WorkPublic_Show()
     global SSOK_WorkPublicPrevDrop, SSOK_WorkPublicCurrentDrop, SSOK_WorkPublicCardDrop
 
     Gui, SSOKWorkPublic:Destroy
-    Gui, SSOKWorkPublic:New, +ToolWindow, ¾÷¹«¿ëµµ±¸ - ¾÷¹«ÃßÁøºñ°ø°³
+    Gui, SSOKWorkPublic:New, +ToolWindow, ì—…ë¬´ìš©ë„êµ¬ - ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ
     Gui, SSOKWorkPublic:Margin, 20, 18
     Gui, SSOKWorkPublic:Color, F7FBFF
 
     Gui, SSOKWorkPublic:Font, s13 Bold, Malgun Gothic
-    Gui, SSOKWorkPublic:Add, Text, x20 y16 w820 h30 c005BAC, ¾÷¹«¿ëµµ±¸ - ¾÷¹«ÃßÁøºñ°ø°³
+    Gui, SSOKWorkPublic:Add, Text, x20 y16 w820 h30 c005BAC, ì—…ë¬´ìš©ë„êµ¬ - ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ
 
     Gui, SSOKWorkPublic:Font, s10 Bold, Malgun Gothic
-    prevDisplay := FileExist(SSOK_WorkPublicPrevPath) ? SSOK_WorkPublicPrevPath : "Àü¿ù ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (¼±ÅÃ)"
+    prevDisplay := FileExist(SSOK_WorkPublicPrevPath) ? SSOK_WorkPublicPrevPath : "ì „ì›” ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (ì„ íƒ)"
     Gui, SSOKWorkPublic:Add, Text, x20 y58 w820 h76 +Border Center 0x200 vSSOK_WorkPublicPrevDrop c555555, %prevDisplay%
 
-    currentDisplay := FileExist(SSOK_WorkPublicCurrentPath) ? SSOK_WorkPublicCurrentPath : "¿øÀÎÇàÀ§ ÁıÇà½ÇÀû Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (ÇÊ¼ö)"
+    currentDisplay := FileExist(SSOK_WorkPublicCurrentPath) ? SSOK_WorkPublicCurrentPath : "ì›ì¸í–‰ìœ„ ì§‘í–‰ì‹¤ì  Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (í•„ìˆ˜)"
     Gui, SSOKWorkPublic:Add, Text, x20 y150 w820 h76 +Border Center 0x200 vSSOK_WorkPublicCurrentDrop c555555, %currentDisplay%
 
     Gui, SSOKWorkPublic:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKWorkPublic:Add, Text, x20 y238 w820 h24 c555555, ÀÚ·áÃâÃ³ 1: ÇĞ±³È¸°è-ÁöÃâ°ü¸®-ÁöÃâÀåºÎ-ÁöÃâ½ÇÀûÁ¶È¸-¿øÀÎÇàÀ§-¿¹»ê°Å·¡Ã³º°½ÇÀûÁ¶È¸
-    Gui, SSOKWorkPublic:Add, Text, x20 y264 w820 h24 c555555, * ¼¼Ãâ¼¼¸ñ¸í: ÀÏ¹İ¾÷¹«ÃßÁøºñ·Î Á¶È¸
-    Gui, SSOKWorkPublic:Add, Text, x20 y290 w820 h24 c555555, ÀÚ·áÃâÃ³ 2: ÇĞ±³È¸°è-ÁöÃâ°ü¸®-ÁöÃâÃ³¸®-¿øÀÎÇàÀ§¸ñ·Ï-¾÷¹«ÃßÁøºñ¸ñ·Ï
-    Gui, SSOKWorkPublic:Add, Text, x20 y316 w820 h24 c555555, * »ó¼¼³»¿ª ÀÔ·ÂµÈ °Í¸¸ º¸±â ÇØÁ¦ ÈÄ Á¶È¸
+    Gui, SSOKWorkPublic:Add, Text, x20 y238 w820 h24 c555555, ìë£Œì¶œì²˜ 1: í•™êµíšŒê³„-ì§€ì¶œê´€ë¦¬-ì§€ì¶œì¥ë¶€-ì§€ì¶œì‹¤ì ì¡°íšŒ-ì›ì¸í–‰ìœ„-ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì ì¡°íšŒ
+    Gui, SSOKWorkPublic:Add, Text, x20 y264 w820 h24 c555555, * ì„¸ì¶œì„¸ëª©ëª…: ì¼ë°˜ì—…ë¬´ì¶”ì§„ë¹„ë¡œ ì¡°íšŒ
+    Gui, SSOKWorkPublic:Add, Text, x20 y290 w820 h24 c555555, ìë£Œì¶œì²˜ 2: í•™êµíšŒê³„-ì§€ì¶œê´€ë¦¬-ì§€ì¶œì²˜ë¦¬-ì›ì¸í–‰ìœ„ëª©ë¡-ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡
+    Gui, SSOKWorkPublic:Add, Text, x20 y316 w820 h24 c555555, * ìƒì„¸ë‚´ì—­ ì…ë ¥ëœ ê²ƒë§Œ ë³´ê¸° í•´ì œ í›„ ì¡°íšŒ
 
     Gui, SSOKWorkPublic:Font, s10 Bold, Malgun Gothic
-    cardDisplay := FileExist(SSOK_WorkPublicCardPath) ? SSOK_WorkPublicCardPath : "Ä«µå½ÂÀÎ³»¿ª Excel ÆÄÀÏÀ» ¿©±â¿¡ ³õ¾ÆÁÖ¼¼¿ä (¼±ÅÃ)"
+    cardDisplay := FileExist(SSOK_WorkPublicCardPath) ? SSOK_WorkPublicCardPath : "ì¹´ë“œìŠ¹ì¸ë‚´ì—­ Excel íŒŒì¼ì„ ì—¬ê¸°ì— ë†“ì•„ì£¼ì„¸ìš” (ì„ íƒ)"
     Gui, SSOKWorkPublic:Add, Text, x20 y352 w820 h76 +Border Center 0x200 vSSOK_WorkPublicCardDrop c555555, %cardDisplay%
 
     Gui, SSOKWorkPublic:Font, s9 Norm, Malgun Gothic
-    Gui, SSOKWorkPublic:Add, Text, x20 y440 w820 h24 c555555, ÀÚ·áÃâÃ³: ÇĞ±³È¸°è-ÁöÃâ°ü¸®-±âÅ¸°ü¸®-Ä«µå½ÂÀÎ³»¿ªÁ¶È¸
+    Gui, SSOKWorkPublic:Add, Text, x20 y440 w820 h24 c555555, ìë£Œì¶œì²˜: í•™êµíšŒê³„-ì§€ì¶œê´€ë¦¬-ê¸°íƒ€ê´€ë¦¬-ì¹´ë“œìŠ¹ì¸ë‚´ì—­ì¡°íšŒ
     Gui, SSOKWorkPublic:Add, Text, x20 y470 w820 h1 Hidden vSSOK_WorkPublicStatus,
 
-    Gui, SSOKWorkPublic:Add, Button, x20 y486 w150 h38 gSSOK_Expense_WorkPublic_Check, ÃÊ±âÈ­
-    Gui, SSOKWorkPublic:Add, Button, x184 yp w150 h38 gSSOK_Expense_WorkPublic_Convert Default, ÀÛ¾÷½ÇÇà
+    Gui, SSOKWorkPublic:Add, Button, x20 y486 w150 h38 gSSOK_Expense_WorkPublic_Check, ì´ˆê¸°í™”
+    Gui, SSOKWorkPublic:Add, Button, x184 yp w150 h38 gSSOK_Expense_WorkPublic_Convert Default, ì‘ì—…ì‹¤í–‰
 
-    Gui, SSOKWorkPublic:Show, w860 h544 Center, ¾÷¹«¿ëµµ±¸ - ¾÷¹«ÃßÁøºñ°ø°³
+    Gui, SSOKWorkPublic:Show, w860 h544 Center, ì—…ë¬´ìš©ë„êµ¬ - ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ
 }
 
 
 ; ============================================================================
-; Windows Å½»ö±â¿¡¼­ Ctrl+C·Î º¹»çÇÑ ÆÄÀÏ °æ·Î °¡Á®¿À±â (CF_HDROP)
+; Windows íƒìƒ‰ê¸°ì—ì„œ Ctrl+Cë¡œ ë³µì‚¬í•œ íŒŒì¼ ê²½ë¡œ ê°€ì ¸ì˜¤ê¸° (CF_HDROP)
 ; ============================================================================
 
 SSOK_Expense_DropExcelFiles(dropText)
 {
     files := []
 
-    ; GuiDropFilesÀÇ A_GuiEvent´Â ÁÙ¹Ù²ŞÀ¸·Î ±¸ºĞµÈ ÀüÃ¼ °æ·Î
+    ; GuiDropFilesì˜ A_GuiEventëŠ” ì¤„ë°”ê¿ˆìœ¼ë¡œ êµ¬ë¶„ëœ ì „ì²´ ê²½ë¡œ
     normalized := StrReplace(dropText, "`r`n", "`n")
     normalized := StrReplace(normalized, "`r", "`n")
 
@@ -12036,11 +12305,11 @@ SSOK_Expense_CardCompare_HandleDrop(dropText, targetControl := "")
     files := SSOK_Expense_DropExcelFiles(dropText)
     if (!IsObject(files) || !files.Length())
     {
-        MsgBox, 48, ¹ıÀÎÄ«µå³»¿ªºñ±³, Excel ÆÄÀÏ(.xlsx ¶Ç´Â .xls)¸¸ ²ø¾î ³õÀ» ¼ö ÀÖ½À´Ï´Ù.
+        MsgBox, 48, ë²•ì¸ì¹´ë“œë‚´ì—­ë¹„êµ, Excel íŒŒì¼(.xlsx ë˜ëŠ” .xls)ë§Œ ëŒì–´ ë†“ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         return
     }
 
-    ; Á¤È®ÇÑ ÀÔ·ÂÄ­ À§¿¡ ³õÀ¸¸é ÇØ´ç Ä­¿¡ ¿ì¼± µî·Ï
+    ; ì •í™•í•œ ì…ë ¥ì¹¸ ìœ„ì— ë†“ìœ¼ë©´ í•´ë‹¹ ì¹¸ì— ìš°ì„  ë“±ë¡
     if (targetControl = "SSOK_CardCompareUsePath")
     {
         SSOK_CardCompareUsePath := files[1]
@@ -12065,7 +12334,7 @@ SSOK_Expense_CardCompare_HandleDrop(dropText, targetControl := "")
     }
     else
     {
-        ; GUI ºó °÷¿¡ ³õ°Å³ª µÎ ÆÄÀÏÀ» ÇÑ ¹ø¿¡ ³õÀ¸¸é ºó Ä­ºÎÅÍ ¼ø¼­´ë·Î Ã¤¿ò
+        ; GUI ë¹ˆ ê³³ì— ë†“ê±°ë‚˜ ë‘ íŒŒì¼ì„ í•œ ë²ˆì— ë†“ìœ¼ë©´ ë¹ˆ ì¹¸ë¶€í„° ìˆœì„œëŒ€ë¡œ ì±„ì›€
         for _, path in files
         {
             if (SSOK_CardCompareUsePath = "")
@@ -12080,7 +12349,7 @@ SSOK_Expense_CardCompare_HandleDrop(dropText, targetControl := "")
             }
             else
             {
-                ; µÎ Ä­ÀÌ ¸ğµÎ Ã¡À» ¶§ ÇÑ ÆÄÀÏÀ» ´Ù½Ã µå·ÓÇÏ¸é Ã¹ ¹øÂ° Ä­ ±³Ã¼
+                ; ë‘ ì¹¸ì´ ëª¨ë‘ ì°¼ì„ ë•Œ í•œ íŒŒì¼ì„ ë‹¤ì‹œ ë“œë¡­í•˜ë©´ ì²« ë²ˆì§¸ ì¹¸ êµì²´
                 SSOK_CardCompareUsePath := path
                 GuiControl, SSOKCardCompare:, SSOK_CardCompareUsePath, %path%
             }
@@ -12092,7 +12361,7 @@ SSOK_Expense_CardCompare_HandleDrop(dropText, targetControl := "")
 
 
 ; ============================================================================
-; ¾÷¹«ÃßÁøºñ°ø°³ - ½ÇÁ¦ º¯È¯
+; ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ - ì‹¤ì œ ë³€í™˜
 ; ============================================================================
 
 SSOK_Expense_WorkPublic_Preflight(templatePath, sourcePath, ByRef report, ByRef errMsg)
@@ -12105,70 +12374,70 @@ SSOK_Expense_WorkPublic_Preflight(templatePath, sourcePath, ByRef report, ByRef 
 
     if (templatePath = "" || !FileExist(templatePath))
     {
-        errMsg := "A °ø°³ ¼­½Ä ExcelÀ» È®ÀÎÇØ ÁÖ¼¼¿ä."
+        errMsg := "A ê³µê°œ ì„œì‹ Excelì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
         return false
     }
 
     if (sourcePath = "" || !FileExist(sourcePath))
     {
-        errMsg := "B ¿øº»ÀÚ·á ExcelÀ» È®ÀÎÇØ ÁÖ¼¼¿ä."
+        errMsg := "B ì›ë³¸ìë£Œ Excelì„ í™•ì¸í•´ ì£¼ì„¸ìš”."
         return false
     }
 
     if !RegExMatch(templatePath, "i)\.(xlsx|xls)$")
     {
-        errMsg := "A °ø°³ ¼­½ÄÀº Excel ÆÄÀÏ(.xlsx ¶Ç´Â .xls)ÀÌ¾î¾ß ÇÕ´Ï´Ù."
+        errMsg := "A ê³µê°œ ì„œì‹ì€ Excel íŒŒì¼(.xlsx ë˜ëŠ” .xls)ì´ì–´ì•¼ í•©ë‹ˆë‹¤."
         return false
     }
 
     if !RegExMatch(sourcePath, "i)\.(xlsx|xls)$")
     {
-        errMsg := "B ¿øº»ÀÚ·áÀº Excel ÆÄÀÏ(.xlsx ¶Ç´Â .xls)ÀÌ¾î¾ß ÇÕ´Ï´Ù."
+        errMsg := "B ì›ë³¸ìë£Œì€ Excel íŒŒì¼(.xlsx ë˜ëŠ” .xls)ì´ì–´ì•¼ í•©ë‹ˆë‹¤."
         return false
     }
 
     if (SSOK_Expense_WorkPublic_NormalizePath(templatePath) = SSOK_Expense_WorkPublic_NormalizePath(sourcePath))
     {
-        errMsg := "A¿Í B¿¡ °°Àº ÆÄÀÏÀ» ¼±ÅÃÇß½À´Ï´Ù.`n¼­·Î ´Ù¸¥ Excel ÆÄÀÏÀ» ¼±ÅÃÇØ ÁÖ¼¼¿ä."
+        errMsg := "Aì™€ Bì— ê°™ì€ íŒŒì¼ì„ ì„ íƒí–ˆìŠµë‹ˆë‹¤.`nì„œë¡œ ë‹¤ë¥¸ Excel íŒŒì¼ì„ ì„ íƒí•´ ì£¼ì„¸ìš”."
         return false
     }
 
     aInfo := SSOK_Expense_WorkPublic_GetWorkbookInfo(templatePath, aErr)
     if !IsObject(aInfo)
     {
-        errMsg := "A °ø°³ ¼­½Ä È®ÀÎ ½ÇÆĞ:`n" . aErr
+        errMsg := "A ê³µê°œ ì„œì‹ í™•ì¸ ì‹¤íŒ¨:`n" . aErr
         return false
     }
 
     bInfo := SSOK_Expense_WorkPublic_GetWorkbookInfo(sourcePath, bErr)
     if !IsObject(bInfo)
     {
-        errMsg := "B ¿øº»ÀÚ·á È®ÀÎ ½ÇÆĞ:`n" . bErr
+        errMsg := "B ì›ë³¸ìë£Œ í™•ì¸ ì‹¤íŒ¨:`n" . bErr
         return false
     }
 
     outputPath := SSOK_Expense_WorkPublic_BuildOutputPath(templatePath, sourcePath)
 
-    report := "»çÀüÁ¡°ËÀÌ ¿Ï·áµÇ¾ú½À´Ï´Ù."
-    report .= "`n`n[A] °ø°³ ¼­½Ä"
-    report .= "`n- ÆÄÀÏ: " . aInfo.fileName
-    report .= "`n- ½ÃÆ®: " . aInfo.sheetCount . "°³"
-    report .= "`n- ±¸Á¶: " . aInfo.sheetSummary
+    report := "ì‚¬ì „ì ê²€ì´ ì™„ë£Œë˜ì—ˆìŠµë‹ˆë‹¤."
+    report .= "`n`n[A] ê³µê°œ ì„œì‹"
+    report .= "`n- íŒŒì¼: " . aInfo.fileName
+    report .= "`n- ì‹œíŠ¸: " . aInfo.sheetCount . "ê°œ"
+    report .= "`n- êµ¬ì¡°: " . aInfo.sheetSummary
 
-    report .= "`n`n[B] °Å·¡Ã³º° ½ÇÀû"
-    report .= "`n- ÆÄÀÏ: " . bInfo.fileName
-    report .= "`n- ½ÃÆ®: " . bInfo.sheetCount . "°³"
-    report .= "`n- ±¸Á¶: " . bInfo.sheetSummary
+    report .= "`n`n[B] ê±°ë˜ì²˜ë³„ ì‹¤ì "
+    report .= "`n- íŒŒì¼: " . bInfo.fileName
+    report .= "`n- ì‹œíŠ¸: " . bInfo.sheetCount . "ê°œ"
+    report .= "`n- êµ¬ì¡°: " . bInfo.sheetSummary
 
-    report .= "`n`n[ÀÛ¼º ±ÔÄ¢]"
-    report .= "`n- °Å·¡Ã³º° ½ÇÀûÀÇ °¡Àå ÃÖ±Ù ¿ùÀ» ÇØ´ç¿ù·Î »ç¿ë"
-    report .= "`n- »ç¿ë½Ã°£ / ÁıÇà´ë»óÀº °ø¶õ"
-    report .= "`n- ¿¹»ê¾×Àº ¼öÁ¤ÇÏÁö ¾ÊÀ½"
-    report .= "`n- Àü¿ù±îÁö »ç¿ë½ÇÀûÀº ¼­½ÄÀÇ ±âÁ¸ ´©°è¸¦ »ç¿ë"
+    report .= "`n`n[ì‘ì„± ê·œì¹™]"
+    report .= "`n- ê±°ë˜ì²˜ë³„ ì‹¤ì ì˜ ê°€ì¥ ìµœê·¼ ì›”ì„ í•´ë‹¹ì›”ë¡œ ì‚¬ìš©"
+    report .= "`n- ì‚¬ìš©ì‹œê°„ / ì§‘í–‰ëŒ€ìƒì€ ê³µë€"
+    report .= "`n- ì˜ˆì‚°ì•¡ì€ ìˆ˜ì •í•˜ì§€ ì•ŠìŒ"
+    report .= "`n- ì „ì›”ê¹Œì§€ ì‚¬ìš©ì‹¤ì ì€ ì„œì‹ì˜ ê¸°ì¡´ ëˆ„ê³„ë¥¼ ì‚¬ìš©"
 
-    report .= "`n`n[¿¹Á¤ °á°úÆÄÀÏ]"
+    report .= "`n`n[ì˜ˆì • ê²°ê³¼íŒŒì¼]"
     report .= "`n" . outputPath
-    report .= "`n`n¿øº» A/B ÆÄÀÏÀº ¼öÁ¤ÇÏÁö ¾Ê½À´Ï´Ù."
+    report .= "`n`nì›ë³¸ A/B íŒŒì¼ì€ ìˆ˜ì •í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤."
 
     return true
 }
@@ -12206,11 +12475,11 @@ SSOK_Expense_WorkPublic_GetWorkbookInfo(path, ByRef errMsg)
             if (sheetSummary != "")
                 sheetSummary .= " / "
 
-            sheetSummary .= ws.Name . " " . rowCount . "Çà¡¿" . colCount . "¿­"
+            sheetSummary .= ws.Name . " " . rowCount . "í–‰Ã—" . colCount . "ì—´"
         }
 
         if (sheetSummary = "")
-            sheetSummary := "»ç¿ë ½ÃÆ® ¾øÀ½"
+            sheetSummary := "ì‚¬ìš© ì‹œíŠ¸ ì—†ìŒ"
 
         return {fileName:fileName
             , sheetCount:sheetCount
@@ -12259,11 +12528,11 @@ SSOK_Expense_WorkPublic_BuildOutputPath(templatePath, sourcePath, currentMonth :
     if (currentMonth != "" && StrLen(currentMonth) >= 6)
     {
         monthNum := SubStr(currentMonth, 5, 2) + 0
-        return sourceDir . "\¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª(" . monthNum . "¿ù)." . ext
+        return sourceDir . "\ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­(" . monthNum . "ì›”)." . ext
     }
 
-    ; ½ÇÁ¦ »ç¿ë¿ùÀ» ÀĞ±â ÀüÀÇ ÀÓ½Ã °æ·Î
-    return sourceDir . "\" . sourceBase . "_¾÷¹«ÃßÁøºñ°ø°³." . ext
+    ; ì‹¤ì œ ì‚¬ìš©ì›”ì„ ì½ê¸° ì „ì˜ ì„ì‹œ ê²½ë¡œ
+    return sourceDir . "\" . sourceBase . "_ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ." . ext
 }
 
 SSOK_Expense_WorkPublic_NormalizePath(path)
@@ -12292,7 +12561,7 @@ SSOK_Expense_WorkPublic_ReadReferenceValues(xlRef, templatePath, ByRef budgetAmo
         layout := SSOK_Expense_WorkPublic_FindActualTemplateLayout(wbRef, layoutErr)
         if !IsObject(layout)
         {
-            errMsg := "A °ø°³¼­½Ä¿¡¼­ ¿¹»ê¾×/Àü¿ù±îÁö À§Ä¡¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.`n`n" . layoutErr
+            errMsg := "A ê³µê°œì„œì‹ì—ì„œ ì˜ˆì‚°ì•¡/ì „ì›”ê¹Œì§€ ìœ„ì¹˜ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . layoutErr
             return false
         }
 
@@ -12300,14 +12569,14 @@ SSOK_Expense_WorkPublic_ReadReferenceValues(xlRef, templatePath, ByRef budgetAmo
 
         budgetAmount := SSOK_Expense_WorkPublic_Amount(wsRef.Cells(layout.budgetRow, layout.budgetCol).Value2)
 
-        ; A °ø°³¼­½Ä¿¡¼­ °¡Á®¿Ã Àü¿ù±îÁö ½ÇÀû = ±âÁ¸ ´©°è°ª
+        ; A ê³µê°œì„œì‹ì—ì„œ ê°€ì ¸ì˜¬ ì „ì›”ê¹Œì§€ ì‹¤ì  = ê¸°ì¡´ ëˆ„ê³„ê°’
         priorAmount := SSOK_Expense_WorkPublic_Amount(wsRef.Cells(layout.budgetRow, layout.cumCol).Value2)
 
         return true
     }
     catch e
     {
-        errMsg := "A °ø°³¼­½Ä Âü°í°ªÀ» ÀĞ´Â Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù.`n`n" . e.Message
+        errMsg := "A ê³µê°œì„œì‹ ì°¸ê³ ê°’ì„ ì½ëŠ” ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤.`n`n" . e.Message
         return false
     }
     finally
@@ -12347,7 +12616,7 @@ SSOK_Expense_WorkPublic_GetMonthList(rows)
     if (monthText = "")
         return months
 
-    ; YYYYMM ¼ıÀÚ ¿À¸§Â÷¼ø: 202608 -> 202609 -> ...
+    ; YYYYMM ìˆ«ì ì˜¤ë¦„ì°¨ìˆœ: 202608 -> 202609 -> ...
     Sort, monthText, N
 
     for _, ym in StrSplit(monthText, "`n")
@@ -12373,12 +12642,12 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
     wbSource := ""
     wbCard := ""
     wbOut := ""
-    stage := "ÁØºñ"
+    stage := "ì¤€ë¹„"
     outputPath := ""
 
     try
     {
-        stage := "Excel ½ÇÇà"
+        stage := "Excel ì‹¤í–‰"
         xl := ComObjCreate("Excel.Application")
         xl.Visible := false
         xl.DisplayAlerts := false
@@ -12386,40 +12655,40 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
         xl.AskToUpdateLinks := false
         try xl.AutomationSecurity := 3
 
-        stage := "B ¿øº»ÀÚ·á ¿­±â"
+        stage := "B ì›ë³¸ìë£Œ ì—´ê¸°"
         wbSource := xl.Workbooks.Open(sourcePath, 0, true)
 
-        stage := "B ¿øº»ÀÚ·á Çü½Ä ÆÇº° ¹× ÀĞ±â"
+        stage := "B ì›ë³¸ìë£Œ í˜•ì‹ íŒë³„ ë° ì½ê¸°"
         if !SSOK_Expense_WorkPublic_ReadActualSource(wbSource, sourceRows, sourceInfo, sourceErr)
         {
-            errMsg := "B ¿øº»ÀÚ·á¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù.`n`n" . sourceErr
+            errMsg := "B ì›ë³¸ìë£Œë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . sourceErr
             return false
         }
 
         ; ---------------------------------------------------------
-        ; C Ä«µå ½ÂÀÎ³»¿ªÀÌ ÀÖÀ¸¸é ½ÂÀÎ½Ã°£À» ÀĞ¾î B ÀÚ·áÀÇ ½Ã°£º¸´Ù ¿ì¼± Àû¿ë
-        ; ¸ÅÄª ±âÁØ: ±İ¾× + »ç¿ëÃ³, Áßº¹ ÈÄº¸´Â °°Àº ³¯Â¥ ¿ì¼±
+        ; C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ì´ ìˆìœ¼ë©´ ìŠ¹ì¸ì‹œê°„ì„ ì½ì–´ B ìë£Œì˜ ì‹œê°„ë³´ë‹¤ ìš°ì„  ì ìš©
+        ; ë§¤ì¹­ ê¸°ì¤€: ê¸ˆì•¡ + ì‚¬ìš©ì²˜, ì¤‘ë³µ í›„ë³´ëŠ” ê°™ì€ ë‚ ì§œ ìš°ì„ 
         ; ---------------------------------------------------------
         if FileExist(cardPath)
         {
-            stage := "C Ä«µå ½ÂÀÎ³»¿ª ¿­±â"
+            stage := "C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ ì—´ê¸°"
             wbCard := xl.Workbooks.Open(cardPath, 0, true)
 
-            stage := "C Ä«µå ½ÂÀÎ³»¿ª ÀĞ±â"
+            stage := "C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ ì½ê¸°"
             if !SSOK_Expense_WorkPublic_ReadCardApprovals(wbCard, cardApprovals, cardErr)
             {
                 errMsg := cardErr
                 return false
             }
 
-            stage := "C ½ÂÀÎ½Ã°£ ¸ÅÄª"
+            stage := "C ìŠ¹ì¸ì‹œê°„ ë§¤ì¹­"
             SSOK_WorkPublicCardTimeMatched := SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(sourceRows, cardApprovals)
 
             wbCard.Close(false)
             wbCard := ""
         }
 
-        ; B ¿øº» ³»¿ëÀº sourceRows¿¡ ¸ğµÎ ÀĞ¾úÀ¸¹Ç·Î ¿©±â¼­ ´İ¾Æ Excel ºÎ´ãÀ» ÁÙÀÓ
+        ; B ì›ë³¸ ë‚´ìš©ì€ sourceRowsì— ëª¨ë‘ ì½ì—ˆìœ¼ë¯€ë¡œ ì—¬ê¸°ì„œ ë‹«ì•„ Excel ë¶€ë‹´ì„ ì¤„ì„
         if IsObject(wbSource)
         {
             wbSource.Close(false)
@@ -12427,8 +12696,8 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
         }
 
         ; ---------------------------------------------------------
-        ; A °ø°³¼­½ÄÀº Ãâ·Â¿ë ¼­½ÄÀ¸·Î »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
-        ; A¿¡¼­ °¡Á®¿À´Â °ªÀº ¿¹»ê¾× / Àü¿ù±îÁö »ç¿ë½ÇÀû µÎ °¡Áö»ÓÀÔ´Ï´Ù.
+        ; A ê³µê°œì„œì‹ì€ ì¶œë ¥ìš© ì„œì‹ìœ¼ë¡œ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+        ; Aì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê°’ì€ ì˜ˆì‚°ì•¡ / ì „ì›”ê¹Œì§€ ì‚¬ìš©ì‹¤ì  ë‘ ê°€ì§€ë¿ì…ë‹ˆë‹¤.
         ; ---------------------------------------------------------
         hasReferenceA := FileExist(templatePath)
         refBudget := ""
@@ -12436,7 +12705,7 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
 
         if (hasReferenceA)
         {
-            stage := "A °ø°³¼­½Ä Âü°í°ª ÀĞ±â"
+            stage := "A ê³µê°œì„œì‹ ì°¸ê³ ê°’ ì½ê¸°"
             if !SSOK_Expense_WorkPublic_ReadReferenceValues(xl, templatePath, refBudget, refPrior, refErr)
             {
                 errMsg := refErr
@@ -12445,36 +12714,36 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
         }
 
         ; ---------------------------------------------------------
-        ; ¿øº»¿¡ ÀÖ´Â ¸ğµç ¿ùÀ» ÃßÃâÇØ¼­ ¿À·¡µÈ ¿ùºÎÅÍ ¼ø¼­´ë·Î ÀÛ¼º
-        ; ¿¹: 202608, 202609 -> 8¿ù ÆÄÀÏ + 9¿ù ÆÄÀÏ ¸ğµÎ »ı¼º
+        ; ì›ë³¸ì— ìˆëŠ” ëª¨ë“  ì›”ì„ ì¶”ì¶œí•´ì„œ ì˜¤ë˜ëœ ì›”ë¶€í„° ìˆœì„œëŒ€ë¡œ ì‘ì„±
+        ; ì˜ˆ: 202608, 202609 -> 8ì›” íŒŒì¼ + 9ì›” íŒŒì¼ ëª¨ë‘ ìƒì„±
         ; ---------------------------------------------------------
         months := SSOK_Expense_WorkPublic_GetMonthList(sourceRows)
 
         if (!IsObject(months) || !months.Length())
         {
-            errMsg := "B ¿øº»ÀÚ·á¿¡¼­ ÀÛ¼ºÇÒ ¾÷¹«ÃßÁøºñ »ç¿ë¿ùÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+            errMsg := "B ì›ë³¸ìë£Œì—ì„œ ì‘ì„±í•  ì—…ë¬´ì¶”ì§„ë¹„ ì‚¬ìš©ì›”ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return false
         }
 
-        ; Ã¹ ´ŞÀº »ç¿ëÀÚ°¡ ³ÖÀº A ¼­½ÄÀÌ ÀÖÀ¸¸é ±×°ÍÀ» »ç¿ë.
-        ; A°¡ ¾øÀ¸¸é ³»Àå ±âº»¼­½ÄÀ» »ç¿ë.
-        ; µÎ ¹øÂ° ´ŞºÎÅÍ´Â ¹Ù·Î ¾Õ¿¡¼­ »ı¼ºÇÑ ¿ùº° ÆÄÀÏÀ» ´ÙÀ½ ´ŞÀÇ ¼­½ÄÀ¸·Î ÀÌ¾î¼­ »ç¿ëÇÕ´Ï´Ù.
-        ; °á°ú ExcelÀÇ ¼­½ÄÀº Ç×»ó ³»Àå ±âº»¼­½ÄÀ» »ç¿ëÇÕ´Ï´Ù.
-        ; A´Â ¿¹»ê¾×/Àü¿ù±îÁö °ª¸¸ Âü°íÇÕ´Ï´Ù.
+        ; ì²« ë‹¬ì€ ì‚¬ìš©ìê°€ ë„£ì€ A ì„œì‹ì´ ìˆìœ¼ë©´ ê·¸ê²ƒì„ ì‚¬ìš©.
+        ; Aê°€ ì—†ìœ¼ë©´ ë‚´ì¥ ê¸°ë³¸ì„œì‹ì„ ì‚¬ìš©.
+        ; ë‘ ë²ˆì§¸ ë‹¬ë¶€í„°ëŠ” ë°”ë¡œ ì•ì—ì„œ ìƒì„±í•œ ì›”ë³„ íŒŒì¼ì„ ë‹¤ìŒ ë‹¬ì˜ ì„œì‹ìœ¼ë¡œ ì´ì–´ì„œ ì‚¬ìš©í•©ë‹ˆë‹¤.
+        ; ê²°ê³¼ Excelì˜ ì„œì‹ì€ í•­ìƒ ë‚´ì¥ ê¸°ë³¸ì„œì‹ì„ ì‚¬ìš©í•©ë‹ˆë‹¤.
+        ; AëŠ” ì˜ˆì‚°ì•¡/ì „ì›”ê¹Œì§€ ê°’ë§Œ ì°¸ê³ í•©ë‹ˆë‹¤.
         runningCum := 0
         firstMonth := true
         generatedPaths := []
 
         for _, currentMonth in months
         {
-            stage := currentMonth . "¿ù ÀÚ·á ÁØºñ"
+            stage := currentMonth . "ì›” ìë£Œ ì¤€ë¹„"
 
             currentRows := []
             summary := {}
-            summary["È¸ÀÇºñ"] := 0
-            summary["À§¹®°İ·Á"] := 0
-            summary["°æÁ¶»çºñ"] := 0
-            summary["¹°Ç°±âÅ¸"] := 0
+            summary["íšŒì˜ë¹„"] := 0
+            summary["ìœ„ë¬¸ê²©ë ¤"] := 0
+            summary["ê²½ì¡°ì‚¬ë¹„"] := 0
+            summary["ë¬¼í’ˆê¸°íƒ€"] := 0
 
             for _, row in sourceRows
             {
@@ -12486,7 +12755,7 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
                 if summary.HasKey(row.category)
                     summary[row.category] += row.amount
                 else
-                    summary["¹°Ç°±âÅ¸"] += row.amount
+                    summary["ë¬¼í’ˆê¸°íƒ€"] += row.amount
             }
 
             if (!currentRows.Length())
@@ -12497,47 +12766,47 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
             monthOutputPath := SSOK_Expense_WorkPublic_BuildOutputPath(templatePath, sourcePath, currentMonth)
 
             ; -----------------------------------------------------
-            ; ÇØ´ç ¿ù °á°úÆÄÀÏ ¸¸µé±â
-            ; A °ø°³¼­½Ä À¯¹«¿Í °ü°è¾øÀÌ Ç×»ó ³»Àå ±âº»¼­½ÄÀ» »ç¿ëÇÕ´Ï´Ù.
+            ; í•´ë‹¹ ì›” ê²°ê³¼íŒŒì¼ ë§Œë“¤ê¸°
+            ; A ê³µê°œì„œì‹ ìœ ë¬´ì™€ ê´€ê³„ì—†ì´ í•­ìƒ ë‚´ì¥ ê¸°ë³¸ì„œì‹ì„ ì‚¬ìš©í•©ë‹ˆë‹¤.
             ; -----------------------------------------------------
-            stage := currentMonth . "¿ù °á°úÆÄÀÏ ¸¸µé±â"
+            stage := currentMonth . "ì›” ê²°ê³¼íŒŒì¼ ë§Œë“¤ê¸°"
 
             if FileExist(monthOutputPath)
             {
                 FileDelete, %monthOutputPath%
                 if FileExist(monthOutputPath)
                 {
-                    errMsg := "±âÁ¸ °á°úÆÄÀÏÀ» Áö¿ìÁö ¸øÇß½À´Ï´Ù.`nÆÄÀÏÀÌ ¿­·Á ÀÖ´ÂÁö È®ÀÎÇØ ÁÖ¼¼¿ä.`n`n" . monthOutputPath
+                    errMsg := "ê¸°ì¡´ ê²°ê³¼íŒŒì¼ì„ ì§€ìš°ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`níŒŒì¼ì´ ì—´ë ¤ ìˆëŠ”ì§€ í™•ì¸í•´ ì£¼ì„¸ìš”.`n`n" . monthOutputPath
                     return false
                 }
             }
 
-            stage := currentMonth . "¿ù ³»Àå ±âº»¼­½Ä ¸¸µé±â"
+            stage := currentMonth . "ì›” ë‚´ì¥ ê¸°ë³¸ì„œì‹ ë§Œë“¤ê¸°"
             if !SSOK_Expense_WorkPublic_CreateBuiltInTemplate(monthOutputPath, templateErr)
             {
-                errMsg := "³»Àå ±âº»¼­½ÄÀ» ¸¸µéÁö ¸øÇß½À´Ï´Ù.`n`n" . templateErr
+                errMsg := "ë‚´ì¥ ê¸°ë³¸ì„œì‹ì„ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . templateErr
                 return false
             }
 
             ; -----------------------------------------------------
-            ; ÇØ´ç ¿ù ¼­½Ä ÀÛ¼º
+            ; í•´ë‹¹ ì›” ì„œì‹ ì‘ì„±
             ; -----------------------------------------------------
-            stage := currentMonth . "¿ù ¾÷¹«ÃßÁøºñ ¼­½Ä ¿­±â"
+            stage := currentMonth . "ì›” ì—…ë¬´ì¶”ì§„ë¹„ ì„œì‹ ì—´ê¸°"
             wbOut := xl.Workbooks.Open(monthOutputPath, 0, false)
 
-            stage := currentMonth . "¿ù ½ÇÁ¦ ¼­½Ä ±¸Á¶ È®ÀÎ"
+            stage := currentMonth . "ì›” ì‹¤ì œ ì„œì‹ êµ¬ì¡° í™•ì¸"
             layout := SSOK_Expense_WorkPublic_FindActualTemplateLayout(wbOut, layoutErr)
 
             if !IsObject(layout)
             {
-                errMsg := "¾÷¹«ÃßÁøºñ ¼­½ÄÀÇ ÀÛ¼º À§Ä¡¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.`n`n" . layoutErr
+                errMsg := "ì—…ë¬´ì¶”ì§„ë¹„ ì„œì‹ì˜ ì‘ì„± ìœ„ì¹˜ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . layoutErr
                 return false
             }
 
             ws := layout.ws
 
-            ; A¿¡¼­ °¡Á®¿À´Â °ªÀº ¿¹»ê¾× / Àü¿ù±îÁö »ç¿ë½ÇÀû»ÓÀÔ´Ï´Ù.
-            ; A°¡ ¾øÀ¸¸é ¸ğµç ¿ùÀÇ Àü¿ù±îÁö´Â °ø¶õ Ã³¸®ÇÕ´Ï´Ù.
+            ; Aì—ì„œ ê°€ì ¸ì˜¤ëŠ” ê°’ì€ ì˜ˆì‚°ì•¡ / ì „ì›”ê¹Œì§€ ì‚¬ìš©ì‹¤ì ë¿ì…ë‹ˆë‹¤.
+            ; Aê°€ ì—†ìœ¼ë©´ ëª¨ë“  ì›”ì˜ ì „ì›”ê¹Œì§€ëŠ” ê³µë€ ì²˜ë¦¬í•©ë‹ˆë‹¤.
             if (!hasReferenceA)
                 prevCum := 0
             else if (firstMonth)
@@ -12549,34 +12818,34 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
             for _, row in currentRows
                 currentTotal += row.amount
 
-            ; Ä«Å×°í¸®º° ¼­½Ä ºóÄ­ ¼ö È®ÀÎ
+            ; ì¹´í…Œê³ ë¦¬ë³„ ì„œì‹ ë¹ˆì¹¸ ìˆ˜ í™•ì¸
             if !SSOK_Expense_WorkPublic_CheckActualCapacity(layout, currentRows, capacityErr)
             {
-                errMsg := currentMonth . "¿ù: " . capacityErr
+                errMsg := currentMonth . "ì›”: " . capacityErr
                 return false
             }
 
-            stage := currentMonth . "¿ù ±âÁ¸ »ç¿ë³»¿ª Áö¿ì±â"
+            stage := currentMonth . "ì›” ê¸°ì¡´ ì‚¬ìš©ë‚´ì—­ ì§€ìš°ê¸°"
             SSOK_Expense_WorkPublic_ClearActualDetail(ws, layout)
 
-            stage := currentMonth . "¿ù »ç¿ë³»¿ª ÀÛ¼º"
+            stage := currentMonth . "ì›” ì‚¬ìš©ë‚´ì—­ ì‘ì„±"
             SSOK_Expense_WorkPublic_WriteActualDetail(ws, layout, currentRows)
 
-            stage := currentMonth . "¿ù À¯Çüº° »ç¿ëÇöÈ² ÀÛ¼º"
+            stage := currentMonth . "ì›” ìœ í˜•ë³„ ì‚¬ìš©í˜„í™© ì‘ì„±"
             SSOK_Expense_WorkPublic_WriteActualTypeSummary(ws, layout, summary, currentTotal)
 
-            stage := currentMonth . "¿ù ÁıÇàÃÑ°ı ÀÛ¼º"
+            stage := currentMonth . "ì›” ì§‘í–‰ì´ê´„ ì‘ì„±"
 
-            ; A°¡ ÀÖÀ¸¸é ¿¹»ê¾×Àº A °ª¸¸ °¡Á®¿Í ÇöÀç ³»Àå¼­½Ä¿¡ Àû¿ëÇÕ´Ï´Ù.
+            ; Aê°€ ìˆìœ¼ë©´ ì˜ˆì‚°ì•¡ì€ A ê°’ë§Œ ê°€ì ¸ì™€ í˜„ì¬ ë‚´ì¥ì„œì‹ì— ì ìš©í•©ë‹ˆë‹¤.
             if (hasReferenceA && refBudget != "")
                 ws.Cells(layout.budgetRow, layout.budgetCol).Value2 := refBudget
 
-            ; A°¡ ¾øÀ¸¸é ¿¹»ê¾×/Àü¿ù±îÁö °ø¶õ.
-            ; A°¡ ÀÖÀ¸¸é Ã¹ ´ŞÀº AÀÇ Àü¿ù±îÁö, ÀÌÈÄ ´ŞÀº ¾Õ ´Ş ´©°è¸¦ Àü¿ù±îÁö·Î »ç¿ë.
+            ; Aê°€ ì—†ìœ¼ë©´ ì˜ˆì‚°ì•¡/ì „ì›”ê¹Œì§€ ê³µë€.
+            ; Aê°€ ìˆìœ¼ë©´ ì²« ë‹¬ì€ Aì˜ ì „ì›”ê¹Œì§€, ì´í›„ ë‹¬ì€ ì• ë‹¬ ëˆ„ê³„ë¥¼ ì „ì›”ê¹Œì§€ë¡œ ì‚¬ìš©.
             noReferenceA := !hasReferenceA
             SSOK_Expense_WorkPublic_WriteActualOverall(ws, layout, currentMonth, prevCum, currentTotal, noReferenceA)
 
-            ; A ¹ÌÀÔ·Â ½Ã ÀúÀå Á÷Àü¿¡µµ ¿¹»ê¾×/Àü¿ù½ÇÀûÀ» ÃÖÁ¾ °­Á¦ °ø¶õ
+            ; A ë¯¸ì…ë ¥ ì‹œ ì €ì¥ ì§ì „ì—ë„ ì˜ˆì‚°ì•¡/ì „ì›”ì‹¤ì ì„ ìµœì¢… ê°•ì œ ê³µë€
             if (!hasReferenceA)
             {
                 try ws.Cells(layout.budgetRow, layout.budgetCol).ClearContents()
@@ -12585,10 +12854,10 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
                 try ws.Cells(layout.budgetRow, layout.priorCol).Value2 := ""
             }
 
-            ; ÀÛ¾÷ Áß ÀÚµ¿°è»êÀ» ²¨ µÎ¾úÀ¸¹Ç·Î ÀúÀå Á÷Àü¿¡ ÇØ´ç ½ÃÆ®¸¸ ÇÑ ¹ø °è»ê
+            ; ì‘ì—… ì¤‘ ìë™ê³„ì‚°ì„ êº¼ ë‘ì—ˆìœ¼ë¯€ë¡œ ì €ì¥ ì§ì „ì— í•´ë‹¹ ì‹œíŠ¸ë§Œ í•œ ë²ˆ ê³„ì‚°
             try ws.Calculate()
 
-            stage := currentMonth . "¿ù °á°ú ÀúÀå"
+            stage := currentMonth . "ì›” ê²°ê³¼ ì €ì¥"
             wbOut.Save()
             wbOut.Close(false)
             wbOut := ""
@@ -12597,30 +12866,30 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
             generatedPaths.Push(monthOutputPath)
             SSOK_WorkPublicGeneratedPaths.Push(monthOutputPath)
 
-            ; ´ÙÀ½ ´Şµµ ³»Àå ±âº»¼­½ÄÀ» »õ·Î »ç¿ëÇÏ°í,
-            ; °ªÀº runningCumÀ¸·Î¸¸ ÀÌ¾î°©´Ï´Ù.
+            ; ë‹¤ìŒ ë‹¬ë„ ë‚´ì¥ ê¸°ë³¸ì„œì‹ì„ ìƒˆë¡œ ì‚¬ìš©í•˜ê³ ,
+            ; ê°’ì€ runningCumìœ¼ë¡œë§Œ ì´ì–´ê°‘ë‹ˆë‹¤.
             outputPath := monthOutputPath
             firstMonth := false
         }
 
         if (!generatedPaths.Length())
         {
-            errMsg := "B ¿øº»ÀÚ·á¿¡¼­ ÀÛ¼ºÇÒ ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ªÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+            errMsg := "B ì›ë³¸ìë£Œì—ì„œ ì‘ì„±í•  ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             return false
         }
 
-        ; ¿ùº° °á°úÆÄÀÏÀÌ ½ÇÁ¦·Î ¸ğµÎ »ı¼ºµÇ¾ú´ÂÁö ÃÖÁ¾ È®ÀÎ
+        ; ì›”ë³„ ê²°ê³¼íŒŒì¼ì´ ì‹¤ì œë¡œ ëª¨ë‘ ìƒì„±ë˜ì—ˆëŠ”ì§€ ìµœì¢… í™•ì¸
         for _, generatedPath in generatedPaths
         {
             if !FileExist(generatedPath)
             {
-                errMsg := "¿ùº° ¾÷¹«ÃßÁøºñ °á°úÆÄÀÏ »ı¼º È®ÀÎ¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n`n" . generatedPath
+                errMsg := "ì›”ë³„ ì—…ë¬´ì¶”ì§„ë¹„ ê²°ê³¼íŒŒì¼ ìƒì„± í™•ì¸ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`n`n" . generatedPath
                 return false
             }
         }
 
-        ; ¿Ï·á ÆË¾÷Àº ¶ç¿ìÁö ¾ÊÁö¸¸ ³»ºÎ »óÅÂ¿ëÀ¸·Î »ı¼º °á°ú¸¦ ³²±è
-        resultReport := generatedPaths.Length() . "°³¿ù ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª ÀÛ¼º ¿Ï·á"
+        ; ì™„ë£Œ íŒì—…ì€ ë„ìš°ì§€ ì•Šì§€ë§Œ ë‚´ë¶€ ìƒíƒœìš©ìœ¼ë¡œ ìƒì„± ê²°ê³¼ë¥¼ ë‚¨ê¹€
+        resultReport := generatedPaths.Length() . "ê°œì›” ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ ì‘ì„± ì™„ë£Œ"
         for _, path in generatedPaths
             resultReport .= "`n" . path
 
@@ -12628,8 +12897,8 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
     }
     catch e
     {
-        errMsg := "¾÷¹«ÃßÁøºñ °ø°³ÀÚ·á ÀÛ¼º Áß ¿À·ù°¡ ¹ß»ıÇß½À´Ï´Ù."
-        errMsg .= "`n`n¿À·ù ´Ü°è: " . stage
+        errMsg := "ì—…ë¬´ì¶”ì§„ë¹„ ê³µê°œìë£Œ ì‘ì„± ì¤‘ ì˜¤ë¥˜ê°€ ë°œìƒí–ˆìŠµë‹ˆë‹¤."
+        errMsg .= "`n`nì˜¤ë¥˜ ë‹¨ê³„: " . stage
         errMsg .= "`n`n" . e.Message
         return false
     }
@@ -12668,9 +12937,9 @@ SSOK_Expense_WorkPublic_ConvertCore(templatePath, sourcePath, cardPath, ByRef ou
 
 
 ; ============================================================================
-; ¾÷¹«ÃßÁøºñ°ø°³ - ½ÇÁ¦ ¾÷·Îµå ÆÄÀÏ ±¸Á¶ Àü¿ë
-; A: "1 ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª.xlsx" (ÀÌÀü ´Ş °ø°³ ¼­½Ä)
-; B: "¿¹»ê°Å·¡Ã³º°½ÇÀû(¿øÀÎÇàÀ§)" (ÇØ´ç¿ù ÁıÇàÀÚ·á)
+; ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ - ì‹¤ì œ ì—…ë¡œë“œ íŒŒì¼ êµ¬ì¡° ì „ìš©
+; A: "1 ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­.xlsx" (ì´ì „ ë‹¬ ê³µê°œ ì„œì‹)
+; B: "ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì (ì›ì¸í–‰ìœ„)" (í•´ë‹¹ì›” ì§‘í–‰ìë£Œ)
 ; ============================================================================
 
 SSOK_Expense_WorkPublic_ReadCardApprovals(wb, ByRef approvals, ByRef errMsg)
@@ -12685,8 +12954,8 @@ SSOK_Expense_WorkPublic_ReadCardApprovals(wb, ByRef approvals, ByRef errMsg)
         if !SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, headerRow, cols)
             continue
 
-        ; ¼Óµµ°³¼±: ±İ¾×/»ç¿ëÃ³ ¿­Àº ÀÌ¹Ì Çì´õ Å½»ö¿¡¼­ È®ÀÎµÊ
-        ; ½ÇÁ¦ µ¥ÀÌÅÍ°¡ ÀÖ´Â ¸¶Áö¸· ÇàÀ» Á÷Á¢ °è»ê
+        ; ì†ë„ê°œì„ : ê¸ˆì•¡/ì‚¬ìš©ì²˜ ì—´ì€ ì´ë¯¸ í—¤ë” íƒìƒ‰ì—ì„œ í™•ì¸ë¨
+        ; ì‹¤ì œ ë°ì´í„°ê°€ ìˆëŠ” ë§ˆì§€ë§‰ í–‰ì„ ì§ì ‘ ê³„ì‚°
         lastRow := ws.Cells(ws.Rows.Count, cols.amount).End(-4162).Row
         lastRow2 := ws.Cells(ws.Rows.Count, cols.merchant).End(-4162).Row
 
@@ -12738,8 +13007,8 @@ SSOK_Expense_WorkPublic_ReadCardApprovals(wb, ByRef approvals, ByRef errMsg)
             return true
     }
 
-    errMsg := "C Ä«µå ½ÂÀÎ³»¿ª¿¡¼­ ½ÂÀÎÀÏ½Ã(¶Ç´Â ½ÂÀÎ½Ã°£), ±İ¾×, »ç¿ëÃ³/°¡¸ÍÁ¡ ¿­À» Ã£Áö ¸øÇß½À´Ï´Ù."
-    errMsg .= "`n`nÀÎ½Ä ¿¹: ½ÂÀÎÀÏ½Ã / ½ÂÀÎ±İ¾× / °¡¸ÍÁ¡¸í"
+    errMsg := "C ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ì—ì„œ ìŠ¹ì¸ì¼ì‹œ(ë˜ëŠ” ìŠ¹ì¸ì‹œê°„), ê¸ˆì•¡, ì‚¬ìš©ì²˜/ê°€ë§¹ì  ì—´ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+    errMsg .= "`n`nì¸ì‹ ì˜ˆ: ìŠ¹ì¸ì¼ì‹œ / ìŠ¹ì¸ê¸ˆì•¡ / ê°€ë§¹ì ëª…"
     return false
 }
 
@@ -12751,7 +13020,7 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
     totalRows := used.Rows.Count
     totalCols := used.Columns.Count
 
-    ; 1Â÷: ÀÏ¹İÀûÀÎ Ä«µå ½ÂÀÎ³»¿ªÀº »ó´Ü/ÁÂÃø¿¡ ÀÖÀ¸¹Ç·Î ºü¸£°Ô Å½»ö
+    ; 1ì°¨: ì¼ë°˜ì ì¸ ì¹´ë“œ ìŠ¹ì¸ë‚´ì—­ì€ ìƒë‹¨/ì¢Œì¸¡ì— ìˆìœ¼ë¯€ë¡œ ë¹ ë¥´ê²Œ íƒìƒ‰
     fastRows := totalRows
     fastCols := totalCols
 
@@ -12770,20 +13039,20 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
             c := firstCol + A_Index - 1
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (InStr(key,"»ç¾÷ÀÚ¹øÈ£") || InStr(key,"»ç¾÷ÀÚµî·Ï¹øÈ£"))
+            if (InStr(key,"ì‚¬ì—…ìë²ˆí˜¸") || InStr(key,"ì‚¬ì—…ìë“±ë¡ë²ˆí˜¸"))
                 temp.businessNo := c
 
-            if (!temp.datetime && (InStr(key,"½ÂÀÎÀÏ½Ã") || InStr(key,"ÀÌ¿ëÀÏ½Ã") || InStr(key,"°Å·¡ÀÏ½Ã") || InStr(key,"»ç¿ëÀÏ½Ã")))
+            if (!temp.datetime && (InStr(key,"ìŠ¹ì¸ì¼ì‹œ") || InStr(key,"ì´ìš©ì¼ì‹œ") || InStr(key,"ê±°ë˜ì¼ì‹œ") || InStr(key,"ì‚¬ìš©ì¼ì‹œ")))
                 temp.datetime := c
-            else if (!temp.date && (InStr(key,"½ÂÀÎÀÏÀÚ") || InStr(key,"ÀÌ¿ëÀÏÀÚ") || InStr(key,"°Å·¡ÀÏÀÚ") || InStr(key,"»ç¿ëÀÏÀÚ") || InStr(key,"°áÁ¦ÀÏÀÚ")))
+            else if (!temp.date && (InStr(key,"ìŠ¹ì¸ì¼ì") || InStr(key,"ì´ìš©ì¼ì") || InStr(key,"ê±°ë˜ì¼ì") || InStr(key,"ì‚¬ìš©ì¼ì") || InStr(key,"ê²°ì œì¼ì")))
                 temp.date := c
-            else if (!temp.time && (InStr(key,"½ÂÀÎ½Ã°£") || InStr(key,"ÀÌ¿ë½Ã°£") || InStr(key,"°Å·¡½Ã°£") || InStr(key,"»ç¿ë½Ã°£")))
+            else if (!temp.time && (InStr(key,"ìŠ¹ì¸ì‹œê°„") || InStr(key,"ì´ìš©ì‹œê°„") || InStr(key,"ê±°ë˜ì‹œê°„") || InStr(key,"ì‚¬ìš©ì‹œê°„")))
                 temp.time := c
 
-            if (!temp.amount && (InStr(key,"½ÂÀÎ±İ¾×") || InStr(key,"ÀÌ¿ë±İ¾×") || InStr(key,"»ç¿ë±İ¾×") || InStr(key,"°áÁ¦±İ¾×") || InStr(key,"¸ÅÃâ±İ¾×") || key = "±İ¾×"))
+            if (!temp.amount && (InStr(key,"ìŠ¹ì¸ê¸ˆì•¡") || InStr(key,"ì´ìš©ê¸ˆì•¡") || InStr(key,"ì‚¬ìš©ê¸ˆì•¡") || InStr(key,"ê²°ì œê¸ˆì•¡") || InStr(key,"ë§¤ì¶œê¸ˆì•¡") || key = "ê¸ˆì•¡"))
                 temp.amount := c
 
-            if (!temp.merchant && (InStr(key,"°¡¸ÍÁ¡¸í") || InStr(key,"°¡¸ÍÁ¡") || InStr(key,"»ç¿ëÃ³") || InStr(key,"°Å·¡Ã³") || InStr(key,"¾÷Ã¼¸í")))
+            if (!temp.merchant && (InStr(key,"ê°€ë§¹ì ëª…") || InStr(key,"ê°€ë§¹ì ") || InStr(key,"ì‚¬ìš©ì²˜") || InStr(key,"ê±°ë˜ì²˜") || InStr(key,"ì—…ì²´ëª…")))
                 temp.merchant := c
         }
 
@@ -12795,7 +13064,7 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
         }
     }
 
-    ; 2Â÷ fallback: Æ¯¼öÇÑ ÆÄÀÏÀº ±âÁ¸Ã³·³ ÃÖ´ë 100Çà/100¿­±îÁö È®ÀÎ
+    ; 2ì°¨ fallback: íŠ¹ìˆ˜í•œ íŒŒì¼ì€ ê¸°ì¡´ì²˜ëŸ¼ ìµœëŒ€ 100í–‰/100ì—´ê¹Œì§€ í™•ì¸
     maxRows := totalRows
     maxCols := totalCols
 
@@ -12811,7 +13080,7 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
     {
         r := firstRow + A_Index - 1
 
-        ; 1Â÷¿¡¼­ ÀÌ¹Ì º» ¹üÀ§´Â °Ç³Ê¶Ü
+        ; 1ì°¨ì—ì„œ ì´ë¯¸ ë³¸ ë²”ìœ„ëŠ” ê±´ë„ˆëœ€
         if (A_Index <= fastRows)
             startColIndex := fastCols + 1
         else
@@ -12825,26 +13094,26 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
             c := firstCol + cIndex - 1
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (InStr(key,"»ç¾÷ÀÚ¹øÈ£") || InStr(key,"»ç¾÷ÀÚµî·Ï¹øÈ£"))
+            if (InStr(key,"ì‚¬ì—…ìë²ˆí˜¸") || InStr(key,"ì‚¬ì—…ìë“±ë¡ë²ˆí˜¸"))
                 temp.businessNo := c
 
-            if (!temp.datetime && (InStr(key,"½ÂÀÎÀÏ½Ã") || InStr(key,"ÀÌ¿ëÀÏ½Ã") || InStr(key,"°Å·¡ÀÏ½Ã") || InStr(key,"»ç¿ëÀÏ½Ã")))
+            if (!temp.datetime && (InStr(key,"ìŠ¹ì¸ì¼ì‹œ") || InStr(key,"ì´ìš©ì¼ì‹œ") || InStr(key,"ê±°ë˜ì¼ì‹œ") || InStr(key,"ì‚¬ìš©ì¼ì‹œ")))
                 temp.datetime := c
-            else if (!temp.date && (InStr(key,"½ÂÀÎÀÏÀÚ") || InStr(key,"ÀÌ¿ëÀÏÀÚ") || InStr(key,"°Å·¡ÀÏÀÚ") || InStr(key,"»ç¿ëÀÏÀÚ") || InStr(key,"°áÁ¦ÀÏÀÚ")))
+            else if (!temp.date && (InStr(key,"ìŠ¹ì¸ì¼ì") || InStr(key,"ì´ìš©ì¼ì") || InStr(key,"ê±°ë˜ì¼ì") || InStr(key,"ì‚¬ìš©ì¼ì") || InStr(key,"ê²°ì œì¼ì")))
                 temp.date := c
-            else if (!temp.time && (InStr(key,"½ÂÀÎ½Ã°£") || InStr(key,"ÀÌ¿ë½Ã°£") || InStr(key,"°Å·¡½Ã°£") || InStr(key,"»ç¿ë½Ã°£")))
+            else if (!temp.time && (InStr(key,"ìŠ¹ì¸ì‹œê°„") || InStr(key,"ì´ìš©ì‹œê°„") || InStr(key,"ê±°ë˜ì‹œê°„") || InStr(key,"ì‚¬ìš©ì‹œê°„")))
                 temp.time := c
 
-            if (!temp.amount && (InStr(key,"½ÂÀÎ±İ¾×") || InStr(key,"ÀÌ¿ë±İ¾×") || InStr(key,"»ç¿ë±İ¾×") || InStr(key,"°áÁ¦±İ¾×") || InStr(key,"¸ÅÃâ±İ¾×") || key = "±İ¾×"))
+            if (!temp.amount && (InStr(key,"ìŠ¹ì¸ê¸ˆì•¡") || InStr(key,"ì´ìš©ê¸ˆì•¡") || InStr(key,"ì‚¬ìš©ê¸ˆì•¡") || InStr(key,"ê²°ì œê¸ˆì•¡") || InStr(key,"ë§¤ì¶œê¸ˆì•¡") || key = "ê¸ˆì•¡"))
                 temp.amount := c
 
-            if (!temp.merchant && (InStr(key,"°¡¸ÍÁ¡¸í") || InStr(key,"°¡¸ÍÁ¡") || InStr(key,"»ç¿ëÃ³") || InStr(key,"°Å·¡Ã³") || InStr(key,"¾÷Ã¼¸í")))
+            if (!temp.merchant && (InStr(key,"ê°€ë§¹ì ëª…") || InStr(key,"ê°€ë§¹ì ") || InStr(key,"ì‚¬ìš©ì²˜") || InStr(key,"ê±°ë˜ì²˜") || InStr(key,"ì—…ì²´ëª…")))
                 temp.merchant := c
 
             cIndex++
         }
 
-        ; 1Â÷ ¹üÀ§ ¹Ù±ù¿¡ ¸Ó¸®±ÛÀÌ ¼¯¿© ÀÖ´Â Æ¯¼öÇü½ÄÀº ÀüÃ¼ÇàÀ» ´Ù½Ã È®ÀÎ
+        ; 1ì°¨ ë²”ìœ„ ë°”ê¹¥ì— ë¨¸ë¦¬ê¸€ì´ ì„ì—¬ ìˆëŠ” íŠ¹ìˆ˜í˜•ì‹ì€ ì „ì²´í–‰ì„ ë‹¤ì‹œ í™•ì¸
         if (A_Index <= fastRows && (temp.amount || temp.merchant || temp.datetime || temp.time))
         {
             cIndex := 1
@@ -12853,20 +13122,20 @@ SSOK_Expense_WorkPublic_FindCardApprovalColumns(ws, ByRef headerRow, ByRef cols)
                 c := firstCol + cIndex - 1
                 key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (InStr(key,"»ç¾÷ÀÚ¹øÈ£") || InStr(key,"»ç¾÷ÀÚµî·Ï¹øÈ£"))
+            if (InStr(key,"ì‚¬ì—…ìë²ˆí˜¸") || InStr(key,"ì‚¬ì—…ìë“±ë¡ë²ˆí˜¸"))
                 temp.businessNo := c
 
-                if (!temp.datetime && (InStr(key,"½ÂÀÎÀÏ½Ã") || InStr(key,"ÀÌ¿ëÀÏ½Ã") || InStr(key,"°Å·¡ÀÏ½Ã") || InStr(key,"»ç¿ëÀÏ½Ã")))
+                if (!temp.datetime && (InStr(key,"ìŠ¹ì¸ì¼ì‹œ") || InStr(key,"ì´ìš©ì¼ì‹œ") || InStr(key,"ê±°ë˜ì¼ì‹œ") || InStr(key,"ì‚¬ìš©ì¼ì‹œ")))
                     temp.datetime := c
-                else if (!temp.date && (InStr(key,"½ÂÀÎÀÏÀÚ") || InStr(key,"ÀÌ¿ëÀÏÀÚ") || InStr(key,"°Å·¡ÀÏÀÚ") || InStr(key,"»ç¿ëÀÏÀÚ") || InStr(key,"°áÁ¦ÀÏÀÚ")))
+                else if (!temp.date && (InStr(key,"ìŠ¹ì¸ì¼ì") || InStr(key,"ì´ìš©ì¼ì") || InStr(key,"ê±°ë˜ì¼ì") || InStr(key,"ì‚¬ìš©ì¼ì") || InStr(key,"ê²°ì œì¼ì")))
                     temp.date := c
-                else if (!temp.time && (InStr(key,"½ÂÀÎ½Ã°£") || InStr(key,"ÀÌ¿ë½Ã°£") || InStr(key,"°Å·¡½Ã°£") || InStr(key,"»ç¿ë½Ã°£")))
+                else if (!temp.time && (InStr(key,"ìŠ¹ì¸ì‹œê°„") || InStr(key,"ì´ìš©ì‹œê°„") || InStr(key,"ê±°ë˜ì‹œê°„") || InStr(key,"ì‚¬ìš©ì‹œê°„")))
                     temp.time := c
 
-                if (!temp.amount && (InStr(key,"½ÂÀÎ±İ¾×") || InStr(key,"ÀÌ¿ë±İ¾×") || InStr(key,"»ç¿ë±İ¾×") || InStr(key,"°áÁ¦±İ¾×") || InStr(key,"¸ÅÃâ±İ¾×") || key = "±İ¾×"))
+                if (!temp.amount && (InStr(key,"ìŠ¹ì¸ê¸ˆì•¡") || InStr(key,"ì´ìš©ê¸ˆì•¡") || InStr(key,"ì‚¬ìš©ê¸ˆì•¡") || InStr(key,"ê²°ì œê¸ˆì•¡") || InStr(key,"ë§¤ì¶œê¸ˆì•¡") || key = "ê¸ˆì•¡"))
                     temp.amount := c
 
-                if (!temp.merchant && (InStr(key,"°¡¸ÍÁ¡¸í") || InStr(key,"°¡¸ÍÁ¡") || InStr(key,"»ç¿ëÃ³") || InStr(key,"°Å·¡Ã³") || InStr(key,"¾÷Ã¼¸í")))
+                if (!temp.merchant && (InStr(key,"ê°€ë§¹ì ëª…") || InStr(key,"ê°€ë§¹ì ") || InStr(key,"ì‚¬ìš©ì²˜") || InStr(key,"ê±°ë˜ì²˜") || InStr(key,"ì—…ì²´ëª…")))
                     temp.merchant := c
 
                 cIndex++
@@ -12890,7 +13159,7 @@ SSOK_Expense_WorkPublic_ApprovalTimeDisplay(value)
     if (s = "")
         return ""
 
-    ; Excel ÀÏ½Ã/½Ã°£ serial °ª
+    ; Excel ì¼ì‹œ/ì‹œê°„ serial ê°’
     if RegExMatch(s, "^-?[0-9]+(?:\.[0-9]+)?$")
     {
         n := s + 0
@@ -12911,7 +13180,7 @@ SSOK_Expense_WorkPublic_ApprovalTimeDisplay(value)
         }
     }
 
-    ; ÅØ½ºÆ® ¿¹: 2026-09-21 12:32:48 -> 12:32
+    ; í…ìŠ¤íŠ¸ ì˜ˆ: 2026-09-21 12:32:48 -> 12:32
     if RegExMatch(s, "(\d{1,2})\s*:\s*(\d{1,2})", m)
     {
         hh := m1 + 0
@@ -12921,8 +13190,8 @@ SSOK_Expense_WorkPublic_ApprovalTimeDisplay(value)
             return Format("{:02}:{:02}", hh, mm)
     }
 
-    ; ÅØ½ºÆ® ¿¹: 12½Ã 32ºĞ
-    if RegExMatch(s, "(\d{1,2})\s*½Ã\s*(\d{1,2})\s*ºĞ", m)
+    ; í…ìŠ¤íŠ¸ ì˜ˆ: 12ì‹œ 32ë¶„
+    if RegExMatch(s, "(\d{1,2})\s*ì‹œ\s*(\d{1,2})\s*ë¶„", m)
     {
         hh := m1 + 0
         mm := m2 + 0
@@ -12937,9 +13206,9 @@ SSOK_Expense_WorkPublic_ApprovalTimeDisplay(value)
 SSOK_Expense_WorkPublic_MerchantMatchKey(value)
 {
     s := SSOK_Expense_WorkPublic_HeaderKey(value)
-    s := StrReplace(s, "ÁÖ½ÄÈ¸»ç", "")
-    s := StrReplace(s, "À¯ÇÑÈ¸»ç", "")
-    s := StrReplace(s, "(ÁÖ)", "")
+    s := StrReplace(s, "ì£¼ì‹íšŒì‚¬", "")
+    s := StrReplace(s, "ìœ í•œíšŒì‚¬", "")
+    s := StrReplace(s, "(ì£¼)", "")
     s := RegExReplace(s, "[\(\)\[\]\{\}\-_.,/\\]", "")
     return s
 }
@@ -12973,8 +13242,8 @@ SSOK_Expense_WorkPublic_FindAmountCombination(sourceRows, candidateIndexes, targ
 
     n := candidateIndexes.Length()
 
-    ; ½ÇÁ¦ ¿¹»êºĞÇÒÀº º¸Åë 2~4ÇàÀÌ¹Ç·Î ÃÖ´ë 4°³ Á¶ÇÕ±îÁö Å½»ö
-    ; 2°³ Á¶ÇÕ
+    ; ì‹¤ì œ ì˜ˆì‚°ë¶„í• ì€ ë³´í†µ 2~4í–‰ì´ë¯€ë¡œ ìµœëŒ€ 4ê°œ ì¡°í•©ê¹Œì§€ íƒìƒ‰
+    ; 2ê°œ ì¡°í•©
     Loop, % n
     {
         i := A_Index
@@ -12992,7 +13261,7 @@ SSOK_Expense_WorkPublic_FindAmountCombination(sourceRows, candidateIndexes, targ
         }
     }
 
-    ; 3°³ Á¶ÇÕ
+    ; 3ê°œ ì¡°í•©
     if (n >= 3)
     {
         Loop, % n
@@ -13022,7 +13291,7 @@ SSOK_Expense_WorkPublic_FindAmountCombination(sourceRows, candidateIndexes, targ
         }
     }
 
-    ; 4°³ Á¶ÇÕ
+    ; 4ê°œ ì¡°í•©
     if (n >= 4)
     {
         Loop, % n
@@ -13063,7 +13332,7 @@ SSOK_Expense_WorkPublic_FindAmountCombination(sourceRows, candidateIndexes, targ
 
 SSOK_Expense_WorkPublic_ApprovalMerchantMatches(row, approval)
 {
-    ; Ç¥±â Â÷ÀÌ°¡ ÀÖ¾îµµ »ç¾÷ÀÚ¹øÈ£°¡ °°À¸¸é °°Àº ¾÷Ã¼·Î È®ÀÎÇÕ´Ï´Ù.
+    ; í‘œê¸° ì°¨ì´ê°€ ìˆì–´ë„ ì‚¬ì—…ìë²ˆí˜¸ê°€ ê°™ìœ¼ë©´ ê°™ì€ ì—…ì²´ë¡œ í™•ì¸í•©ë‹ˆë‹¤.
     rowId := RegExReplace(row.businessNo . "", "[^0-9]", "")
     approvalId := RegExReplace(approval.businessNo . "", "[^0-9]", "")
     if (StrLen(rowId) = 10 && StrLen(approvalId) = 10 && rowId = approvalId)
@@ -13079,7 +13348,7 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
         return matched
 
     ; ------------------------------------------------------------
-    ; 1´Ü°è: ±âÁ¸ ¹æ½Ä - B ÇÑ ÇàÀÇ ±İ¾×°ú C ½ÂÀÎ±İ¾×ÀÌ Á¤È®È÷ °°Àº 1:1 ¸ÅÄª
+    ; 1ë‹¨ê³„: ê¸°ì¡´ ë°©ì‹ - B í•œ í–‰ì˜ ê¸ˆì•¡ê³¼ C ìŠ¹ì¸ê¸ˆì•¡ì´ ì •í™•íˆ ê°™ì€ 1:1 ë§¤ì¹­
     ; ------------------------------------------------------------
     for rowIndex, row in sourceRows
     {
@@ -13104,7 +13373,7 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
             if (rowMerchantKey = approvalMerchantKey)
                 score += 20
 
-            ; °°Àº ³¯Â¥¸¦ ÃÖ¿ì¼±
+            ; ê°™ì€ ë‚ ì§œë¥¼ ìµœìš°ì„ 
             if (row.date != "" && approval.date != "" && row.date = approval.date)
                 score += 50
 
@@ -13125,10 +13394,10 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
     }
 
     ; ------------------------------------------------------------
-    ; 2´Ü°è: ¿¹»ê ºĞÇÒ ¸ÅÄª
-    ; ½ÇÁ¦ Ä«µå´Â 1¹ø °áÁ¦ÇßÁö¸¸ B¿¡¼­ ¿¹»ê ¶§¹®¿¡ 2°³ ÀÌ»óÀ¸·Î ³ª´¶ °æ¿ì
-    ; °°Àº ³¯Â¥ + °°Àº »ç¿ëÃ³ÀÇ ¹Ì¸ÅÄª B Çà ÇÕ°è°¡ C ½ÂÀÎ±İ¾×°ú °°À¸¸é
-    ; °ø°³ÀÚ·á¿¡¼­´Â ½ÇÁ¦ Ä«µå ½ÂÀÎ 1°ÇÀ¸·Î ÇÕÄ¨´Ï´Ù.
+    ; 2ë‹¨ê³„: ì˜ˆì‚° ë¶„í•  ë§¤ì¹­
+    ; ì‹¤ì œ ì¹´ë“œëŠ” 1ë²ˆ ê²°ì œí–ˆì§€ë§Œ Bì—ì„œ ì˜ˆì‚° ë•Œë¬¸ì— 2ê°œ ì´ìƒìœ¼ë¡œ ë‚˜ë‰œ ê²½ìš°
+    ; ê°™ì€ ë‚ ì§œ + ê°™ì€ ì‚¬ìš©ì²˜ì˜ ë¯¸ë§¤ì¹­ B í–‰ í•©ê³„ê°€ C ìŠ¹ì¸ê¸ˆì•¡ê³¼ ê°™ìœ¼ë©´
+    ; ê³µê°œìë£Œì—ì„œëŠ” ì‹¤ì œ ì¹´ë“œ ìŠ¹ì¸ 1ê±´ìœ¼ë¡œ í•©ì¹©ë‹ˆë‹¤.
     ; ------------------------------------------------------------
     for approvalIndex, approval in approvals
     {
@@ -13162,7 +13431,7 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
         if (!IsObject(groupIndexes) || groupIndexes.Length() < 2)
             continue
 
-        ; Ã¹ ÇàÀ» ´ëÇ¥ÇàÀ¸·Î »ç¿ëÇÏ°í ³ª¸ÓÁö´Â Á¦°ÅÇ¥½Ã
+        ; ì²« í–‰ì„ ëŒ€í‘œí–‰ìœ¼ë¡œ ì‚¬ìš©í•˜ê³  ë‚˜ë¨¸ì§€ëŠ” ì œê±°í‘œì‹œ
         firstIndex := groupIndexes[1]
         mergedRow := sourceRows[firstIndex]
 
@@ -13197,7 +13466,7 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
         if (mergedPlace != "")
             sourceRows[firstIndex].place := mergedPlace
 
-        ; ´ëÇ¥Çà ¿Ü ³ª¸ÓÁö ºĞÇÒÇà Á¦°Å
+        ; ëŒ€í‘œí–‰ ì™¸ ë‚˜ë¨¸ì§€ ë¶„í• í–‰ ì œê±°
         Loop, % groupIndexes.Length()
         {
             if (A_Index = 1)
@@ -13210,7 +13479,7 @@ SSOK_Expense_WorkPublic_ApplyCardApprovalTimes(ByRef sourceRows, ByRef approvals
         matched++
     }
 
-    ; mergedAway Çà ½ÇÁ¦ Á¦°Å
+    ; mergedAway í–‰ ì‹¤ì œ ì œê±°
     cleaned := []
     for _, row in sourceRows
     {
@@ -13233,22 +13502,22 @@ SSOK_Expense_WorkPublic_ReadActualSource(wb, ByRef rows, ByRef info, ByRef errMs
         ws := wb.Worksheets(1)
     catch e
     {
-        errMsg := "B ¿øº»ÀÚ·áÀÇ Ã¹ ¹øÂ° ½ÃÆ®¸¦ ¿­Áö ¸øÇß½À´Ï´Ù.`n`n" . e.Message
+        errMsg := "B ì›ë³¸ìë£Œì˜ ì²« ë²ˆì§¸ ì‹œíŠ¸ë¥¼ ì—´ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . e.Message
         return false
     }
 
-    ; Çü½Ä 1: ¿¹»ê°Å·¡Ã³º°½ÇÀû(¿øÀÎÇàÀ§)
+    ; í˜•ì‹ 1: ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì (ì›ì¸í–‰ìœ„)
     vendorH1 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(3,1)))
     vendorH4 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(3,4)))
     vendorH6 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(3,6)))
-    isVendorFormat := (vendorH1 = "ÀÏÀÚ" && vendorH4 = "Á¦¸ñ" && InStr(vendorH6, "¿øÀÎÇàÀ§"))
+    isVendorFormat := (vendorH1 = "ì¼ì" && vendorH4 = "ì œëª©" && InStr(vendorH6, "ì›ì¸í–‰ìœ„"))
 
-    ; Çü½Ä 2: ¾÷¹«ÃßÁøºñ¸ñ·Ï
+    ; í˜•ì‹ 2: ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡
     workH3 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(1,3)))
     workH4 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(1,4)))
     workH5 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(1,5)))
     workH7 := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(1,7)))
-    isWorkListFormat := (InStr(workH3, "¿øÀÎÇàÀ§ÀÏÀÚ") && workH4 = "Á¦¸ñ" && InStr(workH5, "¿øÀÎÇàÀ§±İ¾×") && InStr(workH7, "»ç¿ëÃ³"))
+    isWorkListFormat := (InStr(workH3, "ì›ì¸í–‰ìœ„ì¼ì") && workH4 = "ì œëª©" && InStr(workH5, "ì›ì¸í–‰ìœ„ê¸ˆì•¡") && InStr(workH7, "ì‚¬ìš©ì²˜"))
 
     if (isVendorFormat)
         return SSOK_Expense_WorkPublic_ReadVendorSource(ws, rows, info, errMsg)
@@ -13256,10 +13525,10 @@ SSOK_Expense_WorkPublic_ReadActualSource(wb, ByRef rows, ByRef info, ByRef errMs
     if (isWorkListFormat)
         return SSOK_Expense_WorkPublic_ReadWorkListSource(ws, rows, info, errMsg)
 
-    errMsg := "Áö¿øÇÏÁö ¾Ê´Â B ¿øº»ÀÚ·á Çü½ÄÀÔ´Ï´Ù."
-    errMsg .= "`n`nÁö¿ø Çü½Ä:"
-    errMsg .= "`n1) ¿¹»ê°Å·¡Ã³º°½ÇÀû(¿øÀÎÇàÀ§)"
-    errMsg .= "`n2) ¾÷¹«ÃßÁøºñ¸ñ·Ï"
+    errMsg := "ì§€ì›í•˜ì§€ ì•ŠëŠ” B ì›ë³¸ìë£Œ í˜•ì‹ì…ë‹ˆë‹¤."
+    errMsg .= "`n`nì§€ì› í˜•ì‹:"
+    errMsg .= "`n1) ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì (ì›ì¸í–‰ìœ„)"
+    errMsg .= "`n2) ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡"
     return false
 }
 
@@ -13287,25 +13556,25 @@ SSOK_Expense_WorkPublic_FindActualSourceColumns(ws, ByRef headerRow, ByRef cols)
             c := firstCol + A_Index - 1
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (key = "ÀÏÀÚ")
+            if (key = "ì¼ì")
                 temp.date := c
-            else if (key = "Á¦¸ñ")
+            else if (key = "ì œëª©")
                 temp.title := c
-            else if (key = "¿øÀÎÇàÀ§¾×" || key = "¿øÀÎÇàÀ§±İ¾×")
+            else if (key = "ì›ì¸í–‰ìœ„ì•¡" || key = "ì›ì¸í–‰ìœ„ê¸ˆì•¡")
                 temp.amount := c
-            else if (key = "À¯Çü")
+            else if (key = "ìœ í˜•")
                 temp.type := c
-            else if (key = "¼¼ºÎÇ×¸ñ")
+            else if (key = "ì„¸ë¶€í•­ëª©")
                 temp.detail1 := c
-            else if (key = "»êÃâ³»¿ª")
+            else if (key = "ì‚°ì¶œë‚´ì—­")
                 temp.detail2 := c
-            else if (key = "¿ø°¡Åë°èºñ¸ñ")
+            else if (key = "ì›ê°€í†µê³„ë¹„ëª©")
                 temp.costItem := c
-            else if (key = "¸ñ")
+            else if (key = "ëª©")
                 temp.budgetItem := c
-            else if (key = "¼ö·ÉÀÎ")
+            else if (key = "ìˆ˜ë ¹ì¸")
                 temp.merchant := c
-            else if (key = "Áö±Ş¹æ¹ı")
+            else if (key = "ì§€ê¸‰ë°©ë²•")
                 temp.payment := c
         }
 
@@ -13326,7 +13595,7 @@ SSOK_Expense_WorkPublic_ReadVendorSource(ws, ByRef rows, ByRef info, ByRef errMs
     info := ""
     errMsg := ""
 
-    ; ¼Óµµ°³¼±: ½ÇÁ¦ ÀÏÀÚ(A¿­)°¡ ÀÖ´Â ¸¶Áö¸· Çà±îÁö¸¸ Ã³¸®
+    ; ì†ë„ê°œì„ : ì‹¤ì œ ì¼ì(Aì—´)ê°€ ìˆëŠ” ë§ˆì§€ë§‰ í–‰ê¹Œì§€ë§Œ ì²˜ë¦¬
     lastRow := ws.Cells(ws.Rows.Count, 1).End(-4162).Row  ; xlUp
 
     currentMonth := ""
@@ -13344,13 +13613,13 @@ SSOK_Expense_WorkPublic_ReadVendorSource(ws, ByRef rows, ByRef info, ByRef errMs
             {
                 budgetItem := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,11))
 
-                if InStr(SSOK_Expense_WorkPublic_HeaderKey(budgetItem), "¾÷¹«ÃßÁøºñ")
+                if InStr(SSOK_Expense_WorkPublic_HeaderKey(budgetItem), "ì—…ë¬´ì¶”ì§„ë¹„")
                 {
                     title := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,4))
                     titleKey := SSOK_Expense_WorkPublic_HeaderKey(title)
 
-                    ; ÇĞ±³Àå Á÷Ã¥±Ş ¾÷¹«¼öÇà°æºñ´Â ¹«Á¶°Ç Á¦¿Ü
-                    if !(InStr(titleKey, "ÇĞ±³Àå") && InStr(titleKey, "Á÷Ã¥±Ş¾÷¹«¼öÇà°æºñ"))
+                    ; í•™êµì¥ ì§ì±…ê¸‰ ì—…ë¬´ìˆ˜í–‰ê²½ë¹„ëŠ” ë¬´ì¡°ê±´ ì œì™¸
+                    if !(InStr(titleKey, "í•™êµì¥") && InStr(titleKey, "ì§ì±…ê¸‰ì—…ë¬´ìˆ˜í–‰ê²½ë¹„"))
                     {
                         merchant := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,14))
 
@@ -13388,7 +13657,7 @@ SSOK_Expense_WorkPublic_ReadVendorSource(ws, ByRef rows, ByRef info, ByRef errMs
 
     if (!rows.Length())
     {
-        errMsg := "¿¹»ê°Å·¡Ã³º°½ÇÀû¿¡¼­ °ø°³ÇÒ ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ªÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        errMsg := "ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì ì—ì„œ ê³µê°œí•  ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -13406,7 +13675,7 @@ SSOK_Expense_WorkPublic_ReadWorkListSource(ws, ByRef rows, ByRef info, ByRef err
     info := ""
     errMsg := ""
 
-    ; ¼Óµµ°³¼±: ¿øÀÎÇàÀ§ÀÏÀÚ(C¿­)ÀÇ ½ÇÁ¦ ¸¶Áö¸· µ¥ÀÌÅÍ Çà±îÁö¸¸ Ã³¸®
+    ; ì†ë„ê°œì„ : ì›ì¸í–‰ìœ„ì¼ì(Cì—´)ì˜ ì‹¤ì œ ë§ˆì§€ë§‰ ë°ì´í„° í–‰ê¹Œì§€ë§Œ ì²˜ë¦¬
     lastRow := ws.Cells(ws.Rows.Count, 3).End(-4162).Row  ; xlUp
 
     currentMonth := ""
@@ -13416,8 +13685,8 @@ SSOK_Expense_WorkPublic_ReadWorkListSource(ws, ByRef rows, ByRef info, ByRef err
     {
         rowNo := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,2))
 
-        ; ÇÕ°è Çà Á¦¿Ü
-        if (SSOK_Expense_WorkPublic_HeaderKey(rowNo) = "ÇÕ°è")
+        ; í•©ê³„ í–‰ ì œì™¸
+        if (SSOK_Expense_WorkPublic_HeaderKey(rowNo) = "í•©ê³„")
         {
             r++
             continue
@@ -13434,8 +13703,8 @@ SSOK_Expense_WorkPublic_ReadWorkListSource(ws, ByRef rows, ByRef info, ByRef err
                 title := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,4))
                 titleKey := SSOK_Expense_WorkPublic_HeaderKey(title)
 
-                ; ÇĞ±³Àå Á÷Ã¥±Ş ¾÷¹«¼öÇà°æºñ´Â ¹«Á¶°Ç Á¦¿Ü
-                if !(InStr(titleKey, "ÇĞ±³Àå") && InStr(titleKey, "Á÷Ã¥±Ş¾÷¹«¼öÇà°æºñ"))
+                ; í•™êµì¥ ì§ì±…ê¸‰ ì—…ë¬´ìˆ˜í–‰ê²½ë¹„ëŠ” ë¬´ì¡°ê±´ ì œì™¸
+                if !(InStr(titleKey, "í•™êµì¥") && InStr(titleKey, "ì§ì±…ê¸‰ì—…ë¬´ìˆ˜í–‰ê²½ë¹„"))
                 {
                     merchant := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,7))
                     attendees := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,8))
@@ -13468,7 +13737,7 @@ SSOK_Expense_WorkPublic_ReadWorkListSource(ws, ByRef rows, ByRef info, ByRef err
 
     if (!rows.Length())
     {
-        errMsg := "¾÷¹«ÃßÁøºñ¸ñ·Ï¿¡¼­ °ø°³ÇÒ ÁıÇà³»¿ªÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        errMsg := "ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡ì—ì„œ ê³µê°œí•  ì§‘í–‰ë‚´ì—­ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -13486,7 +13755,7 @@ SSOK_Expense_WorkPublic_TimeDisplay(value)
     if (s = "")
         return ""
 
-    ; Excel ½Ã°£ °ªÀÌ ¼ıÀÚÀÏ ¶§ HH:mmÀ¸·Î º¯È¯
+    ; Excel ì‹œê°„ ê°’ì´ ìˆ«ìì¼ ë•Œ HH:mmìœ¼ë¡œ ë³€í™˜
     if RegExMatch(s, "^-?[0-9]+(?:\.[0-9]+)?$")
     {
         n := s + 0
@@ -13522,15 +13791,15 @@ SSOK_Expense_WorkPublic_TargetDisplay(attendees, attendeeCount)
     if (count > 0)
         count := Round(count)
 
-    ; ¿¹: È«±æµ¿, ÀÌ¼ø½Å µî 5¸í
+    ; ì˜ˆ: í™ê¸¸ë™, ì´ìˆœì‹  ë“± 5ëª…
     if (names != "" && count > 0)
-        return names . " µî " . count . "¸í"
+        return names . " ë“± " . count . "ëª…"
 
     if (names != "")
         return names
 
     if (count > 0)
-        return count . "¸í"
+        return count . "ëª…"
 
     return ""
 }
@@ -13549,65 +13818,65 @@ SSOK_Expense_WorkPublic_MerchantPlaceDisplay(merchant, place)
     mKey := SSOK_Expense_WorkPublic_HeaderKey(merchant)
     pKey := SSOK_Expense_WorkPublic_HeaderKey(place)
 
-    ; °°Àº ³»¿ëÀÌ¸é Áßº¹ÇÏÁö ¾ÊÀ½
+    ; ê°™ì€ ë‚´ìš©ì´ë©´ ì¤‘ë³µí•˜ì§€ ì•ŠìŒ
     if (InStr(mKey, pKey) || InStr(pKey, mKey))
         return merchant
 
-    ; °ø°³¼­½Ä¿¡ º°µµ Àå¼Ò ¿­ÀÌ ¾øÀ¸¹Ç·Î ¾÷Ã¼¸í Ä­¿¡ °°ÀÌ Ç¥±â
+    ; ê³µê°œì„œì‹ì— ë³„ë„ ì¥ì†Œ ì—´ì´ ì—†ìœ¼ë¯€ë¡œ ì—…ì²´ëª… ì¹¸ì— ê°™ì´ í‘œê¸°
     return merchant . " (" . place . ")"
 }
 
 SSOK_Expense_WorkPublic_ClassifyActual(title, extra := "")
 {
-    ; Á¦¸ñÀ» ÃÖ¿ì¼±À¸·Î ºĞ·ùÇÕ´Ï´Ù.
-    ; ¿¹: "³»¹æ°´¿ë ¹°Ç° ±¸ÀÔ"ÀÇ »êÃâ³»¿ª¿¡ 'ÇùÀÇÈ¸'°¡ ÀÖ¾îµµ ¹°Ç°±¸ÀÔÀ¸·Î ºĞ·ù.
+    ; ì œëª©ì„ ìµœìš°ì„ ìœ¼ë¡œ ë¶„ë¥˜í•©ë‹ˆë‹¤.
+    ; ì˜ˆ: "ë‚´ë°©ê°ìš© ë¬¼í’ˆ êµ¬ì…"ì˜ ì‚°ì¶œë‚´ì—­ì— 'í˜‘ì˜íšŒ'ê°€ ìˆì–´ë„ ë¬¼í’ˆêµ¬ì…ìœ¼ë¡œ ë¶„ë¥˜.
     t := SSOK_Expense_WorkPublic_HeaderKey(title)
     e := SSOK_Expense_WorkPublic_HeaderKey(extra)
     all := t . e
 
-    if (InStr(t,"°æÁ¶") || InStr(t,"Á¶ÀÇ") || InStr(t,"ºÎÀÇ")
-        || InStr(t,"ÃàÀÇ") || InStr(t,"±ÙÁ¶") || InStr(t,"Á¶¹®")
-        || InStr(t,"Àå·Ê") || InStr(t,"°áÈ¥"))
-        return "°æÁ¶»çºñ"
+    if (InStr(t,"ê²½ì¡°") || InStr(t,"ì¡°ì˜") || InStr(t,"ë¶€ì˜")
+        || InStr(t,"ì¶•ì˜") || InStr(t,"ê·¼ì¡°") || InStr(t,"ì¡°ë¬¸")
+        || InStr(t,"ì¥ë¡€") || InStr(t,"ê²°í˜¼"))
+        return "ê²½ì¡°ì‚¬ë¹„"
 
-    if (InStr(t,"À§¹®") || InStr(t,"À§·Î") || InStr(t,"º´¹®")
-        || InStr(t,"°İ·Á") || InStr(t,"Æ÷»ó") || InStr(t,"Ç¥Ã¢")
-        || InStr(t,"»ç±âÁøÀÛ") || InStr(t,"°İ·ÁÇ°"))
-        return "À§¹®°İ·Á"
+    if (InStr(t,"ìœ„ë¬¸") || InStr(t,"ìœ„ë¡œ") || InStr(t,"ë³‘ë¬¸")
+        || InStr(t,"ê²©ë ¤") || InStr(t,"í¬ìƒ") || InStr(t,"í‘œì°½")
+        || InStr(t,"ì‚¬ê¸°ì§„ì‘") || InStr(t,"ê²©ë ¤í’ˆ"))
+        return "ìœ„ë¬¸ê²©ë ¤"
 
-    if (InStr(t,"¹°Ç°±¸ÀÔ") || InStr(t,"¹°Ç°±¸¸Å")
-        || InStr(t,"±¸ÀÔ") || InStr(t,"±¸¸Å") || InStr(t,"¼Ò¸ğÇ°")
-        || InStr(t,"±â³äÇ°") || InStr(t,"¼±¹°") || InStr(t,"¿ëÇ°"))
-        return "¹°Ç°±âÅ¸"
+    if (InStr(t,"ë¬¼í’ˆêµ¬ì…") || InStr(t,"ë¬¼í’ˆêµ¬ë§¤")
+        || InStr(t,"êµ¬ì…") || InStr(t,"êµ¬ë§¤") || InStr(t,"ì†Œëª¨í’ˆ")
+        || InStr(t,"ê¸°ë…í’ˆ") || InStr(t,"ì„ ë¬¼") || InStr(t,"ìš©í’ˆ"))
+        return "ë¬¼í’ˆê¸°íƒ€"
 
-    if (InStr(t,"È¸ÀÇ") || InStr(t,"°£´ã") || InStr(t,"ÇùÀÇ")
-        || InStr(t,"Åä·Ğ") || InStr(t,"¼³¸íÈ¸") || InStr(t,"¿ÀÂù")
-        || InStr(t,"¸¸Âù") || InStr(t,"´Ù°ú") || InStr(t,"½Ä»ç"))
-        return "È¸ÀÇºñ"
+    if (InStr(t,"íšŒì˜") || InStr(t,"ê°„ë‹´") || InStr(t,"í˜‘ì˜")
+        || InStr(t,"í† ë¡ ") || InStr(t,"ì„¤ëª…íšŒ") || InStr(t,"ì˜¤ì°¬")
+        || InStr(t,"ë§Œì°¬") || InStr(t,"ë‹¤ê³¼") || InStr(t,"ì‹ì‚¬"))
+        return "íšŒì˜ë¹„"
 
-    ; Á¦¸ñÀ¸·Î ÆÇ´ÜµÇÁö ¾ÊÀ» ¶§¸¸ ¼¼ºÎÇ×¸ñ/»êÃâ³»¿ª µîÀ» º¸Á¶·Î »ç¿ë
-    if (InStr(all,"°æÁ¶»çºñ") || InStr(all,"°æÁ¶"))
-        return "°æÁ¶»çºñ"
+    ; ì œëª©ìœ¼ë¡œ íŒë‹¨ë˜ì§€ ì•Šì„ ë•Œë§Œ ì„¸ë¶€í•­ëª©/ì‚°ì¶œë‚´ì—­ ë“±ì„ ë³´ì¡°ë¡œ ì‚¬ìš©
+    if (InStr(all,"ê²½ì¡°ì‚¬ë¹„") || InStr(all,"ê²½ì¡°"))
+        return "ê²½ì¡°ì‚¬ë¹„"
 
-    if (InStr(all,"À§¹®") || InStr(all,"°İ·Á"))
-        return "À§¹®°İ·Á"
+    if (InStr(all,"ìœ„ë¬¸") || InStr(all,"ê²©ë ¤"))
+        return "ìœ„ë¬¸ê²©ë ¤"
 
-    if (InStr(all,"È¸ÀÇ") || InStr(all,"°£´ã") || InStr(all,"ÇùÀÇ"))
-        return "È¸ÀÇºñ"
+    if (InStr(all,"íšŒì˜") || InStr(all,"ê°„ë‹´") || InStr(all,"í˜‘ì˜"))
+        return "íšŒì˜ë¹„"
 
-    ; Á÷Ã¥±Ş ¾÷¹«¼öÇà°æºñ µîÀº °ø°³¼­½ÄÀÇ '¹°Ç°±¸ÀÔºñ, ±âÅ¸¿î¿µºñ µî'À¸·Î Ã³¸®
-    return "¹°Ç°±âÅ¸"
+    ; ì§ì±…ê¸‰ ì—…ë¬´ìˆ˜í–‰ê²½ë¹„ ë“±ì€ ê³µê°œì„œì‹ì˜ 'ë¬¼í’ˆêµ¬ì…ë¹„, ê¸°íƒ€ìš´ì˜ë¹„ ë“±'ìœ¼ë¡œ ì²˜ë¦¬
+    return "ë¬¼í’ˆê¸°íƒ€"
 }
 
 SSOK_Expense_WorkPublic_MapPayment(s)
 {
     key := SSOK_Expense_WorkPublic_HeaderKey(s)
 
-    if InStr(key, "Ä«µå")
-        return "¹ıÀÎÄ«µå"
+    if InStr(key, "ì¹´ë“œ")
+        return "ë²•ì¸ì¹´ë“œ"
 
-    if InStr(key, "°èÁÂÀÌÃ¼")
-        return "°èÁÂÀÌÃ¼"
+    if InStr(key, "ê³„ì¢Œì´ì²´")
+        return "ê³„ì¢Œì´ì²´"
 
     return Trim(s)
 }
@@ -13617,88 +13886,88 @@ SSOK_Expense_WorkPublic_FindActualTemplateLayout(wb, ByRef errMsg)
     errMsg := ""
 
     ; ------------------------------------------------------------
-    ; ½ÇÁ¦ ¾÷·ÎµåÇÑ "1 ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª.xlsx" ¼­½ÄÀÇ È®Á¤ ÁÂÇ¥¸¦ »ç¿ëÇÕ´Ï´Ù.
-    ; Excel COMÀ¸·Î ÀüÃ¼ ¼¿À» ¼øÈ¸ÇÏÁö ¾ÊÀ¸¹Ç·Î 0x800A03EC ¿À·ù¸¦ ÇÇÇÕ´Ï´Ù.
+    ; ì‹¤ì œ ì—…ë¡œë“œí•œ "1 ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­.xlsx" ì„œì‹ì˜ í™•ì • ì¢Œí‘œë¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; Excel COMìœ¼ë¡œ ì „ì²´ ì…€ì„ ìˆœíšŒí•˜ì§€ ì•Šìœ¼ë¯€ë¡œ 0x800A03EC ì˜¤ë¥˜ë¥¼ í”¼í•©ë‹ˆë‹¤.
     ;
     ; A1:I40
-    ; 1. ÁıÇàÃÑ°ı       : 2~6Çà
-    ; 2. À¯Çüº° »ç¿ëÇöÈ²: 8~11Çà
-    ; 3. »ç¿ë ³»¿ª      : 13~40Çà
+    ; 1. ì§‘í–‰ì´ê´„       : 2~6í–‰
+    ; 2. ìœ í˜•ë³„ ì‚¬ìš©í˜„í™©: 8~11í–‰
+    ; 3. ì‚¬ìš© ë‚´ì—­      : 13~40í–‰
     ; ------------------------------------------------------------
     try
         ws := wb.Worksheets(1)
     catch e
     {
-        errMsg := "¾÷¹«ÃßÁøºñ ¼­½ÄÀÇ Ã¹ ¹øÂ° ½ÃÆ®¸¦ ¿­Áö ¸øÇß½À´Ï´Ù.`n`n" . e.Message
+        errMsg := "ì—…ë¬´ì¶”ì§„ë¹„ ì„œì‹ì˜ ì²« ë²ˆì§¸ ì‹œíŠ¸ë¥¼ ì—´ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n`n" . e.Message
         return ""
     }
 
-    ; ÃÖ¼ÒÇÑÀÇ ±âÁØ ¼¿¸¸ È®ÀÎÇÕ´Ï´Ù.
-    ; ¼¿ ÀüÃ¼ °Ë»öÀº ÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìµœì†Œí•œì˜ ê¸°ì¤€ ì…€ë§Œ í™•ì¸í•©ë‹ˆë‹¤.
+    ; ì…€ ì „ì²´ ê²€ìƒ‰ì€ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     titleText := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(1,1)))
     summaryText := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(2,1)))
     typeText := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(8,1)))
     detailText := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(13,1)))
 
-    if !InStr(titleText, "¾÷¹«ÃßÁøºñÁıÇà³»¿ª")
+    if !InStr(titleText, "ì—…ë¬´ì¶”ì§„ë¹„ì§‘í–‰ë‚´ì—­")
     {
-        errMsg := "A1¿¡¼­ ¾÷¹«ÃßÁøºñ ÁıÇà³»¿ª Á¦¸ñÀ» È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù."
+        errMsg := "A1ì—ì„œ ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ë‚´ì—­ ì œëª©ì„ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return ""
     }
 
-    if !InStr(summaryText, "ÁıÇàÃÑ°ı")
+    if !InStr(summaryText, "ì§‘í–‰ì´ê´„")
     {
-        errMsg := "A2¿¡¼­ '1. ÁıÇàÃÑ°ı'À» È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù."
+        errMsg := "A2ì—ì„œ '1. ì§‘í–‰ì´ê´„'ì„ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return ""
     }
 
-    if !InStr(typeText, "À¯Çüº°»ç¿ëÇöÈ²")
+    if !InStr(typeText, "ìœ í˜•ë³„ì‚¬ìš©í˜„í™©")
     {
-        errMsg := "A8¿¡¼­ '2. À¯Çüº° »ç¿ëÇöÈ²'À» È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù."
+        errMsg := "A8ì—ì„œ '2. ìœ í˜•ë³„ ì‚¬ìš©í˜„í™©'ì„ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return ""
     }
 
-    if !InStr(detailText, "¾÷¹«ÃßÁøºñ»ç¿ë³»¿ª")
+    if !InStr(detailText, "ì—…ë¬´ì¶”ì§„ë¹„ì‚¬ìš©ë‚´ì—­")
     {
-        errMsg := "A13¿¡¼­ '3. ¾÷¹«ÃßÁøºñ »ç¿ë ³»¿ª'À» È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù."
+        errMsg := "A13ì—ì„œ '3. ì—…ë¬´ì¶”ì§„ë¹„ ì‚¬ìš© ë‚´ì—­'ì„ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return ""
     }
 
-    ; ½ÇÁ¦ ¼­½ÄÀÇ µ¥ÀÌÅÍ ÀÔ·ÂÄ­
+    ; ì‹¤ì œ ì„œì‹ì˜ ë°ì´í„° ì…ë ¥ì¹¸
     groups := {}
 
-    ; È¸ÀÇºñ: ±âº» Ç¥½ÃÇà 20~28Çà + ¼û±è ¿¹ºñÇà 29, 15~19Çà
-    ; 9°ÇÀ» ÃÊ°úÇÏ¸é ¿¹ºñÇàÀ» ÀÚµ¿À¸·Î Ç¥½ÃÇØ¼­ »ç¿ëÇÕ´Ï´Ù.
+    ; íšŒì˜ë¹„: ê¸°ë³¸ í‘œì‹œí–‰ 20~28í–‰ + ìˆ¨ê¹€ ì˜ˆë¹„í–‰ 29, 15~19í–‰
+    ; 9ê±´ì„ ì´ˆê³¼í•˜ë©´ ì˜ˆë¹„í–‰ì„ ìë™ìœ¼ë¡œ í‘œì‹œí•´ì„œ ì‚¬ìš©í•©ë‹ˆë‹¤.
     meetingSlots := [20,21,22,23,24,25,26,27,28,29,15,16,17,18,19]
 
-    groups["È¸ÀÇºñ"] := {groupRow:15
+    groups["íšŒì˜ë¹„"] := {groupRow:15
         , subtotalRow:30
         , slots:meetingSlots}
 
-    ; À§¹®¡¤°İ·Á: 31Çà, 32Çà ¼Ò°è
+    ; ìœ„ë¬¸Â·ê²©ë ¤: 31í–‰, 32í–‰ ì†Œê³„
     encourageSlots := [31]
-    groups["À§¹®°İ·Á"] := {groupRow:31
+    groups["ìœ„ë¬¸ê²©ë ¤"] := {groupRow:31
         , subtotalRow:32
         , slots:encourageSlots}
 
-    ; °æÁ¶»çºñ: 33Çà, 34Çà ¼Ò°è
+    ; ê²½ì¡°ì‚¬ë¹„: 33í–‰, 34í–‰ ì†Œê³„
     condolenceSlots := [33]
-    groups["°æÁ¶»çºñ"] := {groupRow:33
+    groups["ê²½ì¡°ì‚¬ë¹„"] := {groupRow:33
         , subtotalRow:34
         , slots:condolenceSlots}
 
-    ; ¹°Ç°±¸ÀÔºñ¡¤±âÅ¸¿î¿µºñ: 35~38Çà, 39Çà ¼Ò°è
+    ; ë¬¼í’ˆêµ¬ì…ë¹„Â·ê¸°íƒ€ìš´ì˜ë¹„: 35~38í–‰, 39í–‰ ì†Œê³„
     otherSlots := [35,36,37,38]
-    groups["¹°Ç°±âÅ¸"] := {groupRow:35
+    groups["ë¬¼í’ˆê¸°íƒ€"] := {groupRow:35
         , subtotalRow:39
         , slots:otherSlots}
 
     return {ws:ws
-        ; Á¦¸ñ
+        ; ì œëª©
         , titleRow:1
         , titleCol:1
 
-        ; 1. ÁıÇàÃÑ°ı
+        ; 1. ì§‘í–‰ì´ê´„
         , budgetRow:5
         , budgetCol:2
         , priorCol:4
@@ -13706,7 +13975,7 @@ SSOK_Expense_WorkPublic_FindActualTemplateLayout(wb, ByRef errMsg)
         , cumCol:6
         , budgetRatioRow:6
 
-        ; 2. À¯Çüº° »ç¿ëÇöÈ²
+        ; 2. ìœ í˜•ë³„ ì‚¬ìš©í˜„í™©
         , typeHeaderRow:9
         , typeAmountRow:10
         , typeRatioRow:11
@@ -13716,7 +13985,7 @@ SSOK_Expense_WorkPublic_FindActualTemplateLayout(wb, ByRef errMsg)
             , other:6
             , total:8}
 
-        ; 3. ¾÷¹«ÃßÁøºñ »ç¿ë ³»¿ª
+        ; 3. ì—…ë¬´ì¶”ì§„ë¹„ ì‚¬ìš© ë‚´ì—­
         , detailHeaderRow:14
         , detailCols:{date:2
             , time:3
@@ -13736,13 +14005,13 @@ SSOK_Expense_WorkPublic_FindActualSubtotalRow(ws, startRow, lastRow)
 
     while (r <= lastRow)
     {
-        ; ¼Ò°è°¡ º´ÇÕ¼¿ ¾îµğ¿¡ ÀÖµç ÇØ´ç Çà ÀüÃ¼¸¦ È®ÀÎ
+        ; ì†Œê³„ê°€ ë³‘í•©ì…€ ì–´ë””ì— ìˆë“  í•´ë‹¹ í–‰ ì „ì²´ë¥¼ í™•ì¸
         Loop, 9
         {
             c := A_Index
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (key = "¼Ò°è")
+            if (key = "ì†Œê³„")
                 return r
         }
 
@@ -13774,23 +14043,23 @@ SSOK_Expense_WorkPublic_VisibleRows(ws, startRow, endRow)
 SSOK_Expense_WorkPublic_CheckActualCapacity(layout, rows, ByRef errMsg)
 {
     errMsg := ""
-    counts := {"È¸ÀÇºñ":0, "À§¹®°İ·Á":0, "°æÁ¶»çºñ":0, "¹°Ç°±âÅ¸":0}
+    counts := {"íšŒì˜ë¹„":0, "ìœ„ë¬¸ê²©ë ¤":0, "ê²½ì¡°ì‚¬ë¹„":0, "ë¬¼í’ˆê¸°íƒ€":0}
 
     for _, row in rows
     {
         if counts.HasKey(row.category)
             counts[row.category]++
         else
-            counts["¹°Ç°±âÅ¸"]++
+            counts["ë¬¼í’ˆê¸°íƒ€"]++
     }
 
-    for _, cat in ["È¸ÀÇºñ","À§¹®°İ·Á","°æÁ¶»çºñ","¹°Ç°±âÅ¸"]
+    for _, cat in ["íšŒì˜ë¹„","ìœ„ë¬¸ê²©ë ¤","ê²½ì¡°ì‚¬ë¹„","ë¬¼í’ˆê¸°íƒ€"]
     {
         slots := layout.groups[cat].slots
         if (counts[cat] > slots.Length())
         {
-            errMsg := "¾÷¹«ÃßÁøºñ ¼­½ÄÀÇ '" . SSOK_Expense_WorkPublic_ActualCategoryDisplay(cat) . "' ºó ÇàÀÌ ºÎÁ·ÇÕ´Ï´Ù."
-            errMsg .= "`nÇÊ¿ä: " . counts[cat] . "°Ç / ¼­½Ä ºó Çà: " . slots.Length() . "°Ç"
+            errMsg := "ì—…ë¬´ì¶”ì§„ë¹„ ì„œì‹ì˜ '" . SSOK_Expense_WorkPublic_ActualCategoryDisplay(cat) . "' ë¹ˆ í–‰ì´ ë¶€ì¡±í•©ë‹ˆë‹¤."
+            errMsg .= "`ní•„ìš”: " . counts[cat] . "ê±´ / ì„œì‹ ë¹ˆ í–‰: " . slots.Length() . "ê±´"
             return false
         }
     }
@@ -13800,12 +14069,12 @@ SSOK_Expense_WorkPublic_CheckActualCapacity(layout, rows, ByRef errMsg)
 
 SSOK_Expense_WorkPublic_ClearActualDetail(ws, layout)
 {
-    ; B:I µ¥ÀÌÅÍ ¿µ¿ª¸¸ Áö¿ö A¿­ À¯Çü¸í/¼­½ÄÀº À¯ÁöÇÕ´Ï´Ù.
-    ; ¼¿À» ÇÏ³ª¾¿ Áö¿ì´Â ´ë½Å 4°³ ±¸°£À¸·Î ÀÏ°ı Ã³¸®ÇÏ¿© ¼Óµµ¸¦ ÁÙÀÔ´Ï´Ù.
+    ; B:I ë°ì´í„° ì˜ì—­ë§Œ ì§€ì›Œ Aì—´ ìœ í˜•ëª…/ì„œì‹ì€ ìœ ì§€í•©ë‹ˆë‹¤.
+    ; ì…€ì„ í•˜ë‚˜ì”© ì§€ìš°ëŠ” ëŒ€ì‹  4ê°œ êµ¬ê°„ìœ¼ë¡œ ì¼ê´„ ì²˜ë¦¬í•˜ì—¬ ì†ë„ë¥¼ ì¤„ì…ë‹ˆë‹¤.
     try ws.Range("B15:I29").ClearContents()
 
-    ; È¸ÀÇºñ ¿¹ºñÇàÀº ±âº»ÀûÀ¸·Î ¼û°Ü µÎ°í,
-    ; ½ÇÁ¦ °Ç¼ö°¡ 9°ÇÀ» ³ÑÀ» ¶§¸¸ ÇÊ¿äÇÑ ¸¸Å­ ´Ù½Ã Ç¥½ÃÇÕ´Ï´Ù.
+    ; íšŒì˜ë¹„ ì˜ˆë¹„í–‰ì€ ê¸°ë³¸ì ìœ¼ë¡œ ìˆ¨ê²¨ ë‘ê³ ,
+    ; ì‹¤ì œ ê±´ìˆ˜ê°€ 9ê±´ì„ ë„˜ì„ ë•Œë§Œ í•„ìš”í•œ ë§Œí¼ ë‹¤ì‹œ í‘œì‹œí•©ë‹ˆë‹¤.
     try ws.Rows("15:19").Hidden := true
     try ws.Rows("29:29").Hidden := true
     try ws.Range("B31:I31").ClearContents()
@@ -13814,7 +14083,7 @@ SSOK_Expense_WorkPublic_ClearActualDetail(ws, layout)
 
     cols := layout.detailCols
 
-    for _, cat in ["È¸ÀÇºñ","À§¹®°İ·Á","°æÁ¶»çºñ","¹°Ç°±âÅ¸"]
+    for _, cat in ["íšŒì˜ë¹„","ìœ„ë¬¸ê²©ë ¤","ê²½ì¡°ì‚¬ë¹„","ë¬¼í’ˆê¸°íƒ€"]
     {
         g := layout.groups[cat]
         try ws.Cells(g.subtotalRow, cols.content).ClearContents()
@@ -13828,18 +14097,18 @@ SSOK_Expense_WorkPublic_ClearActualDetail(ws, layout)
 SSOK_Expense_WorkPublic_WriteActualDetail(ws, layout, rows)
 {
     cols := layout.detailCols
-    buckets := {"È¸ÀÇºñ":[], "À§¹®°İ·Á":[], "°æÁ¶»çºñ":[], "¹°Ç°±âÅ¸":[]}
+    buckets := {"íšŒì˜ë¹„":[], "ìœ„ë¬¸ê²©ë ¤":[], "ê²½ì¡°ì‚¬ë¹„":[], "ë¬¼í’ˆê¸°íƒ€":[]}
 
     for _, row in rows
     {
-        cat := buckets.HasKey(row.category) ? row.category : "¹°Ç°±âÅ¸"
+        cat := buckets.HasKey(row.category) ? row.category : "ë¬¼í’ˆê¸°íƒ€"
         buckets[cat].Push(row)
     }
 
     totalCount := 0
     totalAmount := 0
 
-    for _, cat in ["È¸ÀÇºñ","À§¹®°İ·Á","°æÁ¶»çºñ","¹°Ç°±âÅ¸"]
+    for _, cat in ["íšŒì˜ë¹„","ìœ„ë¬¸ê²©ë ¤","ê²½ì¡°ì‚¬ë¹„","ë¬¼í’ˆê¸°íƒ€"]
     {
         list := buckets[cat]
         slots := layout.groups[cat].slots
@@ -13848,7 +14117,7 @@ SSOK_Expense_WorkPublic_WriteActualDetail(ws, layout, rows)
 
         usedCount := list.Length()
 
-        ; 0°ÇÀÌ¾îµµ ÀÔ·ÂÄ­ 1°³´Â Ç×»ó Ç¥½Ã
+        ; 0ê±´ì´ì–´ë„ ì…ë ¥ì¹¸ 1ê°œëŠ” í•­ìƒ í‘œì‹œ
         visibleCount := (usedCount > 0) ? usedCount : 1
 
         for slotIndex, slotRow in slots
@@ -13863,38 +14132,38 @@ SSOK_Expense_WorkPublic_WriteActualDetail(ws, layout, rows)
         {
             r := slots[idx]
 
-            ; »ç¿ëÀÏÀÚ
+            ; ì‚¬ìš©ì¼ì
             try ws.Cells(r, cols.date).NumberFormat := "@"
             ws.Cells(r, cols.date).Value2 := SSOK_Expense_WorkPublic_DateDisplay(row.date)
 
-            ; ¿¹»ê°Å·¡Ã³º°½ÇÀûÀº °ø¶õ / ¾÷¹«ÃßÁøºñ¸ñ·ÏÀº K¿­ ½Ã°£
+            ; ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì ì€ ê³µë€ / ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡ì€ Kì—´ ì‹œê°„
             if (cols.time)
                 ws.Cells(r, cols.time).Value2 := row.time
 
-            ; ³»¿ª
+            ; ë‚´ì—­
             ws.Cells(r, cols.content).Value2 := row.title
 
-            ; ±İ¾×
+            ; ê¸ˆì•¡
             ws.Cells(r, cols.amount).Value2 := row.amount
 
-            ; ¾÷¹«ÃßÁøºñ¸ñ·Ï: Âü¼®ÀÚ¸í´Ü + Âü¼®ÀÚ¼ö -> "È«±æµ¿, ÀÌ¼ø½Å µî 5¸í"
-            ; ¿¹»ê°Å·¡Ã³º°½ÇÀû: °ø¶õ
+            ; ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡: ì°¸ì„ìëª…ë‹¨ + ì°¸ì„ììˆ˜ -> "í™ê¸¸ë™, ì´ìˆœì‹  ë“± 5ëª…"
+            ; ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì : ê³µë€
             if (cols.target)
                 ws.Cells(r, cols.target).Value2 := row.target
 
-            ; ¿¹»ê°Å·¡Ã³º°½ÇÀû: ¼ö·ÉÀÎ
-            ; ¾÷¹«ÃßÁøºñ¸ñ·Ï: »ç¿ëÃ³(´ëÇ¥) + Àå¼Ò
+            ; ì˜ˆì‚°ê±°ë˜ì²˜ë³„ì‹¤ì : ìˆ˜ë ¹ì¸
+            ; ì—…ë¬´ì¶”ì§„ë¹„ëª©ë¡: ì‚¬ìš©ì²˜(ëŒ€í‘œ) + ì¥ì†Œ
             merchantText := SSOK_Expense_WorkPublic_MerchantPlaceDisplay(row.merchant, row.place)
             ws.Cells(r, cols.merchant).Value2 := merchantText
 
-            ; °æÁ¶»çºñ¸¸ °èÁÂÀÌÃ¼, ³ª¸ÓÁö´Â ¸ğµÎ ¹ıÀÎÄ«µå
-            paymentText := (cat = "°æÁ¶»çºñ") ? "°èÁÂÀÌÃ¼" : "¹ıÀÎÄ«µå"
+            ; ê²½ì¡°ì‚¬ë¹„ë§Œ ê³„ì¢Œì´ì²´, ë‚˜ë¨¸ì§€ëŠ” ëª¨ë‘ ë²•ì¸ì¹´ë“œ
+            paymentText := (cat = "ê²½ì¡°ì‚¬ë¹„") ? "ê³„ì¢Œì´ì²´" : "ë²•ì¸ì¹´ë“œ"
             ws.Cells(r, cols.payment).Value2 := paymentText
 
             catTotal += row.amount
         }
 
-        ws.Cells(subRow, cols.content).Value2 := list.Length() . "°Ç"
+        ws.Cells(subRow, cols.content).Value2 := list.Length() . "ê±´"
         ws.Cells(subRow, cols.amount).Value2 := catTotal
 
         totalCount += list.Length()
@@ -13911,18 +14180,18 @@ SSOK_Expense_WorkPublic_WriteActualTypeSummary(ws, layout, summary, currentTotal
     rr := layout.typeRatioRow
     c := layout.typeCols
 
-    ws.Cells(r, c.meeting).Value2 := summary["È¸ÀÇºñ"]
-    ws.Cells(r, c.encourage).Value2 := summary["À§¹®°İ·Á"]
-    ws.Cells(r, c.condolence).Value2 := summary["°æÁ¶»çºñ"]
-    ws.Cells(r, c.other).Value2 := summary["¹°Ç°±âÅ¸"]
+    ws.Cells(r, c.meeting).Value2 := summary["íšŒì˜ë¹„"]
+    ws.Cells(r, c.encourage).Value2 := summary["ìœ„ë¬¸ê²©ë ¤"]
+    ws.Cells(r, c.condolence).Value2 := summary["ê²½ì¡°ì‚¬ë¹„"]
+    ws.Cells(r, c.other).Value2 := summary["ë¬¼í’ˆê¸°íƒ€"]
     ws.Cells(r, c.total).Value2 := currentTotal
 
     if (currentTotal > 0)
     {
-        ws.Cells(rr, c.meeting).Value2 := summary["È¸ÀÇºñ"] / currentTotal
-        ws.Cells(rr, c.encourage).Value2 := summary["À§¹®°İ·Á"] / currentTotal
-        ws.Cells(rr, c.condolence).Value2 := summary["°æÁ¶»çºñ"] / currentTotal
-        ws.Cells(rr, c.other).Value2 := summary["¹°Ç°±âÅ¸"] / currentTotal
+        ws.Cells(rr, c.meeting).Value2 := summary["íšŒì˜ë¹„"] / currentTotal
+        ws.Cells(rr, c.encourage).Value2 := summary["ìœ„ë¬¸ê²©ë ¤"] / currentTotal
+        ws.Cells(rr, c.condolence).Value2 := summary["ê²½ì¡°ì‚¬ë¹„"] / currentTotal
+        ws.Cells(rr, c.other).Value2 := summary["ë¬¼í’ˆê¸°íƒ€"] / currentTotal
         ws.Cells(rr, c.total).Value2 := 1
     }
     else
@@ -13954,13 +14223,13 @@ SSOK_Expense_WorkPublic_GetOrgName()
 
     orgName := Trim(orgName, " `t`r`n")
 
-    ; µµ´ãÁß -> µµ´ãÁßÇĞ±³ / µµ´ãÃÊ -> µµ´ãÃÊµîÇĞ±³
+    ; ë„ë‹´ì¤‘ -> ë„ë‹´ì¤‘í•™êµ / ë„ë‹´ì´ˆ -> ë„ë‹´ì´ˆë“±í•™êµ
     if (orgName != "")
     {
-        if RegExMatch(orgName, "Áß$")
-            orgName .= "ÇĞ±³"
-        else if RegExMatch(orgName, "ÃÊ$")
-            orgName .= "µîÇĞ±³"
+        if RegExMatch(orgName, "ì¤‘$")
+            orgName .= "í•™êµ"
+        else if RegExMatch(orgName, "ì´ˆ$")
+            orgName .= "ë“±í•™êµ"
     }
 
     return orgName
@@ -14181,7 +14450,7 @@ SSOK_Expense_WorkPublic_WriteBase64File(b64, outputPath, ByRef errMsg)
         , "Ptr", 0
         , "Ptr", 0)
     {
-        errMsg := "³»Àå ¼­½Ä Å©±â È®ÀÎ¿¡ ½ÇÆĞÇß½À´Ï´Ù."
+        errMsg := "ë‚´ì¥ ì„œì‹ í¬ê¸° í™•ì¸ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -14196,14 +14465,14 @@ SSOK_Expense_WorkPublic_WriteBase64File(b64, outputPath, ByRef errMsg)
         , "Ptr", 0
         , "Ptr", 0)
     {
-        errMsg := "³»Àå ¼­½Ä º¹¿ø¿¡ ½ÇÆĞÇß½À´Ï´Ù."
+        errMsg := "ë‚´ì¥ ì„œì‹ ë³µì›ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
     f := FileOpen(outputPath, "w")
     if !IsObject(f)
     {
-        errMsg := "³»Àå ¼­½Ä ÆÄÀÏÀ» ¿­Áö ¸øÇß½À´Ï´Ù."
+        errMsg := "ë‚´ì¥ ì„œì‹ íŒŒì¼ì„ ì—´ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -14212,7 +14481,7 @@ SSOK_Expense_WorkPublic_WriteBase64File(b64, outputPath, ByRef errMsg)
 
     if (written != size || !FileExist(outputPath))
     {
-        errMsg := "³»Àå ¼­½Ä ÆÄÀÏ ÀúÀå¿¡ ½ÇÆĞÇß½À´Ï´Ù."
+        errMsg := "ë‚´ì¥ ì„œì‹ íŒŒì¼ ì €ì¥ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -14221,52 +14490,52 @@ SSOK_Expense_WorkPublic_WriteBase64File(b64, outputPath, ByRef errMsg)
 
 SSOK_Expense_WorkPublic_WriteActualOverall(ws, layout, currentMonth, prevCum, currentTotal, noReferenceA := false)
 {
-    ; Á¦¸ñ
+    ; ì œëª©
     newTitle := ""
     yearText := SubStr(currentMonth, 1, 4)
     monthText := SubStr(currentMonth, 5, 2) + 0
     orgName := SSOK_Expense_WorkPublic_GetOrgName()
 
     if (yearText != "" && monthText > 0)
-        newTitle := yearText . "³â " . monthText . "¿ù"
+        newTitle := yearText . "ë…„ " . monthText . "ì›”"
 
     if (orgName != "")
     {
-        if RegExMatch(orgName, "Áß$")
-            orgName .= "ÇĞ±³"
-        else if RegExMatch(orgName, "ÃÊ$")
-            orgName .= "µîÇĞ±³"
+        if RegExMatch(orgName, "ì¤‘$")
+            orgName .= "í•™êµ"
+        else if RegExMatch(orgName, "ì´ˆ$")
+            orgName .= "ë“±í•™êµ"
 
         if (newTitle != "")
             newTitle .= " "
         newTitle .= orgName
     }
 
-    newTitle .= " ¾÷¹«ÃßÁøºñ ÁıÇà ³»¿ª"
+    newTitle .= " ì—…ë¬´ì¶”ì§„ë¹„ ì§‘í–‰ ë‚´ì—­"
 
     try ws.Range("A1:I1").Merge
     try ws.Range("A1").Value2 := newTitle
 
     ; ------------------------------------------------------------
-    ; A °ø°³¼­½ÄÀÌ ¾ø´Â °æ¿ì
-    ; ¿¹»ê¾× / Àü¿ù±îÁö ½ÇÀûÀº ¹«Á¶°Ç °ø¶õ
+    ; A ê³µê°œì„œì‹ì´ ì—†ëŠ” ê²½ìš°
+    ; ì˜ˆì‚°ì•¡ / ì „ì›”ê¹Œì§€ ì‹¤ì ì€ ë¬´ì¡°ê±´ ê³µë€
     ; ------------------------------------------------------------
     if (noReferenceA)
     {
         try ws.Cells(layout.budgetRow, layout.budgetCol).ClearContents()
         try ws.Cells(layout.budgetRow, layout.priorCol).ClearContents()
 
-        ; È¤½Ã ³»Àå¼­½Ä¿¡ ³²¾Æ ÀÖ´Â °ª/¼ö½ÄÀÌ ÀÖ´õ¶óµµ ´Ù½Ã ÇÑ¹ø ºó °ªÀ¸·Î °­Á¦
+        ; í˜¹ì‹œ ë‚´ì¥ì„œì‹ì— ë‚¨ì•„ ìˆëŠ” ê°’/ìˆ˜ì‹ì´ ìˆë”ë¼ë„ ë‹¤ì‹œ í•œë²ˆ ë¹ˆ ê°’ìœ¼ë¡œ ê°•ì œ
         try ws.Cells(layout.budgetRow, layout.budgetCol).Value2 := ""
         try ws.Cells(layout.budgetRow, layout.priorCol).Value2 := ""
 
-        ; ´ç¿ùºĞ¸¸ ±âÀç
+        ; ë‹¹ì›”ë¶„ë§Œ ê¸°ì¬
         ws.Cells(layout.budgetRow, layout.currentCol).Value2 := currentTotal
 
-        ; ´©°è´Â ´ç¿ùºĞ¸¸ Ç¥½Ã
+        ; ëˆ„ê³„ëŠ” ë‹¹ì›”ë¶„ë§Œ í‘œì‹œ
         try ws.Cells(layout.budgetRow, layout.cumCol).Formula := "=" . ws.Cells(layout.budgetRow, layout.currentCol).Address(false, false)
 
-        ; ¿¹»ê¾×ÀÌ ¾øÀ¸¹Ç·Î ÁıÇà·ü °ü·Ã ¼¿µµ ¸ğµÎ °ø¶õ
+        ; ì˜ˆì‚°ì•¡ì´ ì—†ìœ¼ë¯€ë¡œ ì§‘í–‰ë¥  ê´€ë ¨ ì…€ë„ ëª¨ë‘ ê³µë€
         try ws.Cells(layout.ratioRow, layout.budgetCol).ClearContents()
         try ws.Cells(layout.ratioRow, layout.priorCol).ClearContents()
         try ws.Cells(layout.ratioRow, layout.currentCol).ClearContents()
@@ -14281,9 +14550,9 @@ SSOK_Expense_WorkPublic_WriteActualOverall(ws, layout, currentMonth, prevCum, cu
     }
 
     ; ------------------------------------------------------------
-    ; A °ø°³¼­½ÄÀÌ ÀÖ´Â °æ¿ì
-    ; ¿¹»ê¾×Àº ÀÌ¹Ì A Âü°í°ªÀÌ µé¾î¿Í ÀÖ°í,
-    ; Àü¿ù±îÁö´Â Àü´Ş¹ŞÀº prevCum »ç¿ë
+    ; A ê³µê°œì„œì‹ì´ ìˆëŠ” ê²½ìš°
+    ; ì˜ˆì‚°ì•¡ì€ ì´ë¯¸ A ì°¸ê³ ê°’ì´ ë“¤ì–´ì™€ ìˆê³ ,
+    ; ì „ì›”ê¹Œì§€ëŠ” ì „ë‹¬ë°›ì€ prevCum ì‚¬ìš©
     ; ------------------------------------------------------------
     ws.Cells(layout.budgetRow, layout.priorCol).Value2 := prevCum
     ws.Cells(layout.budgetRow, layout.currentCol).Value2 := currentTotal
@@ -14366,24 +14635,24 @@ SSOK_Expense_WorkPublic_SortActualRows(ByRef rows)
 
 SSOK_Expense_WorkPublic_ActualCategoryOrder(cat)
 {
-    if (cat = "È¸ÀÇºñ")
+    if (cat = "íšŒì˜ë¹„")
         return 1
-    if (cat = "À§¹®°İ·Á")
+    if (cat = "ìœ„ë¬¸ê²©ë ¤")
         return 2
-    if (cat = "°æÁ¶»çºñ")
+    if (cat = "ê²½ì¡°ì‚¬ë¹„")
         return 3
     return 4
 }
 
 SSOK_Expense_WorkPublic_ActualCategoryDisplay(cat)
 {
-    if (cat = "È¸ÀÇºñ")
-        return "È¸ÀÇºñ"
-    if (cat = "À§¹®°İ·Á")
-        return "À§¹®, °İ·Á ¹× Á÷¿ø»ç±â ÁøÀÛ"
-    if (cat = "°æÁ¶»çºñ")
-        return "°æÁ¶»çºñ"
-    return "¹°Ç°±¸ÀÔºñ, ±âÅ¸¿î¿µºñ µî"
+    if (cat = "íšŒì˜ë¹„")
+        return "íšŒì˜ë¹„"
+    if (cat = "ìœ„ë¬¸ê²©ë ¤")
+        return "ìœ„ë¬¸, ê²©ë ¤ ë° ì§ì›ì‚¬ê¸° ì§„ì‘"
+    if (cat = "ê²½ì¡°ì‚¬ë¹„")
+        return "ê²½ì¡°ì‚¬ë¹„"
+    return "ë¬¼í’ˆêµ¬ì…ë¹„, ê¸°íƒ€ìš´ì˜ë¹„ ë“±"
 }
 
 
@@ -14458,9 +14727,9 @@ SSOK_Expense_WorkPublic_ReadSource(wb, ByRef rows, ByRef info, ByRef errMsg)
         }
     }
 
-    errMsg := "°Å·¡Ã³º° ½ÇÀû¿¡¼­ ³¯Â¥¿Í ±İ¾× ¿­À» Ã£Áö ¸øÇß½À´Ï´Ù."
-    errMsg .= "`nÀÎ½ÄÇÏ´Â ³¯Â¥ ¿¹: »ç¿ëÀÏÀÚ, ÁıÇàÀÏÀÚ, Áö±ŞÀÏÀÚ, °áÁ¦ÀÏ, ½ÂÀÎÀÏÀÚ"
-    errMsg .= "`nÀÎ½ÄÇÏ´Â ±İ¾× ¿¹: »ç¿ë±İ¾×, ÁıÇà±İ¾×, Áö±Ş±İ¾×, ÁöÃâ±İ¾×, ¿øÀÎÇàÀ§±İ¾×"
+    errMsg := "ê±°ë˜ì²˜ë³„ ì‹¤ì ì—ì„œ ë‚ ì§œì™€ ê¸ˆì•¡ ì—´ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+    errMsg .= "`nì¸ì‹í•˜ëŠ” ë‚ ì§œ ì˜ˆ: ì‚¬ìš©ì¼ì, ì§‘í–‰ì¼ì, ì§€ê¸‰ì¼ì, ê²°ì œì¼, ìŠ¹ì¸ì¼ì"
+    errMsg .= "`nì¸ì‹í•˜ëŠ” ê¸ˆì•¡ ì˜ˆ: ì‚¬ìš©ê¸ˆì•¡, ì§‘í–‰ê¸ˆì•¡, ì§€ê¸‰ê¸ˆì•¡, ì§€ì¶œê¸ˆì•¡, ì›ì¸í–‰ìœ„ê¸ˆì•¡"
     return false
 }
 
@@ -14517,27 +14786,27 @@ SSOK_Expense_WorkPublic_SourceHeaderRole(key)
     if (key = "")
         return ""
 
-    if (InStr(key,"»ç¿ëÀÏÀÚ") || InStr(key,"ÁıÇàÀÏÀÚ") || InStr(key,"Áö±ŞÀÏÀÚ")
-        || InStr(key,"°áÁ¦ÀÏ") || InStr(key,"½ÂÀÎÀÏÀÚ") || InStr(key,"È¸°èÀÏÀÚ")
-        || InStr(key,"¿øÀÎÇàÀ§ÀÏÀÚ") || key = "ÀÏÀÚ" || key = "³¯Â¥")
+    if (InStr(key,"ì‚¬ìš©ì¼ì") || InStr(key,"ì§‘í–‰ì¼ì") || InStr(key,"ì§€ê¸‰ì¼ì")
+        || InStr(key,"ê²°ì œì¼") || InStr(key,"ìŠ¹ì¸ì¼ì") || InStr(key,"íšŒê³„ì¼ì")
+        || InStr(key,"ì›ì¸í–‰ìœ„ì¼ì") || key = "ì¼ì" || key = "ë‚ ì§œ")
         return "date"
 
-    if (InStr(key,"»ç¿ë±İ¾×") || InStr(key,"ÁıÇà±İ¾×") || InStr(key,"Áö±Ş±İ¾×")
-        || InStr(key,"ÁöÃâ±İ¾×") || InStr(key,"¿øÀÎÇàÀ§±İ¾×") || InStr(key,"°áÁ¦±İ¾×")
-        || InStr(key,"Ã»±¸±İ¾×") || key = "±İ¾×")
+    if (InStr(key,"ì‚¬ìš©ê¸ˆì•¡") || InStr(key,"ì§‘í–‰ê¸ˆì•¡") || InStr(key,"ì§€ê¸‰ê¸ˆì•¡")
+        || InStr(key,"ì§€ì¶œê¸ˆì•¡") || InStr(key,"ì›ì¸í–‰ìœ„ê¸ˆì•¡") || InStr(key,"ê²°ì œê¸ˆì•¡")
+        || InStr(key,"ì²­êµ¬ê¸ˆì•¡") || key = "ê¸ˆì•¡")
         return "amount"
 
-    if (InStr(key,"ÁıÇà³»¿ë") || InStr(key,"»ç¿ë³»¿ª") || InStr(key,"ÁıÇà³»¿ª")
-        || InStr(key,"ÁöÃâ³»¿ë") || InStr(key,"Ç°ÀÇÁ¦¸ñ") || key = "Á¦¸ñ"
-        || key = "Àû¿ä" || key = "³»¿ë")
+    if (InStr(key,"ì§‘í–‰ë‚´ìš©") || InStr(key,"ì‚¬ìš©ë‚´ì—­") || InStr(key,"ì§‘í–‰ë‚´ì—­")
+        || InStr(key,"ì§€ì¶œë‚´ìš©") || InStr(key,"í’ˆì˜ì œëª©") || key = "ì œëª©"
+        || key = "ì ìš”" || key = "ë‚´ìš©")
         return "content"
 
-    if (InStr(key,"°Å·¡Ã³") || InStr(key,"°¡¸ÍÁ¡") || InStr(key,"¾÷Ã¼¸í")
-        || InStr(key,"Ã¤ÁÖ") || InStr(key,"»ó´ëÃ³"))
+    if (InStr(key,"ê±°ë˜ì²˜") || InStr(key,"ê°€ë§¹ì ") || InStr(key,"ì—…ì²´ëª…")
+        || InStr(key,"ì±„ì£¼") || InStr(key,"ìƒëŒ€ì²˜"))
         return "merchant"
 
-    if (InStr(key,"ÁıÇàÀ¯Çü") || InStr(key,"¾÷¹«ÃßÁøºñÀ¯Çü")
-        || key = "À¯Çü" || key = "±¸ºĞ")
+    if (InStr(key,"ì§‘í–‰ìœ í˜•") || InStr(key,"ì—…ë¬´ì¶”ì§„ë¹„ìœ í˜•")
+        || key = "ìœ í˜•" || key = "êµ¬ë¶„")
         return "type"
 
     return ""
@@ -14572,9 +14841,9 @@ SSOK_Expense_WorkPublic_FindTemplateLayout(wb, ByRef errMsg)
             , categoryLabelCol:summaryInfo.labelCol}
     }
 
-    errMsg := "¼­½Ä¿¡¼­ 'ÁıÇà³»¿ª' Ç¥¿Í 'À¯Çüº° »ç¿ëÇöÈ²' Ç¥¸¦ ÇÔ²² Ã£Áö ¸øÇß½À´Ï´Ù."
-    errMsg .= "`nÁıÇà³»¿ª Ç¥¿¡´Â ³¯Â¥¿Í ±İ¾× ¿­ÀÌ ÀÖ¾î¾ß ÇÕ´Ï´Ù."
-    errMsg .= "`nÀ¯Çüº° »ç¿ëÇöÈ²¿¡´Â Àü¿ù±îÁö/´ç¿ù »ç¿ë½ÇÀû ¿­ÀÌ ÀÖ¾î¾ß ÇÕ´Ï´Ù."
+    errMsg := "ì„œì‹ì—ì„œ 'ì§‘í–‰ë‚´ì—­' í‘œì™€ 'ìœ í˜•ë³„ ì‚¬ìš©í˜„í™©' í‘œë¥¼ í•¨ê»˜ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+    errMsg .= "`nì§‘í–‰ë‚´ì—­ í‘œì—ëŠ” ë‚ ì§œì™€ ê¸ˆì•¡ ì—´ì´ ìˆì–´ì•¼ í•©ë‹ˆë‹¤."
+    errMsg .= "`nìœ í˜•ë³„ ì‚¬ìš©í˜„í™©ì—ëŠ” ì „ì›”ê¹Œì§€/ë‹¹ì›” ì‚¬ìš©ì‹¤ì  ì—´ì´ ìˆì–´ì•¼ í•©ë‹ˆë‹¤."
     return ""
 }
 
@@ -14601,22 +14870,22 @@ SSOK_Expense_WorkPublic_FindDetailHeader(ws, ByRef headerRow, ByRef cols)
             c := firstCol + A_Index - 1
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (!temp.date && (InStr(key,"»ç¿ëÀÏÀÚ") || InStr(key,"ÁıÇàÀÏÀÚ")
-                || InStr(key,"ÁöÃâÀÏÀÚ") || key = "ÀÏÀÚ"))
+            if (!temp.date && (InStr(key,"ì‚¬ìš©ì¼ì") || InStr(key,"ì§‘í–‰ì¼ì")
+                || InStr(key,"ì§€ì¶œì¼ì") || key = "ì¼ì"))
                 temp.date := c
-            else if (!temp.time && (InStr(key,"»ç¿ë½Ã°£") || InStr(key,"ÁıÇà½Ã°£") || key = "½Ã°£"))
+            else if (!temp.time && (InStr(key,"ì‚¬ìš©ì‹œê°„") || InStr(key,"ì§‘í–‰ì‹œê°„") || key = "ì‹œê°„"))
                 temp.time := c
-            else if (!temp.content && (InStr(key,"ÁıÇà³»¿ª") || InStr(key,"»ç¿ë³»¿ª")
-                || InStr(key,"ÁıÇà³»¿ë") || InStr(key,"ÁöÃâ³»¿ë") || key = "³»¿ë"))
+            else if (!temp.content && (InStr(key,"ì§‘í–‰ë‚´ì—­") || InStr(key,"ì‚¬ìš©ë‚´ì—­")
+                || InStr(key,"ì§‘í–‰ë‚´ìš©") || InStr(key,"ì§€ì¶œë‚´ìš©") || key = "ë‚´ìš©"))
                 temp.content := c
-            else if (!temp.target && (InStr(key,"ÁıÇà´ë»ó") || InStr(key,"»ç¿ë´ë»ó") || key = "´ë»ó"))
+            else if (!temp.target && (InStr(key,"ì§‘í–‰ëŒ€ìƒ") || InStr(key,"ì‚¬ìš©ëŒ€ìƒ") || key = "ëŒ€ìƒ"))
                 temp.target := c
-            else if (!temp.amount && (InStr(key,"»ç¿ë±İ¾×") || InStr(key,"ÁıÇà±İ¾×")
-                || InStr(key,"ÁöÃâ±İ¾×") || key = "±İ¾×"))
+            else if (!temp.amount && (InStr(key,"ì‚¬ìš©ê¸ˆì•¡") || InStr(key,"ì§‘í–‰ê¸ˆì•¡")
+                || InStr(key,"ì§€ì¶œê¸ˆì•¡") || key = "ê¸ˆì•¡"))
                 temp.amount := c
-            else if (!temp.type && (InStr(key,"ÁıÇàÀ¯Çü") || key = "À¯Çü" || key = "±¸ºĞ"))
+            else if (!temp.type && (InStr(key,"ì§‘í–‰ìœ í˜•") || key = "ìœ í˜•" || key = "êµ¬ë¶„"))
                 temp.type := c
-            else if (!temp.merchant && (InStr(key,"°Å·¡Ã³") || InStr(key,"°¡¸ÍÁ¡") || InStr(key,"¾÷Ã¼")))
+            else if (!temp.merchant && (InStr(key,"ê±°ë˜ì²˜") || InStr(key,"ê°€ë§¹ì ") || InStr(key,"ì—…ì²´")))
                 temp.merchant := c
         }
 
@@ -14659,7 +14928,7 @@ SSOK_Expense_WorkPublic_FindSummaryLayout(ws, detailHeaderRow, ByRef info)
             txt := SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c))
             key := SSOK_Expense_WorkPublic_HeaderKey(txt)
 
-            if (!sectionRow && InStr(key,"À¯Çüº°»ç¿ëÇöÈ²"))
+            if (!sectionRow && InStr(key,"ìœ í˜•ë³„ì‚¬ìš©í˜„í™©"))
                 sectionRow := r
 
             cat := SSOK_Expense_WorkPublic_TemplateCategory(txt)
@@ -14678,7 +14947,7 @@ SSOK_Expense_WorkPublic_FindSummaryLayout(ws, detailHeaderRow, ByRef info)
                     labelCol := c
             }
 
-            if (key = "ÇÕ°è" && firstCatRow && r >= firstCatRow)
+            if (key = "í•©ê³„" && firstCatRow && r >= firstCatRow)
             {
                 if (!totalRow || r < totalRow)
                     totalRow := r
@@ -14712,10 +14981,10 @@ SSOK_Expense_WorkPublic_FindSummaryLayout(ws, detailHeaderRow, ByRef info)
         {
             key := SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c)))
 
-            if (!priorCol && InStr(key,"Àü¿ù"))
+            if (!priorCol && InStr(key,"ì „ì›”"))
                 priorCol := c
 
-            if (!currentCol && InStr(key,"´ç¿ù"))
+            if (!currentCol && InStr(key,"ë‹¹ì›”"))
                 currentCol := c
 
             c++
@@ -14737,7 +15006,7 @@ SSOK_Expense_WorkPublic_FindSummaryLayout(ws, detailHeaderRow, ByRef info)
             c := firstCol
             while (c <= lastCol)
             {
-                if (SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c))) = "ÇÕ°è")
+                if (SSOK_Expense_WorkPublic_HeaderKey(SSOK_Expense_WorkPublic_CellText(ws.Cells(r,c))) = "í•©ê³„")
                 {
                     totalRow := r
                     if (!labelCol)
@@ -14826,7 +15095,7 @@ SSOK_Expense_WorkPublic_WriteSummary(ws, layout, summary)
     priorTotal := 0
     currentTotal := 0
 
-    for _, cat in ["È¸ÀÇºñ","°æÁ¶»ç","À§¹®","°İ·Á","¹°Ç°±¸ÀÔµî"]
+    for _, cat in ["íšŒì˜ë¹„","ê²½ì¡°ì‚¬","ìœ„ë¬¸","ê²©ë ¤","ë¬¼í’ˆêµ¬ì…ë“±"]
     {
         item := summary[cat]
         priorTotal += item.prior
@@ -14838,10 +15107,10 @@ SSOK_Expense_WorkPublic_WriteSummary(ws, layout, summary)
         priorValue := 0
         currentValue := 0
 
-        if (key = "À§¹®°İ·Á")
+        if (key = "ìœ„ë¬¸ê²©ë ¤")
         {
-            priorValue := summary["À§¹®"].prior + summary["°İ·Á"].prior
-            currentValue := summary["À§¹®"].current + summary["°İ·Á"].current
+            priorValue := summary["ìœ„ë¬¸"].prior + summary["ê²©ë ¤"].prior
+            currentValue := summary["ìœ„ë¬¸"].current + summary["ê²©ë ¤"].current
         }
         else if summary.HasKey(key)
         {
@@ -14867,33 +15136,33 @@ SSOK_Expense_WorkPublic_Classify(text)
     s := SSOK_Expense_WorkPublic_HeaderKey(text)
 
     if (s = "")
-        return "¹°Ç°±¸ÀÔµî"
+        return "ë¬¼í’ˆêµ¬ì…ë“±"
 
-    if (InStr(s,"°æÁ¶") || InStr(s,"Á¶ÀÇ") || InStr(s,"ºÎÀÇ")
-        || InStr(s,"ÃàÀÇ") || InStr(s,"±ÙÁ¶") || InStr(s,"Á¶¹®")
-        || InStr(s,"Àå·Ê") || InStr(s,"°áÈ¥") || InStr(s,"È­È¯"))
-        return "°æÁ¶»ç"
+    if (InStr(s,"ê²½ì¡°") || InStr(s,"ì¡°ì˜") || InStr(s,"ë¶€ì˜")
+        || InStr(s,"ì¶•ì˜") || InStr(s,"ê·¼ì¡°") || InStr(s,"ì¡°ë¬¸")
+        || InStr(s,"ì¥ë¡€") || InStr(s,"ê²°í˜¼") || InStr(s,"í™”í™˜"))
+        return "ê²½ì¡°ì‚¬"
 
-    if (InStr(s,"À§¹®") || InStr(s,"À§·Î") || InStr(s,"º´¹®"))
-        return "À§¹®"
+    if (InStr(s,"ìœ„ë¬¸") || InStr(s,"ìœ„ë¡œ") || InStr(s,"ë³‘ë¬¸"))
+        return "ìœ„ë¬¸"
 
-    if (InStr(s,"°İ·Á") || InStr(s,"Æ÷»ó") || InStr(s,"Ç¥Ã¢")
-        || InStr(s,"»ç±âÁøÀÛ") || InStr(s,"°İ·ÁÇ°"))
-        return "°İ·Á"
+    if (InStr(s,"ê²©ë ¤") || InStr(s,"í¬ìƒ") || InStr(s,"í‘œì°½")
+        || InStr(s,"ì‚¬ê¸°ì§„ì‘") || InStr(s,"ê²©ë ¤í’ˆ"))
+        return "ê²©ë ¤"
 
-    if (InStr(s,"È¸ÀÇ") || InStr(s,"°£´ã") || InStr(s,"ÇùÀÇ")
-        || InStr(s,"Åä·Ğ") || InStr(s,"¼³¸íÈ¸") || InStr(s,"¿ÀÂù")
-        || InStr(s,"¸¸Âù") || InStr(s,"´Ù°ú") || InStr(s,"½Ä»ç")
-        || InStr(s,"½Ä´ç") || InStr(s,"Ä«Æä") || InStr(s,"À½·á"))
-        return "È¸ÀÇºñ"
+    if (InStr(s,"íšŒì˜") || InStr(s,"ê°„ë‹´") || InStr(s,"í˜‘ì˜")
+        || InStr(s,"í† ë¡ ") || InStr(s,"ì„¤ëª…íšŒ") || InStr(s,"ì˜¤ì°¬")
+        || InStr(s,"ë§Œì°¬") || InStr(s,"ë‹¤ê³¼") || InStr(s,"ì‹ì‚¬")
+        || InStr(s,"ì‹ë‹¹") || InStr(s,"ì¹´í˜") || InStr(s,"ìŒë£Œ"))
+        return "íšŒì˜ë¹„"
 
-    if (InStr(s,"±¸ÀÔ") || InStr(s,"±¸¸Å") || InStr(s,"¹°Ç°")
-        || InStr(s,"¼Ò¸ğÇ°") || InStr(s,"±â³äÇ°") || InStr(s,"¼±¹°")
-        || InStr(s,"¿ëÇ°") || InStr(s,"Á¦ÀÛ") || InStr(s,"ÀÎ¼â")
-        || InStr(s,"È­ºĞ"))
-        return "¹°Ç°±¸ÀÔµî"
+    if (InStr(s,"êµ¬ì…") || InStr(s,"êµ¬ë§¤") || InStr(s,"ë¬¼í’ˆ")
+        || InStr(s,"ì†Œëª¨í’ˆ") || InStr(s,"ê¸°ë…í’ˆ") || InStr(s,"ì„ ë¬¼")
+        || InStr(s,"ìš©í’ˆ") || InStr(s,"ì œì‘") || InStr(s,"ì¸ì‡„")
+        || InStr(s,"í™”ë¶„"))
+        return "ë¬¼í’ˆêµ¬ì…ë“±"
 
-    return "¹°Ç°±¸ÀÔµî"
+    return "ë¬¼í’ˆêµ¬ì…ë“±"
 }
 
 SSOK_Expense_WorkPublic_TemplateCategory(text)
@@ -14903,40 +15172,40 @@ SSOK_Expense_WorkPublic_TemplateCategory(text)
     if (s = "")
         return ""
 
-    if (InStr(s,"À§¹®") && InStr(s,"°İ·Á"))
-        return "À§¹®°İ·Á"
+    if (InStr(s,"ìœ„ë¬¸") && InStr(s,"ê²©ë ¤"))
+        return "ìœ„ë¬¸ê²©ë ¤"
 
-    if (InStr(s,"È¸ÀÇ"))
-        return "È¸ÀÇºñ"
+    if (InStr(s,"íšŒì˜"))
+        return "íšŒì˜ë¹„"
 
-    if (InStr(s,"°æÁ¶"))
-        return "°æÁ¶»ç"
+    if (InStr(s,"ê²½ì¡°"))
+        return "ê²½ì¡°ì‚¬"
 
-    if (InStr(s,"À§¹®"))
-        return "À§¹®"
+    if (InStr(s,"ìœ„ë¬¸"))
+        return "ìœ„ë¬¸"
 
-    if (InStr(s,"°İ·Á"))
-        return "°İ·Á"
+    if (InStr(s,"ê²©ë ¤"))
+        return "ê²©ë ¤"
 
-    if (InStr(s,"¹°Ç°") || InStr(s,"±¸ÀÔ") || InStr(s,"±¸¸Å") || InStr(s,"±âÅ¸"))
-        return "¹°Ç°±¸ÀÔµî"
+    if (InStr(s,"ë¬¼í’ˆ") || InStr(s,"êµ¬ì…") || InStr(s,"êµ¬ë§¤") || InStr(s,"ê¸°íƒ€"))
+        return "ë¬¼í’ˆêµ¬ì…ë“±"
 
     return ""
 }
 
 SSOK_Expense_WorkPublic_CategoryDisplay(cat)
 {
-    if (cat = "È¸ÀÇºñ")
-        return "È¸ÀÇºñ"
-    if (cat = "°æÁ¶»ç")
-        return "°æÁ¶»ç"
-    if (cat = "À§¹®")
-        return "À§¹®"
-    if (cat = "°İ·Á")
-        return "°İ·Á"
-    if (cat = "À§¹®°İ·Á")
-        return "À§¹®¡¤°İ·Á"
-    return "¹°Ç° ±¸ÀÔ µî"
+    if (cat = "íšŒì˜ë¹„")
+        return "íšŒì˜ë¹„"
+    if (cat = "ê²½ì¡°ì‚¬")
+        return "ê²½ì¡°ì‚¬"
+    if (cat = "ìœ„ë¬¸")
+        return "ìœ„ë¬¸"
+    if (cat = "ê²©ë ¤")
+        return "ê²©ë ¤"
+    if (cat = "ìœ„ë¬¸ê²©ë ¤")
+        return "ìœ„ë¬¸Â·ê²©ë ¤"
+    return "ë¬¼í’ˆ êµ¬ì… ë“±"
 }
 
 SSOK_Expense_WorkPublic_SortRows(ByRef rows)
@@ -14975,13 +15244,13 @@ SSOK_Expense_WorkPublic_SortRows(ByRef rows)
 
 SSOK_Expense_WorkPublic_CategoryOrder(cat)
 {
-    if (cat = "È¸ÀÇºñ")
+    if (cat = "íšŒì˜ë¹„")
         return 1
-    if (cat = "°æÁ¶»ç")
+    if (cat = "ê²½ì¡°ì‚¬")
         return 2
-    if (cat = "À§¹®")
+    if (cat = "ìœ„ë¬¸")
         return 3
-    if (cat = "°İ·Á")
+    if (cat = "ê²©ë ¤")
         return 4
     return 5
 }
@@ -15028,7 +15297,7 @@ SSOK_Expense_WorkPublic_Amount(value)
         return ""
 
     s := StrReplace(s, ",", "")
-    s := StrReplace(s, "¿ø", "")
+    s := StrReplace(s, "ì›", "")
     s := RegExReplace(s, "[^0-9\.-]", "")
 
     if !RegExMatch(s, "^-?\d+(?:\.\d+)?$")
@@ -15052,10 +15321,10 @@ SSOK_Expense_WorkPublic_HeaderKey(s)
     s := StrReplace(s, "`r", "")
     s := StrReplace(s, "`n", "")
     s := StrReplace(s, Chr(160), "")
-    s := StrReplace(s, "¡¡", "")
+    s := StrReplace(s, "ã€€", "")
     s := RegExReplace(s, "\s+", "")
-    s := StrReplace(s, "¡¤", "")
-    s := StrReplace(s, "¤ı", "")
+    s := StrReplace(s, "Â·", "")
+    s := StrReplace(s, "ã†", "")
     return s
 }
 
@@ -15089,7 +15358,7 @@ SSOK_Expense_WorkPublic_HandleDrop(dropText, targetControl := "")
     files := SSOK_Expense_DropExcelFiles(dropText)
     if (!IsObject(files) || !files.Length())
     {
-        MsgBox, 48, ¾÷¹«ÃßÁøºñ°ø°³, Excel ÆÄÀÏ(.xlsx ¶Ç´Â .xls)¸¸ ²ø¾î ³õÀ» ¼ö ÀÖ½À´Ï´Ù.
+        MsgBox, 48, ì—…ë¬´ì¶”ì§„ë¹„ê³µê°œ, Excel íŒŒì¼(.xlsx ë˜ëŠ” .xls)ë§Œ ëŒì–´ ë†“ì„ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         return
     }
 
@@ -15110,7 +15379,7 @@ SSOK_Expense_WorkPublic_HandleDrop(dropText, targetControl := "")
     }
     else
     {
-        ; ºó °÷¿¡ ¿©·¯ ÆÄÀÏÀ» ³õ´Â °æ¿ì ºó Ä­À» A -> B -> C ¼ø¼­·Î Ã¤¿ó´Ï´Ù.
+        ; ë¹ˆ ê³³ì— ì—¬ëŸ¬ íŒŒì¼ì„ ë†“ëŠ” ê²½ìš° ë¹ˆ ì¹¸ì„ A -> B -> C ìˆœì„œë¡œ ì±„ì›ë‹ˆë‹¤.
         for _, path in files
         {
             if (SSOK_WorkPublicPrevPath = "")
@@ -15167,7 +15436,7 @@ SSOK_Expense_GetCopiedFilePath()
         return ""
     }
 
-    ; ÇÑ ¹ø¿¡ ¿©·¯ ÆÄÀÏÀ» º¹»çÇßÀ¸¸é Ã¹ ¹øÂ° Excel ÆÄÀÏÀ» ¿ì¼± »ç¿ë
+    ; í•œ ë²ˆì— ì—¬ëŸ¬ íŒŒì¼ì„ ë³µì‚¬í–ˆìœ¼ë©´ ì²« ë²ˆì§¸ Excel íŒŒì¼ì„ ìš°ì„  ì‚¬ìš©
     selected := ""
 
     Loop, %count%
@@ -15198,7 +15467,7 @@ SSOK_Expense_GetCopiedFilePath()
 
 SSOK_Expense_BudgetDashboard_XlsxStyles()
 {
-    xml := "<styleSheet xmlns=""http://schemas.openxmlformats.org/spreadsheetml/2006/main""><fonts count=""3""><font><sz val=""11""/><name val=""¸¼Àº °íµñ""/></font><font><b/><sz val=""11""/><name val=""¸¼Àº °íµñ""/></font><font><b/><color rgb=""FFCC0000""/><sz val=""11""/><name val=""¸¼Àº °íµñ""/></font></fonts><fills count=""4""><fill><patternFill patternType=""none""/></fill><fill><patternFill patternType=""gray125""/></fill><fill><patternFill patternType=""solid""><fgColor rgb=""FFFFDADA""/><bgColor indexed=""64""/></patternFill></fill><fill><patternFill patternType=""solid""><fgColor rgb=""FFFFFF99""/><bgColor indexed=""64""/></patternFill></fill></fills><borders count=""1""><border/></borders><cellStyleXfs count=""1""><xf/></cellStyleXfs><cellXfs count=""22""><xf xfId=""0""/><xf xfId=""0"" numFmtId=""3"" applyNumberFormat=""1""/><xf xfId=""0"" numFmtId=""10"" applyNumberFormat=""1""/><xf xfId=""0"" fontId=""1"" applyFont=""1""/>"
+    xml := "<styleSheet xmlns=""http://schemas.openxmlformats.org/spreadsheetml/2006/main""><fonts count=""3""><font><sz val=""11""/><name val=""ë§‘ì€ ê³ ë”•""/></font><font><b/><sz val=""11""/><name val=""ë§‘ì€ ê³ ë”•""/></font><font><b/><color rgb=""FFCC0000""/><sz val=""11""/><name val=""ë§‘ì€ ê³ ë”•""/></font></fonts><fills count=""4""><fill><patternFill patternType=""none""/></fill><fill><patternFill patternType=""gray125""/></fill><fill><patternFill patternType=""solid""><fgColor rgb=""FFFFDADA""/><bgColor indexed=""64""/></patternFill></fill><fill><patternFill patternType=""solid""><fgColor rgb=""FFFFFF99""/><bgColor indexed=""64""/></patternFill></fill></fills><borders count=""1""><border/></borders><cellStyleXfs count=""1""><xf/></cellStyleXfs><cellXfs count=""22""><xf xfId=""0""/><xf xfId=""0"" numFmtId=""3"" applyNumberFormat=""1""/><xf xfId=""0"" numFmtId=""10"" applyNumberFormat=""1""/><xf xfId=""0"" fontId=""1"" applyFont=""1""/>"
     Loop, 3
     {
         fill := A_Index = 1 ? 0 : A_Index
@@ -15211,4 +15480,552 @@ SSOK_Expense_BudgetDashboard_XlsxStyles()
     }
     return xml . "</cellXfs><cellStyles count=""1""><cellStyle name=""Normal"" xfId=""0"" builtinId=""0""/></cellStyles></styleSheet>"
 }
+SSOK_QuoteUnits(result, text) {
+    units := "ê°œ|ê¶Œ|ë°•ìŠ¤|ì„¸íŠ¸|ìƒì|ë¬¶ìŒ|ë´‰ì§€|ë´‰|ì¥|ë§¤|í†µ|íŒ©|ëŒ€|ì¡°|ì‹|ê±´|ìë£¨|ë³‘|í¬|ë¡¤|ìŒ|ë²Œ|ë¶€|íŒ|ëª…|íšŒ|EA|BOX|SET"
+    lines := StrSplit(StrReplace(text, "`r"), "`n")
+    for _, row in result.rows {
+        u := Trim(row.unit)
+        if (u = "") {
+            for _, line in lines {
+                if (row.name = "" || !InStr(line, row.name))
+                    continue
+                if RegExMatch(line, "i)(?:^|[\s|])" . row.qty . "[ ]*(" . units . ")(?=[\s|]|$)", match) {
+                    u := match1
+                    break
+                }
+            }
+        }
+        if (u = "" && InStr(result.source, "ë„ì„œ"))
+            u := "ê¶Œ"
+        if (u = "" && RegExMatch(row.name, "i)(?:^|[\s\[(])(" . units . ")[\])]?$", match))
+            u := match1
+        row.unit := (u = "BOX" ? "ë°•ìŠ¤" : u = "SET" ? "ì„¸íŠ¸" : u = "EA" || u = "" ? "ê°œ" : u)
+    }
+}
 
+SSOK_QuoteArm(mode) {
+    global SSOK_QuotePreview, SSOK_QuotePending
+    if (!SSOK_QuotePreview)
+        return SSOK_Expense_Arm(mode)
+    SSOK_QuotePending := mode
+    Gui, SSOKExpense:Destroy
+    ToolTip, ì—ë“€íŒŒì¸ ë“±ë¡ ì°½ì—ì„œ Win+5ë¥¼ ë‹¤ì‹œ ëˆ„ë¥´ì„¸ìš”. (Esc ì·¨ì†Œ)
+}
+
+SSOKQuoteConfirm:
+    SSOK_QuoteConfirmed := true
+    Gui, QuoteBudget:Destroy
+return
+
+QuoteBudgetGuiEscape:
+QuoteBudgetGuiClose:
+#If SSOK_QuotePending && !SSOK_CardBusy && !SSOK_ExpenseBusy
+Esc::
+    Gui, QuoteBudget:Destroy
+    SSOK_QuotePending := ""
+    SSOK_ExpenseRows := []
+    ToolTip
+return
+#If
+
+SSOK_QuoteRun() {
+    global SSOK_QuotePending, SSOK_ExpenseRows, SSOK_ExpenseBusy, SSOK_ExpenseReady
+    global SSOK_CardBusy, SSOK_LegacyBusy, SSOK_ExpenseMode, SSOK_ExpenseCancel
+    if (SSOK_CardBusy || SSOK_LegacyBusy || SSOK_ExpenseBusy || WinExist("ê°„í¸ ì§€ì¶œí’ˆì˜ - ê²¬ì ì„œ í™•ì¸"))
+        return
+    if SSOK_ExpenseReady {
+        MsgBox, 48, SSOK, ê¸°ì¡´ Win+1 ì‘ì—…ì„ ë¨¼ì € ë§ˆì³ ì£¼ì„¸ìš”.
+        return
+    }
+    if !SSOK_QuotePending {
+        SSOK_Expense_Capture(true)
+        return
+    }
+    if !(WinActive("ahk_exe chrome.exe") || WinActive("ahk_exe msedge.exe")) {
+        ToolTip, Chrome ë˜ëŠ” Edge ì—ë“€íŒŒì¸ ì°½ì—ì„œ Win+5ë¥¼ ëˆ„ë¥´ì„¸ìš”. (Esc ì·¨ì†Œ)
+        return
+    }
+    target := WinExist("A")
+    mode := SSOK_QuotePending
+    if (mode = "all") {
+        global SSOK_QuoteConfirmed
+        SSOK_QuoteConfirmed := false
+        SSOK_ExpenseBusy := true
+        ToolTip
+        try {
+            Gui, QuoteBudget:New, +AlwaysOnTop +ToolWindow +HwndbudgetWindow, SSOK í’ˆì˜ë“±ë¡
+            Gui, QuoteBudget:Font, s10, Malgun Gothic
+            Gui, QuoteBudget:Add, Text,, í’ˆì˜ë“±ë¡ì—ì„œ ì˜ˆì‚°ì„ ì„ íƒí•˜ê³  í’ˆëª©ë‚´ì—­ í‘œë¥¼ í‘œì‹œí•˜ì„¸ìš”.
+            Gui, QuoteBudget:Add, Button, w245 h36 gSSOKQuoteConfirm, ì˜ˆì‚° ì„ íƒ ì™„ë£Œ - ìë™ ì…ë ¥
+            Gui, QuoteBudget:Add, Button, x+8 w80 h36 gQuoteBudgetGuiClose, ì·¨ì†Œ
+            Gui, QuoteBudget:Show, x20 y60 NoActivate
+            WinWaitClose, ahk_id %budgetWindow%
+            if (!SSOK_QuoteConfirmed || SSOK_QuotePending != mode)
+                return
+            WinActivate, ahk_id %target%
+            WinWaitActive, ahk_id %target%,, 2
+            if ErrorLevel {
+                MsgBox, 48, SSOK, í’ˆì˜ë“±ë¡ ì°½ì„ ë‹¤ì‹œ í™œì„±í™”í•˜ê³  Win+5ë¥¼ ëˆ„ë¥´ì„¸ìš”.
+                return
+            }
+            Sleep, 300
+            if !WinActive("ahk_id " . target)
+                return
+        } finally {
+            SSOK_ExpenseBusy := false
+        }
+    }
+    data := mode
+    for i, row in SSOK_ExpenseRows {
+        fields := SSOK_Expense_RowFields(row, mode)
+        fields[4] := row.unit != "" ? row.unit : "ê°œ"
+        for j, v in fields
+            data .= (j = 1 ? "`n" : "`t") . RegExReplace(v, "[\r\n\t]+", " ")
+    }
+    SSOK_QuotePending := ""
+    SSOK_ExpenseCancel := false
+    SSOK_ExpenseMode := mode
+    overview := mode = "all" ? SSOK_Expense_WriteOverviewOnly(target, true) : ""
+    if (mode = "all" && !overview) {
+        MsgBox, 48, SSOK, í’ˆì˜ë“±ë¡ ì°½ì´ ë³€ê²½ë˜ì–´ ì…ë ¥ì„ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤.
+        return
+    }
+    result := SSOK_CardRun(5, data, overview)
+    if (result = "SSOK_SETUP")
+        return
+    if (SubStr(result, 1, 3) = "OK:") {
+        result := SubStr(result, 4)
+    } else
+        result .= "`nì…ë ¥ëœ í–‰ì„ í™•ì¸í•œ ë’¤ ë‚¨ì€ í’ˆëª©ë§Œ ë‹¤ì‹œ ì„ íƒí•˜ì„¸ìš”."
+    MsgBox, 64, SSOK Win+5, %result%
+}
+
+; SSOK_CARD_INLINE_BEGIN
+; SSOK ì—ë“€íŒŒì¸ í™•ì¥ í”„ë¡œê·¸ë¨ ë‹¨ì¶•í‚¤
+#If WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")
+#2::
+    if (SSOK_CardBusy || SSOK_LegacyBusy || SSOK_ExpenseBusy)
+        return
+    SSOK_SixHwnd := 0
+    Gui, SSOKResultSix:Destroy
+    KeyWait, LWin
+    KeyWait, RWin
+    KeyWait, 2
+    if (WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe"))
+        SSOK_CardRun(6)
+return
+#3::
+    KeyWait, LWin
+    KeyWait, RWin
+    KeyWait, 3
+    SSOK_CardRun(7)
+return
+#4::
+    KeyWait, LWin
+    KeyWait, RWin
+    KeyWait, 4
+    if (WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe"))
+        SSOK_CardRun(8)
+return
+#9::
+    KeyWait, 9
+    SSOK_WinNineTap()
+return
+#If SSOK_CardBusy
+Esc::
+    SSOK_CardStop := true
+return
+#If
+
+SSOK_WinNineTap() {
+    global SSOK_NineTaps, SSOK_NineFirst, SSOK_NineTarget
+    current := WinExist("A")
+    if (!SSOK_NineTaps || A_TickCount - SSOK_NineFirst > 1000 || current != SSOK_NineTarget) {
+        SSOK_NineTaps := 0
+        SSOK_NineFirst := A_TickCount
+        SSOK_NineTarget := current
+    }
+    SSOK_NineTaps += 1
+    if (SSOK_NineTaps >= 3)
+        SetTimer, SSOK_WinNineDispatch, -10
+    else {
+        delay := Max(10, 1000 - (A_TickCount - SSOK_NineFirst))
+        SetTimer, SSOK_WinNineDispatch, % -delay
+    }
+}
+
+SSOK_WinNineDispatch:
+    if (GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("9", "P")) {
+        SetTimer, SSOK_WinNineDispatch, -40
+        return
+    }
+    if (!WinActive("ahk_id " . SSOK_NineTarget)) {
+        SSOK_NineTaps := 0
+        return
+    }
+    if (SSOK_CardBusy) {
+        if (SSOK_NineTaps >= 3 && SSOK_CardMode = 9) {
+            SSOK_CardStop := true
+            SetTimer, SSOK_WinNineDispatch, -120
+        } else
+            SSOK_NineTaps := 0
+        return
+    }
+    SSOK_NineReset := SSOK_NineTaps >= 3
+    SSOK_NineTaps := 0
+    SSOK_CardRun(9, "", "", SSOK_NineReset)
+return
+
+SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
+    displayMode := (mode >= 6 && mode <= 8) ? mode - 4 : mode
+    global SSOK_CardBusy, SSOK_CardStop, SSOK_ExpenseBusy, SSOK_LegacyBusy, SSOK_CardMode
+    if (SSOK_CardBusy || SSOK_ExpenseBusy || SSOK_LegacyBusy)
+        return
+    SSOK_CardBusy := true
+    SSOK_CardMode := mode
+    SSOK_CardStop := false
+    ssokTarget := WinExist("A")
+    Random, suffix, 100000, 999999
+    job := A_Temp "\ssok-card-" A_TickCount "-" suffix
+    FileCreateDir, %job%
+    try {
+        if ErrorLevel
+            throw Exception("ì‘ì—… í´ë” ìƒì„± ì‹¤íŒ¨")
+        if (mode = 5) {
+            FileAppend, %quote%, %job%\quote.tsv, UTF-8-RAW
+            if ErrorLevel
+                throw Exception("ê²¬ì ì„œ ì „ë‹¬ ì‹¤íŒ¨")
+        }
+        if (overview != "") {
+            FileAppend, %overview%, %job%\overview.txt, UTF-8-RAW
+            if ErrorLevel
+                throw Exception("ê°œìš” ì „ë‹¬ ì‹¤íŒ¨")
+        }
+        ToolTip, SSOK Win+%displayMode% ì—°ê²° ì¤‘ (Esc ì¤‘ì§€)
+        payload := SSOK_CardPayload()
+        FileAppend, %payload%, %job%\run.ps1, UTF-8
+        if ErrorLevel
+            throw Exception("ì„ì‹œ ì‹¤í–‰ íŒŒì¼ ì‘ì„± ì‹¤íŒ¨")
+        Run, powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%job%\run.ps1" -Mode %mode% -JobDir "%job%",, Hide UseErrorLevel, pid
+        if ErrorLevel
+            throw Exception("PowerShell ì‹¤í–‰ ì‹¤íŒ¨")
+        Loop {
+            Sleep, 90
+            if (SSOK_CardStop && !FileExist(job "\cancel"))
+                FileAppend, stop, %job%\cancel
+            if (!triggered && !SSOK_CardStop && FileExist(job "\ready")) {
+                triggered := true
+                if WinActive("ahk_id " . ssokTarget) {
+                    triggerKey := resetPurchase ? 18 : mode + 8
+                    SendInput, {LWin up}{RWin up}{Alt up}{Ctrl up}{Shift up}
+                    Sleep, 120
+                    SendInput, {F%triggerKey%}
+                } else
+                    SSOK_CardStop := true
+            }
+            if FileExist(job "\result") {
+                FileRead, result, *P65001 %job%\result
+                break
+            }
+            if FileExist(job "\status") {
+                FileRead, status, *P65001 %job%\status
+                if (mode = 6 && (InStr(status, "ê±°ë˜ì²˜ë¥¼ ì§ì ‘") || InStr(status, "ì‹ ê·œ ë“±ë¡ ë˜ëŠ” ì¶”ê°€ ì°½"))) {
+                    if (!vendorHint) {
+                        ToolTip
+                        Gui, SSOKVendorHint:New, +AlwaysOnTop -Caption +ToolWindow +E0x08000020
+                        Gui, SSOKVendorHint:Color, FFE566
+                        Gui, SSOKVendorHint:Margin, 16, 9
+                        Gui, SSOKVendorHint:Font, s12 Bold c202020, Malgun Gothic
+                        Gui, SSOKVendorHint:Add, Text, BackgroundTrans, ê±°ë˜ì²˜ë¥¼ ì§ì ‘ ì…ë ¥í•˜ì„¸ìš”.
+                        Gui, SSOKVendorHint:Show, AutoSize NoActivate y80 xCenter
+                        vendorHint := true
+                    }
+                } else {
+                    if (vendorHint) {
+                        Gui, SSOKVendorHint:Destroy
+                        vendorHint := false
+                    }
+                    ToolTip, SSOK Win+%displayMode% Â· %status%`nEsc ì¤‘ì§€
+                }
+            }
+            if (!formatted && FileExist(job "\input")) {
+                FileRead, raw, *P65001 %job%\input
+                cleaned := DOC_ProcessText(raw)
+                if (cleaned = "")
+                    throw Exception("ê°œìš” ì •ë¦¬ ì‹¤íŒ¨")
+                FileAppend, %cleaned%, %job%\formatted, UTF-8-RAW
+                FileMove, %job%\formatted, %job%\output
+                formatted := true
+            }
+            Process, Exist, %pid%
+            if (!ErrorLevel && !FileExist(job "\result"))
+                throw Exception("ì—°ê²° ë„êµ¬ê°€ ì¢…ë£Œë˜ì—ˆìŠµë‹ˆë‹¤. PowerShell ì‹¤í–‰ ì •ì±…ì´ë‚˜ ë³´ì•ˆ í”„ë¡œê·¸ë¨ì— ì˜í•´ ì°¨ë‹¨ëœ ê²½ìš° í•™êµ ì „ì‚° ë‹´ë‹¹ìì—ê²Œ í™•ì¸í•˜ì„¸ìš”.")
+        }
+    } catch err {
+        result := err.Message
+    } finally {
+        ToolTip
+        Gui, SSOKVendorHint:Destroy
+        SSOK_CardBusy := false
+        SSOK_CardMode := 0
+        for _, file in ["run.ps1","ready","overview.txt","quote.tsv","input","output","formatted","cancel","status","result"]
+            FileDelete, % job "\" file
+        FileRemoveDir, %job%
+    }
+    if (mode = 9 && (result = "SSOK_SHOP_OK" || result = "SSOK_SHOP_RESET" || SSOK_CardStop))
+        return
+    if (mode = 9 && result = "SSOK_SETUP") {
+        MsgBox, 48, ì™ Win+9, ì›ì¸í–‰ìœ„ í™”ë©´ì—ì„œ Win+9ë¥¼ ëˆ„ë¥´ê³  ì‡¼í•‘ëª°ì„ ì„ íƒí•˜ì„¸ìš”.`nê°™ì€ ë¸Œë¼ìš°ì €ì˜ ì¥ë°”êµ¬ë‹ˆì—ì„œ ë‹¤ì‹œ Win+9ë¥¼ ëˆ„ë¥´ì„¸ìš”.`nì‘ë‹µì´ ì—†ìœ¼ë©´ ì—ë“€íŒŒì¸ ì—°ê²° ê´€ë¦¬ì—ì„œ í™•ì¥ í”„ë¡œê·¸ë¨ì„ ë‹¤ì‹œ ë¡œë“œí•˜ì„¸ìš”.
+        return
+    }
+    if (result = "SSOK_SETUP") {
+        MsgBox, 48, ì™ Win+%displayMode%, ì—ë“€íŒŒì¸ íƒ­ì—ì„œ ì—°ê²°ì„ í™•ì¸í•˜ì„¸ìš”.`nì„¤ì¹˜ ë° ì¬ì—°ê²°ì€ ì™ì˜ [ì—…ë¬´ìš© ë„êµ¬] â†’ [ì—ë“€íŒŒì¸ ì—°ê²° ê´€ë¦¬]ì—ì„œ í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
+        return result
+    }
+    if (mode = 5)
+        return result
+    if (mode = 6) {
+        if (InStr(result, "SSOK_PAUSED") || InStr(result, "ì‚¬ìš©ìê°€ ì¤‘ì§€í–ˆìŠµë‹ˆë‹¤."))
+            return
+        if RegExMatch(result, "^\s*(?:\[Edge/Chrome [0-9.]+\]\s*)?ìŠ¹ë‚™ì‚¬í•­ ì €ì¥ ì™„ë£Œ\.")
+            return
+        SSOK_ShowSixResult(result)
+        return
+    }
+    if (mode = 7 && RegExMatch(result, "^\s*(?:\[Edge/Chrome [0-9.]+\]\s*)?SSOK_CARD_IMPORTED\s*$"))
+        return
+    if (mode = 7 && InStr(result, "ê°œìš”ì—ì„œ ì´ê¸ˆì•¡Â·ì†Œìš”ì˜ˆì‚° ë“± ê¸ˆì•¡ í•­ëª© í•œ ê³³ì„ í™•ì¸í•´ ì£¼ì„¸ìš”."))
+        result := "[ì¤‘ë‹¨]  ê°œìš”ì— ê¸ˆì•¡ì´ ì…ë ¥ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤. í™•ì¸í•´ ì£¼ì„¸ìš”."
+    if (mode = 7 && InStr(result, "ê¸°ì¡´ ë²•ì¸ì¹´ë“œ ì‚¬ìš©ë‚´ì—­ì´ ìˆì–´ ì¤‘ë³µìœ¼ë¡œ ê°€ì ¸ì˜¤ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤."))
+        result := "[ì¤‘ë‹¨]  ê¸°ì¡´ ë²•ì¸ì¹´ë“œ ì‚¬ìš©ë‚´ì—­ì´ ìˆì–´ ì¤‘ë³µìœ¼ë¡œ ê°€ì ¸ì˜¤ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤. ë‚´ì—­ì„ ë‹¤ì‹œ í™•ì¸í•˜ì„¸ìš”."
+    MsgBox, 64, SSOK Win+%displayMode%, %result%
+}
+
+SSOK_ShowSixResult(result) {
+    global SSOK_SixMessage, SSOK_SixHwnd
+    SSOK_SixMessage := "SSOK Win+2 [" . A_Hour . ":" . A_Min . ":" . A_Sec . "] " . result
+    Gui, SSOKResultSix:Destroy
+    Gui, SSOKResultSix:New, +AlwaysOnTop +ToolWindow +LabelSSOKSix +HwndSSOK_SixHwnd, SSOK Win+2
+    Gui, SSOKResultSix:Font, s10, Malgun Gothic
+    Gui, SSOKResultSix:Add, Text, w480 +0x80, %SSOK_SixMessage%
+    Gui, SSOKResultSix:Add, Button, w100 h32 gSSOKSixClose Default, í™•ì¸
+    Gui, SSOKResultSix:Add, Button, x+10 w140 h32 gSSOKSixCopy, ê²°ê³¼ ë³µì‚¬ (Ctrl+C)
+    Gui, SSOKResultSix:Show, AutoSize NoActivate
+}
+
+#If SSOK_SixHwnd && WinActive("ahk_id " . SSOK_SixHwnd)
+^c::
+SSOKSixCopy:
+    Clipboard := SSOK_SixMessage
+return
+#If
+
+SSOKSixClose:
+SSOKSixEscape:
+    SSOK_SixHwnd := 0
+    Gui, SSOKResultSix:Destroy
+return
+
+SSOK_CardPayload() {
+    data := ""
+    part =
+(
+param([ValidateSet(5,6,7,8,9)][int]$Mode,[string]$JobDir)
+$ErrorActionPreference='Stop'
+$utf=[Text.UTF8Encoding]::new($false)
+function Publish([string]$name,[string]$value){
+    $path=Join-Path $JobDir $name
+    for($attempt=0;$attempt -lt 12;$attempt++){
+        try{
+            [IO.File]::WriteAllText("$path.tmp",$value,$utf)
+            Move-Item -LiteralPath "$path.tmp" -Destination $path -Force
+            return
+        }catch{
+            if($attempt -eq 11){throw}
+            Start-Sleep -Milliseconds 40
+        }
+    }
+}
+function Invoke-Extension {
+    $server=[Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,49357)
+    $server.ExclusiveAddressUse=$true
+    $server.Start()
+    try{
+        $token=[guid]::NewGuid().ToString('N')
+        $job=@{mode=$Mode;token=$token}
+        if($Mode -eq 5){
+            $lines=[IO.File]::ReadAllLines("$JobDir\quote.tsv",$utf)
+            if($lines.Length -lt 2 -or $lines[0] -notin 'all','items','cause'){throw 'í’ˆëª© ìë£Œ ì˜¤ë¥˜'}
+            $overview=if($lines[0] -eq 'all'){[IO.File]::ReadAllText("$JobDir\overview.txt",$utf)}else{''}
+            $job.quote=@{kind=$lines[0];overview=$overview;rows=@($lines[1..($lines.Length-1)])}
+        }
+        $until=(Get-Date).AddMinutes(22)
+        $limit=(Get-Date).AddSeconds(8)
+        Publish 'ready' '1'
+        while((Get-Date) -lt $until){
+            if(Test-Path "$JobDir\cancel"){return 'ì‚¬ìš©ìê°€ ì¤‘ì§€í–ˆìŠµë‹ˆë‹¤.'}
+            if((Get-Date) -gt $limit){
+                if($connected){return 'í™•ì¥ ì—°ê²°ì´ ëŠê²¼ìŠµë‹ˆë‹¤. ì…ë ¥ ë‚´ì—­ì„ í™•ì¸í•˜ì„¸ìš”.'}
+                return 'SSOK_SETUP'
+            }
+            if(!$server.Pending()){Start-Sleep -Milliseconds 35;continue}
+            $client=$server.AcceptTcpClient()
+            try{
+                $stream=$client.GetStream()
+                $stream.ReadTimeout=1500
+                $stream.WriteTimeout=1500
+                $reader=[IO.StreamReader]::new($stream,[Text.Encoding]::GetEncoding(28591),$false,4096,$true)
+                if($reader.ReadLine() -cne 'POST /ssok HTTP/1.1'){continue}
+                $origin='';$size=0;$hostHeader=''
+                while($line=$reader.ReadLine()){
+                    if($line -match '^Origin: (.+)$'){$origin=$Matches[1]}
+                    if($line -match '^Host: (.+)$'){$hostHeader=$Matches[1]}
+                    if($line -match '^Content-Length: (\d+)$'){$size=[int]$Matches[1]}
+                }
+                if($origin -cne 'chrome-extension://igmpfaclohebphcfifkmcalhnehaniim' -or $hostHeader -ne '127.0.0.1:49357' -or $size -lt 1 -or $size -gt 1048576){continue}
+                $chars=[char[]]::new($size)
+                if($reader.ReadBlock($chars,0,$size) -ne $size){continue}
+                $msg=$utf.GetString([Text.Encoding]::GetEncoding(28591).GetBytes($chars))|ConvertFrom-Json
+                $reply=@{}
+                if(!$connected){
+                    if($msg.mode -ne $Mode){continue}
+                    $connected=$true
+                    $reply=$job
+                }else{
+                    if($msg.token -cne $token){continue}
+                    if($msg.status -and $msg.status -ne $last){Publish 'status' $msg.status;$last=$msg.status}
+                    if($msg.input -and !$sent){Publish 'input' $msg.input;$sent=$true}
+                    if($sent -and (Test-Path "$JobDir\output")){
+                        $reply.output=[IO.File]::ReadAllText("$JobDir\output",$utf)
+                        $sent=$false
+                    }
+                    if($msg.done){$reply.stop=$true}
+                }
+                $limit=(Get-Date).AddSeconds(10)
+                $bytes=$utf.GetBytes(($reply|ConvertTo-Json -Depth 6 -Compress))
+                $nl=[Environment]::NewLine
+                $header=$utf.GetBytes("HTTP/1.1 200 OK${nl}Content-Type: application/json${nl}Cache-Control: no-store${nl}Connection: close${nl}Content-Length: $($bytes.Length)$nl$nl")
+                $stream.Write($header,0,$header.Length)
+                $stream.Write($bytes,0,$bytes.Length)
+                if($reply.stop){return $msg.done}
+            }finally{$client.Dispose()}
+        }
+        return 'ì‘ì—… ì‹œê°„ì´ ì´ˆê³¼ë˜ì—ˆìŠµë‹ˆë‹¤.'
+    }finally{$server.Stop()}
+}
+)
+    data .= part "`n"
+    part =
+(
+try {
+    $answer=Invoke-Extension
+} catch {
+    $answer='ì¤‘ë‹¨ Â· '+$_.Exception.Message
+} finally {
+    Publish 'result' $answer
+}
+)
+    data .= part "`n"
+    return data
+}
+; SSOK_CARD_INLINE_END
+
+#If WinActive("ahk_exe WXSClient.exe")
+#4::
+    KeyWait, LWin
+    KeyWait, RWin
+    KeyWait, 4
+    SSOK_DraftEight()
+return
+#If
+
+SSOK_DraftEightFind(acc, depth, hits)
+{
+    if (hits.part.Length() && hits["6í˜¸"].Length() && hits["7í˜¸"].Length() && hits.line.Length() && hits.submit.Length())
+        return
+    if (depth > 28 || !IsObject(acc))
+        return
+    role := SSOK_Expense_MSAA_Get(acc, "Role", 0)
+    name := SSOK_Expense_MSAA_Get(acc, "Name", 0)
+    state := SSOK_Expense_MSAA_Get(acc, "State", 0)
+    if !(state & 0x8000) {
+        if (role = 45 && name = "ë¶€ë¶„ê³µê°œ")
+            hits.part.Push({acc:acc, child:0})
+        if (role = 44 && (name = "6í˜¸" || name = "7í˜¸"))
+            hits[name].Push({acc:acc, child:0})
+        if (role = 46 && name = "ë‚˜ì˜ê²°ì¬ì„ ")
+            hits.line.Push({acc:acc, child:0})
+        if ((role = 30 || role = 43) && Trim(name) = "ê²°ì¬ì˜¬ë¦¼" && !(state & 0x18001))
+            hits.submit.Push({acc:acc, child:0})
+    }
+    for _, c in SSOK_Expense_MSAA_GetChildren(acc)
+        if (c.kind = 2)
+            SSOK_DraftEightFind(c.acc, depth+1, hits)
+}
+SSOK_DraftEightNodes(target)
+{
+    hits := {part:[], "6í˜¸":[], "7í˜¸":[], line:[], submit:[]}
+    root := SSOK_Expense_MSAA_FromWindow(target, -4)
+    SSOK_DraftEightFind(root, 0, hits)
+    return hits
+}
+SSOK_DraftEight()
+{
+    static busy := false
+    if (busy)
+        return
+    busy := true
+    target := WinExist("A")
+    try {
+        hits := SSOK_DraftEightNodes(target)
+        for _, key in ["part","6í˜¸","7í˜¸","line","submit"]
+            if (hits[key].Length() != 1)
+                throw Exception("ê¸°ì•ˆ í™”ë©´ì—ì„œ ë¶€ë¶„ê³µê°œÂ·ê³µê°œì œí•œê·¼ê±°Â·ë‚˜ì˜ê²°ì¬ì„ ì„ í™•ì¸í•˜ì„¸ìš”.")
+        if !WinActive("ahk_id " . target)
+            throw Exception("ê¸°ì•ˆ ì°½ì´ ë³€ê²½ë˜ì—ˆìŠµë‹ˆë‹¤.")
+        p := hits.part[1]
+        if !(SSOK_Expense_MSAA_Get(p.acc,"State",0) & 0x10)
+            p.acc.accDoDefaultAction(0)
+        Sleep, 180
+        for _, key in ["6í˜¸","7í˜¸"] {
+            c := hits[key][1]
+            wanted := (key = "7í˜¸")
+            checked := !!(SSOK_Expense_MSAA_Get(c.acc,"State",0) & 0x10)
+            if (checked != wanted)
+                c.acc.accDoDefaultAction(0)
+        }
+        c := hits.line[1]
+        c.acc.accSelect(1,0)
+        Sleep, 100
+        if !WinActive("ahk_id " . target)
+            throw Exception("ê¸°ì•ˆ ì°½ì„ í™•ì¸í•˜ì„¸ìš”.")
+        SendInput, {Home}
+        Sleep, 80
+        value := SSOK_Expense_MSAA_Get(c.acc,"Value",0)
+        if (value = "" || InStr(value,"í˜„ì¬ ê²°ì¬ì„ ") || InStr(value,"ì„ íƒ"))
+            SendInput, {Down}
+        ; ì„ íƒ ë³€ê²½ ì´ë²¤íŠ¸ê°€ ê²°ì¬ê²½ë¡œë¥¼ ì ìš©í•  ë•Œê¹Œì§€ ê¸°ë‹¤ë¦½ë‹ˆë‹¤.
+        Sleep, 2500
+        value := SSOK_Expense_MSAA_Get(c.acc,"Value",0)
+        if (value = "" || InStr(value,"í˜„ì¬ ê²°ì¬ì„ ") || InStr(value,"ì„ íƒ"))
+            throw Exception("ì²« ë²ˆì§¸ ë‚˜ì˜ ê²°ì¬ì„ ì„ í™•ì¸í•˜ì„¸ìš”.")
+        p := hits.part[1], six := hits["6í˜¸"][1], seven := hits["7í˜¸"][1]
+        if (!(SSOK_Expense_MSAA_Get(p.acc,"State",0) & 0x10) || (SSOK_Expense_MSAA_Get(six.acc,"State",0) & 0x10) || !(SSOK_Expense_MSAA_Get(seven.acc,"State",0) & 0x10))
+            throw Exception("ë¶€ë¶„ê³µê°œÂ·6í˜¸ í•´ì œÂ·7í˜¸ ì„ íƒì„ í™•ì¸í•˜ì„¸ìš”.")
+        activeWindow := WinExist("A")
+        sameWindow := (activeWindow = target || DllCall("GetAncestor","Ptr",activeWindow,"UInt",3,"Ptr") = DllCall("GetAncestor","Ptr",target,"UInt",3,"Ptr"))
+        ready := sameWindow && (hits.submit.Length() = 1) && DllCall("IsWindowEnabled","Ptr",target)
+        if (!ready)
+            throw Exception("ê²°ì¬ì˜¬ë¦¼ ë²„íŠ¼ì„ í™•ì¸í•˜ì„¸ìš”. ê²€ìƒ‰ ê²°ê³¼ " . hits.submit.Length() . "ê°œ")
+        p := hits.part[1], six := hits["6í˜¸"][1], seven := hits["7í˜¸"][1]
+        if (!(SSOK_Expense_MSAA_Get(p.acc,"State",0) & 0x10) || (SSOK_Expense_MSAA_Get(six.acc,"State",0) & 0x10) || !(SSOK_Expense_MSAA_Get(seven.acc,"State",0) & 0x10))
+            throw Exception("ê³µê°œ ì„¤ì •ì´ ë³€ê²½ë˜ì–´ ê²°ì¬ì˜¬ë¦¼ì„ ì¤‘ë‹¨í–ˆìŠµë‹ˆë‹¤.")
+        hits.submit[1].acc.accDoDefaultAction(0)
+        ; ìµœì¢… í™•ì¸ì°½ì€ ì‚¬ìš©ìê°€ ì§ì ‘ í™•ì¸í•©ë‹ˆë‹¤.
+    } catch e {
+        msg := "[ì¤‘ë‹¨]  " . e.Message
+        MsgBox, 48, ì™ Win+4, %msg%
+    } finally {
+        busy := false
+    }
+}

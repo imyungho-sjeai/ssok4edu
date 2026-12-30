@@ -1100,31 +1100,27 @@ SSOK_ShowSidebar:
     Gui, SSOKSide:Add, Text, x8 y131 w%SSOK_SidebarCaptionW% h12 vSSOK_SidebarHintF2 c6B7280 Center gSSOK_Sidebar_F2, Win + F2
     SSOK_WonhaengOpen := false
     SSOK_WHRowW := SSOK_SidebarButtonW
-    SSOK_WHBtn1W := Floor(SSOK_WHRowW * 0.48)
-    SSOK_WHBtn2W := Floor(SSOK_WHRowW * 0.26)
-    SSOK_WHBtn3W := SSOK_WHRowW - SSOK_WHBtn1W - SSOK_WHBtn2W - 4
-    SSOK_WHBtn2X := 8 + SSOK_WHBtn1W + 2
-    SSOK_WHBtn3X := SSOK_WHBtn2X + SSOK_WHBtn2W + 2
     SSOK_WHSubW := Floor(SSOK_WHRowW / 4)
     SSOK_WHSubX1 := 8
     SSOK_WHSubX2 := SSOK_WHSubX1 + SSOK_WHSubW
     SSOK_WHSubX3 := SSOK_WHSubX2 + SSOK_WHSubW
     SSOK_WHSubX4 := SSOK_WHSubX3 + SSOK_WHSubW
-    Gui, SSOKSide:Font, s7 bold c005BAC, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x8 y144 w%SSOK_WHBtn1W% h25 vSSOK_SidebarBtnDraft gSSOK_Sidebar_Draft, 간단작성
+    Gui, SSOKSide:Font, s9 bold c005BAC, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x8 y144 w%SSOK_SidebarBtnF1W% h25 vSSOK_SidebarBtnDraft gSSOK_Sidebar_Draft, 간단작성
     Gui, SSOKSide:Font, s6 bold c005BAC, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x%SSOK_WHBtn2X% y144 w%SSOK_WHBtn2W% h25 vSSOK_SidebarBtnExpense gSSOK_Sidebar_Expense, 품의
-    Gui, SSOKSide:Add, Button, x%SSOK_WHBtn3X% y144 w%SSOK_WHBtn3W% h25 vSSOK_SidebarBtnWonhaeng gSSOK_Sidebar_ToggleWonhaeng, 원행
-    Gui, SSOKSide:Font, s6 bold c334155, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX1% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH1 gSSOK_Sidebar_WH_Vendor Hidden, 업체
-    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX2% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH2 gSSOK_Sidebar_WH_Summary Hidden, 개요
-    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX3% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH3 gSSOK_Sidebar_WH_Approve Hidden, 결재
-    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX4% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH4 gSSOK_Sidebar_WH_Items Hidden, 품목
+    Gui, SSOKSide:Add, Button, x%SSOK_SidebarCalcX% y144 w%SSOK_SidebarCalcW% h25 vSSOK_SidebarBtnExpense gSSOK_Sidebar_Expense, 품의
 
     ; 한방 정리: 간단 작성(s9 bold)보다 약 10% 크게/굵게 + 진초록
     ; 표준 버튼의 hover 반응은 유지
-    Gui, SSOKSide:Font, s10 w770 c006400, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x8 y170 w%SSOK_SidebarButtonW% h29 vSSOK_SidebarOneShot HwndSSOK_SidebarOneShotHwnd gSSOK_Sidebar_F2, % Chr(9889) . " " . Chr(54620) . Chr(48169) . " " . Chr(51221) . Chr(47532) . " " . Chr(9889)
+    Gui, SSOKSide:Font, s8 bold c006400, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x8 y170 w%SSOK_SidebarBtnF1W% h29 vSSOK_SidebarOneShot HwndSSOK_SidebarOneShotHwnd gSSOK_Sidebar_F2, % Chr(9889) . Chr(54620) . Chr(48169) . Chr(51221) . Chr(47532)
+    Gui, SSOKSide:Font, s6 bold c005BAC, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x%SSOK_SidebarCalcX% y170 w%SSOK_SidebarCalcW% h29 vSSOK_SidebarBtnWonhaeng gSSOK_Sidebar_ToggleWonhaeng, 원행
+    Gui, SSOKSide:Font, s6 bold c334155, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX1% y200 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH1 gSSOK_Sidebar_WH_Vendor Hidden, 업체
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX2% y200 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH2 gSSOK_Sidebar_WH_Summary Hidden, 개요
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX3% y200 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH3 gSSOK_Sidebar_WH_Approve Hidden, 결재
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX4% y200 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH4 gSSOK_Sidebar_WH_Items Hidden, 품목
     DllCall("uxtheme\SetWindowTheme", "Ptr", SSOK_SidebarOneShotHwnd, "WStr", "", "WStr", "")
     OnMessage(0x0135, "SSOK_WM_CTLCOLORBTN")
 
@@ -2019,41 +2015,39 @@ SSOK_Sidebar_ApplyWidth(w)
 
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarSepF2, w%sepW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarHintF2, w%captionW%
-    whW1 := Floor(buttonW * 0.48)
-    whW2 := Floor(buttonW * 0.26)
-    whW3 := buttonW - whW1 - whW2 - 4
-    whX2 := 8 + whW1 + 2
-    whX3 := whX2 + whW2 + 2
     whSubW := Floor(buttonW / 4)
     whSubX2 := 8 + whSubW
     whSubX3 := whSubX2 + whSubW
     whSubX4 := whSubX3 + whSubW
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnDraft, x8 w%whW1%
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnExpense, x%whX2% w%whW2%
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWonhaeng, x%whX3% w%whW3%
+    whLeftW := Floor(buttonW * 0.70)
+    whRightW := buttonW - whLeftW
+    whRightX := 8 + whLeftW
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnDraft, x8 w%whLeftW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnExpense, x%whRightX% w%whRightW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWonhaeng, x%whRightX% w%whRightW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH1, x8 w%whSubW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH2, x%whSubX2% w%whSubW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH3, x%whSubX3% w%whSubW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH4, x%whSubX4% w%whSubW%
     if (buttonW >= 135)
     {
-        Gui, SSOKSide:Font, s9 bold c006400, Malgun Gothic
+        Gui, SSOKSide:Font, s8 bold c006400, Malgun Gothic
         GuiControl, SSOKSide:Font, SSOK_SidebarOneShot
-        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . "   " . Chr(54620) . Chr(48169) . " " . Chr(51221) . Chr(47532) . "   " . Chr(9889)
+        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . Chr(54620) . Chr(48169) . Chr(51221) . Chr(47532)
     }
     else if (buttonW >= 115)
     {
-        Gui, SSOKSide:Font, s9 bold c006400, Malgun Gothic
+        Gui, SSOKSide:Font, s8 bold c006400, Malgun Gothic
         GuiControl, SSOKSide:Font, SSOK_SidebarOneShot
-        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . "  " . Chr(54620) . Chr(48169) . " " . Chr(51221) . Chr(47532) . "  " . Chr(9889)
+        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . Chr(54620) . Chr(48169) . Chr(51221) . Chr(47532)
     }
     else
     {
         Gui, SSOKSide:Font, s8 bold c006400, Malgun Gothic
         GuiControl, SSOKSide:Font, SSOK_SidebarOneShot
-        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . " " . Chr(54620) . Chr(48169) . " " . Chr(51221) . Chr(47532) . " " . Chr(9889)
+        GuiControl, SSOKSide:, SSOK_SidebarOneShot, % Chr(9889) . Chr(54620) . Chr(48169) . Chr(51221) . Chr(47532)
     }
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarOneShot, w%buttonW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarOneShot, x8 w%whLeftW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarSepAI, w%sepW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnAIDraft, x%aiX1% w%aiButtonW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnAIPlan, x%aiX2% w%aiButtonW%
@@ -2552,7 +2546,7 @@ SSOK_Sidebar_ToggleWonhaeng:
         if (whCtrl = "")
             continue
         ControlGetPos,, whCY,,, , ahk_id %whCtrl%
-        if (whCY >= 169 && whCtrl != SSOK_SidebarOneShotHwnd)
+        if (whCY >= 200)
         {
             GuiControlGet, whName, SSOKSide:Name, %whCtrl%
             if (whName = "SSOK_SidebarBtnWH1" || whName = "SSOK_SidebarBtnWH2" || whName = "SSOK_SidebarBtnWH3" || whName = "SSOK_SidebarBtnWH4")
@@ -2566,7 +2560,7 @@ SSOK_Sidebar_ToggleWonhaeng:
         GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH2
         GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH3
         GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH4
-        GuiControl, SSOKSide:Move, SSOK_SidebarOneShot, y196
+        
     }
     else
     {
@@ -2574,7 +2568,7 @@ SSOK_Sidebar_ToggleWonhaeng:
         GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH2
         GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH3
         GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH4
-        GuiControl, SSOKSide:Move, SSOK_SidebarOneShot, y170
+        
     }
     SetControlDelay, %oldCtrlDelay%
     SetWinDelay, %oldWinDelay%
