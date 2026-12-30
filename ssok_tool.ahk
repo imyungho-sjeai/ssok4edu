@@ -3481,38 +3481,38 @@ SSOK_ShowCalculator:
 
     ; 2. 도움말 안내
     Gui, SSOKCalc:Font, s8 norm c2A5C70, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x12 y102 w656 h20 vSSOK_CalcHelp, 예: 1만원 * 3일  또는  (1.5만 원 + 2천 원) / 2명
+    Gui, SSOKCalc:Add, Text, x12 y102 w536 h20 vSSOK_CalcHelp, 예: 1만원 * 3일  또는  (1.5만 원 + 2천 원) / 2명
 
     ; 3. 분리된 입력칸 1 & 2 (3배 대형화 h54)
     Gui, SSOKCalc:Font, s8 bold c333333, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x12 y126 w300 h18 vSSOK_CalcPrompt1, 계산 수식 또는 금액 입력:
-    Gui, SSOKCalc:Add, Text, x324 y126 w300 h18 vSSOK_CalcPrompt2, 추가 옵션:
+    Gui, SSOKCalc:Add, Text, x12 y126 w262 h18 vSSOK_CalcPrompt1, 계산 수식 또는 금액 입력:
+    Gui, SSOKCalc:Add, Text, x282 y126 w266 h18 vSSOK_CalcPrompt2, 추가 옵션:
     Gui, SSOKCalc:Font, s18 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, Edit, x12 y146 w656 h54 -WantReturn vSSOK_CalcInput1 gSSOK_CalcInput1Changed HwndSSOK_CalcInput1Hwnd
+    Gui, SSOKCalc:Add, Edit, x12 y146 w536 h54 -WantReturn vSSOK_CalcInput1 gSSOK_CalcInput1Changed HwndSSOK_CalcInput1Hwnd
     Gui, SSOKCalc:Font, s15 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, Edit, x324 y146 w300 h54 -WantReturn vSSOK_CalcInput2 gSSOK_CalcDatePickChanged
+    Gui, SSOKCalc:Add, Edit, x282 y146 w266 h54 -WantReturn vSSOK_CalcInput2 gSSOK_CalcDatePickChanged
 
     ; 날짜 선택 DateTime 컨트롤 (날짜·요일, 나이·퇴직, 입찰공고, 근무시간 전용)
     Gui, SSOKCalc:Font, s13 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, DateTime, x12 y146 w300 h42 vSSOK_CalcDate_Start Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
-    Gui, SSOKCalc:Add, DateTime, x12 y146 w300 h42 vSSOK_CalcAge_Birth Choose19900515 Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
-    Gui, SSOKCalc:Add, DateTime, x324 y146 w300 h42 vSSOK_CalcAge_Ref Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
-    Gui, SSOKCalc:Add, DateTime, x12 y146 w300 h42 vSSOK_CalcBid_Date Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
+    Gui, SSOKCalc:Add, DateTime, x12 y146 w262 h42 vSSOK_CalcDate_Start Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
+    Gui, SSOKCalc:Add, DateTime, x12 y146 w262 h42 vSSOK_CalcAge_Birth Choose19900515 Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
+    Gui, SSOKCalc:Add, DateTime, x282 y146 w266 h42 vSSOK_CalcAge_Ref Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
+    Gui, SSOKCalc:Add, DateTime, x12 y146 w262 h42 vSSOK_CalcBid_Date Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd
 
     ; 근무시간 전용 DateTime 컨트롤 (일시 1분단위 정확 선택)
     FormatTime, todayWorkStart,, yyyyMMdd083000
     FormatTime, todayWorkEnd,, yyyyMMdd163000
     Gui, SSOKCalc:Font, s11 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, DateTime, x12 y146 w300 h42 vSSOK_CalcWork_Start Choose%todayWorkStart% Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd HH:mm
-    Gui, SSOKCalc:Add, DateTime, x324 y146 w300 h42 vSSOK_CalcWork_End Choose%todayWorkEnd% Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd HH:mm
+    Gui, SSOKCalc:Add, DateTime, x12 y146 w262 h42 vSSOK_CalcWork_Start Choose%todayWorkStart% Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd HH:mm
+    Gui, SSOKCalc:Add, DateTime, x282 y146 w266 h42 vSSOK_CalcWork_End Choose%todayWorkEnd% Hidden gSSOK_CalcDatePickChanged, yyyy-MM-dd HH:mm
 
     ; 인정률 컨트롤 (날짜·요일 전용)
     Gui, SSOKCalc:Font, s8 bold c333333, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x500 y210 w52 h20 Right vSSOK_CalcRateLabel, 인정률:
+    Gui, SSOKCalc:Add, Text, x398 y210 w52 h20 Right vSSOK_CalcRateLabel, 인정률:
     Gui, SSOKCalc:Font, s9 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, Edit, x556 y207 w66 h24 Center -WantReturn vSSOK_CalcRate gSSOK_CalcDatePickChanged, 100
+    Gui, SSOKCalc:Add, Edit, x454 y207 w66 h24 Center -WantReturn vSSOK_CalcRate gSSOK_CalcDatePickChanged, 100
     Gui, SSOKCalc:Font, s8 bold c333333, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x626 y210 w24 h20 Left vSSOK_CalcRateUnit, `%
+    Gui, SSOKCalc:Add, Text, x524 y210 w24 h20 Left vSSOK_CalcRateUnit, `%
 
     ; 조달수수료 계약 방식 선택 라디오 (조달수수료 전용)
     Gui, SSOKCalc:Font, s8 bold c173F52, Malgun Gothic
@@ -3533,7 +3533,7 @@ SSOK_ShowCalculator:
     Gui, SSOKCalc:Font, s9 bold, Malgun Gothic
     Gui, SSOKCalc:Add, Button, x12 y242 w455 h30 Default vSSOK_CalcCalculateBtn gSSOK_CalcCalculate, 계산 (Enter)
     Gui, SSOKCalc:Font, s9 norm, Malgun Gothic
-    Gui, SSOKCalc:Add, Button, x477 y242 w191 h30 vSSOK_CalcCopyBtn gSSOK_CalcCopyResult, 결과 복사
+    Gui, SSOKCalc:Add, Button, x400 y242 w148 h30 vSSOK_CalcCopyBtn gSSOK_CalcCopyResult, 결과 복사
 
     ; 5. 자릿수 옵션 (칸을 넓혀서 2줄 줄바꿈 방지)
     Gui, SSOKCalc:Font, s8 bold c173F52, Malgun Gothic
@@ -3548,7 +3548,7 @@ SSOK_ShowCalculator:
     Gui, SSOKCalc:Font, s8 bold c173F52, Malgun Gothic
     Gui, SSOKCalc:Add, Text, x12 y308 w100 h18 vSSOK_CalcResultLabel, 계산 결과:
     Gui, SSOKCalc:Font, s10 bold c006C73, Malgun Gothic
-    Gui, SSOKCalc:Add, Edit, x12 y330 w656 h170 ReadOnly +Multi +Wrap -WantReturn HwndSSOK_CalcResultHwnd vSSOK_CalcResult,
+    Gui, SSOKCalc:Add, Edit, x12 y330 w536 h170 ReadOnly +Multi +Wrap -WantReturn HwndSSOK_CalcResultHwnd vSSOK_CalcResult,
 
     ; =====================================================
     ; 경력기간 입력 영역 (최대 10개)
@@ -3569,15 +3569,15 @@ SSOK_ShowCalculator:
     }
 
     Gui, SSOKCalc:Font, s11 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x12 y98 w656 h28 Hidden vSSOK_CareerTitle, 경력기간
+    Gui, SSOKCalc:Add, Text, x12 y98 w536 h28 Hidden vSSOK_CareerTitle, 경력기간
     Gui, SSOKCalc:Font, s9 bold c173F52, Malgun Gothic
-    Gui, SSOKCalc:Add, GroupBox, x12 y126 w656 h700 Hidden vSSOK_CareerGroup, 경력기간 입력
+    Gui, SSOKCalc:Add, GroupBox, x12 y126 w536 h700 Hidden vSSOK_CareerGroup, 경력기간 입력
     Gui, SSOKCalc:Add, Text, x20 y148 w52 h20 Center Hidden vSSOK_CareerHeadV, 선택
     Gui, SSOKCalc:Add, Text, x74 y148 w28 h20 Center Hidden vSSOK_CareerHeadNo, 구분
-    Gui, SSOKCalc:Add, Text, x108 y148 w140 h20 Center Hidden vSSOK_CareerHeadStart, 시작일
-    Gui, SSOKCalc:Add, Text, x256 y148 w140 h20 Center Hidden vSSOK_CareerHeadEnd, 종료일
-    Gui, SSOKCalc:Add, Text, x404 y148 w72 h20 Center Hidden vSSOK_CareerHeadRate, 인정률
-    Gui, SSOKCalc:Add, Text, x550 y148 w105 h20 Center Hidden vSSOK_CareerHeadYMD, 인정 경력
+    Gui, SSOKCalc:Add, Text, x104 y148 w112 h20 Center Hidden vSSOK_CareerHeadStart, 시작일
+    Gui, SSOKCalc:Add, Text, x222 y148 w112 h20 Center Hidden vSSOK_CareerHeadEnd, 종료일
+    Gui, SSOKCalc:Add, Text, x340 y148 w64 h20 Center Hidden vSSOK_CareerHeadRate, 인정률
+    Gui, SSOKCalc:Add, Text, x412 y148 w98 h20 Center Hidden vSSOK_CareerHeadYMD, 인정 경력
 
     Gui, SSOKCalc:Font, s8 norm c173F52, Malgun Gothic
     SSOK_CareerYMDHwnd := {}
@@ -3595,34 +3595,34 @@ SSOK_ShowCalculator:
         chooseStart := careerDefaultStarts[idx]
         chooseEnd := careerDefaultEnds[idx]
 
-        Gui, SSOKCalc:Add, DateTime, x108 y%y% w140 h28 Hidden vSSOK_CareerStart%idx% Choose%chooseStart% gSSOK_CareerDateChanged, yyyy-MM-dd
-        Gui, SSOKCalc:Add, DateTime, x256 y%y% w140 h28 Hidden vSSOK_CareerEnd%idx% Choose%chooseEnd% gSSOK_CareerDateChanged, yyyy-MM-dd
+        Gui, SSOKCalc:Add, DateTime, x104 y%y% w112 h28 Hidden vSSOK_CareerStart%idx% Choose%chooseStart% gSSOK_CareerDateChanged, yyyy-MM-dd
+        Gui, SSOKCalc:Add, DateTime, x222 y%y% w112 h28 Hidden vSSOK_CareerEnd%idx% Choose%chooseEnd% gSSOK_CareerDateChanged, yyyy-MM-dd
         ; 인정률: 0~100% 숫자 입력 + 실제 UpDown(▲▼) 조절
-        Gui, SSOKCalc:Add, Edit, x404 y%y% w72 h28 Center Number Limit3 Hidden vSSOK_CareerRate%idx% gSSOK_CareerRateChanged, 100
+        Gui, SSOKCalc:Add, Edit, x340 y%y% w64 h28 Center Number Limit3 Hidden vSSOK_CareerRate%idx% gSSOK_CareerRateChanged, 100
         Gui, SSOKCalc:Add, UpDown, Hidden Range0-100 0x80 vSSOK_CareerRateUD%idx% gSSOK_CareerRateChanged, 100
         ; 개별 인정경력 출력칸은 1~10번을 실제 컨트롤명으로 명시합니다.
         ; 동적 v변수 바인딩 문제를 피하기 위한 방식입니다.
         if (idx = 1)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD1, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD1, -
         else if (idx = 2)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD2, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD2, -
         else if (idx = 3)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD3, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD3, -
         else if (idx = 4)
 
-Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD4, -
+Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD4, -
         else if (idx = 5)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD5, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD5, -
         else if (idx = 6)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD6, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD6, -
         else if (idx = 7)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD7, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD7, -
         else if (idx = 8)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD8, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD8, -
         else if (idx = 9)
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD9, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD9, -
         else
-            Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD10, -
+            Gui, SSOKCalc:Add, Text, x412 y%y% w98 h28 Center +0x200 Hidden HwndhCareerYMD vSSOK_CareerYMD10, -
 
         SSOK_CareerYMDHwnd[idx] := hCareerYMD
 
@@ -3633,20 +3633,26 @@ Gui, SSOKCalc:Add, Text, x550 y%y% w105 h28 Center +0x200 Hidden HwndhCareerYMD 
     Gui, SSOKCalc:Font, s9 bold c173F52, Malgun Gothic
     Gui, SSOKCalc:Add, Text, x22 y590 w95 h24 +0x200 Hidden vSSOK_CareerTotalLabel, 총 근무년한
     Gui, SSOKCalc:Add, Text, x120 y590 w180 h24 Center +0x200 Hidden vSSOK_CareerTotalYMD, 0년 0월 0일
-    Gui, SSOKCalc:Add, Text, x310 y590 w345 h24 Center +0x200 Hidden vSSOK_CareerTotalMonths, 총 인정개월: 0개월
-    Gui, SSOKCalc:Add, Text, x22 y620 w633 h24 Center +0x200 Hidden vSSOK_CareerTotalDays, 총 0일 (평일 0일 / 주말 0일) / 인정일수 0일
+    Gui, SSOKCalc:Add, Text, x280 y590 w258 h24 Center +0x200 Hidden vSSOK_CareerTotalMonths, 총 인정개월: 0개월
+    Gui, SSOKCalc:Add, Text, x22 y620 w516 h24 Center +0x200 Hidden vSSOK_CareerTotalDays, 총 0일 (평일 0일 / 주말 0일) / 인정일수 0일
 
     ; 기간 중복 경고 표시
     Gui, SSOKCalc:Font, s9 bold cRed, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x22 y646 w633 h20 Center +0x200 Hidden vSSOK_CareerWarnText,
+    Gui, SSOKCalc:Add, Text, x22 y646 w516 h20 Center +0x200 Hidden vSSOK_CareerWarnText,
 
     Gui, SSOKCalc:Font, s8 norm c2A5C70, Malgun Gothic
-    Gui, SSOKCalc:Add, Text, x22 y670 w633 h38 Left Hidden vSSOK_CareerHelp1, ※ 선택 버튼을 누른 경력만 계산합니다. 시작일과 종료일이 같으면 1일로 계산합니다.`n※ 인정률은 경력별로 입력하며 기본값은 100입니다.
-    Gui, SSOKCalc:Add, Text, x22 y712 w633 h42 Left Hidden vSSOK_CareerHelp2, 예시: 1번 = 올해 3월 1일 ~ 다음 해 2월 말일 / 2번 = 작년 3월 1일 ~ 올해 2월 말일.`n※ 윤년의 2월 말일은 29일이며, 선택된 기간이 서로 겹치면 중복 날짜는 한 번만 합산합니다.
+    Gui, SSOKCalc:Add, Text, x22 y670 w516 h38 Left Hidden vSSOK_CareerHelp1, ※ 선택 버튼을 누른 경력만 계산합니다. 시작일과 종료일이 같으면 1일로 계산합니다.`n※ 인정률은 경력별로 입력하며 기본값은 100입니다.
+    Gui, SSOKCalc:Add, Text, x22 y712 w516 h42 Left Hidden vSSOK_CareerHelp2, 예시: 1번 = 올해 3월 1일 ~ 다음 해 2월 말일 / 2번 = 작년 3월 1일 ~ 올해 2월 말일.`n※ 윤년의 2월 말일은 29일이며, 선택된 기간이 서로 겹치면 중복 날짜는 한 번만 합산합니다.
 
-    Gui, SSOKCalc:Add, Button, x22 y770 w633 h34 Hidden vSSOK_CareerCopyBtn gSSOK_CareerCopy, 경력 결과 복사
+    Gui, SSOKCalc:Add, Button, x22 y770 w516 h34 Hidden vSSOK_CareerCopyBtn gSSOK_CareerCopy, 경력 결과 복사
     SSOK_Tool_GetCalculatorPos(680, 850, SSOK_CalcWinX, SSOK_CalcWinY)
-    Gui, SSOKCalc:Show, x%SSOK_CalcWinX% y%SSOK_CalcWinY% w680 h850, SSOK 행정업무 간편 계산기
+    if (SSOK_SidebarHwnd != "")
+    {
+        WinGetPos, _sbX, _sbY,,, ahk_id %SSOK_SidebarHwnd%
+        if (_sbX != "")
+            SSOK_CalcWinX := Max(0, _sbX - 562), SSOK_CalcWinY := _sbY
+    }
+    Gui, SSOKCalc:Show, x%SSOK_CalcWinX% y%SSOK_CalcWinY% w560 h850, SSOK 행정업무 간편 계산기
 
     SSOK_CalcMode := "expr"
     SSOK_CalcPrecision := 1
@@ -3727,7 +3733,13 @@ SSOK_CalcApplyModeUI:
 
     if (SSOK_CalcMode = "career")
     {
-        Gui, SSOKCalc:Show, x%SSOK_CalcWinX% y%SSOK_CalcWinY% w680 h850, SSOK 행정업무 간편 계산기 - 경력기간
+        if (SSOK_SidebarHwnd != "")
+    {
+        WinGetPos, _sbX, _sbY,,, ahk_id %SSOK_SidebarHwnd%
+        if (_sbX != "")
+            SSOK_CalcWinX := Max(0, _sbX - 562), SSOK_CalcWinY := _sbY
+    }
+    Gui, SSOKCalc:Show, x%SSOK_CalcWinX% y%SSOK_CalcWinY% w560 h850, SSOK 행정업무 간편 계산기 - 경력기간
 
         GuiControl, SSOKCalc:Hide, SSOK_CalcHelp
         GuiControl, SSOKCalc:Hide, SSOK_CalcPrompt1
@@ -3808,7 +3820,7 @@ SSOK_CalcApplyModeUI:
         ; 예산 총액 입력칸: 높이 3배(h54), 글자 크기 2배(s18 bold)
         Gui, SSOKCalc:Font, s18 bold c173F52, Malgun Gothic
         GuiControl, SSOKCalc:Font, SSOK_CalcInput1
-        GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w656 h54
+        GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w536 h54
         GuiControl, SSOKCalc:Show, SSOK_CalcInput1
 
         ; 예산비목은 입력칸 하단(y200) 아래 독립된 행에 배치
@@ -3827,14 +3839,14 @@ SSOK_CalcApplyModeUI:
         GuiControl, SSOKCalc:Show, SSOK_CalcBudgetBtn5
 
         ; 결과 복사 버튼 전체 너비 배치
-        GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x12 y242 w656 h30
+        GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x12 y242 w536 h30
         GuiControl, SSOKCalc:Show, SSOK_CalcCopyBtn
         GuiControl, SSOKCalc:Move, SSOK_CalcResultLabel, y308
         GuiControl, SSOKCalc:Move, SSOK_CalcResult, y330 h170
 
         GuiControl, SSOKCalc:, SSOK_CalcHelp, 예산 산출내역: 예산 총액을 입력하고 비목 버튼을 누르면 산출식이 자동 작성됩니다.
         GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 예산 총액 입력 (예: 1,000,000):
-        GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w656
+        GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w536
         GuiControl, SSOKCalc:Hide, SSOK_CalcPrompt2
         GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
 
@@ -3864,8 +3876,8 @@ SSOK_CalcApplyModeUI:
         GuiControl, SSOKCalc:Hide, SSOK_CalcBudgetBtn5
 
         ; 계산(1.5배 길게: w295) / 복사(60% 작게: w125) 버튼 배치 (y172)
-        GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w455 h30
-        GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x477 y242 w191 h30
+        GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w380 h30
+        GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x400 y242 w148 h30
         GuiControl, SSOKCalc:Show, SSOK_CalcCalculateBtn
         GuiControl, SSOKCalc:Show, SSOK_CalcCopyBtn
         GuiControl, SSOKCalc:Text, SSOK_CalcCalculateBtn, 계산 (Enter)
@@ -3875,7 +3887,7 @@ SSOK_CalcApplyModeUI:
             ; 일반계산: 대형 입력칸 (h54, s18 bold)
             Gui, SSOKCalc:Font, s18 bold c173F52, Malgun Gothic
             GuiControl, SSOKCalc:Font, SSOK_CalcInput1
-            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w656 h54
+            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w536 h54
             GuiControl, SSOKCalc:Show, SSOK_CalcInput1
 
             SSOK_CalcSetPrecisionVisible(true)
@@ -3889,7 +3901,7 @@ SSOK_CalcApplyModeUI:
             GuiControl, SSOKCalc:Move, SSOK_CalcResult, y330 h170
             GuiControl, SSOKCalc:, SSOK_CalcHelp, 예: 1만원 * 3일  또는  (1.5만 원 + 2천 원) / 2명
             GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 계산 수식 또는 금액 입력:
-            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w656
+            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w536
             GuiControl, SSOKCalc:Hide, SSOK_CalcPrompt2
             GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
             GuiControlGet, vIn1, SSOKCalc:, SSOK_CalcInput1
@@ -3901,7 +3913,7 @@ SSOK_CalcApplyModeUI:
             ; VAT 계산: 대형 입력칸 (h54, s18 bold)
             Gui, SSOKCalc:Font, s18 bold c173F52, Malgun Gothic
             GuiControl, SSOKCalc:Font, SSOK_CalcInput1
-            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w656 h54
+            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w536 h54
             GuiControl, SSOKCalc:Show, SSOK_CalcInput1
 
             SSOK_CalcSetPrecisionVisible(false)
@@ -3910,7 +3922,7 @@ SSOK_CalcApplyModeUI:
             GuiControl, SSOKCalc:Move, SSOK_CalcResult, y304 h196
             GuiControl, SSOKCalc:, SSOK_CalcHelp, % "VAT 계산: 금액을 입력하면 공급가액(원가)과 부가세(10%)를 즉시 자동 계산합니다."
             GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 금액 입력 (예: 10,000):
-            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w656
+            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w536
             GuiControl, SSOKCalc:Hide, SSOK_CalcPrompt2
             GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
             GuiControlGet, vIn1, SSOKCalc:, SSOK_CalcInput1
@@ -3921,20 +3933,20 @@ SSOK_CalcApplyModeUI:
         {
             Gui, SSOKCalc:Font, s18 bold c173F52, Malgun Gothic
             GuiControl, SSOKCalc:Font, SSOK_CalcInput1
-            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w656 h54
+            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w536 h54
             GuiControl, SSOKCalc:Show, SSOK_CalcInput1
 
             SSOK_CalcSetPrecisionVisible(false)
             GuiControl, SSOKCalc:Text, SSOK_CalcCalculateBtn, 조달수수료 계산 (Enter)
-            GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w455 h30
-            GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x477 y242 w191 h30
+            GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w380 h30
+            GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x400 y242 w148 h30
             GuiControl, SSOKCalc:Show, SSOK_CalcProcureRad1
             GuiControl, SSOKCalc:Show, SSOK_CalcProcureRad2
             GuiControl, SSOKCalc:Move, SSOK_CalcResultLabel, y308
             GuiControl, SSOKCalc:Move, SSOK_CalcResult, y330 h170
             GuiControl, SSOKCalc:, SSOK_CalcHelp, % "조달수수료: 계약(구매) 금액을 넣고 계약 방식을 선택하면 조달청 수수료를 즉시 계산합니다."
             GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 계약(구매) 금액 입력 (예: 30,000,000 또는 3000만):
-            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w656
+            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w536
             GuiControl, SSOKCalc:Hide, SSOK_CalcPrompt2
             GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
             GuiControlGet, vIn1, SSOKCalc:, SSOK_CalcInput1
@@ -3947,14 +3959,14 @@ SSOK_CalcApplyModeUI:
             Gui, SSOKCalc:Font, s15 bold c173F52, Malgun Gothic
             GuiControl, SSOKCalc:Font, SSOK_CalcInput1
             GuiControl, SSOKCalc:Font, SSOK_CalcInput2
-            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w300 h42
-            GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x324 y146 w300 h42
+            GuiControl, SSOKCalc:Move, SSOK_CalcInput1, x12 y146 w262 h42
+            GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x286 y146 w262 h42
 
             SSOK_CalcSetPrecisionVisible(false)
             GuiControl, SSOKCalc:Move, SSOK_CalcResultLabel, y280
             GuiControl, SSOKCalc:Move, SSOK_CalcResult, y304 h196
-            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w300
-            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt2, x324 y126 w300
+            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt1, x12 y126 w262
+            GuiControl, SSOKCalc:Move, SSOK_CalcPrompt2, x286 y126 w262
             GuiControl, SSOKCalc:Show, SSOK_CalcPrompt2
             GuiControl, SSOKCalc:Show, SSOK_CalcInput2
 
@@ -3962,11 +3974,11 @@ SSOK_CalcApplyModeUI:
             {
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput1
                 GuiControl, SSOKCalc:Show, SSOK_CalcDate_Start
-                GuiControl, SSOKCalc:Move, SSOK_CalcDate_Start, x12 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcDate_Start, x12 y146 w262 h42
                 GuiControl, SSOKCalc:Show, SSOK_CalcInput2
                 Gui, SSOKCalc:Font, s13 bold c173F52, Malgun Gothic
                 GuiControl, SSOKCalc:Font, SSOK_CalcInput2
-                GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x324 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x286 y146 w262 h42
 
                 GuiControl, SSOKCalc:, SSOK_CalcHelp, 날짜·요일 계산: 날짜와 요일을 확인하거나 기간(+100일 등)을 계산합니다.
                 GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 시작일자:
@@ -3976,8 +3988,8 @@ SSOK_CalcApplyModeUI:
                 GuiControl, SSOKCalc:Show, SSOK_CalcRateLabel
                 GuiControl, SSOKCalc:Show, SSOK_CalcRate
                 GuiControl, SSOKCalc:Show, SSOK_CalcRateUnit
-                GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w455 h30
-                GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x477 y242 w191 h30
+                GuiControl, SSOKCalc:Move, SSOK_CalcCalculateBtn, x12 y242 w380 h30
+                GuiControl, SSOKCalc:Move, SSOK_CalcCopyBtn, x400 y242 w148 h30
                 GuiControl, SSOKCalc:Move, SSOK_CalcResultLabel, y280
                 GuiControl, SSOKCalc:Move, SSOK_CalcResult, y304 h196
             }
@@ -3986,9 +3998,9 @@ SSOK_CalcApplyModeUI:
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput1
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
                 GuiControl, SSOKCalc:Show, SSOK_CalcAge_Birth
-                GuiControl, SSOKCalc:Move, SSOK_CalcAge_Birth, x12 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcAge_Birth, x12 y146 w262 h42
                 GuiControl, SSOKCalc:Show, SSOK_CalcAge_Ref
-                GuiControl, SSOKCalc:Move, SSOK_CalcAge_Ref, x324 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcAge_Ref, x286 y146 w262 h42
 
                 GuiControl, SSOKCalc:, SSOK_CalcHelp, 나이.퇴직: 생년월일을 넣으면 만 나이 및 공무원/공무직 정년퇴직일이 계산됩니다.
                 GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 생년월일:
@@ -3999,9 +4011,9 @@ SSOK_CalcApplyModeUI:
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput1
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput2
                 GuiControl, SSOKCalc:Show, SSOK_CalcWork_Start
-                GuiControl, SSOKCalc:Move, SSOK_CalcWork_Start, x12 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcWork_Start, x12 y146 w262 h42
                 GuiControl, SSOKCalc:Show, SSOK_CalcWork_End
-                GuiControl, SSOKCalc:Move, SSOK_CalcWork_End, x324 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcWork_End, x286 y146 w262 h42
 
                 GuiControl, SSOKCalc:, SSOK_CalcHelp, 근무시간 계산: 시작일시와 종료일시를 선택/입력하면 총 근무시간을 1분 단위로 정확히 계산합니다.
                 GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 시작시간 (일시 선택):
@@ -4011,11 +4023,11 @@ SSOK_CalcApplyModeUI:
             {
                 GuiControl, SSOKCalc:Hide, SSOK_CalcInput1
                 GuiControl, SSOKCalc:Show, SSOK_CalcBid_Date
-                GuiControl, SSOKCalc:Move, SSOK_CalcBid_Date, x12 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcBid_Date, x12 y146 w262 h42
                 GuiControl, SSOKCalc:Show, SSOK_CalcInput2
                 Gui, SSOKCalc:Font, s13 bold c173F52, Malgun Gothic
                 GuiControl, SSOKCalc:Font, SSOK_CalcInput2
-                GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x324 y146 w300 h42
+                GuiControl, SSOKCalc:Move, SSOK_CalcInput2, x286 y146 w262 h42
 
                 GuiControl, SSOKCalc:, SSOK_CalcHelp, 입찰공고: 공고일·마감일 불산입 / 3일(순수 평일), 5일·7일 등(공휴일 포함, 말일 순연)
                 GuiControl, SSOKCalc:, SSOK_CalcPrompt1, 입찰공고일:
