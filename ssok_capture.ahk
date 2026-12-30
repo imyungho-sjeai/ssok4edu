@@ -1,4 +1,4 @@
-#NoEnv
+ï»¿#NoEnv
 #SingleInstance Off
 #Persistent
 SetBatchLines, -1
@@ -11,8 +11,8 @@ global SSOK_DpiAwarenessMode := 0
 SSOK_Capture_EnableDpiAwareness()
 
 ; ============================================================
-; SSOK GDI/GDI+ ¾ÈÀü ÇØÁ¦ º¸°­
-; ±âÁ¸ ±â´ÉÀº º¯°æÇÏÁö ¾Ê°í ÀÚ¿ø ÇØÁ¦ °æ·Î¸¸ º¸°­
+; SSOK GDI/GDI+ ì•ˆì „ í•´ì œ ë³´ê°•
+; ê¸°ì¡´ ê¸°ëŠ¥ì€ ë³€ê²½í•˜ì§€ ì•Šê³  ìì› í•´ì œ ê²½ë¡œë§Œ ë³´ê°•
 ; ============================================================
 SSOK_SafeDisposeImage(pImage) {
     if (pImage)
@@ -34,8 +34,8 @@ SSOK_SafeDeleteObject(hObj) {
 SSOK_Capture_EnableDpiAwareness()
 {
     global SSOK_DpiAwarenessMode
-    ; ´Üµ¶ AHK ½ÇÇà/ÄÄÆÄÀÏ EXE ¸ğµÎ¿¡¼­ ´ÙÁß ¸ğ´ÏÅÍ ¹°¸® ÁÂÇ¥¸¦ ¿ì¼± »ç¿ëÇÕ´Ï´Ù.
-    ; ÀÌ¹Ì ¸ŞÀÎ ½ºÅ©¸³Æ®¿¡¼­ DPI awareness°¡ ¼³Á¤µÈ °æ¿ìµµ ÀÖÀ¸¹Ç·Î ÇöÀç »óÅÂ¸¦ ¸ÕÀú ÀĞ½À´Ï´Ù.
+    ; ë‹¨ë… AHK ì‹¤í–‰/ì»´íŒŒì¼ EXE ëª¨ë‘ì—ì„œ ë‹¤ì¤‘ ëª¨ë‹ˆí„° ë¬¼ë¦¬ ì¢Œí‘œë¥¼ ìš°ì„  ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; ì´ë¯¸ ë©”ì¸ ìŠ¤í¬ë¦½íŠ¸ì—ì„œ DPI awarenessê°€ ì„¤ì •ëœ ê²½ìš°ë„ ìˆìœ¼ë¯€ë¡œ í˜„ì¬ ìƒíƒœë¥¼ ë¨¼ì € ì½ìŠµë‹ˆë‹¤.
     SSOK_DpiAwarenessMode := SSOK_Capture_GetCurrentDpiAwarenessMode()
     if (SSOK_DpiAwarenessMode >= 2)
         return true
@@ -133,7 +133,7 @@ SSOK_GetMonitorDpiScaleForPoint(px, py, ByRef scaleX, ByRef scaleY)
 SSOK_AdjustScreenCaptureRectForDpi(ByRef x, ByRef y, ByRef w, ByRef h)
 {
     global SSOK_DpiAwarenessMode
-    ; Per-monitor DPI aware »óÅÂ¿¡¼­´Â ¸¶¿ì½º/À©µµ¿ì ÁÂÇ¥°¡ ÀÌ¹Ì ¹°¸® ÇÈ¼¿ ±âÁØÀÔ´Ï´Ù.
+    ; Per-monitor DPI aware ìƒíƒœì—ì„œëŠ” ë§ˆìš°ìŠ¤/ìœˆë„ìš° ì¢Œí‘œê°€ ì´ë¯¸ ë¬¼ë¦¬ í”½ì…€ ê¸°ì¤€ì…ë‹ˆë‹¤.
     if (SSOK_DpiAwarenessMode >= 2 || w < 1 || h < 1)
         return false
 
@@ -161,13 +161,13 @@ SSOK_AdjustScreenCaptureRectForDpi(ByRef x, ByRef y, ByRef w, ByRef h)
 }
 
 ; ============================================================
-; SSOK Ä¸Ã³ Å×½ºÆ® - Á÷Á¢ ¹üÀ§ Ä¸Ã³ + GDI ÆíÁı
-; - Ä¸Ã³: Windows Ä¸Ã³µµ±¸ ¾øÀÌ È­¸é ¹üÀ§¸¦ Á÷Á¢ ¼±ÅÃ
-; - Ä¸Ã³ ¿Ï·á ÈÄ: ¹Ù·Î SSOK Ä¸Ã³ ÆíÁıÃ¢ Ç¥½Ã
-; - ÆíÁı: SSOK GDI ÆíÁıÃ¢¿¡¼­ ¹øÈ£/¹Ú½º/È­»ìÇ¥/±Û»óÀÚ/Çü±¤Ææ/¸ğÀÚÀÌÅ© Ã³¸®
-; - ¹øÈ£: Å¬¸¯ À§Ä¡¿¡ »¡°£ ¿øÇü ¹øÈ£ µµÀå Áï½Ã ¹İ¿µ
-; - ±Û¾²±â: »ó´Ü ¹®±¸ ÀÔ·ÂÄ­¿¡ ¸ÕÀú ÀÔ·ÂÇÑ µÚ ÀÌ¹ÌÁö À§Ä¡¸¦ Å¬¸¯ÇÏ¿© ¹èÄ¡
-; - ³»ºÎ ÀÛ¾÷/Å¬¸³º¸µå/OCR ÆÄÀÏÀº PNG ¿ì¼±, »ç¿ëÀÚ ÀúÀåÀº PNG/JPG ¼±ÅÃ
+; SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸ - ì§ì ‘ ë²”ìœ„ ìº¡ì²˜ + GDI í¸ì§‘
+; - ìº¡ì²˜: Windows ìº¡ì²˜ë„êµ¬ ì—†ì´ í™”ë©´ ë²”ìœ„ë¥¼ ì§ì ‘ ì„ íƒ
+; - ìº¡ì²˜ ì™„ë£Œ í›„: ë°”ë¡œ SSOK ìº¡ì²˜ í¸ì§‘ì°½ í‘œì‹œ
+; - í¸ì§‘: SSOK GDI í¸ì§‘ì°½ì—ì„œ ë²ˆí˜¸/ë°•ìŠ¤/í™”ì‚´í‘œ/ê¸€ìƒì/í˜•ê´‘íœ/ëª¨ìì´í¬ ì²˜ë¦¬
+; - ë²ˆí˜¸: í´ë¦­ ìœ„ì¹˜ì— ë¹¨ê°„ ì›í˜• ë²ˆí˜¸ ë„ì¥ ì¦‰ì‹œ ë°˜ì˜
+; - ê¸€ì“°ê¸°: ìƒë‹¨ ë¬¸êµ¬ ì…ë ¥ì¹¸ì— ë¨¼ì € ì…ë ¥í•œ ë’¤ ì´ë¯¸ì§€ ìœ„ì¹˜ë¥¼ í´ë¦­í•˜ì—¬ ë°°ì¹˜
+; - ë‚´ë¶€ ì‘ì—…/í´ë¦½ë³´ë“œ/OCR íŒŒì¼ì€ PNG ìš°ì„ , ì‚¬ìš©ì ì €ì¥ì€ PNG/JPG ì„ íƒ
 ; ============================================================
 
 global SSOK_WorkFolder := SSOK_GetPrivateWorkDir("capture")
@@ -202,6 +202,7 @@ global SSOK_StampGuiHwnd := ""
 global SSOK_StampPicHwnd := ""
 global SSOK_StampInfoHwnd := ""
 global SSOK_StampBitmap := 0
+global SSOK_StampFrame := ""
 global SSOK_StampImageW := 0
 global SSOK_StampImageH := 0
 global SSOK_StampDisplayW := 0
@@ -227,13 +228,13 @@ global SSOK_StampUndoStack := []
 global SSOK_ActiveEditorInfoCache := ""
 global SSOK_ActiveEditorLastWriteTick := 0
 global SSOK_WorkCleanupLastDate := ""
-global SSOK_StampMainColor := "»¡°­"
-global SSOK_StampSizeLevel := "ÀÛ°Ô"
-; È£È¯¿ë ±âÁ¸ º¯¼ö: ½ÇÁ¦ »ç¿ë°ªÀº SSOK_StampMainColor / SSOK_StampSizeLevel ±âÁØÀ¸·Î µ¿±âÈ­ÇÕ´Ï´Ù.
-global SSOK_StampNumberColor := "»¡°­"
-global SSOK_StampRectColor := "»¡°­"
-global SSOK_StampArrowColor := "»¡°­"
-global SSOK_StampHighlightColor := "»¡°­"
+global SSOK_StampMainColor := "ë¹¨ê°•"
+global SSOK_StampSizeLevel := "ì¤‘ê°„"
+; í˜¸í™˜ìš© ê¸°ì¡´ ë³€ìˆ˜: ì‹¤ì œ ì‚¬ìš©ê°’ì€ SSOK_StampMainColor / SSOK_StampSizeLevel ê¸°ì¤€ìœ¼ë¡œ ë™ê¸°í™”í•©ë‹ˆë‹¤.
+global SSOK_StampNumberColor := "ë¹¨ê°•"
+global SSOK_StampRectColor := "ë¹¨ê°•"
+global SSOK_StampArrowColor := "ë¹¨ê°•"
+global SSOK_StampHighlightColor := "ë¹¨ê°•"
 global SSOK_StampHighlightSize := 24
 global SSOK_StampMosaicBlock := 12
 global SSOK_StampTextEditHwnd := ""
@@ -243,13 +244,13 @@ global SSOK_StampTextImgX1 := 0
 global SSOK_StampTextImgY1 := 0
 global SSOK_StampTextImgX2 := 0
 global SSOK_StampTextImgY2 := 0
-global SSOK_StampTextInput := "[±â°ü¸í]"
+global SSOK_StampTextInput := "[ê¸°ê´€ëª…]"
 global SSOK_StampTextInputHwnd := ""
 global SSOK_StampColorHwnd := ""
 global SSOK_StampSizeHwnd := ""
 global SSOK_StampEmojiHwnd := ""
 global SSOK_StampPendingDropdownHwnd := ""
-global SSOK_StampEmojiName := "Ã¼Å©"
+global SSOK_StampEmojiName := "ì²´í¬"
 global SSOK_StampLastTextMeta := ""
 
 global SSOK_DirectCaptureActive := false
@@ -267,7 +268,7 @@ global SSOK_CapLineT := ""
 global SSOK_CapLineB := ""
 global SSOK_CapLineL := ""
 global SSOK_CapLineR := ""
-; Ä¸Ã³ ¹üÀ§ Å×µÎ¸®¸¦ ´õ ±½°í ÁøÇÏ°Ô º¸ÀÌµµ·Ï º°µµ ÃÖ»óÀ§ »¡°£ ¼± GUI¸¦ ÇÔ²² »ç¿ëÇÕ´Ï´Ù.
+; ìº¡ì²˜ ë²”ìœ„ í…Œë‘ë¦¬ë¥¼ ë” êµµê³  ì§„í•˜ê²Œ ë³´ì´ë„ë¡ ë³„ë„ ìµœìƒìœ„ ë¹¨ê°„ ì„  GUIë¥¼ í•¨ê»˜ ì‚¬ìš©í•©ë‹ˆë‹¤.
 global SSOK_CapLineHwndT := ""
 global SSOK_CapLineHwndB := ""
 global SSOK_CapLineHwndL := ""
@@ -288,8 +289,8 @@ global SSOK_MultiCaptureLaunchBlocked := false
 global SSOK_CaptureMainMutex := 0
 if (IsObject(A_Args) && A_Args.Length() >= 1)
     SSOK_LaunchMode := A_Args[1]
-; ´ÙÁß ÆíÁı±â ÀÚ½Ä ÇÁ·Î¼¼½º´Â ÀÓ½Ã Æú´õÀÇ º¹»çº»À¸·Î ½ÇÇàµÇ¹Ç·Î
-; ¼³Á¤(ssok.ini)Àº ¿øº» SSOK Æú´õ ±âÁØÀ¸·Î °è¼Ó ÀĞ°í ¾¹´Ï´Ù.
+; ë‹¤ì¤‘ í¸ì§‘ê¸° ìì‹ í”„ë¡œì„¸ìŠ¤ëŠ” ì„ì‹œ í´ë”ì˜ ë³µì‚¬ë³¸ìœ¼ë¡œ ì‹¤í–‰ë˜ë¯€ë¡œ
+; ì„¤ì •(ssok.ini)ì€ ì›ë³¸ SSOK í´ë” ê¸°ì¤€ìœ¼ë¡œ ê³„ì† ì½ê³  ì”ë‹ˆë‹¤.
 if (IsObject(A_Args) && A_Args.Length() >= 2 && A_Args[2] != "")
 {
     SSOK_ConfigDir := SSOK_GetSafeConfigDir(A_Args[2])
@@ -346,7 +347,7 @@ Gosub, SSOK_LoadState
 SSOK_GdipToken := Gdip_Startup()
 if (!SSOK_GdipToken)
 {
-    MsgBox, 16, SSOK Ä¸Ã³ Å×½ºÆ®, GDI+ ÃÊ±âÈ­¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+    MsgBox, 16, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, GDI+ ì´ˆê¸°í™”ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
     ExitApp
 }
 
@@ -378,7 +379,7 @@ SSOK_CloseOnlyWindowsSearchIfOpen()
 
     if (activeClass = "Windows.UI.Core.CoreWindow")
     {
-        if (InStr(activeTitle, "Search") || InStr(activeTitle, "°Ë»ö"))
+        if (InStr(activeTitle, "Search") || InStr(activeTitle, "ê²€ìƒ‰"))
         {
             SendInput, {Esc}
             Sleep, 40
@@ -387,13 +388,13 @@ SSOK_CloseOnlyWindowsSearchIfOpen()
     }
     return false
 }
-; Àü¿ª Ä¸Ã³ ´ÜÃàÅ°: Win+S
-; ´ÙÁß ÆíÁı±â ÀÚ½Ä ÇÁ·Î¼¼½º¿¡¼­´Â Win+S Àü¿ª ÇÖÅ°¸¦ µî·ÏÇÏÁö ¾Ê½À´Ï´Ù.
+; ì „ì—­ ìº¡ì²˜ ë‹¨ì¶•í‚¤: Win+S
+; ë‹¤ì¤‘ í¸ì§‘ê¸° ìì‹ í”„ë¡œì„¸ìŠ¤ì—ì„œëŠ” Win+S ì „ì—­ í•«í‚¤ë¥¼ ë“±ë¡í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 #s::
 if (SSOK_CloseOnlyWindowsSearchIfOpen())
     return
 if (!SSOK_StartCapturePreferred())
-    MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, ½ºÅ©¸° Ä¸Ã³ ½ÇÇà¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+    MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìŠ¤í¬ë¦° ìº¡ì²˜ ì‹¤í–‰ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
 return
 
 SSOK_Capture_DirectChildStart:
@@ -437,7 +438,7 @@ SSOK_StateIni := SSOK_ConfigDir "\ssok.ini"
 SSOK_OldStateIni := SSOK_ConfigDir "\ssok_capture_test.ini"
 if (IsObject(A_Args) && A_Args.Length() >= 2 && A_Args[2] != "")
 {
-    ; exe ÀÚ½Ä ÇÁ·Î¼¼½ºµµ ¿øº» SSOK Æú´õÀÇ ssok.ini¸¦ »ç¿ëÇÕ´Ï´Ù.
+    ; exe ìì‹ í”„ë¡œì„¸ìŠ¤ë„ ì›ë³¸ SSOK í´ë”ì˜ ssok.inië¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
     SSOK_ConfigDir := SSOK_GetSafeConfigDir(A_Args[2])
     SSOK_StateIni := SSOK_ConfigDir "\ssok.ini"
     SSOK_OldStateIni := SSOK_ConfigDir "\ssok_capture_test.ini"
@@ -494,12 +495,12 @@ SSOK_StampUndoStack := []
 SSOK_ActiveEditorInfoCache := ""
 SSOK_ActiveEditorLastWriteTick := 0
 SSOK_WorkCleanupLastDate := ""
-SSOK_StampMainColor := "»¡°­"
-SSOK_StampSizeLevel := "ÀÛ°Ô"
-SSOK_StampNumberColor := "»¡°­"
-SSOK_StampRectColor := "»¡°­"
-SSOK_StampArrowColor := "»¡°­"
-SSOK_StampHighlightColor := "»¡°­"
+SSOK_StampMainColor := "ë¹¨ê°•"
+SSOK_StampSizeLevel := "ì¤‘ê°„"
+SSOK_StampNumberColor := "ë¹¨ê°•"
+SSOK_StampRectColor := "ë¹¨ê°•"
+SSOK_StampArrowColor := "ë¹¨ê°•"
+SSOK_StampHighlightColor := "ë¹¨ê°•"
 SSOK_StampHighlightSize := 24
 SSOK_StampMosaicBlock := 12
 SSOK_StampTextEditHwnd := ""
@@ -509,13 +510,13 @@ SSOK_StampTextImgX1 := 0
 SSOK_StampTextImgY1 := 0
 SSOK_StampTextImgX2 := 0
 SSOK_StampTextImgY2 := 0
-SSOK_StampTextInput := "[±â°ü¸í]"
+SSOK_StampTextInput := "[ê¸°ê´€ëª…]"
 SSOK_StampTextInputHwnd := ""
 SSOK_StampColorHwnd := ""
 SSOK_StampSizeHwnd := ""
 SSOK_StampEmojiHwnd := ""
 SSOK_StampPendingDropdownHwnd := ""
-SSOK_StampEmojiName := "Ã¼Å©"
+SSOK_StampEmojiName := "ì²´í¬"
 SSOK_StampLastTextMeta := ""
 SSOK_DirectCaptureActive := false
 SSOK_DirectCaptureDragging := false
@@ -600,10 +601,10 @@ SSOK_Capture_EmbeddedClose()
 }
 
 ; ------------------------------------------------------------
-; ´ÙÁß Ä¸Ã³ ÆíÁı±â
-; - ¸ŞÀÎ ÇÁ·Î¼¼½º´Â Win+S °¨½Ã¸¸ À¯Áö
-; - ½ÇÁ¦ Ä¸Ã³/ÆíÁıÀº ÀÓ½Ã º¹»çº» ÀÚ½Ä ÇÁ·Î¼¼½º¿¡¼­ °¢°¢ µ¶¸³ ½ÇÇà
-; - ÀÚ½Ä ÇÁ·Î¼¼½º¿¡¼­´Â Win+S Àü¿ª ÇÖÅ°¸¦ Á¦°ÅÇÏ¿© ÇÖÅ° Ãæµ¹ ¹æÁö
+; ë‹¤ì¤‘ ìº¡ì²˜ í¸ì§‘ê¸°
+; - ë©”ì¸ í”„ë¡œì„¸ìŠ¤ëŠ” Win+S ê°ì‹œë§Œ ìœ ì§€
+; - ì‹¤ì œ ìº¡ì²˜/í¸ì§‘ì€ ì„ì‹œ ë³µì‚¬ë³¸ ìì‹ í”„ë¡œì„¸ìŠ¤ì—ì„œ ê°ê° ë…ë¦½ ì‹¤í–‰
+; - ìì‹ í”„ë¡œì„¸ìŠ¤ì—ì„œëŠ” Win+S ì „ì—­ í•«í‚¤ë¥¼ ì œê±°í•˜ì—¬ í•«í‚¤ ì¶©ëŒ ë°©ì§€
 ; ------------------------------------------------------------
 SSOK_StartCapturePreferred()
 {
@@ -637,7 +638,7 @@ SSOK_LaunchMultiCaptureEditor()
     if (liveEditors >= maxEditors)
     {
         SSOK_MultiCaptureLaunchBlocked := true
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, Ä¸Ã³ ÆíÁı±â´Â ÃÖ´ë %maxEditors%°³±îÁö µ¿½Ã¿¡ ¿­ ¼ö ÀÖ½À´Ï´Ù.`n»ç¿ë ÁßÀÎ ÆíÁı±â ÀÏºÎ¸¦ ´İÀº µÚ ´Ù½Ã Ä¸Ã³ÇØÁÖ¼¼¿ä.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìº¡ì²˜ í¸ì§‘ê¸°ëŠ” ìµœëŒ€ %maxEditors%ê°œê¹Œì§€ ë™ì‹œì— ì—´ ìˆ˜ ìˆìŠµë‹ˆë‹¤.`nì‚¬ìš© ì¤‘ì¸ í¸ì§‘ê¸° ì¼ë¶€ë¥¼ ë‹«ì€ ë’¤ ë‹¤ì‹œ ìº¡ì²˜í•´ì£¼ì„¸ìš”.
         return false
     }
 
@@ -649,7 +650,7 @@ SSOK_LaunchMultiCaptureEditor()
         Run, "%exePath%" "direct-child" "%A_ScriptDir%",, UseErrorLevel, childPid
         if (ErrorLevel)
         {
-            MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, »õ Ä¸Ã³ ÆíÁı±â ½ÇÇà¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+            MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìƒˆ ìº¡ì²˜ í¸ì§‘ê¸° ì‹¤í–‰ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
             return false
         }
         return true
@@ -660,32 +661,32 @@ SSOK_LaunchMultiCaptureEditor()
         sourceScript := A_ScriptFullPath
     if (sourceScript = "" || !FileExist(sourceScript))
     {
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, ¿øº» Ä¸Ã³ ½ºÅ©¸³Æ® ÆÄÀÏÀ» Ã£Áö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ì›ë³¸ ìº¡ì²˜ ìŠ¤í¬ë¦½íŠ¸ íŒŒì¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
     ahkPath := A_AhkPath
     if (ahkPath = "" || !FileExist(ahkPath))
     {
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, AutoHotkey ½ÇÇà ÆÄÀÏÀ» Ã£Áö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, AutoHotkey ì‹¤í–‰ íŒŒì¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
     Run, "%ahkPath%" "%sourceScript%" "direct-child" "%A_ScriptDir%",, UseErrorLevel, childPid
     if (ErrorLevel)
     {
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, »õ Ä¸Ã³ ÆíÁı±â ½ÇÇà¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìƒˆ ìº¡ì²˜ í¸ì§‘ê¸° ì‹¤í–‰ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
-    ; Ä¸Ã³ ¹üÀ§ ¼±ÅÃ ½Ã°£ÀÌ »ç¿ëÀÚ¸¶´Ù ´Ù¸£¹Ç·Î ¿©±â¼­ "Ã¢ÀÌ ¶ß´ÂÁö 5ÃÊ È®ÀÎ"Àº ÇÏÁö ¾Ê½À´Ï´Ù.
-    ; ÀÚ½Ä ÇÁ·Î¼¼½º°¡ Á÷Á¢ Ä¸Ã³¸¦ ÁøÇàÇÏ°í, Ä¸Ã³ ¿Ï·á ÈÄ µ¶¸³ ÆíÁı±â Ã¢À» Ç¥½ÃÇÕ´Ï´Ù.
+    ; ìº¡ì²˜ ë²”ìœ„ ì„ íƒ ì‹œê°„ì´ ì‚¬ìš©ìë§ˆë‹¤ ë‹¤ë¥´ë¯€ë¡œ ì—¬ê¸°ì„œ "ì°½ì´ ëœ¨ëŠ”ì§€ 5ì´ˆ í™•ì¸"ì€ í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ìì‹ í”„ë¡œì„¸ìŠ¤ê°€ ì§ì ‘ ìº¡ì²˜ë¥¼ ì§„í–‰í•˜ê³ , ìº¡ì²˜ ì™„ë£Œ í›„ ë…ë¦½ í¸ì§‘ê¸° ì°½ì„ í‘œì‹œí•©ë‹ˆë‹¤.
     return true
 }
 
 SSOK_CountOpenCaptureEditors()
 {
-    WinGet, editorList, List, SSOK ½ºÅ©¸° Ä¸Ã³ ÆíÁı±â ahk_class AutoHotkeyGUI
+    WinGet, editorList, List, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸° ahk_class AutoHotkeyGUI
     if (editorList = "")
         return 0
     return editorList + 0
@@ -697,13 +698,13 @@ SSOK_PrepareCaptureEditorChildScript()
     editorDir := SSOK_WorkFolder "\editors"
     FileCreateDir, %editorDir%
 
-    ; ½ÇÇà ÁßÀÎ ÀÚ½Ä ½ºÅ©¸³Æ®¸¦ µ¤¾î¾²Áö ¾Êµµ·Ï ¸Å¹ø °íÀ¯ ÆÄÀÏ¸íÀ» »ç¿ëÇÕ´Ï´Ù.
+    ; ì‹¤í–‰ ì¤‘ì¸ ìì‹ ìŠ¤í¬ë¦½íŠ¸ë¥¼ ë®ì–´ì“°ì§€ ì•Šë„ë¡ ë§¤ë²ˆ ê³ ìœ  íŒŒì¼ëª…ì„ ì‚¬ìš©í•©ë‹ˆë‹¤.
     FormatTime, now,, yyyyMMdd_HHmmss
     childScript := editorDir "\SSOK_capture_editor_" now "_" A_TickCount "_" A_ScriptHwnd ".ahk"
 
-    ; Æ÷ÇÔ ÆÄÀÏ(ssok_capture.ahk)¿¡¼­ ½ÇÇàµÇ´Â °æ¿ì A_ScriptFullPath´Â ¸ŞÀÎ ssok.ahk¸¦ °¡¸®Åµ´Ï´Ù.
-    ; ¸ŞÀÎ ÆÄÀÏÀ» º¹»çÇÏ¸é #Include ssok_doc.ahk °æ·Î°¡ ÀÓ½Ã Æú´õ ±âÁØÀ¸·Î ¹Ù²î¾î ¿À·ù°¡ ³ª¹Ç·Î,
-    ; ½ÇÁ¦ ÀÌ ÇÔ¼ö°¡ µé¾î ÀÖ´Â Ä¸Ã³ ÆÄÀÏ(A_LineFile)À» º¹»çÇÕ´Ï´Ù.
+    ; í¬í•¨ íŒŒì¼(ssok_capture.ahk)ì—ì„œ ì‹¤í–‰ë˜ëŠ” ê²½ìš° A_ScriptFullPathëŠ” ë©”ì¸ ssok.ahkë¥¼ ê°€ë¦¬í‚µë‹ˆë‹¤.
+    ; ë©”ì¸ íŒŒì¼ì„ ë³µì‚¬í•˜ë©´ #Include ssok_doc.ahk ê²½ë¡œê°€ ì„ì‹œ í´ë” ê¸°ì¤€ìœ¼ë¡œ ë°”ë€Œì–´ ì˜¤ë¥˜ê°€ ë‚˜ë¯€ë¡œ,
+    ; ì‹¤ì œ ì´ í•¨ìˆ˜ê°€ ë“¤ì–´ ìˆëŠ” ìº¡ì²˜ íŒŒì¼(A_LineFile)ì„ ë³µì‚¬í•©ë‹ˆë‹¤.
     sourceScript := A_LineFile
     if (sourceScript = "" || !FileExist(sourceScript))
         sourceScript := A_ScriptFullPath
@@ -711,22 +712,22 @@ SSOK_PrepareCaptureEditorChildScript()
     FileRead, src, %sourceScript%
     if (ErrorLevel || src = "")
     {
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, ÀÚ½Ä ÆíÁı±â ½ºÅ©¸³Æ® »ı¼º¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n¿øº» ÆÄÀÏÀ» ÀĞÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìì‹ í¸ì§‘ê¸° ìŠ¤í¬ë¦½íŠ¸ ìƒì„±ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`nì›ë³¸ íŒŒì¼ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return ""
     }
 
-    ; ÀÓ½Ã º¹»çº»Àº ¼­·Î ´Ù¸¥ ÆÄÀÏ¸íÀ¸·Î ½ÇÇàµÇÁö¸¸, ¾ÈÀüÇÏ°Ô ´ÜÀÏ ½ÇÇà Á¦ÇÑµµ ÇØÁ¦ÇÕ´Ï´Ù.
+    ; ì„ì‹œ ë³µì‚¬ë³¸ì€ ì„œë¡œ ë‹¤ë¥¸ íŒŒì¼ëª…ìœ¼ë¡œ ì‹¤í–‰ë˜ì§€ë§Œ, ì•ˆì „í•˜ê²Œ ë‹¨ì¼ ì‹¤í–‰ ì œí•œë„ í•´ì œí•©ë‹ˆë‹¤.
     StringReplace, src, src, #SingleInstance Off, #SingleInstance Off, All
 
-    ; ÀÚ½Ä ÇÁ·Î¼¼½º°¡ Win+S¸¦ ´Ù½Ã °¡·ÎÃ¤¸é ¸ŞÀÎ ÇÖÅ°¿Í Ãæµ¹ÇÏ¹Ç·Î,
-    ; ÀÓ½Ã º¹»çº»¿¡¼­ Win+S ÇÖÅ° ºí·Ï¸¸ Á¦°ÅÇÕ´Ï´Ù.
+    ; ìì‹ í”„ë¡œì„¸ìŠ¤ê°€ Win+Së¥¼ ë‹¤ì‹œ ê°€ë¡œì±„ë©´ ë©”ì¸ í•«í‚¤ì™€ ì¶©ëŒí•˜ë¯€ë¡œ,
+    ; ì„ì‹œ ë³µì‚¬ë³¸ì—ì„œ Win+S í•«í‚¤ ë¸”ë¡ë§Œ ì œê±°í•©ë‹ˆë‹¤.
     hotkeyStart := InStr(src, "#s::")
     labelStart := InStr(src, "SSOK_Capture_EmbeddedDirect:")
     if (hotkeyStart > 0 && labelStart > hotkeyStart)
     {
         beforeHotkey := SubStr(src, 1, hotkeyStart - 1)
         afterHotkey := SubStr(src, labelStart)
-        disabledBlock := "; ´ÙÁß ÆíÁı±â ÀÚ½Ä ÇÁ·Î¼¼½º¿¡¼­´Â Win+S Àü¿ª ÇÖÅ°¸¦ µî·ÏÇÏÁö ¾Ê½À´Ï´Ù.`r`n"
+        disabledBlock := "; ë‹¤ì¤‘ í¸ì§‘ê¸° ìì‹ í”„ë¡œì„¸ìŠ¤ì—ì„œëŠ” Win+S ì „ì—­ í•«í‚¤ë¥¼ ë“±ë¡í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.`r`n"
         src := beforeHotkey disabledBlock afterHotkey
     }
 
@@ -734,7 +735,7 @@ SSOK_PrepareCaptureEditorChildScript()
     FileAppend, %src%, %childScript%
     if (ErrorLevel || !FileExist(childScript))
     {
-        MsgBox, 48, SSOK ½ºÅ©¸° Ä¸Ã³, ÀÚ½Ä ÆíÁı±â ½ºÅ©¸³Æ® ÆÄÀÏÀ» ¸¸µéÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜, ìì‹ í¸ì§‘ê¸° ìŠ¤í¬ë¦½íŠ¸ íŒŒì¼ì„ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return ""
     }
     return childScript
@@ -750,7 +751,7 @@ SSOK_CleanupWorkFolderAtNoon()
     today := A_YYYY A_MM A_DD
     if (SSOK_WorkCleanupLastDate = today)
         return true
-    ; ¾÷¹« Áß ¹æÇØ¸¦ ÁÙÀÌ±â À§ÇØ ¸ÅÀÏ 12:30 ÀÌÈÄ ÇÑ ¹ø¸¸ Á¤¸®ÇÕ´Ï´Ù.
+    ; ì—…ë¬´ ì¤‘ ë°©í•´ë¥¼ ì¤„ì´ê¸° ìœ„í•´ ë§¤ì¼ 12:30 ì´í›„ í•œ ë²ˆë§Œ ì •ë¦¬í•©ë‹ˆë‹¤.
     if (A_Hour != 12 || A_Min < 30)
         return true
     SSOK_WorkCleanupLastDate := today
@@ -822,11 +823,11 @@ SSOK_RemoveEmptyDirs(rootDir)
 }
 
 ; ------------------------------------------------------------
-; ±×¸²ÆÇ¿¡¼­ ¹Ù·Î ¾²´Â ´ÜÃàÅ°
+; ê·¸ë¦¼íŒì—ì„œ ë°”ë¡œ ì“°ëŠ” ë‹¨ì¶•í‚¤
 ; ------------------------------------------------------------
-; °ú°Å ±×¸²ÆÇ ¿¬°è ´ÜÃàÅ°´Â ÀÚÃ¼ ÆíÁı±â ÀüÈ¯ ÈÄ »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+; ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ë‹¨ì¶•í‚¤ëŠ” ìì²´ í¸ì§‘ê¸° ì „í™˜ í›„ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 
-; °ú°Å ±×¸²ÆÇ ¹øÈ£ ÀÔ·Â ¸ğµå ´ÜÃàÅ°´Â ÀÚÃ¼ ÆíÁı±â ÀüÈ¯ ÈÄ »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+; ê³¼ê±° ê·¸ë¦¼íŒ ë²ˆí˜¸ ì…ë ¥ ëª¨ë“œ ë‹¨ì¶•í‚¤ëŠ” ìì²´ í¸ì§‘ê¸° ì „í™˜ í›„ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 
 #If (SSOK_StampTextEditing)
 $Enter::
@@ -903,7 +904,7 @@ SSOK_StampPrintCurrent()
 
     if (SSOK_LastCaptureFile = "" || !FileExist(SSOK_LastCaptureFile))
     {
-        ToolTip, ÀÎ¼âÇÒ ÀÌ¹ÌÁö ÆÄÀÏÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù.
+        ToolTip, ì¸ì‡„í•  ì´ë¯¸ì§€ íŒŒì¼ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.
         SetTimer, SSOK_ClearTip, -1200
         return
     }
@@ -919,16 +920,64 @@ SSOK_StampCopyClipboard:
 SSOK_StampCopyCurrentToClipboard()
 return
 
+SSOK_StampSummary:
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampExtractTextCurrent("summary")
+    finally
+        SSOK_StampUpdateToolButtons()
+return
+SSOK_StampDraft:
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampExtractTextCurrent("draft")
+    finally
+        SSOK_StampUpdateToolButtons()
+return
+SSOK_StampExpense:
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampExtractTextCurrent("expense")
+    finally
+        SSOK_StampUpdateToolButtons()
+return
+SSOK_StampPrint:
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_CaptureOutput(false)
+    finally
+        SSOK_StampUpdateToolButtons()
+return
+SSOK_StampPhoto:
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_CaptureOutput(true)
+    finally
+        SSOK_StampUpdateToolButtons()
+return
+
 SSOK_StampExtractText:
-SSOK_StampExtractTextCurrent("text")
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampExtractTextCurrent("text")
+    finally
+        SSOK_StampUpdateToolButtons()
 return
 
 SSOK_StampExtractTable:
-SSOK_StampExtractTextCurrent("table")
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampExtractTextCurrent("table")
+    finally
+        SSOK_StampUpdateToolButtons()
 return
 
 SSOK_StampAutoMask:
-SSOK_StampAutoMaskCurrent()
+    WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  " . A_GuiControl . " ì‹¤í–‰ ì¤‘"
+    try
+        SSOK_StampAutoMaskCurrent()
+    finally
+        SSOK_StampUpdateToolButtons()
 return
 
 SSOK_StampWindowsOcr:
@@ -951,7 +1000,7 @@ SSOK_StampResetNumber:
 SSOK_StampNo := 1
 Gosub, SSOK_SaveState
 SSOK_StampUpdateInfo()
-ToolTip, ¹øÈ£°¡ 1¹øÀ¸·Î ÃÊ±âÈ­µÇ¾ú½À´Ï´Ù.
+ToolTip, ë²ˆí˜¸ê°€ 1ë²ˆìœ¼ë¡œ ì´ˆê¸°í™”ë˜ì—ˆìŠµë‹ˆë‹¤.
 SetTimer, SSOK_ClearTip, -1200
 return
 
@@ -983,6 +1032,10 @@ SSOK_StampToolMosaic:
 SSOK_StampSetTool("mosaic")
 return
 
+SSOK_StampToolCrop:
+SSOK_StampSetTool("crop")
+return
+
 SSOK_StampToolMaskRrn:
 SSOK_StampSetTool("mask_rrn")
 return
@@ -996,13 +1049,9 @@ SSOK_StampSetTool("mask_name")
 return
 
 SSOK_StampOuterBorder:
-if (SSOK_StampTextEditing)
-    SSOK_ApplyInlineTextBox()
-if (SSOK_DrawOuterBorderOnCurrentBitmap())
-{
-    ToolTip, ÀÌ¹ÌÁö ¹Ù±ù Å×µÎ¸®¸¦ Ãß°¡Çß½À´Ï´Ù.
-    SetTimer, SSOK_ClearTip, -1200
-}
+    if (SSOK_StampTextEditing)
+        SSOK_ApplyInlineTextBox()
+    SSOK_StampSetFrame(!IsObject(SSOK_StampFrame))
 return
 
 SSOK_StampToolEmoji:
@@ -1149,9 +1198,9 @@ SSOK_CloseStampEditor(false)
 return
 
 ; ------------------------------------------------------------
-; Ä¸Ã³ ±âº» ´ë»ó Ã¢ ÃßÀû
-; - Ä¸Ã³ ¹öÆ°À» Å¬¸¯ÇÏ¸é SSOK Ã¢ÀÌ È°¼ºÈ­µÇ¹Ç·Î,
-;   Á÷ÀüÀÇ ½ÇÁ¦ ÀÛ¾÷ Ã¢À» ±â¾ïÇØ ±âº» Ä¸Ã³ ¹üÀ§ º¸Á¶°ªÀ¸·Î »ç¿ëÇÕ´Ï´Ù.
+; ìº¡ì²˜ ê¸°ë³¸ ëŒ€ìƒ ì°½ ì¶”ì 
+; - ìº¡ì²˜ ë²„íŠ¼ì„ í´ë¦­í•˜ë©´ SSOK ì°½ì´ í™œì„±í™”ë˜ë¯€ë¡œ,
+;   ì§ì „ì˜ ì‹¤ì œ ì‘ì—… ì°½ì„ ê¸°ì–µí•´ ê¸°ë³¸ ìº¡ì²˜ ë²”ìœ„ ë³´ì¡°ê°’ìœ¼ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_WatchActiveWindow:
 _hwnd := DllCall("user32\GetForegroundWindow", "Ptr")
@@ -1160,7 +1209,7 @@ if (SSOK_IsUsableCaptureTarget(_hwnd))
 return
 
 ; ------------------------------------------------------------
-; »óÅÂ ÀúÀå/º¹¿ø
+; ìƒíƒœ ì €ì¥/ë³µì›
 ; ------------------------------------------------------------
 SSOK_LoadState:
 Gosub, SSOK_MigrateOldCaptureIni
@@ -1170,19 +1219,28 @@ if (SSOK_StampNo < 1)
     SSOK_StampNo := 1
 IniRead, SSOK_StampMainColor, %SSOK_StateIni%, Stamp, Color, __NONE__
 if (SSOK_StampMainColor = "__NONE__")
-    IniRead, SSOK_StampMainColor, %SSOK_StateIni%, Stamp, NumberColor, »¡°­
-IniRead, SSOK_StampSizeLevel, %SSOK_StateIni%, Stamp, SizeLevel, ÀÛ°Ô
-IniRead, _defaultOrgName, %SSOK_StateIni%, MajorTodos, OrgName, [±â°ü¸í]
+    IniRead, SSOK_StampMainColor, %SSOK_StateIni%, Stamp, NumberColor, ë¹¨ê°•
+IniRead, SSOK_StampSizeLevel, %SSOK_StateIni%, Stamp, SizeLevel, ì¤‘ê°„
+; ê¸°ì¡´ ê¸°ë³¸ê°’ì€ í•œ ë²ˆë§Œ ì „í™˜í•˜ê³  ì´í›„ ì‚¬ìš©ìê°€ ì„ íƒí•œ í¬ê¸°ëŠ” ìœ ì§€í•œë‹¤.
+IniRead, _stampSizePreset, %SSOK_StateIni%, Stamp, SizePresetVersion, 0
+if (_stampSizePreset < 1)
+{
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
+        SSOK_StampSizeLevel := "ì¤‘ê°„"
+    IniWrite, %SSOK_StampSizeLevel%, %SSOK_StateIni%, Stamp, SizeLevel
+    IniWrite, 1, %SSOK_StateIni%, Stamp, SizePresetVersion
+}
+IniRead, _defaultOrgName, %SSOK_StateIni%, MajorTodos, OrgName, [ê¸°ê´€ëª…]
 _defaultOrgName := Trim(_defaultOrgName, " `t`r`n")
 if (_defaultOrgName = "")
-    _defaultOrgName := "[±â°ü¸í]"
+    _defaultOrgName := "[ê¸°ê´€ëª…]"
 IniRead, _savedStampText, %SSOK_StateIni%, Stamp, TextInput, __SSOK_EMPTY__
 _savedStampText := Trim(_savedStampText, " `t`r`n")
-if (_savedStampText = "__SSOK_EMPTY__" || _savedStampText = "" || _savedStampText = "[±â°ü¸í]")
+if (_savedStampText = "__SSOK_EMPTY__" || _savedStampText = "" || _savedStampText = "[ê¸°ê´€ëª…]")
     SSOK_StampTextInput := _defaultOrgName
 else
     SSOK_StampTextInput := _savedStampText
-IniRead, SSOK_StampEmojiName, %SSOK_StateIni%, Stamp, EmojiName, Ã¼Å©
+IniRead, SSOK_StampEmojiName, %SSOK_StateIni%, Stamp, EmojiName, ì²´í¬
 SSOK_NormalizeStampOptions()
 return
 
@@ -1224,7 +1282,7 @@ IniWrite, %SSOK_StampMainColor%, %SSOK_StateIni%, Stamp, Color
 IniWrite, %SSOK_StampSizeLevel%, %SSOK_StateIni%, Stamp, SizeLevel
 IniWrite, %SSOK_StampTextInput%, %SSOK_StateIni%, Stamp, TextInput
 IniWrite, %SSOK_StampEmojiName%, %SSOK_StateIni%, Stamp, EmojiName
-; ÀÌÀü ¹öÀü ini È£È¯À» À§ÇØ ±âÁ¸ Å°µµ °°Àº °ªÀ¸·Î ÀúÀåÇÕ´Ï´Ù.
+; ì´ì „ ë²„ì „ ini í˜¸í™˜ì„ ìœ„í•´ ê¸°ì¡´ í‚¤ë„ ê°™ì€ ê°’ìœ¼ë¡œ ì €ì¥í•©ë‹ˆë‹¤.
 IniWrite, %SSOK_StampMainColor%, %SSOK_StateIni%, Stamp, NumberColor
 IniWrite, %SSOK_StampMainColor%, %SSOK_StateIni%, Stamp, RectColor
 IniWrite, %SSOK_StampMainColor%, %SSOK_StateIni%, Stamp, ArrowColor
@@ -1234,10 +1292,10 @@ IniWrite, %SSOK_StampMosaicBlock%, %SSOK_StateIni%, Stamp, MosaicBlock
 return
 
 ; ------------------------------------------------------------
-; ¸ŞÀÎ ¸Ş´º
+; ë©”ì¸ ë©”ë‰´
 ; ------------------------------------------------------------
 SSOK_ShowMain:
-; ¸ŞÀÎ ¸Ş´º´Â »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù. ½ºÅ©¸³Æ®´Â ¹é±×¶ó¿îµå¿¡¼­ Win+S Ä¸Ã³¸¸ ´ë±âÇÕ´Ï´Ù.
+; ë©”ì¸ ë©”ë‰´ëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤. ìŠ¤í¬ë¦½íŠ¸ëŠ” ë°±ê·¸ë¼ìš´ë“œì—ì„œ Win+S ìº¡ì²˜ë§Œ ëŒ€ê¸°í•©ë‹ˆë‹¤.
 Gui, Main:Destroy
 return
 
@@ -1263,20 +1321,20 @@ ExitApp
 return
 
 ; ------------------------------------------------------------
-; Windows ±âº» Ä¸Ã³ µµ±¸ ½ÇÇà
+; Windows ê¸°ë³¸ ìº¡ì²˜ ë„êµ¬ ì‹¤í–‰
 ; ------------------------------------------------------------
 SSOK_Capture:
 Gui, Main:Hide
-; Ä¸Ã³ ¹æ½Ä:
-; - Ä¸Ã³¸¦ ´©¸£¸é ¸¶¿ì½º ¾Æ·¡ Ã¢ Å©±â¸¦ ±âº» ¹üÀ§·Î ¸ÕÀú Àâ½À´Ï´Ù.
-; - ±×´ë·Î Ä¸Ã³ÇÏ·Á¸é ¸¶¿ì½º¸¦ Âª°Ô Å¬¸¯ÇÕ´Ï´Ù.
-; - ¿øÇÏ´Â ¹üÀ§¸¦ Ä¸Ã³ÇÏ·Á¸é Å¬¸¯ÇÑ Ã¤ ±æ°Ô µå·¡±×ÇÏ°í ³õ½À´Ï´Ù.
+; ìº¡ì²˜ ë°©ì‹:
+; - ìº¡ì²˜ë¥¼ ëˆ„ë¥´ë©´ ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ í¬ê¸°ë¥¼ ê¸°ë³¸ ë²”ìœ„ë¡œ ë¨¼ì € ì¡ìŠµë‹ˆë‹¤.
+; - ê·¸ëŒ€ë¡œ ìº¡ì²˜í•˜ë ¤ë©´ ë§ˆìš°ìŠ¤ë¥¼ ì§§ê²Œ í´ë¦­í•©ë‹ˆë‹¤.
+; - ì›í•˜ëŠ” ë²”ìœ„ë¥¼ ìº¡ì²˜í•˜ë ¤ë©´ í´ë¦­í•œ ì±„ ê¸¸ê²Œ ë“œë˜ê·¸í•˜ê³  ë†“ìŠµë‹ˆë‹¤.
 Sleep, 180
 Gui, CaptureTools:Destroy
 Gui, Editor:Destroy
 ToolTip
 SSOK_CaptureCompleted := false
-; Ä¸Ã³ÇÒ ¶§¸¶´Ù ¹øÈ£ ½ºÅÆÇÁ´Â Ç×»ó 1¹øºÎÅÍ ½ÃÀÛÇÕ´Ï´Ù.
+; ìº¡ì²˜í•  ë•Œë§ˆë‹¤ ë²ˆí˜¸ ìŠ¤íƒ¬í”„ëŠ” í•­ìƒ 1ë²ˆë¶€í„° ì‹œì‘í•©ë‹ˆë‹¤.
 SSOK_StampNo := 1
 SSOK_StampLastClickTick := 0
 Gosub, SSOK_SaveState
@@ -1298,7 +1356,7 @@ SSOK_CaptureWindowUnderMouseOrLast()
 {
     global SSOK_LastExternalHwnd, SSOK_CapVX, SSOK_CapVY, SSOK_CapVW, SSOK_CapVH
 
-    ; °¡»ó È­¸é ¹üÀ§ °ªÀ» ¸ÕÀú È®º¸ÇÕ´Ï´Ù.
+    ; ê°€ìƒ í™”ë©´ ë²”ìœ„ ê°’ì„ ë¨¼ì € í™•ë³´í•©ë‹ˆë‹¤.
     SysGet, vx, 76
     SysGet, vy, 77
     SysGet, vw, 78
@@ -1316,7 +1374,7 @@ SSOK_CaptureWindowUnderMouseOrLast()
     if (!SSOK_GetWindowRectForCapture(hwnd, wx, wy, ww, wh))
         return false
 
-    ; È­¸é ¹ÛÀ¸·Î °ÉÄ£ Ã¢Àº ½ÇÁ¦ °¡»ó È­¸é ¾ÈÂÊ¸¸ Ä¸Ã³ÇÕ´Ï´Ù.
+    ; í™”ë©´ ë°–ìœ¼ë¡œ ê±¸ì¹œ ì°½ì€ ì‹¤ì œ ê°€ìƒ í™”ë©´ ì•ˆìª½ë§Œ ìº¡ì²˜í•©ë‹ˆë‹¤.
     if (!SSOK_ClipRectToVirtualScreen(wx, wy, ww, wh))
         return false
 
@@ -1365,7 +1423,7 @@ SSOK_CaptureRectToEditor(rx, ry, rw, rh)
         && !SSOK_CaptureScreenAreaToFile(rx, ry, rw, rh, outFile))
     {
         Gosub, SSOK_ReturnToMainOrExit
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ´ë»ó Ã¢À» ÀÌ¹ÌÁö·Î ÀúÀåÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ëŒ€ìƒ ì°½ì„ ì´ë¯¸ì§€ë¡œ ì €ì¥í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return 0
     }
     SSOK_LastCaptureFile := outFile
@@ -1381,7 +1439,7 @@ SSOK_CaptureRectToEditor(rx, ry, rw, rh)
 
 SSOK_StartQuickRectangleCapture()
 {
-    ; Windows ±âº» Snipping ToolÀÇ »çÁø/Á÷»ç°¢Çü Ä¸Ã³¸¦ ¹Ù·Î ½ÃÀÛÇÕ´Ï´Ù.
+    ; Windows ê¸°ë³¸ Snipping Toolì˜ ì‚¬ì§„/ì§ì‚¬ê°í˜• ìº¡ì²˜ë¥¼ ë°”ë¡œ ì‹œì‘í•©ë‹ˆë‹¤.
     return SSOK_StartSnippingToolNewCapture()
 }
 
@@ -1422,8 +1480,8 @@ SSOK_WaitForSnippingToolWindow(loopCount := 20)
 
 SSOK_StartSnippingToolNewCapture()
 {
-    ; ¹İµå½Ã Windows ±âº» Snipping Tool ¾Û ¾È¿¡¼­ »çÁø/Á÷»ç°¢Çü/Áö¿¬ ¾øÀ½À¸·Î ÃÊ±âÈ­ÇÑ µÚ »õ Ä¸Ã³¸¦ ½ÃÀÛÇÕ´Ï´Ù.
-    ; ms-screenclip: ¿À¹ö·¹ÀÌ³ª SSOK ÀÚÃ¼ Ä¸Ã³´Â »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ë°˜ë“œì‹œ Windows ê¸°ë³¸ Snipping Tool ì•± ì•ˆì—ì„œ ì‚¬ì§„/ì§ì‚¬ê°í˜•/ì§€ì—° ì—†ìŒìœ¼ë¡œ ì´ˆê¸°í™”í•œ ë’¤ ìƒˆ ìº¡ì²˜ë¥¼ ì‹œì‘í•©ë‹ˆë‹¤.
+    ; ms-screenclip: ì˜¤ë²„ë ˆì´ë‚˜ SSOK ìì²´ ìº¡ì²˜ëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     SendInput, {LWin up}{RWin up}{Shift up}{Ctrl up}{Alt up}
     Sleep, 40
 
@@ -1435,7 +1493,7 @@ SSOK_StartSnippingToolNewCapture()
         SSOK_ForceSnippingToolRectangleNoDelay()
 
     Sleep, 80
-    ; Áö¿¬ ¸Ş´º°¡ ¿­¸° »óÅÂ·Î ³²¾Æ ÀÖÀ¸¸é »õ Ä¸Ã³ ¹öÆ°ÀÌ ´­¸®Áö ¾ÊÀ¸¹Ç·Î ¹İµå½Ã ´İ°í ÁøÇàÇÕ´Ï´Ù.
+    ; ì§€ì—° ë©”ë‰´ê°€ ì—´ë¦° ìƒíƒœë¡œ ë‚¨ì•„ ìˆìœ¼ë©´ ìƒˆ ìº¡ì²˜ ë²„íŠ¼ì´ ëˆŒë¦¬ì§€ ì•Šìœ¼ë¯€ë¡œ ë°˜ë“œì‹œ ë‹«ê³  ì§„í–‰í•©ë‹ˆë‹¤.
     if (SSOK_ActivateSnippingTool())
     {
         SendInput, {Esc}
@@ -1458,13 +1516,13 @@ SSOK_StartSnippingToolNewCapture()
 
 SSOK_ForceNativeScreenClipRectangle()
 {
-    ; È£È¯¿ë: ÀÌÁ¦´Â Windows ±âº» Snipping Tool ¾ÛÀÇ Á÷»ç°¢Çü ÃÊ±âÈ­ ÇÔ¼ö¸¦ »ç¿ëÇÕ´Ï´Ù.
+    ; í˜¸í™˜ìš©: ì´ì œëŠ” Windows ê¸°ë³¸ Snipping Tool ì•±ì˜ ì§ì‚¬ê°í˜• ì´ˆê¸°í™” í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
     return SSOK_ForceSnippingToolPhotoRectangleNoDelay()
 }
 
 SSOK_ClickNativeScreenClipRectangleButton()
 {
-    ; È£È¯¿ë: ÀÌÁ¦´Â Windows ±âº» Snipping Tool ¾ÛÀÇ Á÷»ç°¢Çü ÃÊ±âÈ­ ÇÔ¼ö¸¦ »ç¿ëÇÕ´Ï´Ù.
+    ; í˜¸í™˜ìš©: ì´ì œëŠ” Windows ê¸°ë³¸ Snipping Tool ì•±ì˜ ì§ì‚¬ê°í˜• ì´ˆê¸°í™” í•¨ìˆ˜ë¥¼ ì‚¬ìš©í•©ë‹ˆë‹¤.
     return SSOK_ForceSnippingToolPhotoRectangleNoDelay()
 }
 
@@ -1492,11 +1550,11 @@ SSOK_ForceSnippingToolPhotoMode()
     if (hwnd = "")
         return false
 
-    ; 1¼øÀ§: UI AutomationÀ¸·Î Ä¸Ã³/½ºÅ©¸°¼¦ Åä±ÛÀ» Á÷Á¢ ¼±ÅÃÇÕ´Ï´Ù.
+    ; 1ìˆœìœ„: UI Automationìœ¼ë¡œ ìº¡ì²˜/ìŠ¤í¬ë¦°ìƒ· í† ê¸€ì„ ì§ì ‘ ì„ íƒí•©ë‹ˆë‹¤.
     if (SSOK_UIA_InvokeSnippingPhotoButton(hwnd))
         return true
 
-    ; 2¼øÀ§: ÁÂÇ¥·Î Ä«¸Ş¶ó(»çÁø Ä¸Ã³) ¹öÆ°À» ´©¸¨´Ï´Ù.
+    ; 2ìˆœìœ„: ì¢Œí‘œë¡œ ì¹´ë©”ë¼(ì‚¬ì§„ ìº¡ì²˜) ë²„íŠ¼ì„ ëˆ„ë¦…ë‹ˆë‹¤.
     return SSOK_ClickSnippingToolPhotoButton(hwnd)
 }
 
@@ -1514,12 +1572,12 @@ SSOK_ForceSnippingToolPhotoRectangleNoDelay()
     if (hwnd = "")
         return false
 
-    ; 1. »çÁø Ä¸Ã³ ÅÇÀ¸·Î °­Á¦ ÀüÈ¯ÇÕ´Ï´Ù. »ç¿ëÀÚ°¡ µ¿¿µ»ó/³ìÈ­ ÅÇÀ» ¸¶Áö¸·À¸·Î ½è¾îµµ ¿©±â¼­ ¹Ù²ß´Ï´Ù.
+    ; 1. ì‚¬ì§„ ìº¡ì²˜ íƒ­ìœ¼ë¡œ ê°•ì œ ì „í™˜í•©ë‹ˆë‹¤. ì‚¬ìš©ìê°€ ë™ì˜ìƒ/ë…¹í™” íƒ­ì„ ë§ˆì§€ë§‰ìœ¼ë¡œ ì¼ì–´ë„ ì—¬ê¸°ì„œ ë°”ê¿‰ë‹ˆë‹¤.
     SSOK_ForceSnippingToolPhotoMode()
     Sleep, 120
 
-    ; 2. Á÷»ç°¢Çü ¸ğµå¸¦ ¹İµå½Ã ¼±ÅÃÇÕ´Ï´Ù.
-    ;    UIA ¡æ ´ÜÃàÅ° ¡æ ÁÂÇ¥ Å¬¸¯À» ¼ø¼­´ë·Î ¸ğµÎ ½ÃµµÇÕ´Ï´Ù.
+    ; 2. ì§ì‚¬ê°í˜• ëª¨ë“œë¥¼ ë°˜ë“œì‹œ ì„ íƒí•©ë‹ˆë‹¤.
+    ;    UIA â†’ ë‹¨ì¶•í‚¤ â†’ ì¢Œí‘œ í´ë¦­ì„ ìˆœì„œëŒ€ë¡œ ëª¨ë‘ ì‹œë„í•©ë‹ˆë‹¤.
     rectOk := false
     if (SSOK_OpenSnippingToolModeMenu(hwnd))
     {
@@ -1540,9 +1598,9 @@ SSOK_ForceSnippingToolPhotoRectangleNoDelay()
 
     Sleep, 100
 
-    ; 3. Áö¿¬ ¾øÀ½Àº UIA·Î ¿À·¡ Å½»öÇÏÁö ¾Ê½À´Ï´Ù.
-    ;    ÀÌÀü ¹öÀüÀº ÀÌ ´Ü°è¿¡¼­ ¸Ş´º°¡ ¿­¸° Ã¤ ¸ØÃß´Â °æ¿ì°¡ ÀÖ¾î,
-    ;    Alt+D ¡æ Home ¡æ Enter¸¸ ºü¸£°Ô ½ÃµµÇÏ°í Áï½Ã Esc·Î ´İÀº µÚ °è¼Ó ÁøÇàÇÕ´Ï´Ù.
+    ; 3. ì§€ì—° ì—†ìŒì€ UIAë¡œ ì˜¤ë˜ íƒìƒ‰í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ;    ì´ì „ ë²„ì „ì€ ì´ ë‹¨ê³„ì—ì„œ ë©”ë‰´ê°€ ì—´ë¦° ì±„ ë©ˆì¶”ëŠ” ê²½ìš°ê°€ ìˆì–´,
+    ;    Alt+D â†’ Home â†’ Enterë§Œ ë¹ ë¥´ê²Œ ì‹œë„í•˜ê³  ì¦‰ì‹œ Escë¡œ ë‹«ì€ ë’¤ ê³„ì† ì§„í–‰í•©ë‹ˆë‹¤.
     SSOK_TrySetSnippingToolNoDelayFast(hwnd)
 
     return rectOk
@@ -1576,7 +1634,7 @@ SSOK_ClickSnippingToolPhotoButton(hwnd)
     if (sx = "")
         return false
 
-    ; Snipping Tool »ó´ÜÀÇ Ä«¸Ş¶ó ¹öÆ° À§Ä¡ÀÔ´Ï´Ù. È­¸é ¹èÀ²/À§Ä¡°¡ ´Ş¶óµµ Ã¢ ±âÁØ ÁÂÇ¥·Î ´©¸¨´Ï´Ù.
+    ; Snipping Tool ìƒë‹¨ì˜ ì¹´ë©”ë¼ ë²„íŠ¼ ìœ„ì¹˜ì…ë‹ˆë‹¤. í™”ë©´ ë°°ìœ¨/ìœ„ì¹˜ê°€ ë‹¬ë¼ë„ ì°½ ê¸°ì¤€ ì¢Œí‘œë¡œ ëˆ„ë¦…ë‹ˆë‹¤.
     DllCall("SetCursorPos", "Int", sx + 128, "Int", sy + 43)
     Sleep, 35
     Click
@@ -1590,11 +1648,11 @@ SSOK_OpenSnippingToolModeMenu(hwnd)
     if (hwnd = "")
         return false
 
-    ; UIA·Î ÇöÀç ¸ğµå µå·Ó´Ù¿îÀ» ¸ÕÀú ¿±´Ï´Ù. ÇöÀç °ªÀÌ 'Ã¢'ÀÌ¾îµµ ÇØ´ç ¹öÆ°À» Ã£¾Æ ¿±´Ï´Ù.
-    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["Ä¸Ã³ ¸ğµå", "Ä¸Ã³ À¯Çü", "¸ğµå", "Snipping mode", "Snip mode", "Capture mode", "Á÷»ç°¢Çü", "Rectangle", "Ã¢", "Window", "ÀüÃ¼ È­¸é", "Full screen", "ÀÚÀ¯Çü", "Free-form"], ["»õ", "New", "³ìÈ­", "µ¿¿µ»ó", "ºñµğ¿À", "Record", "Video", "Áö¿¬", "Delay", "ÀúÀå", "Save", "º¹»ç", "Copy"]))
+    ; UIAë¡œ í˜„ì¬ ëª¨ë“œ ë“œë¡­ë‹¤ìš´ì„ ë¨¼ì € ì—½ë‹ˆë‹¤. í˜„ì¬ ê°’ì´ 'ì°½'ì´ì–´ë„ í•´ë‹¹ ë²„íŠ¼ì„ ì°¾ì•„ ì—½ë‹ˆë‹¤.
+    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["ìº¡ì²˜ ëª¨ë“œ", "ìº¡ì²˜ ìœ í˜•", "ëª¨ë“œ", "Snipping mode", "Snip mode", "Capture mode", "ì§ì‚¬ê°í˜•", "Rectangle", "ì°½", "Window", "ì „ì²´ í™”ë©´", "Full screen", "ììœ í˜•", "Free-form"], ["ìƒˆ", "New", "ë…¹í™”", "ë™ì˜ìƒ", "ë¹„ë””ì˜¤", "Record", "Video", "ì§€ì—°", "Delay", "ì €ì¥", "Save", "ë³µì‚¬", "Copy"]))
         return true
 
-    ; UIA°¡ ½ÇÆĞÇÏ¸é Alt+MÀ» ½ÃµµÇÕ´Ï´Ù.
+    ; UIAê°€ ì‹¤íŒ¨í•˜ë©´ Alt+Mì„ ì‹œë„í•©ë‹ˆë‹¤.
     if (SSOK_ActivateSnippingTool())
     {
         SendInput, !m
@@ -1606,11 +1664,11 @@ SSOK_OpenSnippingToolModeMenu(hwnd)
 
 SSOK_SelectSnippingToolRectangleFromOpenMenu(hwnd)
 {
-    ; ¿­¸° ÆË¾÷ ¸Ş´º´Â SnippingTool Ã¢ ¹ÛÀÇ Desktop ÀÚ½ÄÀ¸·Î ÀâÈ÷´Â °æ¿ì°¡ ÀÖ¾î Desktop ÀüÃ¼¿¡¼­ ¸ÕÀú Ã£½À´Ï´Ù.
-    if (SSOK_UIA_InvokeDesktopByNameList(["Á÷»ç°¢Çü", "Rectangle", "Rectangular"], ["Ã¢", "Window", "ÀüÃ¼", "Full", "ÀÚÀ¯", "Free", "Áö¿¬", "Delay"]))
+    ; ì—´ë¦° íŒì—… ë©”ë‰´ëŠ” SnippingTool ì°½ ë°–ì˜ Desktop ìì‹ìœ¼ë¡œ ì¡íˆëŠ” ê²½ìš°ê°€ ìˆì–´ Desktop ì „ì²´ì—ì„œ ë¨¼ì € ì°¾ìŠµë‹ˆë‹¤.
+    if (SSOK_UIA_InvokeDesktopByNameList(["ì§ì‚¬ê°í˜•", "Rectangle", "Rectangular"], ["ì°½", "Window", "ì „ì²´", "Full", "ììœ ", "Free", "ì§€ì—°", "Delay"]))
         return true
 
-    ; UIA°¡ ¸Ş´º Ç×¸ñÀ» ¸ø ÀâÀ¸¸é ½ÇÁ¦ ¿­¸° ¸Ş´º Ã¹ ¹øÂ° Ç×¸ñÀ» Ã¢ ±âÁØ ÁÂÇ¥·Î Å¬¸¯ÇÕ´Ï´Ù.
+    ; UIAê°€ ë©”ë‰´ í•­ëª©ì„ ëª» ì¡ìœ¼ë©´ ì‹¤ì œ ì—´ë¦° ë©”ë‰´ ì²« ë²ˆì§¸ í•­ëª©ì„ ì°½ ê¸°ì¤€ ì¢Œí‘œë¡œ í´ë¦­í•©ë‹ˆë‹¤.
     return SSOK_ClickSnippingToolRectangleMenuItemByCoordinate(hwnd)
 }
 
@@ -1627,13 +1685,13 @@ SSOK_ClickSnippingToolRectangleByCoordinate(hwnd)
     if (sx = "")
         return false
 
-    ; 1) ÇöÀç ¸ğµå µå·Ó´Ù¿îÀ» ¿±´Ï´Ù.
+    ; 1) í˜„ì¬ ëª¨ë“œ ë“œë¡­ë‹¤ìš´ì„ ì—½ë‹ˆë‹¤.
     DllCall("SetCursorPos", "Int", sx + 232, "Int", sy + 43)
     Sleep, 35
     Click
     Sleep, 220
 
-    ; 2) ¿­¸° ¸Ş´ºÀÇ Ã¹ ¹øÂ° Ç×¸ñÀÎ 'Á÷»ç°¢Çü'À» °­Á¦ Å¬¸¯ÇÕ´Ï´Ù.
+    ; 2) ì—´ë¦° ë©”ë‰´ì˜ ì²« ë²ˆì§¸ í•­ëª©ì¸ 'ì§ì‚¬ê°í˜•'ì„ ê°•ì œ í´ë¦­í•©ë‹ˆë‹¤.
     DllCall("SetCursorPos", "Int", sx + 258, "Int", sy + 78)
     Sleep, 35
     Click
@@ -1653,7 +1711,7 @@ SSOK_ClickSnippingToolRectangleMenuItemByCoordinate(hwnd)
     if (sx = "")
         return false
 
-    ; ¿­¸° ¸ğµå ¸Ş´ºÀÇ Ã¹ ÁÙÀº Ç×»ó Á÷»ç°¢ÇüÀÔ´Ï´Ù.
+    ; ì—´ë¦° ëª¨ë“œ ë©”ë‰´ì˜ ì²« ì¤„ì€ í•­ìƒ ì§ì‚¬ê°í˜•ì…ë‹ˆë‹¤.
     DllCall("SetCursorPos", "Int", sx + 258, "Int", sy + 78)
     Sleep, 35
     Click
@@ -1667,7 +1725,7 @@ SSOK_OpenSnippingToolDelayMenu(hwnd)
     if (hwnd = "")
         return false
 
-    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["Áö¿¬", "Delay", "Áö¿¬ ¾øÀ½", "No delay"], ["»õ", "New", "Ä¸Ã³ ¸ğµå", "Snipping mode", "Á÷»ç°¢Çü", "Rectangle", "Ã¢", "Window", "ÀüÃ¼", "Full", "ÀÚÀ¯", "Free", "ÀúÀå", "Save", "º¹»ç", "Copy"]))
+    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["ì§€ì—°", "Delay", "ì§€ì—° ì—†ìŒ", "No delay"], ["ìƒˆ", "New", "ìº¡ì²˜ ëª¨ë“œ", "Snipping mode", "ì§ì‚¬ê°í˜•", "Rectangle", "ì°½", "Window", "ì „ì²´", "Full", "ììœ ", "Free", "ì €ì¥", "Save", "ë³µì‚¬", "Copy"]))
         return true
 
     if (SSOK_ActivateSnippingTool())
@@ -1681,7 +1739,7 @@ SSOK_OpenSnippingToolDelayMenu(hwnd)
 
 SSOK_SelectSnippingToolNoDelayFromOpenMenu(hwnd)
 {
-    if (SSOK_UIA_InvokeDesktopByNameList(["Áö¿¬ ¾øÀ½", "No delay", "No Delay"], ["3", "5", "10", "ÃÊ", "second", "seconds"]))
+    if (SSOK_UIA_InvokeDesktopByNameList(["ì§€ì—° ì—†ìŒ", "No delay", "No Delay"], ["3", "5", "10", "ì´ˆ", "second", "seconds"]))
         return true
     return false
 }
@@ -1692,8 +1750,8 @@ SSOK_ClickSnippingToolNewCaptureButton()
     if (hwnd = "")
         return false
 
-    ; UIA·Î '»õ Ä¸Ã³'¸¦ ¸ÕÀú ´©¸£°í, ½ÇÆĞÇÏ¸é ÁÂÇ¥·Î ´©¸¨´Ï´Ù.
-    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["»õ Ä¸Ã³", "New snip", "New capture", "New"], ["ÀúÀå", "Save", "º¹»ç", "Copy", "¼³Á¤", "Settings"]))
+    ; UIAë¡œ 'ìƒˆ ìº¡ì²˜'ë¥¼ ë¨¼ì € ëˆ„ë¥´ê³ , ì‹¤íŒ¨í•˜ë©´ ì¢Œí‘œë¡œ ëˆ„ë¦…ë‹ˆë‹¤.
+    if (SSOK_UIA_InvokeInWindowByNameList(hwnd, ["ìƒˆ ìº¡ì²˜", "New snip", "New capture", "New"], ["ì €ì¥", "Save", "ë³µì‚¬", "Copy", "ì„¤ì •", "Settings"]))
         return true
 
     if (!SSOK_ActivateSnippingTool())
@@ -1775,10 +1833,10 @@ SSOK_UIA_InvokeSnippingPhotoButton(hwnd)
         if (!IsObject(elements))
             return false
 
-        ; ¸ÕÀú ºñ±³Àû ¸íÈ®ÇÑ ÀÌ¸§À» Ã£°í, ½ÇÆĞÇÏ¸é 'Ä¸Ã³' °è¿­ ÀÌ¸§À» Ã£½À´Ï´Ù.
-        if (SSOK_UIA_InvokeByNameList(elements, ["½ºÅ©¸°¼¦", "»çÁø", "Screenshot", "Screen snip", "Screen capture"], ["³ìÈ­", "µ¿¿µ»ó", "ºñµğ¿À", "Record", "Video", "»õ", "New", "ÀúÀå", "Save", "º¹»ç", "Copy"]))
+        ; ë¨¼ì € ë¹„êµì  ëª…í™•í•œ ì´ë¦„ì„ ì°¾ê³ , ì‹¤íŒ¨í•˜ë©´ 'ìº¡ì²˜' ê³„ì—´ ì´ë¦„ì„ ì°¾ìŠµë‹ˆë‹¤.
+        if (SSOK_UIA_InvokeByNameList(elements, ["ìŠ¤í¬ë¦°ìƒ·", "ì‚¬ì§„", "Screenshot", "Screen snip", "Screen capture"], ["ë…¹í™”", "ë™ì˜ìƒ", "ë¹„ë””ì˜¤", "Record", "Video", "ìƒˆ", "New", "ì €ì¥", "Save", "ë³µì‚¬", "Copy"]))
             return true
-        if (SSOK_UIA_InvokeByNameList(elements, ["Ä¸Ã³", "Snip"], ["»õ", "New", "³ìÈ­", "µ¿¿µ»ó", "ºñµğ¿À", "Record", "Video", "ÀúÀå", "Save", "º¹»ç", "Copy", "ÀüÃ¼", "Full", "Ã¢", "Window", "ÀÚÀ¯", "Free", "Áö¿¬", "Delay"]))
+        if (SSOK_UIA_InvokeByNameList(elements, ["ìº¡ì²˜", "Snip"], ["ìƒˆ", "New", "ë…¹í™”", "ë™ì˜ìƒ", "ë¹„ë””ì˜¤", "Record", "Video", "ì €ì¥", "Save", "ë³µì‚¬", "Copy", "ì „ì²´", "Full", "ì°½", "Window", "ììœ ", "Free", "ì§€ì—°", "Delay"]))
             return true
     }
     catch e
@@ -1940,7 +1998,7 @@ SSOK_GetSnippingToolHwnd()
 
 SSOK_GetPaintHwnd()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
@@ -1995,7 +2053,7 @@ SSOK_WaitForClipboardImage(timeoutSeconds := 2, startSeq := 0)
 }
 
 ; ------------------------------------------------------------
-; SSOK Á÷Á¢ ¿µ¿ª Ä¸Ã³ + ¸Ş½ÃÁö µğ½ºÆĞÃ³
+; SSOK ì§ì ‘ ì˜ì—­ ìº¡ì²˜ + ë©”ì‹œì§€ ë””ìŠ¤íŒ¨ì²˜
 ; ------------------------------------------------------------
 SSOK_WM_LBUTTONDOWN(wParam, lParam, msg, hwnd)
 {
@@ -2031,8 +2089,8 @@ SSOK_StartDirectAreaCapture()
     global SSOK_CapLoopMode
     global SSOK_LastExternalHwnd
 
-    ; Ä¸Ã³ ½ÃÀÛ ½Ã¿¡´Â ¸¶¿ì½º ¾Æ·¡ÀÇ ½ÇÁ¦ Ã¢ ÀüÃ¼¸¦ ±âº» ¹üÀ§·Î ¸ÕÀú Ç¥½ÃÇÕ´Ï´Ù.
-    ; ÀÌÈÄ »ç¿ëÀÚ°¡ µå·¡±×ÇÏ¸é µå·¡±×ÇÑ ¹üÀ§·Î ÀüÈ¯ÇÏ°í, Âª°Ô Å¬¸¯ÇÏ¸é ±âº» Ã¢ ¹üÀ§¸¦ Ä¸Ã³ÇÕ´Ï´Ù.
+    ; ìº¡ì²˜ ì‹œì‘ ì‹œì—ëŠ” ë§ˆìš°ìŠ¤ ì•„ë˜ì˜ ì‹¤ì œ ì°½ ì „ì²´ë¥¼ ê¸°ë³¸ ë²”ìœ„ë¡œ ë¨¼ì € í‘œì‹œí•©ë‹ˆë‹¤.
+    ; ì´í›„ ì‚¬ìš©ìê°€ ë“œë˜ê·¸í•˜ë©´ ë“œë˜ê·¸í•œ ë²”ìœ„ë¡œ ì „í™˜í•˜ê³ , ì§§ê²Œ í´ë¦­í•˜ë©´ ê¸°ë³¸ ì°½ ë²”ìœ„ë¥¼ ìº¡ì²˜í•©ë‹ˆë‹¤.
 
     SSOK_DirectCaptureActive := true
     SSOK_DirectCaptureDragging := false
@@ -2047,9 +2105,9 @@ SSOK_StartDirectAreaCapture()
     SSOK_CapVX := vx, SSOK_CapVY := vy, SSOK_CapVW := vw, SSOK_CapVH := vh
 
     Gui, Cap:Destroy
-    ; Å« ¹üÀ§ Ä¸Ã³ ¾ÈÁ¤È­:
-    ; - ¾È³» ¹®±¸¸¦ ³ÖÁö ¾Ê¾Æ Ä¸Ã³ ÀÌ¹ÌÁö¿¡ ¹®±¸°¡ ÂïÈ÷Áö ¾Ê°Ô ÇÕ´Ï´Ù.
-    ; - »¡°£ ¼±Àº ±âº» Ã¢ ¹üÀ§¿Í »ç¿ëÀÚ°¡ µå·¡±×ÇÑ ¹üÀ§¸¦ Ç¥½ÃÇÕ´Ï´Ù.
+    ; í° ë²”ìœ„ ìº¡ì²˜ ì•ˆì •í™”:
+    ; - ì•ˆë‚´ ë¬¸êµ¬ë¥¼ ë„£ì§€ ì•Šì•„ ìº¡ì²˜ ì´ë¯¸ì§€ì— ë¬¸êµ¬ê°€ ì°íˆì§€ ì•Šê²Œ í•©ë‹ˆë‹¤.
+    ; - ë¹¨ê°„ ì„ ì€ ê¸°ë³¸ ì°½ ë²”ìœ„ì™€ ì‚¬ìš©ìê°€ ë“œë˜ê·¸í•œ ë²”ìœ„ë¥¼ í‘œì‹œí•©ë‹ˆë‹¤.
     Gui, Cap:New, +AlwaysOnTop -Caption +ToolWindow -DPIScale +HwndSSOK_CapHwnd
     Gui, Cap:Color, 000000
     Gui, Cap:Add, Progress, x0 y0 w1 h1 vSSOK_CapLineT cFF0000 BackgroundFF0000 Hidden, 100
@@ -2057,22 +2115,22 @@ SSOK_StartDirectAreaCapture()
     Gui, Cap:Add, Progress, x0 y0 w1 h1 vSSOK_CapLineL cFF0000 BackgroundFF0000 Hidden, 100
     Gui, Cap:Add, Progress, x0 y0 w1 h1 vSSOK_CapLineR cFF0000 BackgroundFF0000 Hidden, 100
 
-    ; Cap GUI ÀÚÃ¼´Â ¹İÅõ¸íÀÌ¶ó ³»ºÎ Progress ¼±µµ ÇÔ²² ¿¶¾îÁı´Ï´Ù.
-    ; ±×·¡¼­ ½ÇÁ¦ »ç¿ëÀÚ°¡ º¸´Â Å×µÎ¸®´Â º°µµÀÇ Å¬¸¯ Åë°ú(+E0x20) ÃÖ»óÀ§ »¡°£ ¼± GUI·Î ÇÑ ¹ø ´õ ±×¸³´Ï´Ù.
+    ; Cap GUI ìì²´ëŠ” ë°˜íˆ¬ëª…ì´ë¼ ë‚´ë¶€ Progress ì„ ë„ í•¨ê»˜ ì˜…ì–´ì§‘ë‹ˆë‹¤.
+    ; ê·¸ë˜ì„œ ì‹¤ì œ ì‚¬ìš©ìê°€ ë³´ëŠ” í…Œë‘ë¦¬ëŠ” ë³„ë„ì˜ í´ë¦­ í†µê³¼(+E0x20) ìµœìƒìœ„ ë¹¨ê°„ ì„  GUIë¡œ í•œ ë²ˆ ë” ê·¸ë¦½ë‹ˆë‹¤.
     SSOK_CapCreateStrongBorderLines()
 
-    Gui, Cap:Show, NA x%vx% y%vy% w%vw% h%vh%, SSOK Á÷Á¢ Ä¸Ã³
+    Gui, Cap:Show, NA x%vx% y%vy% w%vw% h%vh%, SSOK ì§ì ‘ ìº¡ì²˜
     WinSet, Transparent, 42, ahk_id %SSOK_CapHwnd%
 
-    ; ±âº» ¹üÀ§ º¹±¸:
-    ; Ä¸Ã³°¡ ½ÃÀÛµÇ¸é ÇöÀç ¸¶¿ì½º ¾Æ·¡ÀÇ ½ÇÁ¦ Ã¢ ÀüÃ¼¸¦ ¸ÕÀú »¡°£ Å×µÎ¸®·Î Àâ½À´Ï´Ù.
+    ; ê¸°ë³¸ ë²”ìœ„ ë³µêµ¬:
+    ; ìº¡ì²˜ê°€ ì‹œì‘ë˜ë©´ í˜„ì¬ ë§ˆìš°ìŠ¤ ì•„ë˜ì˜ ì‹¤ì œ ì°½ ì „ì²´ë¥¼ ë¨¼ì € ë¹¨ê°„ í…Œë‘ë¦¬ë¡œ ì¡ìŠµë‹ˆë‹¤.
     MouseGetPos, initMx, initMy
     if (!SSOK_CapUpdateDefaultToMouseWindow(initMx, initMy))
         SSOK_CapSetFallbackDefaultRect(initMx, initMy)
 
-    ; ¹üÀ§ ÁöÁ¤ ¾ÈÁ¤È­:
-    ; Ä¸Ã³ ¿À¹ö·¹ÀÌ¸¦ ¶ç¿î µÚ ¹°¸® ¸¶¿ì½º »óÅÂ¸¦ Á÷Á¢ °¨½ÃÇÕ´Ï´Ù.
-    ; ÂªÀº Å¬¸¯Àº ±âº» Ã¢ ¹üÀ§ Ä¸Ã³, µå·¡±× ÈÄ ³õ±â´Â µå·¡±× ¹üÀ§ Ä¸Ã³·Î Ã³¸®ÇÕ´Ï´Ù.
+    ; ë²”ìœ„ ì§€ì • ì•ˆì •í™”:
+    ; ìº¡ì²˜ ì˜¤ë²„ë ˆì´ë¥¼ ë„ìš´ ë’¤ ë¬¼ë¦¬ ë§ˆìš°ìŠ¤ ìƒíƒœë¥¼ ì§ì ‘ ê°ì‹œí•©ë‹ˆë‹¤.
+    ; ì§§ì€ í´ë¦­ì€ ê¸°ë³¸ ì°½ ë²”ìœ„ ìº¡ì²˜, ë“œë˜ê·¸ í›„ ë†“ê¸°ëŠ” ë“œë˜ê·¸ ë²”ìœ„ ìº¡ì²˜ë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
     return SSOK_CapRunMouseSelectionLoop()
 }
 
@@ -2086,7 +2144,7 @@ SSOK_CapRunMouseSelectionLoop()
     SSOK_DirectCaptureDragging := false
     SSOK_CapDragVisualStarted := false
 
-    ; Ä¸Ã³ ¹öÆ°À» ´©¸¥ ¼ÕÀÌ ¾ÆÁ÷ ¶¼¾îÁöÁö ¾ÊÀº »óÅÂ¸¦ ¸ÕÀú Á¤¸®ÇÕ´Ï´Ù.
+    ; ìº¡ì²˜ ë²„íŠ¼ì„ ëˆ„ë¥¸ ì†ì´ ì•„ì§ ë–¼ì–´ì§€ì§€ ì•Šì€ ìƒíƒœë¥¼ ë¨¼ì € ì •ë¦¬í•©ë‹ˆë‹¤.
     KeyWait, LButton
     Sleep, 60
 
@@ -2119,8 +2177,8 @@ SSOK_CapRunMouseSelectionLoop()
         }
 
         MouseGetPos, curMx, curMy
-        ; ¸¶¿ì½º¸¦ ´©¸£±â Àü¿¡´Â ÇöÀç ¸¶¿ì½º ¾Æ·¡ Ã¢ ÀüÃ¼¸¦ ±âº» ¹üÀ§·Î °è¼Ó Ç¥½ÃÇÕ´Ï´Ù.
-        ; ¸¶¿ì½º¸¦ ÀÌµ¿ÇØ ´Ù¸¥ Ã¢ À§·Î ¿Ã¸®¸é ±âº» »¡°£ Å×µÎ¸®µµ ±× Ã¢À¸·Î °»½ÅµË´Ï´Ù.
+        ; ë§ˆìš°ìŠ¤ë¥¼ ëˆ„ë¥´ê¸° ì „ì—ëŠ” í˜„ì¬ ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ ì „ì²´ë¥¼ ê¸°ë³¸ ë²”ìœ„ë¡œ ê³„ì† í‘œì‹œí•©ë‹ˆë‹¤.
+        ; ë§ˆìš°ìŠ¤ë¥¼ ì´ë™í•´ ë‹¤ë¥¸ ì°½ ìœ„ë¡œ ì˜¬ë¦¬ë©´ ê¸°ë³¸ ë¹¨ê°„ í…Œë‘ë¦¬ë„ ê·¸ ì°½ìœ¼ë¡œ ê°±ì‹ ë©ë‹ˆë‹¤.
         nowTick := A_TickCount
         if ((curMx != lastMx || curMy != lastMy) && (nowTick - lastDefaultCheck >= 80))
         {
@@ -2130,8 +2188,8 @@ SSOK_CapRunMouseSelectionLoop()
             lastMy := curMy
         }
 
-        ; ¸¶¿ì½º¸¦ ´©¸¥ ¼ø°£ÀÇ ÁÂÇ¥¸¦ ¸ÕÀú °íÁ¤ÇÕ´Ï´Ù.
-        ; ÀÌ µÚ¿¡ ±âº» Ã¢ ¹üÀ§¸¦ ´Ù½Ã °»½ÅÇÏ¸é Ã¢/È­¸é ¿ŞÂÊ °æ°è¿¡¼­ ½ÃÀÛÇÑ °ÍÃ³·³ º¸ÀÏ ¼ö ÀÖ½À´Ï´Ù.
+        ; ë§ˆìš°ìŠ¤ë¥¼ ëˆ„ë¥¸ ìˆœê°„ì˜ ì¢Œí‘œë¥¼ ë¨¼ì € ê³ ì •í•©ë‹ˆë‹¤.
+        ; ì´ ë’¤ì— ê¸°ë³¸ ì°½ ë²”ìœ„ë¥¼ ë‹¤ì‹œ ê°±ì‹ í•˜ë©´ ì°½/í™”ë©´ ì™¼ìª½ ê²½ê³„ì—ì„œ ì‹œì‘í•œ ê²ƒì²˜ëŸ¼ ë³´ì¼ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
         if (GetKeyState("LButton", "P"))
         {
             sx := curMx
@@ -2164,7 +2222,7 @@ SSOK_CapRunMouseSelectionLoop()
         MouseGetPos, cx, cy
         dx := Abs(cx - sx)
         dy := Abs(cy - sy)
-        ; 6px ÀÌ»ó ¿òÁ÷ÀÌ¸é Áï½Ã »ç¿ëÀÚ ¹üÀ§·Î ÀüÈ¯ÇÕ´Ï´Ù.
+        ; 6px ì´ìƒ ì›€ì§ì´ë©´ ì¦‰ì‹œ ì‚¬ìš©ì ë²”ìœ„ë¡œ ì „í™˜í•©ë‹ˆë‹¤.
         if (dx >= 6 || dy >= 6)
         {
             SSOK_CapDragVisualStarted := true
@@ -2182,14 +2240,14 @@ SSOK_CapRunMouseSelectionLoop()
 
     SSOK_CapLoopMode := false
 
-    ; ÂªÀº Å¬¸¯/¼Õ¶³¸² ¼öÁØÀÇ ÀÌµ¿Àº ¸¶¿ì½º ¾Æ·¡ ±âº» Ã¢ ÀüÃ¼¸¦ Ä¸Ã³ÇÕ´Ï´Ù.
-    ; ½ÇÁ¦·Î µå·¡±×ÇØ¼­ ³õÀº °æ¿ì¿¡¸¸ µå·¡±× ¹üÀ§¸¦ Ä¸Ã³ÇÕ´Ï´Ù.
+    ; ì§§ì€ í´ë¦­/ì†ë–¨ë¦¼ ìˆ˜ì¤€ì˜ ì´ë™ì€ ë§ˆìš°ìŠ¤ ì•„ë˜ ê¸°ë³¸ ì°½ ì „ì²´ë¥¼ ìº¡ì²˜í•©ë‹ˆë‹¤.
+    ; ì‹¤ì œë¡œ ë“œë˜ê·¸í•´ì„œ ë†“ì€ ê²½ìš°ì—ë§Œ ë“œë˜ê·¸ ë²”ìœ„ë¥¼ ìº¡ì²˜í•©ë‹ˆë‹¤.
     if (!SSOK_CapDragVisualStarted || dx < 6 || dy < 6 || rw < 20 || rh < 20)
     {
         if (SSOK_CapDefaultHas && SSOK_CapDefaultW >= 20 && SSOK_CapDefaultH >= 20)
             return SSOK_CapFinishAndCapture(SSOK_CapDefaultX, SSOK_CapDefaultY, SSOK_CapDefaultW, SSOK_CapDefaultH)
         SSOK_CancelDirectAreaCapture(false)
-        SSOK_ShowToolTip("¸¶¿ì½º ¾Æ·¡ Ã¢À» Ã£Áö ¸øÇß½À´Ï´Ù. Ä¸Ã³ÇÒ ¹üÀ§¸¦ µå·¡±×ÇÏ¼¼¿ä.")
+        SSOK_ShowToolTip("ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ìº¡ì²˜í•  ë²”ìœ„ë¥¼ ë“œë˜ê·¸í•˜ì„¸ìš”.")
         return false
     }
     return SSOK_CapFinishAndCapture(rx, ry, rw, rh)
@@ -2226,8 +2284,8 @@ SSOK_Cap_WM_LBUTTONDOWN(wParam, lParam, msg, hwnd)
     SSOK_CapClickDownTick := A_TickCount
     SSOK_DirectCaptureDragging := true
     SSOK_CapDragVisualStarted := false
-    ; ÂªÀº Å¬¸¯ÀÌ¸é ±âº» Ã¢ ¹üÀ§¸¦ ±×´ë·Î Ä¸Ã³ÇØ¾ß ÇÏ¹Ç·Î,
-    ; ¸¶¿ì½º¸¦ ½ÇÁ¦·Î ²ø±â Àü±îÁö´Â ±âº» Ã¢ Å×µÎ¸®¸¦ À¯ÁöÇÕ´Ï´Ù.
+    ; ì§§ì€ í´ë¦­ì´ë©´ ê¸°ë³¸ ì°½ ë²”ìœ„ë¥¼ ê·¸ëŒ€ë¡œ ìº¡ì²˜í•´ì•¼ í•˜ë¯€ë¡œ,
+    ; ë§ˆìš°ìŠ¤ë¥¼ ì‹¤ì œë¡œ ëŒê¸° ì „ê¹Œì§€ëŠ” ê¸°ë³¸ ì°½ í…Œë‘ë¦¬ë¥¼ ìœ ì§€í•©ë‹ˆë‹¤.
     return 0
 }
 
@@ -2246,8 +2304,8 @@ SSOK_Cap_WM_MOUSEMOVE(wParam, lParam, msg, hwnd)
     ey := SSOK_CapVY + y
     dx := Abs(ex - SSOK_CapStartX)
     dy := Abs(ey - SSOK_CapStartY)
-    ; ¼Õ¶³¸² ¼öÁØÀÇ ÀÌµ¿Àº ¹üÀ§ ÁöÁ¤À¸·Î º¸Áö ¾Ê½À´Ï´Ù.
-    ; ÀÌ¶§´Â ¸¶¿ì½º ¾Æ·¡ Ã¢ ±âº» Å×µÎ¸®¸¦ °è¼Ó º¸¿©Áİ´Ï´Ù.
+    ; ì†ë–¨ë¦¼ ìˆ˜ì¤€ì˜ ì´ë™ì€ ë²”ìœ„ ì§€ì •ìœ¼ë¡œ ë³´ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ì´ë•ŒëŠ” ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ ê¸°ë³¸ í…Œë‘ë¦¬ë¥¼ ê³„ì† ë³´ì—¬ì¤ë‹ˆë‹¤.
     if (!SSOK_CapDragVisualStarted && dx < 12 && dy < 12)
         return 0
     SSOK_CapDragVisualStarted := true
@@ -2275,14 +2333,14 @@ SSOK_Cap_WM_LBUTTONUP(wParam, lParam, msg, hwnd)
     elapsed := A_TickCount - SSOK_CapClickDownTick
     SSOK_NormalizeRect(SSOK_CapStartX, SSOK_CapStartY, ex, ey, rx, ry, rw, rh)
 
-    ; ÂªÀº Å¬¸¯/¼Õ¶³¸² ¼öÁØÀÇ ÀÌµ¿Àº ±âº» Ã¢ ¹üÀ§¸¦ Ä¸Ã³ÇÕ´Ï´Ù.
-    ; »ç¿ëÀÚ°¡ ½ÇÁ¦·Î µå·¡±×ÇÑ °æ¿ì¿¡¸¸ µå·¡±× ¹üÀ§¸¦ Ä¸Ã³ÇÕ´Ï´Ù.
+    ; ì§§ì€ í´ë¦­/ì†ë–¨ë¦¼ ìˆ˜ì¤€ì˜ ì´ë™ì€ ê¸°ë³¸ ì°½ ë²”ìœ„ë¥¼ ìº¡ì²˜í•©ë‹ˆë‹¤.
+    ; ì‚¬ìš©ìê°€ ì‹¤ì œë¡œ ë“œë˜ê·¸í•œ ê²½ìš°ì—ë§Œ ë“œë˜ê·¸ ë²”ìœ„ë¥¼ ìº¡ì²˜í•©ë‹ˆë‹¤.
     if (!SSOK_CapDragVisualStarted || dx < 12 || dy < 12 || rw < 20 || rh < 20)
     {
         if (SSOK_CapDefaultHas && SSOK_CapDefaultW >= 20 && SSOK_CapDefaultH >= 20)
             return SSOK_CapFinishAndCapture(SSOK_CapDefaultX, SSOK_CapDefaultY, SSOK_CapDefaultW, SSOK_CapDefaultH)
         SSOK_CancelDirectAreaCapture(false)
-        SSOK_ShowToolTip("¸¶¿ì½º ¾Æ·¡ Ã¢À» Ã£Áö ¸øÇß½À´Ï´Ù. Ä¸Ã³ÇÒ ¹üÀ§¸¦ µå·¡±×ÇÏ¼¼¿ä.")
+        SSOK_ShowToolTip("ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ìº¡ì²˜í•  ë²”ìœ„ë¥¼ ë“œë˜ê·¸í•˜ì„¸ìš”.")
         return 0
     }
     return SSOK_CapFinishAndCapture(rx, ry, rw, rh)
@@ -2305,7 +2363,7 @@ SSOK_CapFinishAndCapture(rx, ry, rw, rh)
     SSOK_CapDragVisualStarted := false
     SSOK_DirectCaptureActive := false
     SSOK_CapDefaultHas := false
-    ; Ä¸Ã³¿ë ¾îµÎ¿î µ¤°³¿Í »¡°£ ¼±À» ¸ÕÀú ¿ÏÀüÈ÷ Á¦°ÅÇÑ µÚ ½ÇÁ¦ È­¸éÀ» ÀúÀåÇÕ´Ï´Ù.
+    ; ìº¡ì²˜ìš© ì–´ë‘ìš´ ë®ê°œì™€ ë¹¨ê°„ ì„ ì„ ë¨¼ì € ì™„ì „íˆ ì œê±°í•œ ë’¤ ì‹¤ì œ í™”ë©´ì„ ì €ì¥í•©ë‹ˆë‹¤.
     SSOK_CapHideLines()
     Gui, Cap:Hide
     Gui, Cap:Destroy
@@ -2313,10 +2371,10 @@ SSOK_CapFinishAndCapture(rx, ry, rw, rh)
     SSOK_RefreshScreen()
     Sleep, 220
 
-    ; Áß¿ä: ±âÁ¸¿¡´Â Ä¸Ã³/ÆíÁı±â ¿­±â°¡ ¼º°øÇØµµ Ç×»ó 0À» ¹İÈ¯Çß½À´Ï´Ù.
-    ; ±×·¡¼­ ÀüÃ¼ Ã¢ Ä¸Ã³Ã³·³ Á¤»ó ¿Ï·áµÈ °æ¿ì¿¡µµ »óÀ§ SSOK_Capture¿¡¼­
-    ; "Ä¸Ã³¸¦ ½ÃÀÛÇÏÁö ¸øÇß½À´Ï´Ù" ¸Ş½ÃÁö°¡ ¶ã ¼ö ÀÖ¾ú½À´Ï´Ù.
-    ; ½ÇÁ¦ Ä¸Ã³ °á°ú¸¦ ±×´ë·Î ¹İÈ¯ÇÏµµ·Ï ¼öÁ¤ÇÕ´Ï´Ù.
+    ; ì¤‘ìš”: ê¸°ì¡´ì—ëŠ” ìº¡ì²˜/í¸ì§‘ê¸° ì—´ê¸°ê°€ ì„±ê³µí•´ë„ í•­ìƒ 0ì„ ë°˜í™˜í–ˆìŠµë‹ˆë‹¤.
+    ; ê·¸ë˜ì„œ ì „ì²´ ì°½ ìº¡ì²˜ì²˜ëŸ¼ ì •ìƒ ì™„ë£Œëœ ê²½ìš°ì—ë„ ìƒìœ„ SSOK_Captureì—ì„œ
+    ; "ìº¡ì²˜ë¥¼ ì‹œì‘í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤" ë©”ì‹œì§€ê°€ ëœ° ìˆ˜ ìˆì—ˆìŠµë‹ˆë‹¤.
+    ; ì‹¤ì œ ìº¡ì²˜ ê²°ê³¼ë¥¼ ê·¸ëŒ€ë¡œ ë°˜í™˜í•˜ë„ë¡ ìˆ˜ì •í•©ë‹ˆë‹¤.
     captureOk := SSOK_CaptureRectToEditor(rx, ry, rw, rh)
     return captureOk ? 1 : 0
 }
@@ -2327,9 +2385,9 @@ SSOK_GetWindowUnderPoint(x, y)
     if (SSOK_IsUsableCaptureTarget(ssokHwnd))
         return ssokHwnd
 
-    ; POINT ±¸Á¶¸¦ Int64·Î Àü´ŞÇØ ¸¶¿ì½º ¾Æ·¡ ½ÇÁ¦ Ã¢ ÇÚµéÀ» ¾ò½À´Ï´Ù.
-    ; Ä¸Ã³ ¿À¹ö·¹ÀÌ°¡ ¶° ÀÖ´Â »óÅÂ¿¡¼­´Â WindowFromPoint°¡ SSOK ¿À¹ö·¹ÀÌ¸¦ ¸ÕÀú ÀâÀ» ¼ö ÀÖÀ¸¹Ç·Î,
-    ; ±× °æ¿ì¿¡´Â Z-order Ã¢ ¸ñ·Ï¿¡¼­ ÇØ´ç ÁÂÇ¥¸¦ Æ÷ÇÔÇÏ´Â ½ÇÁ¦ ÀÛ¾÷ Ã¢À» ´Ù½Ã Ã£½À´Ï´Ù.
+    ; POINT êµ¬ì¡°ë¥¼ Int64ë¡œ ì „ë‹¬í•´ ë§ˆìš°ìŠ¤ ì•„ë˜ ì‹¤ì œ ì°½ í•¸ë“¤ì„ ì–»ìŠµë‹ˆë‹¤.
+    ; ìº¡ì²˜ ì˜¤ë²„ë ˆì´ê°€ ë–  ìˆëŠ” ìƒíƒœì—ì„œëŠ” WindowFromPointê°€ SSOK ì˜¤ë²„ë ˆì´ë¥¼ ë¨¼ì € ì¡ì„ ìˆ˜ ìˆìœ¼ë¯€ë¡œ,
+    ; ê·¸ ê²½ìš°ì—ëŠ” Z-order ì°½ ëª©ë¡ì—ì„œ í•´ë‹¹ ì¢Œí‘œë¥¼ í¬í•¨í•˜ëŠ” ì‹¤ì œ ì‘ì—… ì°½ì„ ë‹¤ì‹œ ì°¾ìŠµë‹ˆë‹¤.
     point := ((y & 0xFFFFFFFF) << 32) | (x & 0xFFFFFFFF)
     hwnd := DllCall("user32\WindowFromPoint", "Int64", point, "Ptr")
     if (hwnd)
@@ -2364,8 +2422,8 @@ SSOK_IsPointInsideCaptureWindow(hwnd, x, y)
 
 SSOK_FindTopUsableWindowAtPoint(x, y)
 {
-    ; Ä¸Ã³ ¿À¹ö·¹ÀÌ°¡ ¸¶¿ì½º ¾Æ·¡ Ã¢À» °¡¸®´Â »óÈ² º¸¿Ï¿ëÀÔ´Ï´Ù.
-    ; WinGet List´Â ´ëÃ¼·Î Z-order ¼ø¼­·Î ¹İÈ¯µÇ¹Ç·Î, °¡Àå À§¿¡ ÀÖ´Â ½ÇÁ¦ Ã¢ºÎÅÍ °Ë»çÇÕ´Ï´Ù.
+    ; ìº¡ì²˜ ì˜¤ë²„ë ˆì´ê°€ ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ì„ ê°€ë¦¬ëŠ” ìƒí™© ë³´ì™„ìš©ì…ë‹ˆë‹¤.
+    ; WinGet ListëŠ” ëŒ€ì²´ë¡œ Z-order ìˆœì„œë¡œ ë°˜í™˜ë˜ë¯€ë¡œ, ê°€ì¥ ìœ„ì— ìˆëŠ” ì‹¤ì œ ì°½ë¶€í„° ê²€ì‚¬í•©ë‹ˆë‹¤.
     WinGet, ids, List
     Loop, %ids%
     {
@@ -2400,7 +2458,7 @@ SSOK_CapUpdateDefaultToMouseWindow(mx := "", my := "")
         return SSOK_CapSetDefaultWindowRect(hwnd, mx, my)
     }
 
-    ; ¹ÙÅÁÈ­¸é/ºó È­¸éÃ³·³ Ä¸Ã³ ´ë»ó Ã¢ÀÌ ¾ø´Â °÷¿¡¼­´Â ¸¶¿ì½º°¡ ÀÖ´Â ¸ğ´ÏÅÍ ÀüÃ¼¸¦ ±âº» ¹üÀ§·Î Ç¥½ÃÇÕ´Ï´Ù.
+    ; ë°”íƒ•í™”ë©´/ë¹ˆ í™”ë©´ì²˜ëŸ¼ ìº¡ì²˜ ëŒ€ìƒ ì°½ì´ ì—†ëŠ” ê³³ì—ì„œëŠ” ë§ˆìš°ìŠ¤ê°€ ìˆëŠ” ëª¨ë‹ˆí„° ì „ì²´ë¥¼ ê¸°ë³¸ ë²”ìœ„ë¡œ í‘œì‹œí•©ë‹ˆë‹¤.
     return SSOK_CapSetMonitorDefaultRect(mx, my)
 }
 
@@ -2513,7 +2571,7 @@ SSOK_IsAllowedSsokGuiCaptureTarget(hwnd)
     if (hwnd = SSOK_SidebarHwnd || hwnd = SSOK_SidebarMiniHwnd)
         return true
     WinGetTitle, title, ahk_id %hwnd%
-    return (title = "½ï(SSOK)" || title = "SSOK ¹Ù·Îº¸±â")
+    return (title = "ì™(SSOK)" || title = "SSOK ë°”ë¡œë³´ê¸°")
 }
 
 SSOK_GetWindowRectForCapture(hwnd, ByRef wx, ByRef wy, ByRef ww, ByRef wh)
@@ -2522,7 +2580,7 @@ SSOK_GetWindowRectForCapture(hwnd, ByRef wx, ByRef wy, ByRef ww, ByRef wh)
     if (!hwnd)
         return false
 
-    ; DWM È®Àå ÇÁ·¹ÀÓ ±âÁØÀÌ ½ÇÁ¦ º¸ÀÌ´Â Ã¢ ¿µ¿ª¿¡ ´õ °¡±õ½À´Ï´Ù.
+    ; DWM í™•ì¥ í”„ë ˆì„ ê¸°ì¤€ì´ ì‹¤ì œ ë³´ì´ëŠ” ì°½ ì˜ì—­ì— ë” ê°€ê¹ìŠµë‹ˆë‹¤.
     VarSetCapacity(rc, 16, 0)
     dwmOk := false
     if (DllCall("GetModuleHandle", "Str", "dwmapi.dll", "Ptr"))
@@ -2559,7 +2617,7 @@ SSOK_CapSetDefaultWindowRect(hwnd, mx := "", my := "")
         return false
     if (ww < 20 || wh < 20)
         return false
-    ; È­¸é ¹ÛÀ¸·Î Æ¢¾î³ª°£ Ã¢µµ °¡»ó È­¸é ¾ÈÀ¸·Î º¸Á¤ÇÕ´Ï´Ù.
+    ; í™”ë©´ ë°–ìœ¼ë¡œ íŠ€ì–´ë‚˜ê°„ ì°½ë„ ê°€ìƒ í™”ë©´ ì•ˆìœ¼ë¡œ ë³´ì •í•©ë‹ˆë‹¤.
     if (wx < SSOK_CapVX)
     {
         ww := ww - (SSOK_CapVX - wx)
@@ -2644,9 +2702,9 @@ SSOK_CapUpdateLines(x1, y1, x2, y2)
         rw := 1
     if (rh < 1)
         rh := 1
-    ; »ç¿ëÀÚ°¡ ¸¶¿ì½º ¾Æ·¡ Ã¢ ±âº» ¹üÀ§¿Í Á÷Á¢ ÁöÁ¤ ¹üÀ§¸¦ È®½ÇÈ÷ º¼ ¼ö ÀÖµµ·Ï Ç¥½ÃÇÏµÇ, ³Ê¹« µÎ²®Áö ¾Ê°Ô Áß°£ ±½±â·Î Á¶Á¤ÇÕ´Ï´Ù.
+    ; ì‚¬ìš©ìê°€ ë§ˆìš°ìŠ¤ ì•„ë˜ ì°½ ê¸°ë³¸ ë²”ìœ„ì™€ ì§ì ‘ ì§€ì • ë²”ìœ„ë¥¼ í™•ì‹¤íˆ ë³¼ ìˆ˜ ìˆë„ë¡ í‘œì‹œí•˜ë˜, ë„ˆë¬´ ë‘ê»ì§€ ì•Šê²Œ ì¤‘ê°„ êµµê¸°ë¡œ ì¡°ì •í•©ë‹ˆë‹¤.
     t := 4
-    ; È­¸é ÁÂÇ¥¸¦ Cap GUI ³»ºÎ ÁÂÇ¥·Î º¯È¯ÇÕ´Ï´Ù.
+    ; í™”ë©´ ì¢Œí‘œë¥¼ Cap GUI ë‚´ë¶€ ì¢Œí‘œë¡œ ë³€í™˜í•©ë‹ˆë‹¤.
     relX := rx - SSOK_CapVX
     relY := ry - SSOK_CapVY
     if (relX < 0)
@@ -2675,7 +2733,7 @@ SSOK_CapMoveLine(name, x, y, w, h)
     if (h < 1)
         h := 1
 
-    ; ¹İÅõ¸í Cap GUI ³»ºÎ ¼±µµ À¯ÁöÇÏµÇ, ½ÇÁ¦ ½ÃÀÎ¼ºÀº ¾Æ·¡ º°µµ »¡°£ ¼± GUI°¡ ´ã´çÇÕ´Ï´Ù.
+    ; ë°˜íˆ¬ëª… Cap GUI ë‚´ë¶€ ì„ ë„ ìœ ì§€í•˜ë˜, ì‹¤ì œ ì‹œì¸ì„±ì€ ì•„ë˜ ë³„ë„ ë¹¨ê°„ ì„  GUIê°€ ë‹´ë‹¹í•©ë‹ˆë‹¤.
     GuiControl, Cap:MoveDraw, %ctrl%, x%x% y%y% w%w% h%h%
     GuiControl, Cap:Show, %ctrl%
 
@@ -2723,7 +2781,7 @@ SSOK_CapShowStrongBorderLine(name, x, y, w, h)
     return true
 }
 
-; È£È¯¿ë: ±âÁ¸ º°µµ ¼± GUI »ı¼º ÇÔ¼ö´Â ´õ ÀÌ»ó »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+; í˜¸í™˜ìš©: ê¸°ì¡´ ë³„ë„ ì„  GUI ìƒì„± í•¨ìˆ˜ëŠ” ë” ì´ìƒ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
 SSOK_CapShowLine(name, x, y, w, h)
 {
     return true
@@ -2744,7 +2802,7 @@ SSOK_CapHideLines()
     GuiControl, Cap:Hide, SSOK_CapLineB
     GuiControl, Cap:Hide, SSOK_CapLineL
     GuiControl, Cap:Hide, SSOK_CapLineR
-    ; º°µµ ÃÖ»óÀ§ »¡°£ ¼± GUIµµ °°ÀÌ Á¤¸®ÇÕ´Ï´Ù.
+    ; ë³„ë„ ìµœìƒìœ„ ë¹¨ê°„ ì„  GUIë„ ê°™ì´ ì •ë¦¬í•©ë‹ˆë‹¤.
     Gui, CapLineT:Destroy
     Gui, CapLineB:Destroy
     Gui, CapLineL:Destroy
@@ -2754,7 +2812,7 @@ SSOK_CapHideLines()
 
 SSOK_RefreshScreen()
 {
-    ; Ä¸Ã³ µ¤°³/»¡°£ ¼±À» ¾ø¾Ø µÚ Windows¿¡ È­¸éÀ» ´Ù½Ã ±×¸®°Ô ÇØ¼­ ÀÜ»óÀ» ÁÙÀÔ´Ï´Ù.
+    ; ìº¡ì²˜ ë®ê°œ/ë¹¨ê°„ ì„ ì„ ì—†ì•¤ ë’¤ Windowsì— í™”ë©´ì„ ë‹¤ì‹œ ê·¸ë¦¬ê²Œ í•´ì„œ ì”ìƒì„ ì¤„ì…ë‹ˆë‹¤.
     DllCall("user32\RedrawWindow", "Ptr", 0, "Ptr", 0, "Ptr", 0, "UInt", 0x0185)
     return true
 }
@@ -2856,8 +2914,8 @@ SSOK_CaptureStampEditorRegionToFile(x, y, w, h, outFile)
     if (iw < 2 || ih < 2)
         return false
 
-    ; »ç¿ëÀÚ°¡ SSOK ÆíÁıÃ¢¿¡ Ç¥½ÃµÈ Ä¸Ã³ ÀÌ¹ÌÁö¸¦ ´Ù½Ã Àâ´Â °æ¿ì,
-    ; È­¸é DC ´ë½Å ³»ºÎ ¿øº» ºñÆ®¸Ê¿¡¼­ ÇØ´ç ¿µ¿ªÀ» Àß¶ó ºó È­¸é Ä¸Ã³¸¦ ÇÇÇÕ´Ï´Ù.
+    ; ì‚¬ìš©ìê°€ SSOK í¸ì§‘ì°½ì— í‘œì‹œëœ ìº¡ì²˜ ì´ë¯¸ì§€ë¥¼ ë‹¤ì‹œ ì¡ëŠ” ê²½ìš°,
+    ; í™”ë©´ DC ëŒ€ì‹  ë‚´ë¶€ ì›ë³¸ ë¹„íŠ¸ë§µì—ì„œ í•´ë‹¹ ì˜ì—­ì„ ì˜ë¼ ë¹ˆ í™”ë©´ ìº¡ì²˜ë¥¼ í”¼í•©ë‹ˆë‹¤.
     sx := Round((ix1 - px) * SSOK_StampImageW / pw)
     sy := Round((iy1 - py) * SSOK_StampImageH / ph)
     sw := Round(iw * SSOK_StampImageW / pw)
@@ -3072,7 +3130,7 @@ SSOK_CropImageFileToFile(sourceFile, sx, sy, sw, sh, outFile)
 }
 
 ; ------------------------------------------------------------
-; Ä¸Ã³ ¿Ï·á ÈÄ ¸Ş´º
+; ìº¡ì²˜ ì™„ë£Œ í›„ ë©”ë‰´
 ; ------------------------------------------------------------
 SSOK_ToolText:
 if (SSOK_OpenNumberStampEditor())
@@ -3094,11 +3152,11 @@ SSOK_ToolNumberStop:
 if (SSOK_StampGuiHwnd != "")
     SSOK_StampSaveAndClose()
 else
-    SSOK_ShowToolTip("¹øÈ£ ÀÔ·Â Ã¢ÀÌ ¿­·Á ÀÖÁö ¾Ê½À´Ï´Ù.")
+    SSOK_ShowToolTip("ë²ˆí˜¸ ì…ë ¥ ì°½ì´ ì—´ë ¤ ìˆì§€ ì•ŠìŠµë‹ˆë‹¤.")
 return
 
 SSOK_ToolStamp:
-; F9 È£È¯¿ë: ¹øÈ£ ÀÔ·Â Ã¢À» ¿±´Ï´Ù.
+; F9 í˜¸í™˜ìš©: ë²ˆí˜¸ ì…ë ¥ ì°½ì„ ì—½ë‹ˆë‹¤.
 SSOK_OpenNumberStampEditor()
 return
 
@@ -3107,7 +3165,7 @@ if (!SSOK_FinalizeStampEditorIfOpen())
     return
 Gui, CaptureTools:Hide
 if (SSOK_SaveCurrentImageAs())
-    SSOK_ShowToolTip("ÀÌ¹ÌÁö¸¦ ÀúÀåÇß½À´Ï´Ù.")
+    SSOK_ShowToolTip("ì´ë¯¸ì§€ë¥¼ ì €ì¥í–ˆìŠµë‹ˆë‹¤.")
 SSOK_ShowCaptureTools("snip")
 return
 
@@ -3152,8 +3210,8 @@ SSOK_ShowToolTip(msg)
 
 SSOK_ShowCaptureTools(target := "")
 {
-    ; »õ ±¸Á¶¿¡¼­´Â º°µµ "Ä¸Ã³ ¿É¼Ç" floating ¸Ş´º¸¦ »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
-    ; Ä¸Ã³ ÈÄ ÇÊ¿äÇÑ ±â´ÉÀº SSOK Ä¸Ã³ ÆíÁıÃ¢ ¾È¿¡¼­ ¹Ù·Î Ã³¸®ÇÕ´Ï´Ù.
+    ; ìƒˆ êµ¬ì¡°ì—ì„œëŠ” ë³„ë„ "ìº¡ì²˜ ì˜µì…˜" floating ë©”ë‰´ë¥¼ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ìº¡ì²˜ í›„ í•„ìš”í•œ ê¸°ëŠ¥ì€ SSOK ìº¡ì²˜ í¸ì§‘ì°½ ì•ˆì—ì„œ ë°”ë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
     global SSOK_ToolHwnd, SSOK_MenuTarget
     if (target != "")
         SSOK_MenuTarget := target
@@ -3163,7 +3221,7 @@ SSOK_ShowCaptureTools(target := "")
 }
 SSOK_ShowEditor()
 {
-    ; ÇöÀç ±¸Á¶¿¡¼­´Â Ä¸Ã³ Á÷ÈÄ SSOK GDI ÆíÁıÃ¢À» Á÷Á¢ ¿±´Ï´Ù.
+    ; í˜„ì¬ êµ¬ì¡°ì—ì„œëŠ” ìº¡ì²˜ ì§í›„ SSOK GDI í¸ì§‘ì°½ì„ ì§ì ‘ ì—½ë‹ˆë‹¤.
     return false
 }
 
@@ -3202,7 +3260,7 @@ SSOK_Editor_LButtonDown(wParam, lParam, msg, hwnd)
 
     if (SSOK_EditorTool = "text")
     {
-        InputBox, userText, ±Û»óÀÚ, ³ÖÀ» ±ÛÀ» ÀÔ·ÂÇÏ¼¼¿ä.,, 360, 140
+        InputBox, userText, ê¸€ìƒì, ë„£ì„ ê¸€ì„ ì…ë ¥í•˜ì„¸ìš”.,, 360, 140
         if (ErrorLevel || Trim(userText) = "")
             return 0
         SSOK_ApplyTextBox(ix, iy, userText)
@@ -3280,7 +3338,7 @@ SSOK_HideSnippingTool()
 
 SSOK_HidePaint()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
@@ -3323,7 +3381,7 @@ SSOK_SaveCurrentImageAs()
     if (defaultDir != "")
         SetWorkingDir, %defaultDir%
     Gui, Main:+OwnDialogs
-    FileSelectFile, savePath, S16, %defaultPath%, ÀÌ¹ÌÁö ÀúÀå, PNG/JPG ÀÌ¹ÌÁö (*.png; *.jpg; *.jpeg)
+    FileSelectFile, savePath, S16, %defaultPath%, ì´ë¯¸ì§€ ì €ì¥, PNG/JPG ì´ë¯¸ì§€ (*.png; *.jpg; *.jpeg)
     if (oldWD != "")
         SetWorkingDir, %oldWD%
     if (ErrorLevel)
@@ -3356,13 +3414,13 @@ SSOK_SaveCurrentImageAs()
 
     if (sourceFile = "" || !FileExist(sourceFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀúÀåÇÒ ÀÌ¹ÌÁö¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì €ì¥í•  ì´ë¯¸ì§€ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
     if (!SSOK_CopyOrConvertImageFile(sourceFile, savePath))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀÌ¹ÌÁö¸¦ ÀúÀåÇÏÁö ¸øÇß½À´Ï´Ù.`n%savePath%
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì´ë¯¸ì§€ë¥¼ ì €ì¥í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`n%savePath%
         return false
     }
     return true
@@ -3402,85 +3460,85 @@ SSOK_CopyImageFileToClipboard(imageFile)
 }
 SSOK_CommitPaintCurrentEdit()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_SavePaintCanvasToFile(outFile)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 SSOK_SavePaintSilently()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_ClosePaint()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
 SSOK_OpenImageFileInPaint(imageFile)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_SelectPaintTextTool()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_ClickPaintTextToolCenter()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î ±×¸²ÆÇ UIAutomationÀº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê·¸ë¦¼íŒ UIAutomationì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     return false
 }
 
 SSOK_PreparePaintTextTool()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_GetPaintWorkArea(ByRef x, ByRef y, ByRef w, ByRef h)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_CreatePaintTextBox(ByRef outX, ByRef outY)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_SetPaintTextDefaults()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î ±×¸²ÆÇ ±Û²Ã/»ö»ó ÀÚµ¿È­´Â »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê·¸ë¦¼íŒ ê¸€ê¼´/ìƒ‰ìƒ ìë™í™”ëŠ” ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     return false
 }
 
 SSOK_SelectSnippingToolHighlighter()
 {
-    if (SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "Çü±¤Ææ|Highlighter|Highlight|°­Á¶ Ç¥½Ã|°­Á¶Ç¥½Ã|Marker"))
+    if (SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "í˜•ê´‘íœ|Highlighter|Highlight|ê°•ì¡° í‘œì‹œ|ê°•ì¡°í‘œì‹œ|Marker"))
         return true
     SendInput, !h
     Sleep, 180
-    return SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "Çü±¤Ææ|Highlighter|Highlight|°­Á¶ Ç¥½Ã|°­Á¶Ç¥½Ã|Marker")
+    return SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "í˜•ê´‘íœ|Highlighter|Highlight|ê°•ì¡° í‘œì‹œ|ê°•ì¡°í‘œì‹œ|Marker")
 }
 
 SSOK_SelectSnippingToolTextAction()
 {
-    if (SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "ÅØ½ºÆ® ÀÛ¾÷|ÅØ½ºÆ® ÃßÃâ|ÅØ½ºÆ® ½ºÄµ|Text actions|Text action|Text extractor|Text scan|Scan text|OCR"))
+    if (SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "í…ìŠ¤íŠ¸ ì‘ì—…|í…ìŠ¤íŠ¸ ì¶”ì¶œ|í…ìŠ¤íŠ¸ ìŠ¤ìº”|Text actions|Text action|Text extractor|Text scan|Scan text|OCR"))
         return true
     SendInput, ^t
     Sleep, 180
-    return SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "ÅØ½ºÆ® ÀÛ¾÷|ÅØ½ºÆ® ÃßÃâ|ÅØ½ºÆ® ½ºÄµ|Text actions|Text action|Text extractor|Text scan|Scan text|OCR")
+    return SSOK_InvokeUiButton("SnippingTool|ScreenSketch|ApplicationFrameHost", "í…ìŠ¤íŠ¸ ì‘ì—…|í…ìŠ¤íŠ¸ ì¶”ì¶œ|í…ìŠ¤íŠ¸ ìŠ¤ìº”|Text actions|Text action|Text extractor|Text scan|Scan text|OCR")
 }
 
 SSOK_ClickSnippingToolApproxTool(tool)
@@ -3489,7 +3547,7 @@ SSOK_ClickSnippingToolApproxTool(tool)
 }
 SSOK_InvokeUiButton(processNames, patterns)
 {
-    ; ¿ÜºÎ ÀÚµ¿È­ È£ÃâÀ» ÁÙÀÌ±â À§ÇØ ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ì™¸ë¶€ ìë™í™” í˜¸ì¶œì„ ì¤„ì´ê¸° ìœ„í•´ ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
@@ -3507,18 +3565,18 @@ SSOK_OpenImageFileInSnippingTool(imageFile)
 }
 SSOK_SendCurrentWorkToSnippingTool(closePaint := false)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 SSOK_EnsurePaintHasCapture(paintTool := "")
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_PasteNextStampToPaint()
 {
-    ; ÀÚÃ¼ ÆíÁı±â¸¦ ¿±´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸°ë¥¼ ì—½ë‹ˆë‹¤.
     return SSOK_OpenNumberStampEditor()
 }
 
@@ -3543,42 +3601,42 @@ return
 
 SSOK_StartPaintNumberMode()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 SSOK_StopPaintNumberMode(msg := "")
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
 SSOK_FinalizePaintNumberMode(msg := "")
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
 SSOK_HandlePaintNumberClick()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_ShowNumberClickLayer()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_GetNumberClickArea(ByRef x, ByRef y, ByRef w, ByRef h)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_DestroyNumberClickLayer()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
@@ -3595,25 +3653,25 @@ SSOK_IsPointInsideCaptureTools(screenX, screenY)
 
 SSOK_IsPointInsidePaintWindow(screenX, screenY)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_ShowNumberOverlay(screenX, screenY, num)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_DestroyNumberOverlays()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è Á¤¸®¸¸ ¼öÇàÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ ì •ë¦¬ë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
     return true
 }
 
 SSOK_IsPointInPaintCanvas(screenX, screenY)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
@@ -3633,25 +3691,25 @@ SSOK_GetImageFileSize(imageFile, ByRef w, ByRef h)
 
 SSOK_ScreenToPaintImagePoint(screenX, screenY, imgW, imgH, ByRef imgX, ByRef imgY)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_DrawNumberStampsOnImage(sourceFile, outFile, pointsFile)
 {
-    ; ÀÚÃ¼ ÆíÁı±â ¹øÈ£ µµ±¸¸¦ »ç¿ëÇÏ¹Ç·Î ±×¸²ÆÇ¿ë ÇÕ¼º ·çÆ¾Àº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ë²ˆí˜¸ ë„êµ¬ë¥¼ ì‚¬ìš©í•˜ë¯€ë¡œ ê·¸ë¦¼íŒìš© í•©ì„± ë£¨í‹´ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     return false
 }
 
 SSOK_DrawNumberStampOnImage(sourceFile, outFile, num, centerX, centerY)
 {
-    ; ÀÚÃ¼ ÆíÁı±â ¹øÈ£ µµ±¸¸¦ »ç¿ëÇÏ¹Ç·Î ±×¸²ÆÇ¿ë ´ÜÀÏ ½ºÅÆÇÁ ÇÕ¼ºÀº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ë²ˆí˜¸ ë„êµ¬ë¥¼ ì‚¬ìš©í•˜ë¯€ë¡œ ê·¸ë¦¼íŒìš© ë‹¨ì¼ ìŠ¤íƒ¬í”„ í•©ì„±ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     return false
 }
 
 SSOK_ReplacePaintCanvasFromFile(imageFile)
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
@@ -3678,30 +3736,30 @@ SSOK_PrepareCurrentImageForOcr()
         }
     }
 
-    MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÅØ½ºÆ® ÃßÃâÇÒ ÀÌ¹ÌÁö¸¦ ÁØºñÇÏÁö ¸øÇß½À´Ï´Ù.
+    MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, í…ìŠ¤íŠ¸ ì¶”ì¶œí•  ì´ë¯¸ì§€ë¥¼ ì¤€ë¹„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
     return false
 }
 
 SSOK_CopyPaintCanvasToClipboard()
 {
-    ; ÀÚÃ¼ ÆíÁı±â »ç¿ëÀ¸·Î °ú°Å ±×¸²ÆÇ ¿¬°è´Â ºñÈ°¼ºÈ­ÇÕ´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ì‚¬ìš©ìœ¼ë¡œ ê³¼ê±° ê·¸ë¦¼íŒ ì—°ê³„ëŠ” ë¹„í™œì„±í™”í•©ë‹ˆë‹¤.
     return false
 }
 
 SSOK_OpenCurrentCaptureInPaint(pasteStamp := false, modeName := "", paintTool := "")
 {
-    ; ÀÚÃ¼ ÆíÁı±â¸¦ ¿±´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸°ë¥¼ ì—½ë‹ˆë‹¤.
     return SSOK_OpenNumberStampEditor()
 }
 SSOK_RunImageOperation(op, x, y, w, h, textFile, num)
 {
-    ; »ç¿ëÀÚ ¿äÃ» ¹İ¿µ: SSOK ÀÚÃ¼ ÆíÁı È­¸é/³»ºÎ ÇÕ¼º ÆíÁıÀº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
-    ; ±Û»óÀÚ¿Í ¹øÈ£ ½ºÅÆÇÁ´Â ±×¸²ÆÇÀ¸·Î¸¸ Ã³¸®ÇÕ´Ï´Ù.
+    ; ì‚¬ìš©ì ìš”ì²­ ë°˜ì˜: SSOK ìì²´ í¸ì§‘ í™”ë©´/ë‚´ë¶€ í•©ì„± í¸ì§‘ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ê¸€ìƒìì™€ ë²ˆí˜¸ ìŠ¤íƒ¬í”„ëŠ” ê·¸ë¦¼íŒìœ¼ë¡œë§Œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
     return false
 }
 SSOK_SaveClipboardImageToFile(outFile)
 {
-    ; ¿ÜºÎ ÀÚ½Ä ÇÁ·Î¼¼½º ¾øÀÌ Å¬¸³º¸µå ºñÆ®¸ÊÀ» GDI+·Î ¹Ù·Î ÀúÀåÇÕ´Ï´Ù.
+    ; ì™¸ë¶€ ìì‹ í”„ë¡œì„¸ìŠ¤ ì—†ì´ í´ë¦½ë³´ë“œ ë¹„íŠ¸ë§µì„ GDI+ë¡œ ë°”ë¡œ ì €ì¥í•©ë‹ˆë‹¤.
     pBitmap := Gdip_CreateBitmapFromClipboard()
     if (!pBitmap)
         return false
@@ -3771,18 +3829,18 @@ SSOK_FinishExtractedOcrText(ocrText, mode)
     if (SubStr(ocrText, 1, 18) = "__SSOK_OCR_ERROR__")
     {
         ocrText := Trim(SubStr(ocrText, 19), " `t`r`n")
-        titleText := (mode = "table") ? "Ç¥ ÃßÃâ" : "ÅØ½ºÆ® ÃßÃâ"
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, %titleText%¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n`n¿À·ù ³»¿ë: %ocrText%
+        titleText := (mode = "table") ? "í‘œ ì¶”ì¶œ" : "í…ìŠ¤íŠ¸ ì¶”ì¶œ"
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, %titleText%ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`n`nì˜¤ë¥˜ ë‚´ìš©: %ocrText%
         return false
     }
     if (ocrText = "")
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÃßÃâµÈ ³»¿ëÀÌ ¾ø½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì¶”ì¶œëœ ë‚´ìš©ì´ ì—†ìŠµë‹ˆë‹¤.
         return false
     }
     Clipboard := ocrText
-    doneText := (mode = "table") ? "Ç¥¸¦ ÃßÃâÇØ Å¬¸³º¸µå¿¡ º¹»çÇß½À´Ï´Ù.`n¿¢¼¿¿¡ ºÙ¿©³ÖÀ¸¸é ¼¿·Î ³ª´¹´Ï´Ù." : "ÅØ½ºÆ®¸¦ ÃßÃâÇØ Å¬¸³º¸µå¿¡ º¹»çÇß½À´Ï´Ù."
-    MsgBox, 64, SSOK Ä¸Ã³ Å×½ºÆ®, %doneText%`n`n%ocrText%
+    doneText := (mode = "table") ? "í‘œë¥¼ ì¶”ì¶œí•´ í´ë¦½ë³´ë“œì— ë³µì‚¬í–ˆìŠµë‹ˆë‹¤.`nì—‘ì…€ì— ë¶™ì—¬ë„£ìœ¼ë©´ ì…€ë¡œ ë‚˜ë‰©ë‹ˆë‹¤." : "í…ìŠ¤íŠ¸ë¥¼ ì¶”ì¶œí•´ í´ë¦½ë³´ë“œì— ë³µì‚¬í–ˆìŠµë‹ˆë‹¤."
+    MsgBox, 64, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, %doneText%`n`n%ocrText%
     return true
 }
 
@@ -3817,7 +3875,7 @@ SSOK_WinRtOcrRecognizeFile(imageFile, ByRef errMsg, lang := "FirstFromAvailableL
     errMsg := ""
     if (imageFile = "" || !FileExist(imageFile))
     {
-        errMsg := "OCR ´ë»ó ÀÌ¹ÌÁö ÆÄÀÏÀ» Ã£Áö ¸øÇß½À´Ï´Ù."
+        errMsg := "OCR ëŒ€ìƒ ì´ë¯¸ì§€ íŒŒì¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
     if (!SSOK_WinRtOcrEnsureInit(errMsg))
@@ -3831,48 +3889,48 @@ SSOK_WinRtOcrRecognizeFile(imageFile, ByRef errMsg, lang := "FirstFromAvailableL
     hr := DllCall("ShCore\CreateRandomAccessStreamOnFile", "WStr", imageFile, "UInt", 0, "Ptr", &iidStream, "Ptr*", stream, "UInt")
     if (hr != 0 || !stream)
     {
-        errMsg := "OCR ÀÌ¹ÌÁö ½ºÆ®¸²À» ¿­Áö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := "OCR ì´ë¯¸ì§€ ìŠ¤íŠ¸ë¦¼ì„ ì—´ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
 
     result := false
     Loop, 1
     {
-        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(SSOK_WinRtOcr_BitmapDecoderStatics, 14), SSOK_WinRtOcr_BitmapDecoderStatics, stream, decoder, errMsg, "OCR ÀÌ¹ÌÁö µğÄÚ´õ »ı¼º"))
+        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(SSOK_WinRtOcr_BitmapDecoderStatics, 14), SSOK_WinRtOcr_BitmapDecoderStatics, stream, decoder, errMsg, "OCR ì´ë¯¸ì§€ ë””ì½”ë” ìƒì„±"))
             break
 
         bitmapFrame := ComObjQuery(decoder, "{72A49A1C-8081-438D-91BC-94ECFC8185C6}")
         if (!bitmapFrame)
         {
-            errMsg := "OCR ÀÌ¹ÌÁö ÇÁ·¹ÀÓÀ» ÀĞÁö ¸øÇß½À´Ï´Ù."
+            errMsg := "OCR ì´ë¯¸ì§€ í”„ë ˆì„ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             break
         }
         DllCall(SSOK_WinRtVTable(bitmapFrame, 12), "Ptr", bitmapFrame, "UInt*", width)
         DllCall(SSOK_WinRtVTable(bitmapFrame, 13), "Ptr", bitmapFrame, "UInt*", height)
         if (width < 1 || height < 1)
         {
-            errMsg := "OCR ÀÌ¹ÌÁö Å©±â¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            errMsg := "OCR ì´ë¯¸ì§€ í¬ê¸°ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             break
         }
         if (SSOK_WinRtOcr_MaxDimension > 0 && (width > SSOK_WinRtOcr_MaxDimension || height > SSOK_WinRtOcr_MaxDimension))
         {
-            errMsg := "OCR ÀÌ¹ÌÁö°¡ ³Ê¹« Å®´Ï´Ù. " width "x" height " / ÃÖ´ë " SSOK_WinRtOcr_MaxDimension "px"
+            errMsg := "OCR ì´ë¯¸ì§€ê°€ ë„ˆë¬´ í½ë‹ˆë‹¤. " width "x" height " / ìµœëŒ€ " SSOK_WinRtOcr_MaxDimension "px"
             break
         }
 
         frameWithSoftwareBitmap := ComObjQuery(decoder, "{FE287C9A-420C-4963-87AD-691436E08383}")
         if (!frameWithSoftwareBitmap)
         {
-            errMsg := "OCR SoftwareBitmap º¯È¯ ÀÎÅÍÆäÀÌ½º¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù."
+            errMsg := "OCR SoftwareBitmap ë³€í™˜ ì¸í„°í˜ì´ìŠ¤ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
             break
         }
-        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(frameWithSoftwareBitmap, 6), frameWithSoftwareBitmap, "", softwareBitmap, errMsg, "OCR SoftwareBitmap »ı¼º"))
+        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(frameWithSoftwareBitmap, 6), frameWithSoftwareBitmap, "", softwareBitmap, errMsg, "OCR SoftwareBitmap ìƒì„±"))
             break
         SSOK_WinRtOcrEnsureBitmapFormat(softwareBitmap)
 
         if (!SSOK_WinRtOcrGetEngine(lang, errMsg))
             break
-        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(SSOK_WinRtOcr_OcrEngine, 6), SSOK_WinRtOcr_OcrEngine, softwareBitmap, ocrResult, errMsg, "Windows OCR ½ÇÇà"))
+        if (!SSOK_WinRtCallAsync(SSOK_WinRtVTable(SSOK_WinRtOcr_OcrEngine, 6), SSOK_WinRtOcr_OcrEngine, softwareBitmap, ocrResult, errMsg, "Windows OCR ì‹¤í–‰"))
             break
 
         result := SSOK_WinRtOcrReadResult(ocrResult, width, height, errMsg)
@@ -3935,7 +3993,7 @@ SSOK_WinRtOcrGetEngine(lang, ByRef errMsg)
             return true
         }
         if (errMsg = "")
-            errMsg := "¼³Ä¡µÈ Windows OCR ÀÎ½Ä ¾ğ¾î¸¦ Ã£Áö ¸øÇß½À´Ï´Ù."
+            errMsg := "ì„¤ì¹˜ëœ Windows OCR ì¸ì‹ ì–¸ì–´ë¥¼ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
 
@@ -3946,14 +4004,14 @@ SSOK_WinRtOcrGetEngine(lang, ByRef errMsg)
     SSOK_WinRtDeleteHString(hString)
     if (hr != 0 || !language)
     {
-        errMsg := "OCR ¾ğ¾î °´Ã¼¸¦ ¸¸µéÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := "OCR ì–¸ì–´ ê°ì²´ë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     hr := DllCall(SSOK_WinRtVTable(SSOK_WinRtOcr_OcrEngineStatics, 9), "Ptr", SSOK_WinRtOcr_OcrEngineStatics, "Ptr", language, "Ptr*", SSOK_WinRtOcr_OcrEngine, "UInt")
     ObjRelease(language)
     if (hr != 0 || !SSOK_WinRtOcr_OcrEngine)
     {
-        errMsg := "Windows OCR ÀÎ½Ä ¾ğ¾î¸¦ ¸¸µéÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := "Windows OCR ì¸ì‹ ì–¸ì–´ë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     SSOK_WinRtOcr_CurrentLanguage := lang
@@ -4006,7 +4064,7 @@ SSOK_WinRtOcrCreatePreferredEngine(ByRef errMsg)
     SSOK_WinRtSafeRelease(langList)
     if (hr = 0 && SSOK_WinRtOcr_OcrEngine)
         return true
-    errMsg := "Windows OCR ÀÎ½Ä ¾ğ¾î¸¦ ¸¸µéÁö ¸øÇß½À´Ï´Ù."
+    errMsg := "Windows OCR ì¸ì‹ ì–¸ì–´ë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
     return false
 }
 
@@ -4017,7 +4075,7 @@ SSOK_WinRtOcrEnsureBitmapFormat(ByRef softwareBitmap)
         return false
     DllCall(SSOK_WinRtVTable(softwareBitmap, 6), "Ptr", softwareBitmap, "Int*", pixelFormat)
     DllCall(SSOK_WinRtVTable(softwareBitmap, 7), "Ptr", softwareBitmap, "Int*", alphaMode)
-    ; Windows OCR¿¡ ¾ÈÁ¤ÀûÀÎ Bgra8 / Premultiplied Çü½ÄÀ¸·Î ¸ÂÃä´Ï´Ù.
+    ; Windows OCRì— ì•ˆì •ì ì¸ Bgra8 / Premultiplied í˜•ì‹ìœ¼ë¡œ ë§ì¶¥ë‹ˆë‹¤.
     if (pixelFormat = 87 && alphaMode = 0)
         return true
     converted := 0
@@ -4036,7 +4094,7 @@ SSOK_WinRtOcrReadResult(ocrResult, imageW, imageH, ByRef errMsg)
 {
     if (!ocrResult)
     {
-        errMsg := "Windows OCR °á°ú°¡ ºñ¾î ÀÖ½À´Ï´Ù."
+        errMsg := "Windows OCR ê²°ê³¼ê°€ ë¹„ì–´ ìˆìŠµë‹ˆë‹¤."
         return false
     }
     result := {Text: "", Lines: [], Words: [], ImageWidth: imageW, ImageHeight: imageH}
@@ -4044,7 +4102,7 @@ SSOK_WinRtOcrReadResult(ocrResult, imageW, imageH, ByRef errMsg)
     hr := DllCall(SSOK_WinRtVTable(ocrResult, 6), "Ptr", ocrResult, "Ptr*", linesList, "UInt")
     if (hr != 0 || !linesList)
     {
-        errMsg := "Windows OCR ÁÙ ¸ñ·ÏÀ» ÀĞÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := "Windows OCR ì¤„ ëª©ë¡ì„ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     DllCall(SSOK_WinRtVTable(linesList, 7), "Ptr", linesList, "Int*", lineCount)
@@ -4378,13 +4436,13 @@ SSOK_WinRtCallAsync(methodPtr, thisPtr, argPtr, ByRef resultPtr, ByRef errMsg, l
         hr := DllCall(methodPtr, "Ptr", thisPtr, "Ptr", argPtr, "Ptr*", asyncObj, "UInt")
     if (hr != 0 || !asyncObj)
     {
-        errMsg := label " ºñµ¿±â ÀÛ¾÷À» ½ÃÀÛÇÏÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := label " ë¹„ë™ê¸° ì‘ì—…ì„ ì‹œì‘í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     if (!SSOK_WinRtWaitForAsync(asyncObj, errMsg))
     {
         if (errMsg = "")
-            errMsg := label " ºñµ¿±â ÀÛ¾÷ÀÌ ½ÇÆĞÇß½À´Ï´Ù."
+            errMsg := label " ë¹„ë™ê¸° ì‘ì—…ì´ ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤."
         return false
     }
     resultPtr := asyncObj
@@ -4396,7 +4454,7 @@ SSOK_WinRtWaitForAsync(ByRef asyncObj, ByRef errMsg, timeoutMs := 30000)
     asyncInfo := ComObjQuery(asyncObj, "{00000036-0000-0000-C000-000000000046}")
     if (!asyncInfo)
     {
-        errMsg := "Windows Runtime ºñµ¿±â »óÅÂ¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù."
+        errMsg := "Windows Runtime ë¹„ë™ê¸° ìƒíƒœë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
         return false
     }
     start := A_TickCount
@@ -4409,7 +4467,7 @@ SSOK_WinRtWaitForAsync(ByRef asyncObj, ByRef errMsg, timeoutMs := 30000)
         if ((A_TickCount - start) > timeoutMs)
         {
             ObjRelease(asyncInfo)
-            errMsg := "Windows OCR ºñµ¿±â ÀÛ¾÷ÀÌ 30ÃÊ ¾È¿¡ ¿Ï·áµÇÁö ¾Ê¾Ò½À´Ï´Ù."
+            errMsg := "Windows OCR ë¹„ë™ê¸° ì‘ì—…ì´ 30ì´ˆ ì•ˆì— ì™„ë£Œë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤."
             return false
         }
         Sleep, 10
@@ -4419,7 +4477,7 @@ SSOK_WinRtWaitForAsync(ByRef asyncObj, ByRef errMsg, timeoutMs := 30000)
         errorCode := 0
         DllCall(SSOK_WinRtVTable(asyncInfo, 8), "Ptr", asyncInfo, "UInt*", errorCode)
         ObjRelease(asyncInfo)
-        errMsg := "Windows OCR ºñµ¿±â ¿À·ù: " SSOK_HResultHex(errorCode)
+        errMsg := "Windows OCR ë¹„ë™ê¸° ì˜¤ë¥˜: " SSOK_HResultHex(errorCode)
         return false
     }
     ObjRelease(asyncInfo)
@@ -4429,7 +4487,7 @@ SSOK_WinRtWaitForAsync(ByRef asyncObj, ByRef errMsg, timeoutMs := 30000)
     asyncObj := result
     if (hr != 0 || !asyncObj)
     {
-        errMsg := "Windows OCR ºñµ¿±â °á°ú¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := "Windows OCR ë¹„ë™ê¸° ê²°ê³¼ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     return true
@@ -4451,7 +4509,7 @@ SSOK_WinRtCreateClass(className, iid, ByRef classPtr, ByRef errMsg)
     SSOK_WinRtDeleteHString(hString)
     if (hr != 0 || !classPtr)
     {
-        errMsg := className " È°¼ºÈ­ ÆÑÅÍ¸®¸¦ ¸¸µéÁö ¸øÇß½À´Ï´Ù. HRESULT: " SSOK_HResultHex(hr)
+        errMsg := className " í™œì„±í™” íŒ©í„°ë¦¬ë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. HRESULT: " SSOK_HResultHex(hr)
         return false
     }
     return true
@@ -4463,7 +4521,7 @@ SSOK_WinRtCreateHString(text, ByRef hString, ByRef errMsg)
     hr := DllCall("Combase.dll\WindowsCreateString", "WStr", text, "UInt", StrLen(text), "Ptr*", hString, "UInt")
     if (hr != 0 || !hString)
     {
-        errMsg := "Windows Runtime ¹®ÀÚ¿­ »ı¼º ½ÇÆĞ: " SSOK_HResultHex(hr)
+        errMsg := "Windows Runtime ë¬¸ìì—´ ìƒì„± ì‹¤íŒ¨: " SSOK_HResultHex(hr)
         return false
     }
     return true
@@ -4504,7 +4562,7 @@ SSOK_WinRtGuidFromString(iid, ByRef guid, ByRef errMsg)
     hr := DllCall("ole32\CLSIDFromString", "WStr", iid, "Ptr", &guid, "UInt")
     if (hr != 0)
     {
-        errMsg := "GUID º¯È¯ ½ÇÆĞ: " iid " / " SSOK_HResultHex(hr)
+        errMsg := "GUID ë³€í™˜ ì‹¤íŒ¨: " iid " / " SSOK_HResultHex(hr)
         return false
     }
     return true
@@ -4548,7 +4606,7 @@ SSOK_AutoMaskFindNameRuns(words, ByRef rects, ByRef seen, labeled := false)
     {
         first := words[i]
         text := SSOK_CompactLabelText(first.Text)
-        if (!RegExMatch(text, "^[°¡-ÆR]{1,4}$") || SSOK_IsNameLabel(text))
+        if (!RegExMatch(text, "^[ê°€-í£]{1,4}$") || SSOK_IsNameLabel(text))
         {
             i++
             continue
@@ -4559,7 +4617,7 @@ SSOK_AutoMaskFindNameRuns(words, ByRef rects, ByRef seen, labeled := false)
         {
             next := words[j], prev := items[items.Length()]
             nextText := SSOK_CompactLabelText(next.Text)
-            if (!RegExMatch(nextText, "^[°¡-ÆR]{1,2}$") || StrLen(text . nextText) > 4
+            if (!RegExMatch(nextText, "^[ê°€-í£]{1,2}$") || StrLen(text . nextText) > 4
                 || next.X - prev.R > Max(first.H, next.H)*0.85 || next.X < prev.R - 2
                 || Abs(next.C-first.C) > first.H*0.45)
                 break
@@ -4683,7 +4741,7 @@ SSOK_AutoMaskFindPrivacyRectsInWords(words, ByRef rects, ByRef seen)
                 }
             }
             labelNameText := SSOK_CompactLabelText(packedRaw)
-            if (RegExMatch(labelNameText, "^(¼º¸í|¼ºÇÔ|ÀÌ¸§|´ã´çÀÚ|½ÅÃ»ÀÎ|¹Î¿øÀÎ|ÇĞ»ı¸í|ÇĞ»ıÀÌ¸§|±³»ç¸í|º¸È£ÀÚ|º¸È£ÀÚ¸í|ÀÛ¼ºÀÚ|¼ö·ÉÀÎ|ÇĞºÎ¸ğ|´ãÀÓ)([°¡-ÆR]{2,4})$"))
+            if (RegExMatch(labelNameText, "^(ì„±ëª…|ì„±í•¨|ì´ë¦„|ë‹´ë‹¹ì|ì‹ ì²­ì¸|ë¯¼ì›ì¸|í•™ìƒëª…|í•™ìƒì´ë¦„|êµì‚¬ëª…|ë³´í˜¸ì|ë³´í˜¸ìëª…|ì‘ì„±ì|ìˆ˜ë ¹ì¸|í•™ë¶€ëª¨|ë‹´ì„)([ê°€-í£]{2,4})$"))
             {
                 lastItem := items[items.Length()]
                 if (SSOK_IsKoreanNameCandidate(lastItem.Text))
@@ -4896,7 +4954,7 @@ SSOK_AutoMaskAddEmailMaskRect(items, ByRef rects, ByRef seen)
 {
     for _, item in items
     {
-        text := StrReplace(item.Text, "£À", "@")
+        text := StrReplace(item.Text, "ï¼ ", "@")
         at := InStr(text, "@")
         if (at > 1)
         {
@@ -4947,7 +5005,7 @@ SSOK_ArraySlice(arr, start, count)
 
 SSOK_CompactLabelText(text)
 {
-    return RegExReplace(text, "[\s:£º,£¬\.\(\)\[\]{}<>]", "")
+    return RegExReplace(text, "[\s:ï¼š,ï¼Œ\.\(\)\[\]{}<>]", "")
 }
 
 SSOK_NormalizeOcrDigitText(text)
@@ -4968,15 +5026,15 @@ SSOK_CompactNumberText(text)
 SSOK_NormalizeEmailText(text)
 {
     text := RegExReplace(text, "\s", "")
-    text := StrReplace(text, "£À", "@")
-    text := RegExReplace(text, "i)(£¨at£©|\(at\)|\[at\])", "@")
+    text := StrReplace(text, "ï¼ ", "@")
+    text := RegExReplace(text, "i)(ï¼ˆatï¼‰|\(at\)|\[at\])", "@")
     return text
 }
 
 SSOK_IsNameLabel(text)
 {
     text := SSOK_CompactLabelText(text)
-    return RegExMatch(text, "^(¼º¸í|¼ºÇÔ|ÀÌ¸§|´ã´çÀÚ|½ÅÃ»ÀÎ|¹Î¿øÀÎ|ÇĞ»ı¸í|ÇĞ»ıÀÌ¸§|±³»ç¸í|º¸È£ÀÚ|º¸È£ÀÚ¸í|ÀÛ¼ºÀÚ|¼ö·ÉÀÎ|ÇĞºÎ¸ğ|´ãÀÓ)$")
+    return RegExMatch(text, "^(ì„±ëª…|ì„±í•¨|ì´ë¦„|ë‹´ë‹¹ì|ì‹ ì²­ì¸|ë¯¼ì›ì¸|í•™ìƒëª…|í•™ìƒì´ë¦„|êµì‚¬ëª…|ë³´í˜¸ì|ë³´í˜¸ìëª…|ì‘ì„±ì|ìˆ˜ë ¹ì¸|í•™ë¶€ëª¨|ë‹´ì„)$")
 }
 
 SSOK_IsKoreanNameCandidate(text)
@@ -4984,40 +5042,40 @@ SSOK_IsKoreanNameCandidate(text)
     text := SSOK_CompactLabelText(text)
     if (SSOK_IsNameLabel(text) || SSOK_IsPhoneLabel(text) || SSOK_IsAddressLabel(text) || SSOK_IsRrnLabel(text) || SSOK_IsEmailLabel(text))
         return false
-    if (RegExMatch(text, "^(ÇĞ±³|ÇĞ³â|¹İ|¹øÈ£|Á÷À§|Á÷±Ş|ºÎ¼­|¼Ò¼Ó|¿¬¶ôÃ³|½ÅÃ»¼­|µ¿ÀÇ¼­|È®ÀÎ|¼­¸í|³¯ÀÎ|´ã´ç|±³»ç|ÇĞ»ı|ÇàÁ¤½Ç|±³À°Ã»)$"))
+    if (RegExMatch(text, "^(í•™êµ|í•™ë…„|ë°˜|ë²ˆí˜¸|ì§ìœ„|ì§ê¸‰|ë¶€ì„œ|ì†Œì†|ì—°ë½ì²˜|ì‹ ì²­ì„œ|ë™ì˜ì„œ|í™•ì¸|ì„œëª…|ë‚ ì¸|ë‹´ë‹¹|êµì‚¬|í•™ìƒ|í–‰ì •ì‹¤|êµìœ¡ì²­)$"))
         return false
-    return RegExMatch(text, "^[°¡-ÆR]{2,4}$")
+    return RegExMatch(text, "^[ê°€-í£]{2,4}$")
 }
 
 SSOK_IsPhoneLabel(text)
 {
     text := SSOK_CompactLabelText(text)
-    return RegExMatch(text, "i)^(ÀüÈ­|ÀüÈ­¹øÈ£|¿¬¶ôÃ³|ÈŞ´ëÀüÈ­|ÈŞ´ëÆù|ÇÚµåÆù|ÈŞ´ëÆù¹øÈ£|ÇÚµåÆù¹øÈ£|ÆÑ½º|Fax|FAX|Tel|TEL|HP|Mobile)$")
+    return RegExMatch(text, "i)^(ì „í™”|ì „í™”ë²ˆí˜¸|ì—°ë½ì²˜|íœ´ëŒ€ì „í™”|íœ´ëŒ€í°|í•¸ë“œí°|íœ´ëŒ€í°ë²ˆí˜¸|í•¸ë“œí°ë²ˆí˜¸|íŒ©ìŠ¤|Fax|FAX|Tel|TEL|HP|Mobile)$")
 }
 
 SSOK_IsEmailLabel(text)
 {
     text := SSOK_CompactLabelText(text)
-    return RegExMatch(text, "i)^(ÀÌ¸ŞÀÏ|¸ŞÀÏ|ÀüÀÚ¸ŞÀÏ|ÀüÀÚ¿ìÆí|Email|EMAIL|E-mail|e-mail)$")
+    return RegExMatch(text, "i)^(ì´ë©”ì¼|ë©”ì¼|ì „ìë©”ì¼|ì „ììš°í¸|Email|EMAIL|E-mail|e-mail)$")
 }
 
 SSOK_IsRrnLabel(text)
 {
     text := SSOK_CompactLabelText(text)
-    return RegExMatch(text, "^(ÁÖ¹Îµî·Ï¹øÈ£|ÁÖ¹Î¹øÈ£|»ı³â¿ùÀÏ|»ı³â¿ùÀÏ¹øÈ£|µî·Ï¹øÈ£|°³ÀÎ¹øÈ£)$")
+    return RegExMatch(text, "^(ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸|ì£¼ë¯¼ë²ˆí˜¸|ìƒë…„ì›”ì¼|ìƒë…„ì›”ì¼ë²ˆí˜¸|ë“±ë¡ë²ˆí˜¸|ê°œì¸ë²ˆí˜¸)$")
 }
 
 SSOK_IsAddressLabel(text)
 {
     text := SSOK_CompactLabelText(text)
-    return RegExMatch(text, "^(ÁÖ¼Ò|ÀÚÅÃÁÖ¼Ò|°ÅÁÖÁö|¼ÒÀçÁö|µµ·Î¸íÁÖ¼Ò)$")
+    return RegExMatch(text, "^(ì£¼ì†Œ|ìíƒì£¼ì†Œ|ê±°ì£¼ì§€|ì†Œì¬ì§€|ë„ë¡œëª…ì£¼ì†Œ)$")
 }
 SSOK_ExtractTextFromCapture(mode := "text")
 {
     global SSOK_LastCaptureFile
     if (SSOK_LastCaptureFile = "" || !FileExist(SSOK_LastCaptureFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ¸ÕÀú Ä¸Ã³¸¦ ½ÇÇàÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ë¨¼ì € ìº¡ì²˜ë¥¼ ì‹¤í–‰í•´ ì£¼ì„¸ìš”.
         return
     }
 
@@ -5026,49 +5084,60 @@ SSOK_ExtractTextFromCapture(mode := "text")
         ocrImageFile := SSOK_LastCaptureFile
     if (!FileExist(ocrImageFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, OCR ´ë»ó ÀÌ¹ÌÁö ÆÄÀÏÀ» Ã£Áö ¸øÇß½À´Ï´Ù.`n´Ù½Ã Ä¸Ã³ÇÑ µÚ ½ÃµµÇØ ÁÖ¼¼¿ä.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, OCR ëŒ€ìƒ ì´ë¯¸ì§€ íŒŒì¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`në‹¤ì‹œ ìº¡ì²˜í•œ ë’¤ ì‹œë„í•´ ì£¼ì„¸ìš”.
         return
     }
 
     cleanupOcrImage := (ocrImageFile != SSOK_LastCaptureFile)
     directOcrErr := ""
-    if (!SSOK_WinRtOcrImageToText(ocrImageFile, mode, directOcrText, directOcrErr))
+    ocrMode := mode = "expense" ? "table" : (mode = "table" ? "table" : "text")
+    if (!SSOK_WinRtOcrImageToText(ocrImageFile, ocrMode, directOcrText, directOcrErr))
     {
         if (cleanupOcrImage)
             FileDelete, %ocrImageFile%
-        titleText := (mode = "table") ? "Ç¥ ÃßÃâ" : "ÅØ½ºÆ® ÃßÃâ"
-        msg := titleText "¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n¿ÜºÎ ÇÁ·Î¼¼½º fallback ¾øÀÌ AHK DllCall WinRT OCR¸¸ »ç¿ëÇß½À´Ï´Ù."
+        titleText := (mode = "table") ? "í‘œ ì¶”ì¶œ" : "í…ìŠ¤íŠ¸ ì¶”ì¶œ"
+        msg := titleText "ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`nì™¸ë¶€ í”„ë¡œì„¸ìŠ¤ fallback ì—†ì´ AHK DllCall WinRT OCRë§Œ ì‚¬ìš©í–ˆìŠµë‹ˆë‹¤."
         if (directOcrErr != "")
-            msg .= "`n`n¿À·ù ³»¿ë: " directOcrErr
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, %msg%
+            msg .= "`n`nì˜¤ë¥˜ ë‚´ìš©: " directOcrErr
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, %msg%
         return
     }
 
     if (cleanupOcrImage)
         FileDelete, %ocrImageFile%
+    if (mode = "expense" || mode = "summary" || mode = "draft")
+    {
+        if (Trim(directOcrText, " `t`r`n") = "" || InStr(directOcrText, "__SSOK_OCR_ERROR__") = 1)
+        {
+            MsgBox, 48, SSOK, ê¸€ìë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ê¸€ìê°€ ì„ ëª…í•˜ê²Œ ë³´ì´ë„ë¡ ë‹¤ì‹œ ìº¡ì²˜í•´ ì£¼ì„¸ìš”.
+            return
+        }
+        SSOK_CaptureReview(mode, mode = "expense" ? SSOK_FormatOcrTable(directOcrText) : SSOK_FormatOcrText(directOcrText))
+        return
+    }
     SSOK_FinishExtractedOcrText(directOcrText, mode)
 }
 SSOK_FormatOcrText(text)
 {
-    ; OCR °á°ú¸¦ »ç¶÷ÀÌ ºÙ¿©³Ö±â ÆíÇÏ°Ô ÁÙ/´Ü¶ô Áß½ÉÀ¸·Î °¡º±°Ô Á¤¸®ÇÕ´Ï´Ù.
-    ; ÀÎ½Ä ±ÛÀÚ¸¦ »õ·Î ÃßÁ¤ÇÏÁö ¾Ê°í, ÁÙ¹Ù²Ş¡¤°ø¹é¡¤¹øÈ£ ¾Õ ÁÙ³ª´®¸¸ º¸Á¤ÇÕ´Ï´Ù.
+    ; OCR ê²°ê³¼ë¥¼ ì‚¬ëŒì´ ë¶™ì—¬ë„£ê¸° í¸í•˜ê²Œ ì¤„/ë‹¨ë½ ì¤‘ì‹¬ìœ¼ë¡œ ê°€ë³ê²Œ ì •ë¦¬í•©ë‹ˆë‹¤.
+    ; ì¸ì‹ ê¸€ìë¥¼ ìƒˆë¡œ ì¶”ì •í•˜ì§€ ì•Šê³ , ì¤„ë°”ê¿ˆÂ·ê³µë°±Â·ë²ˆí˜¸ ì• ì¤„ë‚˜ëˆ”ë§Œ ë³´ì •í•©ë‹ˆë‹¤.
     text := StrReplace(text, "`r`n", "`n")
     text := StrReplace(text, "`r", "`n")
     text := StrReplace(text, Chr(160), " ")
     text := RegExReplace(text, "[ \t]+", " ")
     text := RegExReplace(text, "\s+([,.!?;:])", "$1")
-    text := RegExReplace(text, "([¡¸¡º\(\[])\s+", "$1")
-    text := RegExReplace(text, "\s+([¡¹¡»\)\]])", "$1")
+    text := RegExReplace(text, "([ã€Œã€\(\[])\s+", "$1")
+    text := RegExReplace(text, "\s+([ã€ã€\)\]])", "$1")
 
-    ; ÇÑ ÁÙ·Î ºÙ¾î ³ª¿Â ÇàÁ¤¹®¼­Çü OCR °á°ú¸¦ ¹øÈ£/Ç×¸ñ ¾Õ¿¡¼­ ÁÙ¹Ù²ŞÇÕ´Ï´Ù.
+    ; í•œ ì¤„ë¡œ ë¶™ì–´ ë‚˜ì˜¨ í–‰ì •ë¬¸ì„œí˜• OCR ê²°ê³¼ë¥¼ ë²ˆí˜¸/í•­ëª© ì•ì—ì„œ ì¤„ë°”ê¿ˆí•©ë‹ˆë‹¤.
     text := RegExReplace(text, "([^\n])\s+([0-9]{1,2}\.\s*)", "$1`n$2")
-    text := RegExReplace(text, "([^\n])\s+([°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ]\.\s*)", "$1`n$2")
+    text := RegExReplace(text, "([^\n])\s+([ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜]\.\s*)", "$1`n$2")
     text := RegExReplace(text, "([^\n])\s+([0-9]{1,2}\)\s*)", "$1`n$2")
-    text := RegExReplace(text, "([^\n])\s+([°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ]\)\s*)", "$1`n$2")
+    text := RegExReplace(text, "([^\n])\s+([ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜]\)\s*)", "$1`n$2")
     text := RegExReplace(text, "([^\n])\s+(-\s+)", "$1`n$2")
-    text := RegExReplace(text, "([^\n])\s+(ºÙÀÓ\s*)", "$1`n`n$2")
-    text := RegExReplace(text, "([^\n])\s+(³¡\.)", "$1`n$2")
-    text := RegExReplace(text, "([^\n])\s+(°ü·Ã:|¸ñÀû:|ÀÏ½Ã:|Àå¼Ò:|´ë»ó:|³»¿ë:|¹æ¹ı:|±İ¾×:|¿¹»ê:|»êÃâ³»¿ª:)", "$1`n$2")
+    text := RegExReplace(text, "([^\n])\s+(ë¶™ì„\s*)", "$1`n`n$2")
+    text := RegExReplace(text, "([^\n])\s+(ë\.)", "$1`n$2")
+    text := RegExReplace(text, "([^\n])\s+(ê´€ë ¨:|ëª©ì :|ì¼ì‹œ:|ì¥ì†Œ:|ëŒ€ìƒ:|ë‚´ìš©:|ë°©ë²•:|ê¸ˆì•¡:|ì˜ˆì‚°:|ì‚°ì¶œë‚´ì—­:)", "$1`n$2")
 
     out := ""
     prevBlank := false
@@ -5077,10 +5146,10 @@ SSOK_FormatOcrText(text)
         line := Trim(A_LoopField, " `t")
         line := RegExReplace(line, "[ \t]+", " ")
         line := RegExReplace(line, "^([0-9]{1,2})\s+\.", "$1.")
-        line := RegExReplace(line, "^([°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ])\s+\.", "$1.")
+        line := RegExReplace(line, "^([ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜])\s+\.", "$1.")
         line := RegExReplace(line, "^([0-9]{1,2})\s+\)", "$1)")
-        line := RegExReplace(line, "^([°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ])\s+\)", "$1)")
-        line := RegExReplace(line, "^([0-9]{1,2}\.|[°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ]\.|[0-9]{1,2}\)|[°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ]\))\s*", "$1 ")
+        line := RegExReplace(line, "^([ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜])\s+\)", "$1)")
+        line := RegExReplace(line, "^([0-9]{1,2}\.|[ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜]\.|[0-9]{1,2}\)|[ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜]\))\s*", "$1 ")
         line := RegExReplace(line, "^-\s*", "- ")
 
         if (line = "")
@@ -5093,10 +5162,10 @@ SSOK_FormatOcrText(text)
             continue
         }
 
-        ; ¾ÆÁÖ ±æ°Ô ÇÑ ÁÙ·Î ºÙÀº °æ¿ì¿¡´Â ÁÖ¿ä Ç×¸ñ ¾Õ¿¡¼­ ÇÑ ¹ø ´õ ÁÙÀ» ³ª´¯´Ï´Ù.
+        ; ì•„ì£¼ ê¸¸ê²Œ í•œ ì¤„ë¡œ ë¶™ì€ ê²½ìš°ì—ëŠ” ì£¼ìš” í•­ëª© ì•ì—ì„œ í•œ ë²ˆ ë” ì¤„ì„ ë‚˜ëˆ•ë‹ˆë‹¤.
         if (StrLen(line) > 90)
         {
-            line := RegExReplace(line, "\s+(?=(°ü·Ã:|¸ñÀû:|ÀÏ½Ã:|Àå¼Ò:|´ë»ó:|³»¿ë:|¹æ¹ı:|±İ¾×:|¿¹»ê:|»êÃâ³»¿ª:|ºÙÀÓ|[0-9]{1,2}\.|[°¡³ª´Ù¶ó¸¶¹Ù»ç¾ÆÀÚÂ÷Ä«Å¸ÆÄÇÏ]\.))", "`r`n")
+            line := RegExReplace(line, "\s+(?=(ê´€ë ¨:|ëª©ì :|ì¼ì‹œ:|ì¥ì†Œ:|ëŒ€ìƒ:|ë‚´ìš©:|ë°©ë²•:|ê¸ˆì•¡:|ì˜ˆì‚°:|ì‚°ì¶œë‚´ì—­:|ë¶™ì„|[0-9]{1,2}\.|[ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´íƒ€íŒŒí•˜]\.))", "`r`n")
         }
 
         if (out != "" && SubStr(out, 0) != "`n")
@@ -5130,9 +5199,9 @@ SSOK_FormatOcrTable(text)
 
 
 ; ------------------------------------------------------------
-; AHK ÀÚÃ¼ GUI + GDI+ ÅëÇÕ Ä¸Ã³ ÆíÁı±â
-; - ¹øÈ£, ³×¸ğ ¹Ú½º, È­»ìÇ¥, ±Û»óÀÚ, °­Á¶, ¸ğÀÚÀÌÅ©¸¦ ±×¸²ÆÇ ¾øÀÌ Ã³¸®ÇÕ´Ï´Ù.
-; - Å¬¸¯ ÁÂÇ¥´Â AHK Picture ÄÁÆ®·Ñ ³»ºÎ ÁÂÇ¥¸¦ »ç¿ëÇÏ¹Ç·Î ±×¸²ÆÇ ¸®º»/¹èÀ²/½ºÅ©·Ñ ¿µÇâÀ» ¹ŞÁö ¾Ê½À´Ï´Ù.
+; AHK ìì²´ GUI + GDI+ í†µí•© ìº¡ì²˜ í¸ì§‘ê¸°
+; - ë²ˆí˜¸, ë„¤ëª¨ ë°•ìŠ¤, í™”ì‚´í‘œ, ê¸€ìƒì, ê°•ì¡°, ëª¨ìì´í¬ë¥¼ ê·¸ë¦¼íŒ ì—†ì´ ì²˜ë¦¬í•©ë‹ˆë‹¤.
+; - í´ë¦­ ì¢Œí‘œëŠ” AHK Picture ì»¨íŠ¸ë¡¤ ë‚´ë¶€ ì¢Œí‘œë¥¼ ì‚¬ìš©í•˜ë¯€ë¡œ ê·¸ë¦¼íŒ ë¦¬ë³¸/ë°°ìœ¨/ìŠ¤í¬ë¡¤ ì˜í–¥ì„ ë°›ì§€ ì•ŠìŠµë‹ˆë‹¤.
 ; ------------------------------------------------------------
 SSOK_GetStampEditorMaxSize(ByRef maxW, ByRef maxH)
 {
@@ -5154,12 +5223,12 @@ SSOK_GetStampEditorMaxSize(ByRef maxW, ByRef maxH)
     if (SSOK_GetMonitorBoundsFromPoint(mx, my, monLeft, monTop, monRight, monBottom))
     {
         maxW := (monRight - monLeft) - 120
-        maxH := (monBottom - monTop) - 180
+        maxH := (monBottom - monTop) - 220
     }
     else
     {
     maxW := A_ScreenWidth - 120
-        maxH := A_ScreenHeight - 180
+        maxH := A_ScreenHeight - 220
     }
     if (maxW < 500)
         maxW := 500
@@ -5176,7 +5245,7 @@ SSOK_OpenNumberStampEditor()
     global SSOK_StampMainColor, SSOK_StampSizeLevel, SSOK_StampNumberColor, SSOK_StampRectColor, SSOK_StampArrowColor, SSOK_StampHighlightColor, SSOK_StampHighlightSize, SSOK_StampMosaicBlock
     global SSOK_StampTextEditHwnd, SSOK_StampInlineText, SSOK_StampTextEditing, SSOK_StampTextInput, SSOK_StampTextInputHwnd, SSOK_StampEmojiName
     global SSOK_StampColorHwnd, SSOK_StampSizeHwnd, SSOK_StampEmojiHwnd, SSOK_StampPendingDropdownHwnd
-    global SSOK_StampToolRectBtn, SSOK_StampToolHighlightBtn, SSOK_StampToolArrowBtn, SSOK_StampToolTextBtn, SSOK_StampToolNumberBtn, SSOK_StampToolEmojiBtn, SSOK_StampToolMosaicBtn, SSOK_StampToolBorderBtn, SSOK_StampToolAutoMaskBtn
+    global SSOK_StampToolRectBtn, SSOK_StampToolHighlightBtn, SSOK_StampToolArrowBtn, SSOK_StampToolTextBtn, SSOK_StampToolNumberBtn, SSOK_StampToolEmojiBtn, SSOK_StampToolMosaicBtn, SSOK_StampToolCropBtn, SSOK_StampToolBorderBtn, SSOK_StampToolAutoMaskBtn
     global SSOK_StampUndoStack
     global SSOK_StampPreviewLineT, SSOK_StampPreviewLineB, SSOK_StampPreviewLineL, SSOK_StampPreviewLineR, SSOK_StampPreviewDot
     global SSOK_StampPreviewSeg1, SSOK_StampPreviewSeg2, SSOK_StampPreviewSeg3, SSOK_StampPreviewSeg4, SSOK_StampPreviewSeg5, SSOK_StampPreviewSeg6, SSOK_StampPreviewSeg7, SSOK_StampPreviewSeg8
@@ -5194,12 +5263,13 @@ SSOK_OpenNumberStampEditor()
     pBitmap := SSOK_LoadBitmapForStampEditor(sourceFile)
     if (!pBitmap)
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÆíÁıÇÒ Ä¸Ã³ ÀÌ¹ÌÁö¸¦ °¡Á®¿ÀÁö ¸øÇß½À´Ï´Ù.`nÄ¸Ã³ ÈÄ ´Ù½Ã ½ÇÇàÇØÁÖ¼¼¿ä.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, í¸ì§‘í•  ìº¡ì²˜ ì´ë¯¸ì§€ë¥¼ ê°€ì ¸ì˜¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.`nìº¡ì²˜ í›„ ë‹¤ì‹œ ì‹¤í–‰í•´ì£¼ì„¸ìš”.
         return false
     }
 
     SSOK_DisposeStampBitmap()
     SSOK_StampBitmap := pBitmap
+    SSOK_StampFrame := ""
     SSOK_StampSourceFile := sourceFile
     SSOK_StampRememberTempFile(sourceFile)
     SSOK_StampDirty := false
@@ -5207,19 +5277,19 @@ SSOK_OpenNumberStampEditor()
     SSOK_StampDragging := false
     SSOK_StampDragStartX := 0
     SSOK_StampDragStartY := 0
-    ; ÆíÁı±â¿¡ Ã³À½ µé¾î°¡¸é ¹øÈ£ ½ºÅÆÇÁ°¡ ¾Æ´Ï¶ó ³×¸ğ ¹Ú½º°¡ ¸ÕÀú ¼±ÅÃµÇµµ·Ï °íÁ¤ÇÕ´Ï´Ù.
+    ; í¸ì§‘ê¸°ì— ì²˜ìŒ ë“¤ì–´ê°€ë©´ ë²ˆí˜¸ ìŠ¤íƒ¬í”„ê°€ ì•„ë‹ˆë¼ ë„¤ëª¨ ë°•ìŠ¤ê°€ ë¨¼ì € ì„ íƒë˜ë„ë¡ ê³ ì •í•©ë‹ˆë‹¤.
     SSOK_StampTool := "rect"
 
     Gdip_GetImageDimensions(SSOK_StampBitmap, SSOK_StampImageW, SSOK_StampImageH)
     if (SSOK_StampImageW < 1 || SSOK_StampImageH < 1)
     {
         SSOK_DisposeStampBitmap()
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀÌ¹ÌÁö Å©±â¸¦ È®ÀÎÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì´ë¯¸ì§€ í¬ê¸°ë¥¼ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
-    ; Å« È­¸é Ä¸Ã³µµ Âî±×·¯Á® º¸ÀÌÁö ¾Êµµ·Ï ½ÇÁ¦ ÀÌ¹ÌÁö´Â ¿øº» ÇØ»óµµ·Î º¸Á¸ÇÏ°í,
-    ; ÆíÁı±â¿¡´Â È­¸é¿¡ ¸ÂÃá °íÇ°Áú Ãà¼Ò ¹Ì¸®º¸±â¸¸ Ç¥½ÃÇÕ´Ï´Ù.
+    ; í° í™”ë©´ ìº¡ì²˜ë„ ì°Œê·¸ëŸ¬ì ¸ ë³´ì´ì§€ ì•Šë„ë¡ ì‹¤ì œ ì´ë¯¸ì§€ëŠ” ì›ë³¸ í•´ìƒë„ë¡œ ë³´ì¡´í•˜ê³ ,
+    ; í¸ì§‘ê¸°ì—ëŠ” í™”ë©´ì— ë§ì¶˜ ê³ í’ˆì§ˆ ì¶•ì†Œ ë¯¸ë¦¬ë³´ê¸°ë§Œ í‘œì‹œí•©ë‹ˆë‹¤.
     SSOK_GetStampEditorMaxSize(maxW, maxH)
 
     scaleW := maxW / SSOK_StampImageW
@@ -5239,7 +5309,7 @@ SSOK_OpenNumberStampEditor()
     if (!SSOK_StampRefreshPreview())
     {
         SSOK_DisposeStampBitmap()
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÆíÁı ¹Ì¸®º¸±â¸¦ ¸¸µéÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, í¸ì§‘ ë¯¸ë¦¬ë³´ê¸°ë¥¼ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
@@ -5248,64 +5318,110 @@ SSOK_OpenNumberStampEditor()
     SSOK_StampEmojiHwnd := ""
     SSOK_StampPendingDropdownHwnd := ""
     Gui, Stamp:Destroy
-    Gui, Stamp:New, +HwndSSOK_StampGuiHwnd +Resize +E0x1, SSOK ½ºÅ©¸° Ä¸Ã³ ÆíÁı±â
+    Gui, Stamp:New, +HwndSSOK_StampGuiHwnd +Resize +E0x1, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°
     Gui, Stamp:+OwnDialogs
-    Gui, Stamp:Color, F2F5F1
+    Gui, Stamp:Color, F6F8FB, FFFFFF
     Gui, Stamp:Margin, 10, 10
-    Gui, Stamp:Font, s9, ¸¼Àº °íµñ
+    Gui, Stamp:Font, s9, ë§‘ì€ ê³ ë”•
     infoW := SSOK_StampDisplayW
     if (infoW < 1040)
         infoW := 1040
     SSOK_StampInfoW := infoW
 
-    ; »ó´Ü ¼³¸í ¹®±¸´Â ¼û±â°í, ¼±ÅÃµÈ µµ±¸´Â ¹öÆ° ÀÚÃ¼¸¦ °­Á¶ Ç¥½ÃÇÕ´Ï´Ù.
-    Gui, Stamp:Font, s8, ¸¼Àº °íµñ
+    ; ìƒë‹¨ ì„¤ëª… ë¬¸êµ¬ëŠ” ìˆ¨ê¸°ê³ , ì„ íƒëœ ë„êµ¬ëŠ” ë²„íŠ¼ ìì²´ë¥¼ ê°•ì¡° í‘œì‹œí•©ë‹ˆë‹¤.
+    Gui, Stamp:Font, s8, ë§‘ì€ ê³ ë”•
     Gui, Stamp:Add, Text, x0 y0 w1 h1 Hidden vSSOK_StampInfoText,
 
-    ; 1ÁÙ: µµ±¸ ¸Ş´º + ¹®±¸ ÀÔ·Â + ÀÌ¸ğÆ¼ÄÜ ¼±ÅÃ
-    Gui, Stamp:Font, s9 Bold, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Text, xm ym w64 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolRectBtn gSSOK_StampToolRect, ¹Ú½º
-    Gui, Stamp:Add, Text, x+5 yp w74 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolHighlightBtn gSSOK_StampToolHighlight, Çü±¤Ææ
-    Gui, Stamp:Add, Text, x+5 yp w64 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolArrowBtn gSSOK_StampToolArrow, È­»ìÇ¥
-    Gui, Stamp:Add, Text, x+5 yp w70 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolTextBtn gSSOK_StampToolText, ±Û¾²±â
-    Gui, Stamp:Font, s9, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Edit, x+4 yp+3 w160 h24 vSSOK_StampTextInput HwndSSOK_StampTextInputHwnd, %SSOK_StampTextInput%
-    Gui, Stamp:Font, s9 Bold, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Text, x+5 yp-3 w86 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolNumberBtn gSSOK_StampToolNumber, ¹øÈ£½ºÅÆÇÁ
-    Gui, Stamp:Add, Text, x+5 yp w72 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolEmojiBtn gSSOK_StampToolEmoji, ÀÌ¸ğÆ¼ÄÜ
-    Gui, Stamp:Font, s9, ¸¼Àº °íµñ
-    Gui, Stamp:Add, DropDownList, x+4 yp+3 w110 vSSOK_StampEmojiName HwndSSOK_StampEmojiHwnd gSSOK_StampOptionsChanged, Ã¼Å©|¿¢½º|°æ°í|º°|ÇÉ|Àü±¸|¸»Ç³¼±|ÇÏÆ®|´À³¦Ç¥|¹°À½Ç¥|½º¸¶ÀÏ|¿ôÀ½|¿ì¿ï|´«¹°|È­³²|¾öÁö
+    ; íˆ´ë°” ì¹´ë“œ ë°°ê²½ (+Disabledë¡œ ë§ˆìš°ìŠ¤ í´ë¦­ì„ ì „í˜€ ê°€ë¡œì±„ì§€ ì•Šë„ë¡ ì²˜ë¦¬)
+    toolbarW := infoW
+    toolbarWMinus2 := toolbarW - 2
+    divW := toolbarW - 16
+    Gui, Stamp:Add, Progress, x8 y5 w%toolbarW% h72 +Disabled BackgroundD5E0EC cD5E0EC, 100
+    Gui, Stamp:Add, Progress, x9 y6 w%toolbarWMinus2% h70 +Disabled BackgroundFFFFFF cFFFFFF, 100
+    ; 1ì¤„: ë„êµ¬ ë©”ë‰´ + ë¬¸êµ¬ ì…ë ¥ + ì´ëª¨í‹°ì½˜ ì„ íƒ
+    Gui, Stamp:Add, Progress, x802 y10 w106 h30 +Disabled BackgroundE8C89E cE8C89E, 100
+    Gui, Stamp:Add, Progress, x803 y11 w104 h28 +Disabled BackgroundFFF6E8 cFFF6E8, 100
+    Gui, Stamp:Add, Progress, x912 y11 w70 h28 +Disabled BackgroundCBD5E1 cCBD5E1, 100
+    Gui, Stamp:Add, Progress, x913 y12 w68 h26 +Disabled BackgroundF1F5F9 cF1F5F9, 100
+    Gui, Stamp:Add, Progress, x984 y11 w64 h28 +Disabled BackgroundCBD5E1 cCBD5E1, 100
+    Gui, Stamp:Add, Progress, x985 y12 w62 h26 +Disabled BackgroundF1F5F9 cF1F5F9, 100
+
+    Gui, Stamp:Font, s9 Norm, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x10 y10 w54 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolRectBtn gSSOK_StampToolRect, ë°•ìŠ¤
+    Gui, Stamp:Add, Text, x66 y10 w67 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolHighlightBtn gSSOK_StampToolHighlight, í˜•ê´‘íœ
+    Gui, Stamp:Add, Text, x135 y10 w67 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolArrowBtn gSSOK_StampToolArrow, í™”ì‚´í‘œ
+    Gui, Stamp:Add, Text, x204 y10 w67 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolTextBtn gSSOK_StampToolText, ê¸€ì“°ê¸°
+    Gui, Stamp:Add, Edit, x273 y13 w113 h24 vSSOK_StampTextInput HwndSSOK_StampTextInputHwnd, %SSOK_StampTextInput%
+    Gui, Stamp:Add, Text, x388 y10 w89 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolNumberBtn gSSOK_StampToolNumber, ë²ˆí˜¸ìŠ¤íƒ¬í”„
+    Gui, Stamp:Add, Text, x479 y10 w78 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolEmojiBtn gSSOK_StampToolEmoji, ì´ëª¨í‹°ì½˜
+    Gui, Stamp:Add, DropDownList, x559 y13 w81 vSSOK_StampEmojiName HwndSSOK_StampEmojiHwnd gSSOK_StampOptionsChanged, ì²´í¬|ì—‘ìŠ¤|ê²½ê³ |ë³„|í•€|ì „êµ¬|ë§í’ì„ |í•˜íŠ¸|ëŠë‚Œí‘œ|ë¬¼ìŒí‘œ|ìŠ¤ë§ˆì¼|ì›ƒìŒ|ìš°ìš¸|ëˆˆë¬¼|í™”ë‚¨|ì—„ì§€
     GuiControl, Stamp:ChooseString, SSOK_StampEmojiName, %SSOK_StampEmojiName%
-    Gui, Stamp:Font, s9 Bold, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Text, x+5 yp-3 w72 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolMosaicBtn gSSOK_StampToolMosaic, ¸ğÀÚÀÌÅ©
-    Gui, Stamp:Add, Text, x+5 yp w64 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolBorderBtn gSSOK_StampOuterBorder, Å×µÎ¸®
-    Gui, Stamp:Add, Text, x+5 yp w126 h30 Center +0x200 Border BackgroundE2F1C7 c126600 vSSOK_StampToolAutoMaskBtn gSSOK_StampAutoMask, °³ÀÎÁ¤º¸ ÀÚµ¿°¡¸²
+    Gui, Stamp:Add, Text, x642 y10 w62 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolMosaicBtn gSSOK_StampToolMosaic, ëª¨ìì´í¬
+    Gui, Stamp:Add, Text, x706 y10 w44 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolCropBtn gSSOK_StampToolCrop, Crop
+    Gui, Stamp:Add, Text, x752 y10 w48 h30 Center +0x200 BackgroundTrans c334155 vSSOK_StampToolBorderBtn gSSOK_StampOuterBorder, í…Œë‘ë¦¬
+    Gui, Stamp:Font, s9 Bold c9A4F07, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x802 y10 w106 h30 Center +0x200 BackgroundTrans c9A4F07 vSSOK_StampToolAutoMaskBtn gSSOK_StampAutoMask, ê°œì¸ì •ë³´ ìë™ê°€ë¦¼
+    Gui, Stamp:Font, s9 Norm c475569, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x912 y11 w70 h28 Center +0x200 BackgroundTrans gSSOK_StampReduce10, 10`% ì¶•ì†Œ
+    Gui, Stamp:Add, Text, x984 y11 w64 h28 Center +0x200 BackgroundTrans gSSOK_StampUndoLabel, ë˜ëŒë¦¬ê¸°
+    Gui, Stamp:Add, Progress, x16 y42 w%divW% h1 +Disabled BackgroundE6ECF4 cE6ECF4, 100
 
-    ; 2ÁÙ ¿ŞÂÊ: »ö»ó / Å©±â
-    Gui, Stamp:Font, s9, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Text, xm y+8 w42 h24 Center +0x200 BackgroundD6EAF8 c083B58, »ö»ó
-    Gui, Stamp:Add, DropDownList, x+4 yp-1 w82 vSSOK_StampMainColor HwndSSOK_StampColorHwnd gSSOK_StampOptionsChanged, »¡°­|ÆÄ¶û|ÃÊ·Ï|ÁÖÈ²|º¸¶ó|°ËÁ¤|³ë¶û
+    ; 2ì¤„ ê°œë³„ ë²„íŠ¼ ë°°ê²½ (ê°ê° ë¶„ë¦¬ + ëª¨ë‘ +Disabled)
+    ; AI ìš”ì•½ (ë¸”ë£¨) / AI í¸ì§‘ (ì¸ë””ê³ )
+    Gui, Stamp:Add, Progress, x231 y46 w64 h28 +Disabled Background9AC0F5 c9AC0F5, 100
+    Gui, Stamp:Add, Progress, x232 y47 w62 h26 +Disabled BackgroundEBF3FF cEBF3FF, 100
+    Gui, Stamp:Add, Progress, x297 y46 w64 h28 +Disabled BackgroundA5B4FC cA5B4FC, 100
+    Gui, Stamp:Add, Progress, x298 y47 w62 h26 +Disabled BackgroundEEF2FF cEEF2FF, 100
+    ; í…ìŠ¤íŠ¸ ì¶”ì¶œ / í‘œ ì¶”ì¶œ(ì—‘ì…€) / ìœˆë„ìš° OCR (ê°œë³„ ê·¸ë ˆì´)
+    Gui, Stamp:Add, Progress, x370 y46 w80 h28 +Disabled BackgroundCBD5E1 cCBD5E1, 100
+    Gui, Stamp:Add, Progress, x371 y47 w78 h26 +Disabled BackgroundF4F7FA cF4F7FA, 100
+    Gui, Stamp:Add, Progress, x452 y46 w94 h28 +Disabled BackgroundCBD5E1 cCBD5E1, 100
+    Gui, Stamp:Add, Progress, x453 y47 w92 h26 +Disabled BackgroundF4F7FA cF4F7FA, 100
+    Gui, Stamp:Add, Progress, x548 y46 w88 h28 +Disabled BackgroundCBD5E1 cCBD5E1, 100
+    Gui, Stamp:Add, Progress, x549 y47 w86 h26 +Disabled BackgroundF4F7FA cF4F7FA, 100
+    ; ì§€ì¶œí’ˆì˜ ëª©ë¡ ì¶”ì¶œ (ì—ë©”ë„ë“œ) / ê¸°ì•ˆë¬¸ ì‘ì„± (í‹¸-ì‹œì•ˆ)
+    Gui, Stamp:Add, Progress, x645 y46 w132 h28 +Disabled Background86CFB8 c86CFB8, 100
+    Gui, Stamp:Add, Progress, x646 y47 w130 h26 +Disabled BackgroundE7F6F1 cE7F6F1, 100
+    Gui, Stamp:Add, Progress, x779 y46 w85 h28 +Disabled Background84C5D3 c84C5D3, 100
+    Gui, Stamp:Add, Progress, x780 y47 w83 h26 +Disabled BackgroundE6F4F7 cE6F4F7, 100
+    ; ë³µì‚¬ / ì¸ì‡„ / ì €ì¥
+    Gui, Stamp:Add, Progress, x873 y46 w55 h28 +Disabled BackgroundC6D1DE cC6D1DE, 100
+    Gui, Stamp:Add, Progress, x874 y47 w53 h26 +Disabled BackgroundF1F5F9 cF1F5F9, 100
+    Gui, Stamp:Add, Progress, x930 y46 w52 h28 +Disabled BackgroundC6D1DE cC6D1DE, 100
+    Gui, Stamp:Add, Progress, x931 y47 w50 h26 +Disabled BackgroundF1F5F9 cF1F5F9, 100
+    Gui, Stamp:Add, Progress, x984 y46 w52 h28 +Disabled Background1551BA c1551BA, 100
+    Gui, Stamp:Add, Progress, x985 y47 w50 h26 +Disabled Background1D63DC c1D63DC, 100
+
+    Gui, Stamp:Font, s9 Norm c475569, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x12 y48 w34 h24 Center +0x200 BackgroundTrans c64748B, ìƒ‰ìƒ
+    Gui, Stamp:Add, DropDownList, x47 y49 w70 vSSOK_StampMainColor HwndSSOK_StampColorHwnd gSSOK_StampOptionsChanged, ë¹¨ê°•|íŒŒë‘|ì´ˆë¡|ì£¼í™©|ë³´ë¼|ê²€ì •|ë…¸ë‘
     GuiControl, Stamp:ChooseString, SSOK_StampMainColor, %SSOK_StampMainColor%
-    Gui, Stamp:Add, Text, x+12 yp+1 w42 h24 Center +0x200 BackgroundD6EAF8 c083B58, Å©±â
-    Gui, Stamp:Add, DropDownList, x+4 yp-1 w72 vSSOK_StampSizeLevel HwndSSOK_StampSizeHwnd gSSOK_StampOptionsChanged, ÀÛ°Ô|Áß°£|Å©°Ô
+    Gui, Stamp:Add, Text, x119 y48 w34 h24 Center +0x200 BackgroundTrans c64748B, í¬ê¸°
+    Gui, Stamp:Add, DropDownList, x156 y49 w66 vSSOK_StampSizeLevel HwndSSOK_StampSizeHwnd gSSOK_StampOptionsChanged, ì‘ê²Œ|ì¤‘ê°„|í¬ê²Œ
     GuiControl, Stamp:ChooseString, SSOK_StampSizeLevel, %SSOK_StampSizeLevel%
+    Gui, Stamp:Font, s9 Bold c0F52BA, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x231 y46 w64 h28 Center +0x200 BackgroundTrans gSSOK_StampSummary, AI ìš”ì•½
+    Gui, Stamp:Font, s9 Bold c3730A3, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x297 y46 w64 h28 Center +0x200 BackgroundTrans gSSOK_StampPhoto, AI í¸ì§‘
+    Gui, Stamp:Font, s9 Norm c334155, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x370 y46 w80 h28 Center +0x200 BackgroundTrans gSSOK_StampExtractText, í…ìŠ¤íŠ¸ ì¶”ì¶œ
+    Gui, Stamp:Add, Text, x452 y46 w94 h28 Center +0x200 BackgroundTrans gSSOK_StampExtractTable, í‘œ ì¶”ì¶œ(ì—‘ì…€)
+    Gui, Stamp:Add, Text, x548 y46 w88 h28 Center +0x200 BackgroundTrans gSSOK_StampWindowsOcr, ìœˆë„ìš° OCR
+    Gui, Stamp:Font, s9 Bold c0D6E52, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x645 y46 w132 h28 Center +0x200 BackgroundTrans gSSOK_StampExpense, ì§€ì¶œí’ˆì˜ ëª©ë¡ ì¶”ì¶œ
+    Gui, Stamp:Font, s9 Bold c0E5E72, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x779 y46 w85 h28 Center +0x200 BackgroundTrans gSSOK_StampDraft, ê¸°ì•ˆë¬¸ ì‘ì„±
+    Gui, Stamp:Font, s9 Bold c334155, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x873 y46 w55 h28 Center +0x200 BackgroundTrans gSSOK_StampCopyClipboard, ë³µì‚¬
+    Gui, Stamp:Add, Text, x930 y46 w52 h28 Center +0x200 BackgroundTrans gSSOK_StampPrint, ì¸ì‡„
+    Gui, Stamp:Font, s9 Bold cFFFFFF, ë§‘ì€ ê³ ë”•
+    Gui, Stamp:Add, Text, x984 y46 w52 h28 Center +0x200 BackgroundTrans gSSOK_StampSaveJpg, ì €ì¥
 
-    ; 2ÁÙ ¿À¸¥ÂÊ: ½ÇÇà ¹öÆ°
-    actionW := 74 + 5 + 86 + 5 + 78 + 5 + 70 + 5 + 66 + 5 + 86 + 5 + 68
-    actionX := 10 + infoW - actionW
-    Gui, Stamp:Font, s7 Bold, ¸¼Àº °íµñ
-    Gui, Stamp:Add, Text, x%actionX% yp-1 w74 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampExtractText, ÅØ½ºÆ® ÃßÃâ
-    Gui, Stamp:Add, Text, x+5 yp w86 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampExtractTable, Ç¥ ÃßÃâ(¿¢¼¿)
-    Gui, Stamp:Add, Text, x+5 yp w78 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampWindowsOcr, À©µµ¿ìOCR
-    Gui, Stamp:Add, Text, x+5 yp w70 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampReduce10, 10`% ÁÙÀÌ±â
-    Gui, Stamp:Add, Text, x+5 yp w66 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampUndoLabel, µÇµ¹¸®±â
-    Gui, Stamp:Add, Text, x+5 yp w86 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampCopyClipboard, Å¬¸³º¸µå º¹»ç
-    Gui, Stamp:Add, Text, x+5 yp w68 h30 Center +0x200 Border BackgroundE5E5E5 c000000 gSSOK_StampSaveJpg, ÆÄÀÏ ÀúÀå
-    ; ÆíÁı ÀÌ¹ÌÁö°¡ »ó´Ü ¸Ş´º Æøº¸´Ù ÀÛÀ» ¶§ ¿ŞÂÊ¿¡ ºÙÁö ¾Êµµ·Ï °¡¿îµ¥ ¹èÄ¡
+    ; í¸ì§‘ ì´ë¯¸ì§€ê°€ ìƒë‹¨ ë©”ë‰´ í­ë³´ë‹¤ ì‘ì„ ë•Œ ì™¼ìª½ì— ë¶™ì§€ ì•Šë„ë¡ ê°€ìš´ë° ë°°ì¹˜
     picX := 10
     if (infoW > SSOK_StampDisplayW)
         picX := 10 + Floor((infoW - SSOK_StampDisplayW) / 2)
-    Gui, Stamp:Add, Picture, x%picX% y+8 w%SSOK_StampDisplayW% h%SSOK_StampDisplayH% +0x100 vSSOK_StampPic HwndSSOK_StampPicHwnd, %SSOK_StampPreviewFile%
+    Gui, Stamp:Add, Picture, x%picX% y82 w%SSOK_StampDisplayW% h%SSOK_StampDisplayH% +0x100 vSSOK_StampPic HwndSSOK_StampPicHwnd, %SSOK_StampPreviewFile%
     Gui, Stamp:Add, Progress, x0 y0 w1 h1 vSSOK_StampPreviewLineT cFF0000 BackgroundFF0000 Hidden +E0x20, 100
     Gui, Stamp:Add, Progress, x0 y0 w1 h1 vSSOK_StampPreviewLineB cFF0000 BackgroundFF0000 Hidden +E0x20, 100
     Gui, Stamp:Add, Progress, x0 y0 w1 h1 vSSOK_StampPreviewLineL cFF0000 BackgroundFF0000 Hidden +E0x20, 100
@@ -5317,7 +5433,7 @@ SSOK_OpenNumberStampEditor()
     }
     Gui, Stamp:Add, Progress, x0 y0 w8 h8 vSSOK_StampPreviewDot cFF0000 BackgroundFF0000 Hidden +E0x20, 100
     Gui, Stamp:Add, Edit, x%picX% y10 w200 h32 vSSOK_StampInlineText HwndSSOK_StampTextEditHwnd Hidden -Wrap
-    Gui, Stamp:Show, AutoSize Center, SSOK ½ºÅ©¸° Ä¸Ã³ ÆíÁı±â
+    Gui, Stamp:Show, AutoSize Center, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°
     ; A transparent icon prevents Windows from falling back to the AutoHotkey class icon.
     static SSOK_CaptureBlankTitleIcon := 0
     if (!SSOK_CaptureBlankTitleIcon)
@@ -5426,15 +5542,15 @@ SSOK_NormalizeStampOptions()
     global SSOK_StampMainColor, SSOK_StampSizeLevel, SSOK_StampEmojiName, SSOK_StampTextInput
     global SSOK_StampNumberColor, SSOK_StampRectColor, SSOK_StampArrowColor, SSOK_StampHighlightColor, SSOK_StampHighlightSize, SSOK_StampMosaicBlock
     if (!SSOK_IsStampColorName(SSOK_StampMainColor))
-        SSOK_StampMainColor := "»¡°­"
-    if (SSOK_StampSizeLevel != "ÀÛ°Ô" && SSOK_StampSizeLevel != "Áß°£" && SSOK_StampSizeLevel != "Å©°Ô")
-        SSOK_StampSizeLevel := "ÀÛ°Ô"
+        SSOK_StampMainColor := "ë¹¨ê°•"
+    if (SSOK_StampSizeLevel != "ì‘ê²Œ" && SSOK_StampSizeLevel != "ì¤‘ê°„" && SSOK_StampSizeLevel != "í¬ê²Œ")
+        SSOK_StampSizeLevel := "ì¤‘ê°„"
     if (Trim(SSOK_StampTextInput, " `t`r`n") = "")
-        SSOK_StampTextInput := "[±â°ü¸í]"
+        SSOK_StampTextInput := "[ê¸°ê´€ëª…]"
     if (!SSOK_IsStampEmojiName(SSOK_StampEmojiName))
-        SSOK_StampEmojiName := "Ã¼Å©"
+        SSOK_StampEmojiName := "ì²´í¬"
 
-    ; È£È¯¿ë ±âÁ¸ º¯¼öµµ µ¿ÀÏ »ö»ó/±½±â °ªÀ¸·Î µ¿±âÈ­ÇÕ´Ï´Ù.
+    ; í˜¸í™˜ìš© ê¸°ì¡´ ë³€ìˆ˜ë„ ë™ì¼ ìƒ‰ìƒ/êµµê¸° ê°’ìœ¼ë¡œ ë™ê¸°í™”í•©ë‹ˆë‹¤.
     SSOK_StampNumberColor := SSOK_StampMainColor
     SSOK_StampRectColor := SSOK_StampMainColor
     SSOK_StampArrowColor := SSOK_StampMainColor
@@ -5446,12 +5562,12 @@ SSOK_NormalizeStampOptions()
 
 SSOK_IsStampColorName(name)
 {
-    return (name = "»¡°­" || name = "ÆÄ¶û" || name = "ÃÊ·Ï" || name = "ÁÖÈ²" || name = "º¸¶ó" || name = "°ËÁ¤" || name = "³ë¶û")
+    return (name = "ë¹¨ê°•" || name = "íŒŒë‘" || name = "ì´ˆë¡" || name = "ì£¼í™©" || name = "ë³´ë¼" || name = "ê²€ì •" || name = "ë…¸ë‘")
 }
 
 SSOK_IsStampEmojiName(name)
 {
-    return (name = "Ã¼Å©" || name = "¿¢½º" || name = "°æ°í" || name = "º°" || name = "ÇÉ" || name = "Àü±¸" || name = "¸»Ç³¼±" || name = "ÇÏÆ®" || name = "´À³¦Ç¥" || name = "¹°À½Ç¥" || name = "½º¸¶ÀÏ" || name = "¿ôÀ½" || name = "¿ì¿ï" || name = "´«¹°" || name = "È­³²" || name = "¾öÁö")
+    return (name = "ì²´í¬" || name = "ì—‘ìŠ¤" || name = "ê²½ê³ " || name = "ë³„" || name = "í•€" || name = "ì „êµ¬" || name = "ë§í’ì„ " || name = "í•˜íŠ¸" || name = "ëŠë‚Œí‘œ" || name = "ë¬¼ìŒí‘œ" || name = "ìŠ¤ë§ˆì¼" || name = "ì›ƒìŒ" || name = "ìš°ìš¸" || name = "ëˆˆë¬¼" || name = "í™”ë‚¨" || name = "ì—„ì§€")
 }
 
 SSOK_GetStampColorARGB(name := "", alpha := 255)
@@ -5463,17 +5579,17 @@ SSOK_GetStampColorARGB(name := "", alpha := 255)
         alpha := 0
     if (alpha > 255)
         alpha := 255
-    if (name = "ÆÄ¶û")
+    if (name = "íŒŒë‘")
         rgb := 0x1E63FF
-    else if (name = "ÃÊ·Ï")
+    else if (name = "ì´ˆë¡")
         rgb := 0x00A050
-    else if (name = "ÁÖÈ²")
+    else if (name = "ì£¼í™©")
         rgb := 0xFF8C00
-    else if (name = "º¸¶ó")
+    else if (name = "ë³´ë¼")
         rgb := 0x8E44AD
-    else if (name = "°ËÁ¤")
+    else if (name = "ê²€ì •")
         rgb := 0x111111
-    else if (name = "³ë¶û")
+    else if (name = "ë…¸ë‘")
         rgb := 0xFFD400
     else
         rgb := 0xEB0000
@@ -5491,7 +5607,7 @@ SSOK_GetStampTextColorARGB(name := "")
     global SSOK_StampMainColor
     if (name = "")
         name := SSOK_StampMainColor
-    if (name = "³ë¶û")
+    if (name = "ë…¸ë‘")
         return 0xFF000000
     return 0xFFFFFFFF
 }
@@ -5499,26 +5615,26 @@ SSOK_GetStampTextColorARGB(name := "")
 SSOK_GetHighlightColorARGB(name := "")
 {
     global SSOK_StampMainColor
-    ; ¹Ú½º ¹ÛÀº ¼±ÅÃ»ö, ¹Ú½º ¾ÈÀº ¹Ú½º »ö»óÀÇ ´ëºñ»öÀ» »ç¿ëÇÕ´Ï´Ù.
-    ; Çü±¤Ææ ÁøÇÏ±â´Â ÀÌÀü ±âÁØ Åõ¸íµµ(0x66)¸¦ À¯ÁöÇÕ´Ï´Ù.
+    ; ë°•ìŠ¤ ë°–ì€ ì„ íƒìƒ‰, ë°•ìŠ¤ ì•ˆì€ ë°•ìŠ¤ ìƒ‰ìƒì˜ ëŒ€ë¹„ìƒ‰ì„ ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; í˜•ê´‘íœ ì§„í•˜ê¸°ëŠ” ì´ì „ ê¸°ì¤€ íˆ¬ëª…ë„(0x66)ë¥¼ ìœ ì§€í•©ë‹ˆë‹¤.
     if (name = "")
         return SSOK_GetStampColorARGB(SSOK_StampMainColor, 0x66)
     alpha := 0x66
 
-    if (name = "ÆÄ¶û")
-        rgb := 0xFFF2A8   ; ÆÄ¶û ´ëºñ: ¿¬ÇÑ ³ë¶û
-    else if (name = "ÃÊ·Ï")
-        rgb := 0xFFD6E8   ; ÃÊ·Ï ´ëºñ: ¿¬ÇÑ ºĞÈ«
-    else if (name = "ÁÖÈ²")
-        rgb := 0xD6ECFF   ; ÁÖÈ² ´ëºñ: ¿¬ÇÑ ÇÏ´Ã
-    else if (name = "º¸¶ó")
-        rgb := 0xE7FFD6   ; º¸¶ó ´ëºñ: ¿¬ÇÑ ¿¬µÎ
-    else if (name = "°ËÁ¤")
-        rgb := 0xFFF2A8   ; °ËÁ¤ ´ëºñ: ¿¬ÇÑ ³ë¶û
-    else if (name = "³ë¶û")
-        rgb := 0xD6ECFF   ; ³ë¶û ´ëºñ: ¿¬ÇÑ ÇÏ´Ã
+    if (name = "íŒŒë‘")
+        rgb := 0xFFF2A8   ; íŒŒë‘ ëŒ€ë¹„: ì—°í•œ ë…¸ë‘
+    else if (name = "ì´ˆë¡")
+        rgb := 0xFFD6E8   ; ì´ˆë¡ ëŒ€ë¹„: ì—°í•œ ë¶„í™
+    else if (name = "ì£¼í™©")
+        rgb := 0xD6ECFF   ; ì£¼í™© ëŒ€ë¹„: ì—°í•œ í•˜ëŠ˜
+    else if (name = "ë³´ë¼")
+        rgb := 0xE7FFD6   ; ë³´ë¼ ëŒ€ë¹„: ì—°í•œ ì—°ë‘
+    else if (name = "ê²€ì •")
+        rgb := 0xFFF2A8   ; ê²€ì • ëŒ€ë¹„: ì—°í•œ ë…¸ë‘
+    else if (name = "ë…¸ë‘")
+        rgb := 0xD6ECFF   ; ë…¸ë‘ ëŒ€ë¹„: ì—°í•œ í•˜ëŠ˜
     else
-        rgb := 0xFFF2A8   ; »¡°­ ´ëºñ: ¿¬ÇÑ ³ë¶û
+        rgb := 0xFFF2A8   ; ë¹¨ê°• ëŒ€ë¹„: ì—°í•œ ë…¸ë‘
 
     return ((alpha & 0xFF) << 24) | rgb
 }
@@ -5526,9 +5642,9 @@ SSOK_GetHighlightColorARGB(name := "")
 SSOK_GetStampLineWidth()
 {
     global SSOK_StampSizeLevel
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 3
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 8
     return 5
 }
@@ -5536,26 +5652,26 @@ SSOK_GetStampLineWidth()
 SSOK_GetHighlightThickness()
 {
     global SSOK_StampSizeLevel
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 16
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 40
     return 26
 }
 
 SSOK_GetMosaicBlockSize()
 {
-    ; Á÷Àü ¹öÀüÀÇ ½ÇÁ¦ Àû¿ë ºí·Ï 4px ±âÁØÀ¸·Î ¾à 25% Å°¿ó´Ï´Ù.
-    ; ³Ê¹« ¹¶°³ÁöÁö ¾ÊÀ¸¸é¼­ ÀÌÀüº¸´Ù ¾à°£ ´õ Àß °¡·ÁÁöµµ·Ï 5px·Î °íÁ¤ÇÕ´Ï´Ù.
+    ; ì§ì „ ë²„ì „ì˜ ì‹¤ì œ ì ìš© ë¸”ë¡ 4px ê¸°ì¤€ìœ¼ë¡œ ì•½ 25% í‚¤ì›ë‹ˆë‹¤.
+    ; ë„ˆë¬´ ë­‰ê°œì§€ì§€ ì•Šìœ¼ë©´ì„œ ì´ì „ë³´ë‹¤ ì•½ê°„ ë” ì˜ ê°€ë ¤ì§€ë„ë¡ 5pxë¡œ ê³ ì •í•©ë‹ˆë‹¤.
     return 5
 }
 
 SSOK_GetTextBoxFontSize()
 {
     global SSOK_StampSizeLevel
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 13
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 22
     return 17
 }
@@ -5563,9 +5679,9 @@ SSOK_GetTextBoxFontSize()
 SSOK_GetTextBoxDefaultHeight()
 {
     global SSOK_StampSizeLevel
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 34
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 58
     return 44
 }
@@ -5608,28 +5724,30 @@ SSOK_StampGetToolName()
 {
     global SSOK_StampTool
     if (SSOK_StampTool = "number")
-        return "¹øÈ£"
+        return "ë²ˆí˜¸"
     if (SSOK_StampTool = "rect")
-        return "¹Ú½º"
+        return "ë°•ìŠ¤"
     if (SSOK_StampTool = "arrow")
-        return "È­»ìÇ¥"
+        return "í™”ì‚´í‘œ"
     if (SSOK_StampTool = "text")
-        return "±Û¾²±â"
+        return "ê¸€ì“°ê¸°"
     if (SSOK_StampTool = "highlight")
-        return "Çü±¤Ææ"
+        return "í˜•ê´‘íœ"
     if (SSOK_StampTool = "mosaic")
-        return "¸ğÀÚÀÌÅ©"
+        return "ëª¨ìì´í¬"
+    if (SSOK_StampTool = "crop")
+        return "Crop"
     if (SSOK_StampTool = "mask_rrn")
-        return "ÁÖ¹ÎµÚ °¡¸²"
+        return "ì£¼ë¯¼ë’¤ ê°€ë¦¼"
     if (SSOK_StampTool = "mask_phone")
-        return "ÀüÈ­¹øÈ£ °¡¸²"
+        return "ì „í™”ë²ˆí˜¸ ê°€ë¦¼"
     if (SSOK_StampTool = "mask_name")
-        return "ÀÌ¸§ °¡¸²"
+        return "ì´ë¦„ ê°€ë¦¼"
     if (SSOK_StampTool = "emoji")
-        return "ÀÌ¸ğÆ¼ÄÜ"
+        return "ì´ëª¨í‹°ì½˜"
     if (SSOK_StampTool = "none")
-        return "´ë±â"
-    return "´ë±â"
+        return "ëŒ€ê¸°"
+    return "ëŒ€ê¸°"
 }
 
 SSOK_StampUpdateToolButtons()
@@ -5637,28 +5755,33 @@ SSOK_StampUpdateToolButtons()
     global SSOK_StampGuiHwnd, SSOK_StampTool
     if (SSOK_StampGuiHwnd = "")
         return
-
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolRectBtn", "¹Ú½º", SSOK_StampTool = "rect")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolHighlightBtn", "Çü±¤Ææ", SSOK_StampTool = "highlight")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolArrowBtn", "È­»ìÇ¥", SSOK_StampTool = "arrow")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolTextBtn", "±Û¾²±â", SSOK_StampTool = "text")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolNumberBtn", "¹øÈ£½ºÅÆÇÁ", SSOK_StampTool = "number")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolEmojiBtn", "ÀÌ¸ğÆ¼ÄÜ", SSOK_StampTool = "emoji")
-    SSOK_StampSetToolButtonStyle("SSOK_StampToolMosaicBtn", "¸ğÀÚÀÌÅ©", SSOK_StampTool = "mosaic")
+    global SSOK_StampFrame
+    if (SSOK_StampTool = "none")
+        WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolBorderBtn", "í…Œë‘ë¦¬", IsObject(SSOK_StampFrame), false)
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolRectBtn", "ë°•ìŠ¤", SSOK_StampTool = "rect")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolHighlightBtn", "í˜•ê´‘íœ", SSOK_StampTool = "highlight")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolArrowBtn", "í™”ì‚´í‘œ", SSOK_StampTool = "arrow")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolTextBtn", "ê¸€ì“°ê¸°", SSOK_StampTool = "text")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolNumberBtn", "ë²ˆí˜¸ìŠ¤íƒ¬í”„", SSOK_StampTool = "number")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolEmojiBtn", "ì´ëª¨í‹°ì½˜", SSOK_StampTool = "emoji")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolMosaicBtn", "ëª¨ìì´í¬", SSOK_StampTool = "mosaic")
+    SSOK_StampSetToolButtonStyle("SSOK_StampToolCropBtn", "Crop", SSOK_StampTool = "crop")
 }
 
-SSOK_StampSetToolButtonStyle(ctrlName, caption, isSelected)
+SSOK_StampSetToolButtonStyle(ctrlName, caption, isSelected, activeTool := true)
 {
+    global SSOK_StampGuiHwnd
     if (isSelected)
     {
-        GuiControl, Stamp:, %ctrlName%, % "¡Ü " caption
-        GuiControl, Stamp:+BackgroundFFD966 +c000000, %ctrlName%
+        Gui, Stamp:Font, s10 Bold Underline c0052CC, ë§‘ì€ ê³ ë”•
+        if activeTool
+            WinSetTitle, ahk_id %SSOK_StampGuiHwnd%,, % "SSOK ìŠ¤í¬ë¦° ìº¡ì²˜ í¸ì§‘ê¸°  |  ì„ íƒ ë„êµ¬: " . caption
     }
     else
-    {
-        GuiControl, Stamp:, %ctrlName%, %caption%
-        GuiControl, Stamp:+BackgroundE2F1C7 +c126600, %ctrlName%
-    }
+        Gui, Stamp:Font, s9 Norm c334155, ë§‘ì€ ê³ ë”•
+    GuiControl, Stamp:Font, %ctrlName%
+    GuiControl, Stamp:, %ctrlName%, %caption%
     GuiControl, Stamp:+Redraw, %ctrlName%
 }
 
@@ -5666,26 +5789,28 @@ SSOK_StampGetInfoText()
 {
     global SSOK_StampTool, SSOK_StampNo, SSOK_StampMainColor, SSOK_StampSizeLevel, SSOK_StampEmojiName
     toolName := SSOK_StampGetToolName()
-    opt := " | »ö»ó: " SSOK_StampMainColor " / Å©±â: " SSOK_StampSizeLevel
+    opt := " | ìƒ‰ìƒ: " SSOK_StampMainColor " / í¬ê¸°: " SSOK_StampSizeLevel
     if (SSOK_StampTool = "number")
-        return "ÇöÀç µµ±¸: " toolName opt " | ÀÌ¹ÌÁö¿¡¼­ ¸¶¿ì½º¸¦ ´©¸¥ Ã¤ À§Ä¡¸¦ È®ÀÎÇÏ°í, ¶¼¸é " SSOK_StampNo "¹øÀÌ ÂïÈü´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ì´ë¯¸ì§€ì—ì„œ ë§ˆìš°ìŠ¤ë¥¼ ëˆ„ë¥¸ ì±„ ìœ„ì¹˜ë¥¼ í™•ì¸í•˜ê³ , ë–¼ë©´ " SSOK_StampNo "ë²ˆì´ ì°í™ë‹ˆë‹¤."
     if (SSOK_StampTool = "text")
-        return "ÇöÀç µµ±¸: " toolName opt " | »ó´Ü ¹®±¸ ÀÔ·ÂÄ­¿¡ ¸ÕÀú ÀÔ·ÂÇÑ µÚ, ´©¸¥ Ã¤ À§Ä¡¸¦ È®ÀÎÇÏ°í ¶¼¸é ±ÛÀÚ°¡ ÂïÈü´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ìƒë‹¨ ë¬¸êµ¬ ì…ë ¥ì¹¸ì— ë¨¼ì € ì…ë ¥í•œ ë’¤, ëˆ„ë¥¸ ì±„ ìœ„ì¹˜ë¥¼ í™•ì¸í•˜ê³  ë–¼ë©´ ê¸€ìê°€ ì°í™ë‹ˆë‹¤."
     if (SSOK_StampTool = "rect")
-        return "ÇöÀç µµ±¸: " toolName opt " | ½ÃÀÛÁ¡¿¡¼­ ³¡Á¡±îÁö µå·¡±×ÇÏ¸é ¹Ú½º°¡ ±×·ÁÁı´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ì‹œì‘ì ì—ì„œ ëì ê¹Œì§€ ë“œë˜ê·¸í•˜ë©´ ë°•ìŠ¤ê°€ ê·¸ë ¤ì§‘ë‹ˆë‹¤."
     if (SSOK_StampTool = "arrow")
-        return "ÇöÀç µµ±¸: " toolName opt " | ½ÃÀÛÁ¡¿¡¼­ ³¡Á¡±îÁö µå·¡±×ÇÏ¸é È­»ìÇ¥°¡ ±×·ÁÁı´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ì‹œì‘ì ì—ì„œ ëì ê¹Œì§€ ë“œë˜ê·¸í•˜ë©´ í™”ì‚´í‘œê°€ ê·¸ë ¤ì§‘ë‹ˆë‹¤."
     if (SSOK_StampTool = "highlight")
-        return "ÇöÀç µµ±¸: " toolName opt " | °­Á¶ÇÒ ¿µ¿ªÀ» µå·¡±×ÇÏ¸é °°Àº »ö»ó¿¡ Åõ¸íµµ¸¦ ÁØ Çü±¤ÆæÀÌ ¹İ¿µµË´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ê°•ì¡°í•  ì˜ì—­ì„ ë“œë˜ê·¸í•˜ë©´ ê°™ì€ ìƒ‰ìƒì— íˆ¬ëª…ë„ë¥¼ ì¤€ í˜•ê´‘íœì´ ë°˜ì˜ë©ë‹ˆë‹¤."
     if (SSOK_StampTool = "mosaic")
-        return "ÇöÀç µµ±¸: " toolName opt " | °¡¸± ¿µ¿ªÀ» µå·¡±×ÇÏ¸é ¸ğÀÚÀÌÅ©°¡ ¹İ¿µµË´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ê°€ë¦´ ì˜ì—­ì„ ë“œë˜ê·¸í•˜ë©´ ëª¨ìì´í¬ê°€ ë°˜ì˜ë©ë‹ˆë‹¤."
+    if (SSOK_StampTool = "crop")
+        return "í˜„ì¬ ë„êµ¬: " toolName " | ë‚¨ê¸¸ ì˜ì—­ì„ ë“œë˜ê·¸í•˜ë©´ í•´ë‹¹ ë¶€ë¶„ë§Œ ì˜ë¼ëƒ…ë‹ˆë‹¤."
     if (SSOK_StampIsMaskPresetTool(SSOK_StampTool))
-        return "ÇöÀç µµ±¸: " toolName " | ÀÌ¹ÌÁö À§¸¦ Å¬¸¯ÇÏ¸é °³ÀÎÁ¤º¸¿ë °ËÀº ¹Ú½º°¡ °íÁ¤ Å©±â·Î ÂïÈü´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName " | ì´ë¯¸ì§€ ìœ„ë¥¼ í´ë¦­í•˜ë©´ ê°œì¸ì •ë³´ìš© ê²€ì€ ë°•ìŠ¤ê°€ ê³ ì • í¬ê¸°ë¡œ ì°í™ë‹ˆë‹¤."
     if (SSOK_StampTool = "emoji")
-        return "ÇöÀç µµ±¸: " toolName opt " | ÀÌ¸ğÆ¼ÄÜ: " SSOK_StampEmojiName " | ¸¶¿ì½º·Î µå·¡±×ÇÑ Å©±â´ë·Î ÀÌ¸ğÆ¼ÄÜÀÌ ÂïÈü´Ï´Ù."
+        return "í˜„ì¬ ë„êµ¬: " toolName opt " | ì´ëª¨í‹°ì½˜: " SSOK_StampEmojiName " | ë§ˆìš°ìŠ¤ë¡œ ë“œë˜ê·¸í•œ í¬ê¸°ëŒ€ë¡œ ì´ëª¨í‹°ì½˜ì´ ì°í™ë‹ˆë‹¤."
     if (SSOK_StampTool = "none")
-        return "ÇöÀç µµ±¸: ´ë±â" opt " | ¹øÈ£ Á¾·á »óÅÂÀÔ´Ï´Ù. ÇÊ¿äÇÑ µµ±¸¸¦ ¼±ÅÃÇÏ¼¼¿ä."
-    return "ÇöÀç µµ±¸: ´ë±â | ÇÊ¿äÇÑ µµ±¸¸¦ ¼±ÅÃÇÏ¼¼¿ä."
+        return "í˜„ì¬ ë„êµ¬: ëŒ€ê¸°" opt " | ë²ˆí˜¸ ì¢…ë£Œ ìƒíƒœì…ë‹ˆë‹¤. í•„ìš”í•œ ë„êµ¬ë¥¼ ì„ íƒí•˜ì„¸ìš”."
+    return "í˜„ì¬ ë„êµ¬: ëŒ€ê¸° | í•„ìš”í•œ ë„êµ¬ë¥¼ ì„ íƒí•˜ì„¸ìš”."
 }
 
 SSOK_StampScreenClick(screenX, screenY)
@@ -5722,9 +5847,9 @@ return
 SSOK_Stamp_WM_MOUSEMOVE(wParam, lParam, msg, hwnd)
 {
     global SSOK_StampDragging, SSOK_StampTool
-    ; ÆíÁı ÀÌ¹ÌÁö¿¡¼­ ½ÇÁ¦ µå·¡±× ÁßÀÏ ¶§¸¸ ¸¶¿ì½º ÀÌµ¿ ¸Ş½ÃÁö¸¦ °¡·ÎÃ©´Ï´Ù.
-    ; Æò»ó½Ã±îÁö return 0À¸·Î ¸·À¸¸é ÇÏ´Ü »ö»ó/Å©±â/ÀÌ¸ğÆ¼ÄÜ DropDownList°¡
-    ; ¸¶¿ì½º hover/click ±âº» µ¿ÀÛÀ» Á¦´ë·Î ¹ŞÁö ¸øÇÒ ¼ö ÀÖ½À´Ï´Ù.
+    ; í¸ì§‘ ì´ë¯¸ì§€ì—ì„œ ì‹¤ì œ ë“œë˜ê·¸ ì¤‘ì¼ ë•Œë§Œ ë§ˆìš°ìŠ¤ ì´ë™ ë©”ì‹œì§€ë¥¼ ê°€ë¡œì±•ë‹ˆë‹¤.
+    ; í‰ìƒì‹œê¹Œì§€ return 0ìœ¼ë¡œ ë§‰ìœ¼ë©´ í•˜ë‹¨ ìƒ‰ìƒ/í¬ê¸°/ì´ëª¨í‹°ì½˜ DropDownListê°€
+    ; ë§ˆìš°ìŠ¤ hover/click ê¸°ë³¸ ë™ì‘ì„ ì œëŒ€ë¡œ ë°›ì§€ ëª»í•  ìˆ˜ ìˆìŠµë‹ˆë‹¤.
     if (!SSOK_StampDragging)
         return
     SSOK_StampUpdateDragPreviewFromMouse()
@@ -6028,7 +6153,7 @@ SSOK_StampDrawPreviewShape(pBitmap, tool, x1, y1, x2, y2)
     }
     else if (tool = "mosaic")
     {
-        ; ¸ğÀÚÀÌÅ©´Â µå·¡±× Áß ½ÇÁ¦ Ã³¸® ´ë½Å ¹üÀ§¸¸ ¹Ì¸® Ç¥½ÃÇÕ´Ï´Ù.
+        ; ëª¨ìì´í¬ëŠ” ë“œë˜ê·¸ ì¤‘ ì‹¤ì œ ì²˜ë¦¬ ëŒ€ì‹  ë²”ìœ„ë§Œ ë¯¸ë¦¬ í‘œì‹œí•©ë‹ˆë‹¤.
         SSOK_NormalizeRect(x1, y1, x2, y2, rx, ry, rw, rh)
         brush := Gdip_BrushCreateSolid(0x33000000)
         Gdip_FillRectangle(g, brush, rx, ry, rw, rh)
@@ -6049,11 +6174,11 @@ SSOK_DrawArrowOnGraphics(g, x1, y1, x2, y2, argb := "", width := 5)
     if (width < 1)
         width := 5
 
-    ; È­»ìÇ¥ ³¡Á¡ º¸Á¤:
-    ; ±âÁ¸ ¹æ½ÄÀº ¼±À» ³¡Á¡±îÁö ±×¸° µÚ ¸Ó¸®¼± 2°³¸¦ µ¡±×·Á¼­
-    ; µÎ²¨¿î ¼±¿¡¼­´Â ³¡ÀÌ µĞÇÏ°Ô º¸ÀÌ°Å³ª ¸¶¿ì½º ³¡Á¡°ú »ìÂ¦ ¾î±ß³ª º¸¿´½À´Ï´Ù.
-    ; ÀÌÁ¦´Â ¸öÅë¼±À» È­»ìÇ¥ ¸Ó¸®ÀÇ ±âÁØÁ¡±îÁö¸¸ ±×¸®°í,
-    ; ½ÇÁ¦ ³¡Á¡(x2, y2)À» ²ÀÁşÁ¡À¸·Î ÇÏ´Â »ï°¢Çü ¸Ó¸®¸¦ Ã¤¿ö¼­ ³¡ÀÌ Á¤È®È÷ ¸Â°Ô ÇÕ´Ï´Ù.
+    ; í™”ì‚´í‘œ ëì  ë³´ì •:
+    ; ê¸°ì¡´ ë°©ì‹ì€ ì„ ì„ ëì ê¹Œì§€ ê·¸ë¦° ë’¤ ë¨¸ë¦¬ì„  2ê°œë¥¼ ë§ê·¸ë ¤ì„œ
+    ; ë‘êº¼ìš´ ì„ ì—ì„œëŠ” ëì´ ë‘”í•˜ê²Œ ë³´ì´ê±°ë‚˜ ë§ˆìš°ìŠ¤ ëì ê³¼ ì‚´ì§ ì–´ê¸‹ë‚˜ ë³´ì˜€ìŠµë‹ˆë‹¤.
+    ; ì´ì œëŠ” ëª¸í†µì„ ì„ í™”ì‚´í‘œ ë¨¸ë¦¬ì˜ ê¸°ì¤€ì ê¹Œì§€ë§Œ ê·¸ë¦¬ê³ ,
+    ; ì‹¤ì œ ëì (x2, y2)ì„ ê¼­ì§“ì ìœ¼ë¡œ í•˜ëŠ” ì‚¼ê°í˜• ë¨¸ë¦¬ë¥¼ ì±„ì›Œì„œ ëì´ ì •í™•íˆ ë§ê²Œ í•©ë‹ˆë‹¤.
     dx := x2 - x1
     dy := y2 - y1
     len := Sqrt(dx*dx + dy*dy)
@@ -6084,7 +6209,7 @@ SSOK_DrawArrowOnGraphics(g, x1, y1, x2, y2, argb := "", width := 5)
     rightY := baseY - py * halfHead
 
     pen := Gdip_PenCreate(argb, width)
-    ; ¸öÅëÀº ¸Ó¸®ÀÇ ±âÁØÁ¡±îÁö¸¸ ±×·Á¼­ È­»ìÇ¥ ³¡ÀÌ ¸¶¿ì½º ³¡Á¡ ¹ÛÀ¸·Î Æ¢Áö ¾Ê°Ô ÇÕ´Ï´Ù.
+    ; ëª¸í†µì€ ë¨¸ë¦¬ì˜ ê¸°ì¤€ì ê¹Œì§€ë§Œ ê·¸ë ¤ì„œ í™”ì‚´í‘œ ëì´ ë§ˆìš°ìŠ¤ ëì  ë°–ìœ¼ë¡œ íŠ€ì§€ ì•Šê²Œ í•©ë‹ˆë‹¤.
     Gdip_DrawLine(g, pen, x1, y1, baseX, baseY)
     Gdip_DeletePen(pen)
 
@@ -6101,8 +6226,8 @@ SSOK_Stamp_WM_LBUTTONDOWN(wParam, lParam, msg, hwnd)
     global SSOK_StampPreviewLastTick, SSOK_StampPreviewLastX, SSOK_StampPreviewLastY
     if (SSOK_StampGuiHwnd = "")
         return
-    ; SetCapture »óÅÂ¿¡¼­´Â Àü´Ş hwnd°¡ ±×¸² ¿µ¿ªÀ¸·Î ³²À» ¼ö ÀÖÀ¸¹Ç·Î,
-    ; ½ÇÁ¦ ¸¶¿ì½º ¾Æ·¡ ÄÁÆ®·Ñ hwndµµ ÇÔ²² È®ÀÎÇØ¼­ ÇÏ´Ü µå·Ó´Ù¿î Å¬¸¯À» »ì¸³´Ï´Ù.
+    ; SetCapture ìƒíƒœì—ì„œëŠ” ì „ë‹¬ hwndê°€ ê·¸ë¦¼ ì˜ì—­ìœ¼ë¡œ ë‚¨ì„ ìˆ˜ ìˆìœ¼ë¯€ë¡œ,
+    ; ì‹¤ì œ ë§ˆìš°ìŠ¤ ì•„ë˜ ì»¨íŠ¸ë¡¤ hwndë„ í•¨ê»˜ í™•ì¸í•´ì„œ í•˜ë‹¨ ë“œë¡­ë‹¤ìš´ í´ë¦­ì„ ì‚´ë¦½ë‹ˆë‹¤.
     MouseGetPos, , , , _stampHitHwnd, 2
     if (SSOK_StampPrepareOptionDropdownClick(hwnd) || SSOK_StampPrepareOptionDropdownClick(_stampHitHwnd))
         return
@@ -6110,8 +6235,8 @@ SSOK_Stamp_WM_LBUTTONDOWN(wParam, lParam, msg, hwnd)
         return
     if (SSOK_StampTextEditing)
         SSOK_ApplyInlineTextBox()
-    ; Å¬¸¯ ½ÃÀÛÁ¡Àº Picture ÄÁÆ®·ÑÀÌ ³Ñ°ÜÁØ ³»ºÎ ÁÂÇ¥¸¦ ±×´ë·Î »ç¿ëÇÕ´Ï´Ù.
-    ; È­¸é ÁÂÇ¥ º¸Á¤°ªÀÌ Èçµé¸®¸é ½ÃÀÛÁ¡ÀÌ ÀÌ¹ÌÁö ¿ŞÂÊ ³¡À¸·Î ¹Ğ¸± ¼ö ÀÖ½À´Ï´Ù.
+    ; í´ë¦­ ì‹œì‘ì ì€ Picture ì»¨íŠ¸ë¡¤ì´ ë„˜ê²¨ì¤€ ë‚´ë¶€ ì¢Œí‘œë¥¼ ê·¸ëŒ€ë¡œ ì‚¬ìš©í•©ë‹ˆë‹¤.
+    ; í™”ë©´ ì¢Œí‘œ ë³´ì •ê°’ì´ í”ë“¤ë¦¬ë©´ ì‹œì‘ì ì´ ì´ë¯¸ì§€ ì™¼ìª½ ëìœ¼ë¡œ ë°€ë¦´ ìˆ˜ ìˆìŠµë‹ˆë‹¤.
     x := lParam & 0xFFFF
     y := (lParam >> 16) & 0xFFFF
     if (x < 0 || y < 0 || x > SSOK_StampDisplayW || y > SSOK_StampDisplayH)
@@ -6125,7 +6250,7 @@ SSOK_Stamp_WM_LBUTTONDOWN(wParam, lParam, msg, hwnd)
         if (Trim(SSOK_StampTextInput, " `t`r`n") = "")
         {
             GuiControl, Stamp:Focus, SSOK_StampTextInput
-            SSOK_ShowToolTip("»ó´Ü ±Û»óÀÚ ÀÔ·ÂÄ­¿¡ ³»¿ëÀ» ¸ÕÀú ÀÔ·ÂÇÏ¼¼¿ä.")
+            SSOK_ShowToolTip("ìƒë‹¨ ê¸€ìƒì ì…ë ¥ì¹¸ì— ë‚´ìš©ì„ ë¨¼ì € ì…ë ¥í•˜ì„¸ìš”.")
             return 0
         }
     }
@@ -6155,8 +6280,8 @@ SSOK_Stamp_WM_LBUTTONUP(wParam, lParam, msg, hwnd)
     if (SSOK_StampGuiHwnd = "" || SSOK_StampPicHwnd = "")
         return
 
-    ; ±×¸² ÆíÁı µå·¡±× ÁßÀÌ ¾Æ´Ò ¶§´Â Å¬¸¯À» Àı´ë °¡·ÎÃ¤Áö ¾Ê½À´Ï´Ù.
-    ; ÀÌ return 0 ÇÏ³ª ¶§¹®¿¡ ÇÏ´Ü »ö»ó/Å©±â/ÀÌ¸ğÆ¼ÄÜ µå·Ó´Ù¿îÀÇ ¸¶¿ì½º ¼±ÅÃÀÌ ¸·Èú ¼ö ÀÖ½À´Ï´Ù.
+    ; ê·¸ë¦¼ í¸ì§‘ ë“œë˜ê·¸ ì¤‘ì´ ì•„ë‹ ë•ŒëŠ” í´ë¦­ì„ ì ˆëŒ€ ê°€ë¡œì±„ì§€ ì•ŠìŠµë‹ˆë‹¤.
+    ; ì´ return 0 í•˜ë‚˜ ë•Œë¬¸ì— í•˜ë‹¨ ìƒ‰ìƒ/í¬ê¸°/ì´ëª¨í‹°ì½˜ ë“œë¡­ë‹¤ìš´ì˜ ë§ˆìš°ìŠ¤ ì„ íƒì´ ë§‰í ìˆ˜ ìˆìŠµë‹ˆë‹¤.
     if (!SSOK_StampDragging)
         return
 
@@ -6241,7 +6366,57 @@ SSOK_StampHandleDrag(startCtrlX, startCtrlY, endCtrlX, endCtrlY)
         return SSOK_DrawHighlightOnCurrentBitmap(x1, y1, x2, y2)
     if (SSOK_StampTool = "mosaic")
         return SSOK_DrawMosaicOnCurrentBitmap(x1, y1, x2, y2)
+    if (SSOK_StampTool = "crop")
+        return SSOK_CropCurrentBitmap(x1, y1, x2, y2)
     return false
+}
+
+SSOK_CropCurrentBitmap(x1, y1, x2, y2)
+{
+    global SSOK_StampBitmap, SSOK_StampImageW, SSOK_StampImageH, SSOK_StampDirty
+    global SSOK_StampDisplayW, SSOK_StampDisplayH, SSOK_StampInfoW
+    if (!SSOK_StampBitmap)
+        return false
+    left := (x1 < x2) ? x1 : x2
+    top := (y1 < y2) ? y1 : y2
+    w := Abs(x2 - x1)
+    h := Abs(y2 - y1)
+    if (w < 8 || h < 8)
+        return false
+    if (left < 0)
+        left := 0
+    if (top < 0)
+        top := 0
+    if (left + w > SSOK_StampImageW)
+        w := SSOK_StampImageW - left
+    if (top + h > SSOK_StampImageH)
+        h := SSOK_StampImageH - top
+    if (w < 8 || h < 8)
+        return false
+    SSOK_StampBeginEdit()
+    pCropped := Gdip_CreateBitmap(w, h)
+    if (!pCropped)
+        return false
+    pG := Gdip_GraphicsFromImage(pCropped)
+    if (!pG)
+    {
+        Gdip_DisposeImage(pCropped)
+        return false
+    }
+    Gdip_DrawImageRectRectI(pG, SSOK_StampBitmap, 0, 0, w, h, left, top, w, h)
+    Gdip_DeleteGraphics(pG)
+    Gdip_DisposeImage(SSOK_StampBitmap)
+    SSOK_StampBitmap := pCropped
+    SSOK_StampImageW := w
+    SSOK_StampImageH := h
+    SSOK_StampDisplayW := w
+    SSOK_StampDisplayH := h
+    picX := (SSOK_StampInfoW > SSOK_StampDisplayW) ? 10 + Floor((SSOK_StampInfoW - SSOK_StampDisplayW) / 2) : 10
+    GuiControl, Stamp:MoveDraw, SSOK_StampPic, x%picX% y82 w%SSOK_StampDisplayW% h%SSOK_StampDisplayH%
+    SSOK_StampDirty := true
+    SSOK_StampRefreshPreview()
+    SSOK_StampUpdateInfo()
+    return true
 }
 
 SSOK_StampCtrlToImage(ctrlX, ctrlY, ByRef imgX, ByRef imgY)
@@ -6309,8 +6484,8 @@ SSOK_DrawStampOnCurrentBitmap(imgX, imgY)
     else
         fontSize := Round(size * 0.52)
     textColor := SSOK_GetStampTextColorARGB(SSOK_StampMainColor)
-    ; Arial ¼ıÀÚ´Â GDI+ ¼¼·Î Áß¾Ó Á¤·ÄÀ» ½áµµ ½Ã°¢ÀûÀ¸·Î ¾à°£ À§·Î ¶° º¸ÀÔ´Ï´Ù.
-    ; ¿ø ¾ÈÀÇ ½ÇÁ¦ ½Ã°¢ Áß½É¿¡ ¸Âµµ·Ï ¼ıÀÚ À§Ä¡¸¦ Á¶±İ ¾Æ·¡·Î º¸Á¤ÇÕ´Ï´Ù.
+    ; Arial ìˆ«ìëŠ” GDI+ ì„¸ë¡œ ì¤‘ì•™ ì •ë ¬ì„ ì¨ë„ ì‹œê°ì ìœ¼ë¡œ ì•½ê°„ ìœ„ë¡œ ë–  ë³´ì…ë‹ˆë‹¤.
+    ; ì› ì•ˆì˜ ì‹¤ì œ ì‹œê° ì¤‘ì‹¬ì— ë§ë„ë¡ ìˆ«ì ìœ„ì¹˜ë¥¼ ì¡°ê¸ˆ ì•„ë˜ë¡œ ë³´ì •í•©ë‹ˆë‹¤.
     textYOffset := Round(size * 0.045)
     SSOK_GdipDrawCenteredText(g, num, x, y + textYOffset, size, size, "Arial", fontSize, textColor)
     Gdip_DeletePen(pen)
@@ -6332,8 +6507,8 @@ SSOK_StampIsMaskPresetTool(tool)
 
 SSOK_StampGetMaskPresetDisplaySize(tool, ByRef w, ByRef h)
 {
-    ; °íÁ¤ Å©±â ÇÁ¸®¼ÂÀº ÆíÁı È­¸é¿¡¼­ º¸ÀÌ´Â Å©±â¸¦ ±âÁØÀ¸·Î Àâ°í,
-    ; ½ÇÁ¦ ÀúÀå ÀÌ¹ÌÁö´Â ÇöÀç ¹Ì¸®º¸±â ¹èÀ²¿¡ ¸ÂÃç ÀÚµ¿ È¯»êÇÕ´Ï´Ù.
+    ; ê³ ì • í¬ê¸° í”„ë¦¬ì…‹ì€ í¸ì§‘ í™”ë©´ì—ì„œ ë³´ì´ëŠ” í¬ê¸°ë¥¼ ê¸°ì¤€ìœ¼ë¡œ ì¡ê³ ,
+    ; ì‹¤ì œ ì €ì¥ ì´ë¯¸ì§€ëŠ” í˜„ì¬ ë¯¸ë¦¬ë³´ê¸° ë°°ìœ¨ì— ë§ì¶° ìë™ í™˜ì‚°í•©ë‹ˆë‹¤.
     if (tool = "mask_phone")
     {
         w := 130
@@ -6346,7 +6521,7 @@ SSOK_StampGetMaskPresetDisplaySize(tool, ByRef w, ByRef h)
     }
     else
     {
-        ; ÁÖ¹Îµî·Ï¹øÈ£ µŞÀÚ¸® 7ÀÚ¸®¿Í ÇÏÀÌÇÂ µÚ ¿µ¿ªÀ» °¡¸± ¶§ ¾²´Â ±âº»°ªÀÔ´Ï´Ù.
+        ; ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸ ë’·ìë¦¬ 7ìë¦¬ì™€ í•˜ì´í”ˆ ë’¤ ì˜ì—­ì„ ê°€ë¦´ ë•Œ ì“°ëŠ” ê¸°ë³¸ê°’ì…ë‹ˆë‹¤.
         w := 110
         h := 24
     }
@@ -6468,41 +6643,54 @@ SSOK_DrawRectangleOnCurrentBitmap(x1, y1, x2, y2)
     return true
 }
 
-SSOK_DrawOuterBorderOnCurrentBitmap()
+; í…Œë‘ë¦¬ë¥¼ ë³„ë„ ìƒíƒœë¡œ ë³´ê´€í•˜ì—¬ ì œê±°í•  ë•Œ ì´í›„ í¸ì§‘ë„ ë³´ì¡´í•œë‹¤.
+SSOK_StampSetFrame(enabled)
 {
-    global SSOK_StampBitmap, SSOK_StampDirty, SSOK_StampMainColor, SSOK_StampImageW, SSOK_StampImageH
-    if (!SSOK_StampBitmap)
-        return false
-    if (SSOK_StampImageW < 2 || SSOK_StampImageH < 2)
-        return false
-    if (!SSOK_StampBeginEdit())
-        return false
-
-    lineW := SSOK_GetStampLineWidth()
-    if (lineW < 1)
-        lineW := 1
-    inset := Floor(lineW / 2)
-    rectW := SSOK_StampImageW - lineW
-    rectH := SSOK_StampImageH - lineW
-    if (rectW < 1)
-        rectW := SSOK_StampImageW - 1
-    if (rectH < 1)
-        rectH := SSOK_StampImageH - 1
-
-    g := Gdip_GraphicsFromImage(SSOK_StampBitmap)
-    if (!g)
-        return false
-    Gdip_SetSmoothingMode(g, 4)
-    pen := Gdip_PenCreate(SSOK_GetStampColorARGB(SSOK_StampMainColor), lineW)
-    Gdip_DrawRectangle(g, pen, inset, inset, rectW, rectH)
-    Gdip_DeletePen(pen)
-    Gdip_DeleteGraphics(g)
-
-    SSOK_RecordHighlightBox(inset, inset, rectW, rectH)
+    global SSOK_StampFrame, SSOK_StampMainColor, SSOK_StampDirty, SSOK_StampBitmap
+    if (!SSOK_StampBitmap || enabled = IsObject(SSOK_StampFrame))
+        return
+    if !SSOK_StampBeginEdit()
+        return
+    SSOK_StampFrame := enabled ? {color:SSOK_GetStampColorARGB(SSOK_StampMainColor), width:Max(1,SSOK_GetStampLineWidth())} : ""
     SSOK_StampDirty := true
     SSOK_StampRefreshPreview()
     SSOK_StampUpdateInfo()
-    return true
+    SSOK_ShowToolTip(enabled ? "í…Œë‘ë¦¬ ì¶”ê°€ Â· ë”ë¸”í´ë¦­ìœ¼ë¡œ ì œê±°" : "í…Œë‘ë¦¬ë¥¼ ì œê±°í–ˆìŠµë‹ˆë‹¤.")
+}
+
+SSOK_StampPaintFrame(bitmap)
+{
+    global SSOK_StampFrame, SSOK_StampImageW
+    if (!bitmap || !IsObject(SSOK_StampFrame))
+        return
+    Gdip_GetImageDimensions(bitmap, w, h)
+    width := Max(1,Min(w-1,h-1,Round(SSOK_StampFrame.width*w/Max(1,SSOK_StampImageW))))
+    g := Gdip_GraphicsFromImage(bitmap)
+    if (!g)
+        return
+    pen := Gdip_PenCreate(SSOK_StampFrame.color,width)
+    inset := Floor(width/2)
+    Gdip_DrawRectangle(g, pen, inset, inset, w-width, h-width)
+    Gdip_DeletePen(pen)
+    Gdip_DeleteGraphics(g)
+}
+
+SSOK_StampExportCurrent(file := "")
+{
+    global SSOK_StampBitmap, SSOK_StampFrame
+    bitmap := IsObject(SSOK_StampFrame) ? Gdip_CloneImage(SSOK_StampBitmap) : SSOK_StampBitmap
+    if (!bitmap)
+        return file = "" ? false : -1
+    try
+    {
+        SSOK_StampPaintFrame(bitmap)
+        return file = "" ? Gdip_SetBitmapToClipboard(bitmap) : Gdip_SaveBitmapToFile(bitmap, file)
+    }
+    finally
+    {
+        if (bitmap != SSOK_StampBitmap)
+            Gdip_DisposeImage(bitmap)
+    }
 }
 
 SSOK_RecordHighlightBox(x, y, w, h)
@@ -6588,7 +6776,7 @@ SSOK_StampHandleTextClick(ctrlX, ctrlY)
     if (txt = "")
     {
         GuiControl, Stamp:Focus, SSOK_StampTextInput
-        SSOK_ShowToolTip("»ó´Ü ±Û»óÀÚ ÀÔ·ÂÄ­¿¡ ³»¿ëÀ» ¸ÕÀú ÀÔ·ÂÇÏ¼¼¿ä.")
+        SSOK_ShowToolTip("ìƒë‹¨ ê¸€ìƒì ì…ë ¥ì¹¸ì— ë‚´ìš©ì„ ë¨¼ì € ì…ë ¥í•˜ì„¸ìš”.")
         return false
     }
     if (!SSOK_StampCtrlToImage(ctrlX, ctrlY, imgX, imgY))
@@ -6604,7 +6792,7 @@ SSOK_StampHandleTextDrag(startCtrlX, startCtrlY, endCtrlX, endCtrlY)
     if (txt = "")
     {
         GuiControl, Stamp:Focus, SSOK_StampTextInput
-        SSOK_ShowToolTip("»ó´Ü ±Û»óÀÚ ÀÔ·ÂÄ­¿¡ ³»¿ëÀ» ¸ÕÀú ÀÔ·ÂÇÏ¼¼¿ä.")
+        SSOK_ShowToolTip("ìƒë‹¨ ê¸€ìƒì ì…ë ¥ì¹¸ì— ë‚´ìš©ì„ ë¨¼ì € ì…ë ¥í•˜ì„¸ìš”.")
         return false
     }
     if (!SSOK_StampCtrlToImage(startCtrlX, startCtrlY, x1, y1))
@@ -6632,8 +6820,8 @@ SSOK_DrawPlainTextOnCurrentBitmap(x, y, txt, trackLast := true)
         tw := 30
     if (th < 22)
         th := 22
-    ; °¡·Î À§Ä¡´Â Å¬¸¯ÇÑ ÁöÁ¡¿¡¼­ ¹Ù·Î ±ÛÀÚ°¡ ½ÃÀÛµÇ°Ô ÇÏ°í,
-    ; ¼¼·Î À§Ä¡´Â ±âÁ¸Ã³·³ ±ÛÀÚ ³ôÀÌÀÇ ¾à 15%¸¸ ¾Æ·¡·Î ³»·Á ÀÚ¿¬½º·´°Ô ¸ÂÃä´Ï´Ù.
+    ; ê°€ë¡œ ìœ„ì¹˜ëŠ” í´ë¦­í•œ ì§€ì ì—ì„œ ë°”ë¡œ ê¸€ìê°€ ì‹œì‘ë˜ê²Œ í•˜ê³ ,
+    ; ì„¸ë¡œ ìœ„ì¹˜ëŠ” ê¸°ì¡´ì²˜ëŸ¼ ê¸€ì ë†’ì´ì˜ ì•½ 15%ë§Œ ì•„ë˜ë¡œ ë‚´ë ¤ ìì—°ìŠ¤ëŸ½ê²Œ ë§ì¶¥ë‹ˆë‹¤.
     x := Round(x)
     y := Round(y - th / 2 + th * 0.15)
     if (x + tw > SSOK_StampImageW)
@@ -6645,7 +6833,7 @@ SSOK_DrawPlainTextOnCurrentBitmap(x, y, txt, trackLast := true)
     if (y < 0)
         y := 0
     textColor := SSOK_GetStampColorARGB(SSOK_StampMainColor)
-    if (SSOK_StampMainColor = "³ë¶û")
+    if (SSOK_StampMainColor = "ë…¸ë‘")
         textColor := 0xFF000000
     if (!SSOK_StampBeginEdit())
         return false
@@ -6687,6 +6875,7 @@ SSOK_StampRefreshLastTextForOptions()
     if (IsObject(prev))
     {
         SSOK_StampBitmap := prev.bitmap
+        SSOK_StampFrame := prev.frame
         SSOK_StampNo := prev.stampNo
         SSOK_StampHighlightBoxes := prev.boxes
     }
@@ -6774,9 +6963,9 @@ SSOK_StampUpdateInlineTextBoxStyle()
     if (fontSize < 8)
         fontSize := 8
     fontColor := SSOK_GetStampColorHex(SSOK_StampMainColor)
-    if (SSOK_StampMainColor = "³ë¶û")
+    if (SSOK_StampMainColor = "ë…¸ë‘")
         fontColor := "000000"
-    Gui, Stamp:Font, s%fontSize% c%fontColor%, ¸¼Àº °íµñ
+    Gui, Stamp:Font, s%fontSize% c%fontColor%, ë§‘ì€ ê³ ë”•
     GuiControl, Stamp:Font, SSOK_StampInlineText
     GuiControl, Stamp:MoveDraw, SSOK_StampInlineText
     return true
@@ -6838,7 +7027,7 @@ SSOK_DrawTextBoxOnCurrentBitmap(x1, y1, x2, y2, txt := "")
     Gdip_SetTextRenderingHint(g, 4)
     fontSize := SSOK_GetTextBoxFontSize()
     textColor := SSOK_GetStampColorARGB(SSOK_StampMainColor)
-    if (SSOK_StampMainColor = "³ë¶û")
+    if (SSOK_StampMainColor = "ë…¸ë‘")
         textColor := 0xFF000000
     tw := SSOK_EstimateTextWidth(txt, fontSize) + 12
     if (tw < rw)
@@ -6882,7 +7071,7 @@ SSOK_DrawEmojiBoxOnCurrentBitmap(x1, y1, x2, y2, emojiName := "")
     if (!SSOK_StampBitmap)
         return false
     if (emojiName = "")
-        emojiName := "Ã¼Å©"
+        emojiName := "ì²´í¬"
     emoji := SSOK_GetEmojiChar(emojiName)
     if (emoji = "")
         return false
@@ -6926,7 +7115,7 @@ SSOK_DrawEmojiOnCurrentBitmap(x, y, emojiName := "")
     if (!SSOK_StampBitmap)
         return false
     if (emojiName = "")
-        emojiName := "Ã¼Å©"
+        emojiName := "ì²´í¬"
     emoji := SSOK_GetEmojiChar(emojiName)
     if (emoji = "")
         return false
@@ -6952,7 +7141,7 @@ SSOK_DrawEmojiOnCurrentBitmap(x, y, emojiName := "")
     g := Gdip_GraphicsFromImage(SSOK_StampBitmap)
     Gdip_SetSmoothingMode(g, 4)
     Gdip_SetTextRenderingHint(g, 4)
-    ; Segoe UI Emoji¸¦ ¿ì¼± »ç¿ëÇÕ´Ï´Ù. È¯°æ¿¡ µû¶ó ÄÃ·¯°¡ ¾Æ´Ñ ´Ü»öÀ¸·Î º¸ÀÏ ¼ö ÀÖ¾î °øÅë »ö»óÀ» brush·Î ÇÔ²² Àû¿ëÇÕ´Ï´Ù.
+    ; Segoe UI Emojië¥¼ ìš°ì„  ì‚¬ìš©í•©ë‹ˆë‹¤. í™˜ê²½ì— ë”°ë¼ ì»¬ëŸ¬ê°€ ì•„ë‹Œ ë‹¨ìƒ‰ìœ¼ë¡œ ë³´ì¼ ìˆ˜ ìˆì–´ ê³µí†µ ìƒ‰ìƒì„ brushë¡œ í•¨ê»˜ ì ìš©í•©ë‹ˆë‹¤.
     textColor := SSOK_GetStampColorARGB(SSOK_StampMainColor)
     SSOK_GdipDrawCenteredText(g, emoji, bx, by, box, box, "Segoe UI Emoji", size, textColor)
     Gdip_DeleteGraphics(g)
@@ -6965,48 +7154,48 @@ SSOK_DrawEmojiOnCurrentBitmap(x, y, emojiName := "")
 SSOK_CalcEmojiSize()
 {
     global SSOK_StampSizeLevel
-    ; ÀÌ¸ğÆ¼ÄÜÀº ±âÁ¸ ÀÛ°Ô/Áß°£/Å©±â ´ëºñ ¾à 30% ÀÛ°Ô Á¶Á¤ÇÕ´Ï´Ù.
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    ; ì´ëª¨í‹°ì½˜ì€ ê¸°ì¡´ ì‘ê²Œ/ì¤‘ê°„/í¬ê¸° ëŒ€ë¹„ ì•½ 30% ì‘ê²Œ ì¡°ì •í•©ë‹ˆë‹¤.
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 20
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 36
     return 28
 }
 
 SSOK_GetEmojiChar(name)
 {
-    ; BMP ÀÌ¸ğÁö´Â ±×´ë·Î Chr() »ç¿ë, 0x10000 ÀÌ»ó ÀÌ¸ğÁö´Â surrogate pair·Î ±¸¼ºÇÕ´Ï´Ù.
-    if (name = "Ã¼Å©")
+    ; BMP ì´ëª¨ì§€ëŠ” ê·¸ëŒ€ë¡œ Chr() ì‚¬ìš©, 0x10000 ì´ìƒ ì´ëª¨ì§€ëŠ” surrogate pairë¡œ êµ¬ì„±í•©ë‹ˆë‹¤.
+    if (name = "ì²´í¬")
         return Chr(0x2705)
-    if (name = "¿¢½º")
+    if (name = "ì—‘ìŠ¤")
         return Chr(0x274C)
-    if (name = "°æ°í")
+    if (name = "ê²½ê³ ")
         return Chr(0x26A0)
-    if (name = "º°")
+    if (name = "ë³„")
         return Chr(0x2B50)
-    if (name = "ÇÉ")
+    if (name = "í•€")
         return Chr(0xD83D) . Chr(0xDCCC)
-    if (name = "Àü±¸")
+    if (name = "ì „êµ¬")
         return Chr(0xD83D) . Chr(0xDCA1)
-    if (name = "¸»Ç³¼±")
+    if (name = "ë§í’ì„ ")
         return Chr(0xD83D) . Chr(0xDCAC)
-    if (name = "ÇÏÆ®")
+    if (name = "í•˜íŠ¸")
         return Chr(0x2764)
-    if (name = "´À³¦Ç¥")
+    if (name = "ëŠë‚Œí‘œ")
         return Chr(0x2757)
-    if (name = "¹°À½Ç¥")
+    if (name = "ë¬¼ìŒí‘œ")
         return Chr(0x2753)
-    if (name = "½º¸¶ÀÏ")
+    if (name = "ìŠ¤ë§ˆì¼")
         return Chr(0xD83D) . Chr(0xDE00)
-    if (name = "¿ôÀ½")
+    if (name = "ì›ƒìŒ")
         return Chr(0xD83D) . Chr(0xDE04)
-    if (name = "¿ì¿ï")
+    if (name = "ìš°ìš¸")
         return Chr(0xD83D) . Chr(0xDE1E)
-    if (name = "´«¹°")
+    if (name = "ëˆˆë¬¼")
         return Chr(0xD83D) . Chr(0xDE22)
-    if (name = "È­³²")
+    if (name = "í™”ë‚¨")
         return Chr(0xD83D) . Chr(0xDE20)
-    if (name = "¾öÁö")
+    if (name = "ì—„ì§€")
         return Chr(0xD83D) . Chr(0xDC4D)
     return Chr(0x2705)
 }
@@ -7023,8 +7212,8 @@ SSOK_StampBeginEdit()
         return false
     if (!IsObject(SSOK_StampUndoStack))
         SSOK_StampUndoStack := []
-    SSOK_StampUndoStack.Push({bitmap:pClone, stampNo:SSOK_StampNo, boxes:SSOK_StampHighlightBoxes})
-    ; ¸Ş¸ğ¸® °ú´Ù »ç¿ëÀ» ¸·±â À§ÇØ ÃÖ±Ù 20´Ü°è¸¸ À¯ÁöÇÕ´Ï´Ù.
+    SSOK_StampUndoStack.Push({bitmap:pClone, stampNo:SSOK_StampNo, frame:SSOK_StampFrame, boxes:SSOK_StampHighlightBoxes})
+    ; ë©”ëª¨ë¦¬ ê³¼ë‹¤ ì‚¬ìš©ì„ ë§‰ê¸° ìœ„í•´ ìµœê·¼ 20ë‹¨ê³„ë§Œ ìœ ì§€í•©ë‹ˆë‹¤.
     while (SSOK_StampUndoStack.Length() > 20)
     {
         old := SSOK_StampUndoStack.RemoveAt(1)
@@ -7046,7 +7235,7 @@ SSOK_StampUndo()
         SSOK_CancelInlineTextBox(false)
     if (!IsObject(SSOK_StampUndoStack) || SSOK_StampUndoStack.Length() < 1)
     {
-        SSOK_ShowToolTip("µÇµ¹¸± ÀÛ¾÷ÀÌ ¾ø½À´Ï´Ù.")
+        SSOK_ShowToolTip("ë˜ëŒë¦´ ì‘ì—…ì´ ì—†ìŠµë‹ˆë‹¤.")
         return false
     }
     global SSOK_StampHighlightBoxes
@@ -7056,6 +7245,7 @@ SSOK_StampUndo()
     if (IsObject(prev))
     {
         SSOK_StampBitmap := prev.bitmap
+        SSOK_StampFrame := prev.frame
         SSOK_StampNo := prev.stampNo
         SSOK_StampHighlightBoxes := prev.boxes
     }
@@ -7068,10 +7258,10 @@ SSOK_StampUndo()
     Gdip_GetImageDimensions(SSOK_StampBitmap, SSOK_StampImageW, SSOK_StampImageH)
     SSOK_StampDirty := true
 
-    ; ÀÌ¹ÌÁö Å©±â 10% ÁÙÀÌ±âÃ³·³ ½ÇÁ¦ ¿øº» Å©±â°¡ ¹Ù²ï ÀÛ¾÷À» µÇµ¹¸± ¶§µµ
-    ; ¹Ì¸®º¸±â Å©±â¿Í Picture ÄÁÆ®·Ñ Å©±â¸¦ ÇÔ²² ´Ù½Ã °è»êÇØ¾ß ÇÕ´Ï´Ù.
-    ; ±âÁ¸¿¡´Â bitmapÀº º¹±¸µÆÁö¸¸ Ç¥½Ã ÄÁÆ®·Ñ Å©±â°¡ ÁÙ¾îµç »óÅÂ·Î ³²¾Æ
-    ; Ctrl+Z°¡ ¾È µÈ °ÍÃ³·³ º¸ÀÏ ¼ö ÀÖ¾ú½À´Ï´Ù.
+    ; ì´ë¯¸ì§€ í¬ê¸° 10% ì¤„ì´ê¸°ì²˜ëŸ¼ ì‹¤ì œ ì›ë³¸ í¬ê¸°ê°€ ë°”ë€ ì‘ì—…ì„ ë˜ëŒë¦´ ë•Œë„
+    ; ë¯¸ë¦¬ë³´ê¸° í¬ê¸°ì™€ Picture ì»¨íŠ¸ë¡¤ í¬ê¸°ë¥¼ í•¨ê»˜ ë‹¤ì‹œ ê³„ì‚°í•´ì•¼ í•©ë‹ˆë‹¤.
+    ; ê¸°ì¡´ì—ëŠ” bitmapì€ ë³µêµ¬ëì§€ë§Œ í‘œì‹œ ì»¨íŠ¸ë¡¤ í¬ê¸°ê°€ ì¤„ì–´ë“  ìƒíƒœë¡œ ë‚¨ì•„
+    ; Ctrl+Zê°€ ì•ˆ ëœ ê²ƒì²˜ëŸ¼ ë³´ì¼ ìˆ˜ ìˆì—ˆìŠµë‹ˆë‹¤.
     SSOK_StampRecalculateDisplaySize()
     SSOK_StampRefreshPreview()
     SSOK_StampRelayoutImageControl(true)
@@ -7182,10 +7372,10 @@ SSOK_NormalizeRect(x1, y1, x2, y2, ByRef rx, ByRef ry, ByRef rw, ByRef rh)
 SSOK_CalcStampSize(w, h)
 {
     global SSOK_StampSizeLevel
-    ; ¹øÈ£ ½ºÅÆÇÁ´Â ±âÁ¸ ÀÛ°Ô/Áß°£/Å©±â ´ëºñ ¾à 30% ÀÛ°Ô Á¶Á¤ÇÕ´Ï´Ù.
-    if (SSOK_StampSizeLevel = "ÀÛ°Ô")
+    ; ë²ˆí˜¸ ìŠ¤íƒ¬í”„ëŠ” ê¸°ì¡´ ì‘ê²Œ/ì¤‘ê°„/í¬ê¸° ëŒ€ë¹„ ì•½ 30% ì‘ê²Œ ì¡°ì •í•©ë‹ˆë‹¤.
+    if (SSOK_StampSizeLevel = "ì‘ê²Œ")
         return 24
-    if (SSOK_StampSizeLevel = "Å©°Ô")
+    if (SSOK_StampSizeLevel = "í¬ê²Œ")
         return 41
     return 31
 }
@@ -7201,6 +7391,7 @@ SSOK_StampRefreshPreview()
         pPreview := Gdip_CloneImage(SSOK_StampBitmap)
     if (!pPreview)
         return false
+    SSOK_StampPaintFrame(pPreview)
     err := Gdip_SaveBitmapToFile(pPreview, previewFile)
     Gdip_DisposeImage(pPreview)
     if (err != 0 || !FileExist(previewFile))
@@ -7244,7 +7435,7 @@ SSOK_StampRelayoutImageControl(keepWindowSize := false)
     if (SSOK_StampGuiHwnd = "")
         return false
 
-    ; keepWindowSize=trueÀÏ ¶§´Â ÆíÁıÃ¢ Å©±â¸¦ °Çµå¸®Áö ¾Ê°í »çÁø Ç¥½Ã ¿µ¿ª¸¸ ÁÙÀÔ´Ï´Ù.
+    ; keepWindowSize=trueì¼ ë•ŒëŠ” í¸ì§‘ì°½ í¬ê¸°ë¥¼ ê±´ë“œë¦¬ì§€ ì•Šê³  ì‚¬ì§„ í‘œì‹œ ì˜ì—­ë§Œ ì¤„ì…ë‹ˆë‹¤.
     if (keepWindowSize)
     {
         WinGetPos, keepX, keepY, keepW, keepH, ahk_id %SSOK_StampGuiHwnd%
@@ -7290,7 +7481,7 @@ SSOK_StampReduceImage10()
     newH := Round(SSOK_StampImageH * 0.9)
     if (newW < 50 || newH < 50)
     {
-        SSOK_ShowToolTip("ÀÌ¹ÌÁö°¡ ³Ê¹« ÀÛ¾Æ ´õ ÁÙÀÏ ¼ö ¾ø½À´Ï´Ù.")
+        SSOK_ShowToolTip("ì´ë¯¸ì§€ê°€ ë„ˆë¬´ ì‘ì•„ ë” ì¤„ì¼ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.")
         return false
     }
     if (!SSOK_StampBeginEdit())
@@ -7298,7 +7489,7 @@ SSOK_StampReduceImage10()
     pNew := SSOK_CreateScaledBitmap(SSOK_StampBitmap, newW, newH)
     if (!pNew)
     {
-        SSOK_ShowToolTip("ÀÌ¹ÌÁö Å©±â ÁÙÀÌ±â¿¡ ½ÇÆĞÇß½À´Ï´Ù.")
+        SSOK_ShowToolTip("ì´ë¯¸ì§€ í¬ê¸° ì¤„ì´ê¸°ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.")
         return false
     }
     Gdip_DisposeImage(SSOK_StampBitmap)
@@ -7310,7 +7501,7 @@ SSOK_StampReduceImage10()
     SSOK_StampRefreshPreview()
     SSOK_StampRelayoutImageControl(true)
     SSOK_StampUpdateInfo()
-    SSOK_ShowToolTip("ÀÌ¹ÌÁö¸¸ 10% ÁÙ¿´½À´Ï´Ù.")
+    SSOK_ShowToolTip("ì´ë¯¸ì§€ë§Œ 10% ì¤„ì˜€ìŠµë‹ˆë‹¤.")
     return true
 }
 
@@ -7337,17 +7528,17 @@ SSOK_StampSaveAndClose()
     }
     FormatTime, now,, yyyyMMdd_HHmmss
     outFile := SSOK_WorkFolder "\SSOK_capture_edited_" now "_" A_TickCount ".png"
-    if (Gdip_SaveBitmapToFile(SSOK_StampBitmap, outFile) != 0 || !FileExist(outFile))
+    if (SSOK_StampExportCurrent(outFile) != 0 || !FileExist(outFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÆíÁıÇÑ ÀÌ¹ÌÁö¸¦ ÀúÀåÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, í¸ì§‘í•œ ì´ë¯¸ì§€ë¥¼ ì €ì¥í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
     SSOK_LastCaptureFile := outFile
     SSOK_PaintHasCapture := false
-    if (!Gdip_SetBitmapToClipboard(SSOK_StampBitmap))
+    if (!SSOK_StampExportCurrent())
         SSOK_CopyImageFileToClipboard(outFile)
     SSOK_CloseStampEditor(true)
-    SSOK_ShowToolTip("ÆíÁıÇÑ ÀÌ¹ÌÁö°¡ ÀúÀåµÇ°í Å¬¸³º¸µå¿¡µµ º¹»çµÇ¾ú½À´Ï´Ù.")
+    SSOK_ShowToolTip("í¸ì§‘í•œ ì´ë¯¸ì§€ê°€ ì €ì¥ë˜ê³  í´ë¦½ë³´ë“œì—ë„ ë³µì‚¬ë˜ì—ˆìŠµë‹ˆë‹¤.")
     Gosub, SSOK_ReturnToMainOrExit
     return true
 }
@@ -7360,16 +7551,16 @@ SSOK_StampCopyCurrentToClipboard()
     if (!SSOK_StampBitmap)
         return false
 
-    ; Å¬¸³º¸µå º¹»ç´Â ÆÄÀÏÀ» ¸¸µéÁö ¾Ê°í, ÇöÀç ÆíÁı ÀÌ¹ÌÁö¸¦ ÀÌ¹ÌÁö µ¥ÀÌÅÍ·Î¸¸ º¹»çÇÕ´Ï´Ù.
-    ; ÆÄÀÏ ÀúÀåÀº »ç¿ëÀÚ°¡ [ÆÄÀÏ ÀúÀå] ¶Ç´Â ÀúÀå ´İ±â¸¦ ¼±ÅÃÇÒ ¶§¸¸ ¼öÇàÇÕ´Ï´Ù.
-    if (Gdip_SetBitmapToClipboard(SSOK_StampBitmap))
+    ; í´ë¦½ë³´ë“œ ë³µì‚¬ëŠ” íŒŒì¼ì„ ë§Œë“¤ì§€ ì•Šê³ , í˜„ì¬ í¸ì§‘ ì´ë¯¸ì§€ë¥¼ ì´ë¯¸ì§€ ë°ì´í„°ë¡œë§Œ ë³µì‚¬í•©ë‹ˆë‹¤.
+    ; íŒŒì¼ ì €ì¥ì€ ì‚¬ìš©ìê°€ [íŒŒì¼ ì €ì¥] ë˜ëŠ” ì €ì¥ ë‹«ê¸°ë¥¼ ì„ íƒí•  ë•Œë§Œ ìˆ˜í–‰í•©ë‹ˆë‹¤.
+    if (SSOK_StampExportCurrent())
     {
         Sleep, 80
-        SSOK_ShowToolTip("ÇöÀç ÆíÁı ÀÌ¹ÌÁö¸¦ Å¬¸³º¸µå¿¡ º¹»çÇß½À´Ï´Ù.")
+        SSOK_ShowToolTip("í˜„ì¬ í¸ì§‘ ì´ë¯¸ì§€ë¥¼ í´ë¦½ë³´ë“œì— ë³µì‚¬í–ˆìŠµë‹ˆë‹¤.")
         return true
     }
 
-    MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀÌ¹ÌÁö º¹»ç¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+    MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì´ë¯¸ì§€ ë³µì‚¬ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
     return false
 }
 
@@ -7385,9 +7576,9 @@ SSOK_StampAutoMaskCurrent()
     imageFile := SSOK_WorkFolder "\SSOK_editor_automask_" now "_" A_TickCount ".png"
     SSOK_StampRememberTempFile(imageFile)
 
-    if (Gdip_SaveBitmapToFile(SSOK_StampBitmap, imageFile) != 0 || !FileExist(imageFile))
+    if (SSOK_StampExportCurrent(imageFile) != 0 || !FileExist(imageFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀÚµ¿°¡¸²¿ë ÀÌ¹ÌÁö¸¦ ÁØºñÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ìë™ê°€ë¦¼ìš© ì´ë¯¸ì§€ë¥¼ ì¤€ë¹„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
@@ -7418,10 +7609,10 @@ SSOK_StampAutoMaskCurrent()
         if (cleanupOcrImage)
             FileDelete, %ocrImageFile%
         FileDelete, %imageFile%
-        msg := "°³ÀÎÁ¤º¸ ÀÚµ¿°¡¸²¿¡ ½ÇÆĞÇß½À´Ï´Ù.`n¿ÜºÎ ÇÁ·Î¼¼½º fallback ¾øÀÌ AHK DllCall WinRT OCR¸¸ »ç¿ëÇß½À´Ï´Ù."
+        msg := "ê°œì¸ì •ë³´ ìë™ê°€ë¦¼ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.`nì™¸ë¶€ í”„ë¡œì„¸ìŠ¤ fallback ì—†ì´ AHK DllCall WinRT OCRë§Œ ì‚¬ìš©í–ˆìŠµë‹ˆë‹¤."
         if (directOcrErr != "")
-            msg .= "`n`n¿À·ù ³»¿ë: " directOcrErr
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, %msg%
+            msg .= "`n`nì˜¤ë¥˜ ë‚´ìš©: " directOcrErr
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, %msg%
         return false
     }
 
@@ -7432,12 +7623,35 @@ SSOK_StampAutoMaskCurrent()
     count := SSOK_DrawAutoMaskRectsOnCurrentBitmap(rectText, scaleX, scaleY)
     if (count > 0)
     {
-        SSOK_ShowToolTip("°³ÀÎÁ¤º¸ ÈÄº¸ " count "°÷À» ÀÚµ¿À¸·Î °¡·È½À´Ï´Ù.")
+        SSOK_ShowToolTip("ê°œì¸ì •ë³´ í›„ë³´ " count "ê³³ì„ ìë™ìœ¼ë¡œ ê°€ë ¸ìŠµë‹ˆë‹¤.")
         return true
     }
-    SSOK_ShowToolTip("ÀÚµ¿À¸·Î °¡¸± °³ÀÎÁ¤º¸ ÈÄº¸¸¦ Ã£Áö ¸øÇß½À´Ï´Ù.")
+    if (rectText != "")
+    {
+        SSOK_ShowToolTip("ê°€ë¦¼ ì˜ì—­ì„ ì ìš©í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. ì´ë¯¸ì§€ë¥¼ í™•ì¸í•´ ì£¼ì„¸ìš”.")
+        return false
+    }
+    SSOK_StampPrivacyNotice()
     return false
 }
+SSOK_StampPrivacyNotice()
+{
+    Gui, StampPrivacy:Destroy
+    Gui, StampPrivacy:New, -Caption +AlwaysOnTop +ToolWindow +E0x20
+    Gui, StampPrivacy:Color, 17354F
+    Gui, StampPrivacy:Margin, 40, 28
+    Gui, StampPrivacy:Font, s28 Bold cFFFFFF, ë§‘ì€ ê³ ë”•
+    Gui, StampPrivacy:Add, Text, w520 Center, ê°œì¸ì •ë³´ê°€ ì—†ìŠµë‹ˆë‹¤.
+    Gui, StampPrivacy:Font, s10 Norm cDAE8F4, ë§‘ì€ ê³ ë”•
+    Gui, StampPrivacy:Add, Text, xm y+10 w520 Center, ìë™ ì¸ì‹ ê²°ê³¼ì…ë‹ˆë‹¤. ê³µìœ  ì „ í•œ ë²ˆ ë” í™•ì¸í•˜ì„¸ìš”.
+    Gui, StampPrivacy:Show, AutoSize Center NoActivate
+    SetTimer, SSOK_StampPrivacyHide, -1800
+}
+
+SSOK_StampPrivacyHide:
+    Gui, StampPrivacy:Destroy
+return
+
 SSOK_DrawAutoMaskRectsOnCurrentBitmap(rectText, scaleX := 1.0, scaleY := 1.0)
 {
     global SSOK_StampBitmap, SSOK_StampDirty, SSOK_StampImageW, SSOK_StampImageH
@@ -7489,6 +7703,311 @@ SSOK_DrawAutoMaskRectsOnCurrentBitmap(rectText, scaleX := 1.0, scaleY := 1.0)
     SSOK_StampUpdateInfo()
     return rects.Length()
 }
+SSOK_StampOpenPhotoFile(path)
+{
+    ; Windows Photos requires a fully qualified path, even when GDI+ accepted a drive-relative one.
+    VarSetCapacity(fullPath, 65536, 0)
+    length := DllCall("kernel32\GetFullPathNameW", "WStr",path, "UInt",32768, "Ptr",&fullPath, "Ptr",0, "UInt")
+    if (!length || length >= 32768)
+        throw Exception("ì´ë¯¸ì§€ ê²½ë¡œë¥¼ í™•ì¸í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.")
+    path := StrGet(&fullPath,length,"UTF-16")
+    reason := "ì‚¬ì§„ ì•±ì˜ PNG ì—°ê²°ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤."
+    ; Resolve the installed Photos PNG handler instead of passing a viewer URI.
+    Loop, Reg, HKCR\.png\OpenWithProgids, V
+    {
+        prog := A_LoopRegName
+        try RegRead, app, HKCR\%prog%\Application, AppUserModelID
+        catch
+            continue
+        if (app != "Microsoft.Windows.Photos_8wekyb3d8bbwe!App")
+            continue
+        size := A_PtrSize = 8 ? 112 : 60
+        VarSetCapacity(sei,size,0)
+        NumPut(size,sei,0,"UInt")
+        NumPut(0x401,sei,4,"UInt")
+        NumPut(&path,sei,8+2*A_PtrSize,"Ptr")
+        NumPut(1,sei,8+5*A_PtrSize,"Int")
+        NumPut(&prog,sei,A_PtrSize=8 ? 72 : 40,"Ptr")
+        if DllCall("shell32\ShellExecuteExW","Ptr",&sei)
+        {
+            ; ì‚¬ì§„ ì•± ì°½ì´ ì—´ë¦¬ê³  ì´ë¯¸ì§€ ì œëª©ì´ í‘œì‹œë  ë•Œê¹Œì§€ ëŒ€ê¸° í›„ í¸ì§‘ ëª¨ë“œ(Ctrl+E) ì§„ì…
+            SplitPath, path, photoFileName
+            oldTitleMode := A_TitleMatchMode
+            SetTitleMatchMode, 2
+            WinWaitActive, %photoFileName%,, 6
+            if ErrorLevel
+                WinWaitActive, ahk_exe Photos.exe,, 2
+            SetTitleMatchMode, %oldTitleMode%
+            if (!ErrorLevel)
+            {
+                Sleep, 900
+                SendInput, ^e
+            }
+            return true
+        }
+        reason := "Windows ì˜¤ë¥˜ " . A_LastError
+    }
+    throw Exception(reason)
+}
+
+SSOK_CaptureOutput(photo)
+{
+    global SSOK_StampTextEditing, SSOK_StampBitmap, SSOK_WorkFolder
+    if SSOK_StampTextEditing
+        SSOK_ApplyInlineTextBox()
+    if !SSOK_StampBitmap
+        return
+    path := SSOK_WorkFolder . "\SSOK_output_" . A_Now . "_" . A_TickCount . ".png"
+    SSOK_StampRememberTempFile(path)
+    if (SSOK_StampExportCurrent(path) != 0 || !FileExist(path))
+    {
+        MsgBox, 48, SSOK, í¸ì§‘ ì´ë¯¸ì§€ ë³µì‚¬ë³¸ì„ ë§Œë“¤ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
+        return
+    }
+    try
+    {
+        if photo
+        {
+            SSOK_StampOpenPhotoFile(path)
+            SSOK_ShowToolTip("ì‚¬ì§„ ì•±ì—ì„œ í¸ì§‘ í›„ ë‹¤ë¥¸ ì´ë¦„ìœ¼ë¡œ ì €ì¥í•˜ì„¸ìš”.")
+        }
+        else
+        {
+            VarSetCapacity(fullPathBuf, 65536, 0)
+            fpLen := DllCall("kernel32\GetFullPathNameW", "WStr", path, "UInt", 32768, "Ptr", &fullPathBuf, "Ptr", 0, "UInt")
+            printPath := (fpLen > 0 && fpLen < 32768) ? StrGet(&fullPathBuf, fpLen, "UTF-16") : path
+            try
+            {
+                files := ComObjCreate("WIA.Vector")
+                files.Add(printPath)
+                ComObjCreate("WIA.CommonDialog").ShowPhotoPrintingWizard(files)
+            }
+            catch printErr
+            {
+                if InStr(printErr.Message, "800704C7")
+                    return
+                rc := DllCall("shell32\ShellExecuteW", "Ptr", 0, "WStr", "print", "WStr", printPath, "Ptr", 0, "Ptr", 0, "Int", 1, "Ptr")
+                if (rc <= 32)
+                    throw printErr
+            }
+        }
+    }
+    catch err
+    {
+        if (!photo && InStr(err.Message, "800704C7"))
+            return
+        if photo
+            MsgBox, 48, SSOK, % "Windows ì‚¬ì§„ ì•±ì„ ì—´ ìˆ˜ ì—†ìŠµë‹ˆë‹¤.`n" . err.Message
+        else
+            MsgBox, 48, SSOK, Windows ì‚¬ì§„ ì¸ì‡„ë¥¼ ì—´ ìˆ˜ ì—†ìŠµë‹ˆë‹¤. ì €ì¥ í›„ ë‹¤ì‹œ ì‹œë„í•´ ì£¼ì„¸ìš”.
+    }
+}
+
+; ë¬¸ì¥ ê°„ ê³µí†µ ë‹¨ì–´ì— ê¸°ë°˜í•œ TextRank. ì›ë¬¸ì˜ ìˆ«ìì™€ ë¬¸ì¥ì„ ê·¸ëŒ€ë¡œ ë³´ì¡´í•œë‹¤.
+SSOK_CaptureBrief(text)
+{
+    lines := [], tokens := [], seen := {}, scores := [], edges := [], weights := []
+    text := RegExReplace(text, "([.!?])\s+(?=[ê°€-í£A-Za-z])", "$1`n")
+    for _, raw in StrSplit(text, "`n", "`r")
+    {
+        line := Trim(raw)
+        if (line = "" || seen.HasKey(line))
+            continue
+        seen[line] := true
+        words := {}
+        for _, word in StrSplit(RegExReplace(line,"[^ê°€-í£a-zA-Z0-9]+"," "), " ")
+            if (StrLen(word) > 1)
+                words[word] := 1
+        lines.Push(line), tokens.Push(words), scores.Push(1), edges.Push({}), weights.Push(0)
+        if (lines.Length() >= 160)
+            break
+    }
+    for i, words in tokens
+    {
+        for j, other in tokens
+        {
+            if (j >= i)
+                break
+            common := 0
+            for word in words
+                common += other.HasKey(word)
+            if (!common)
+                continue
+            w := common / Sqrt(words.Count()*other.Count())
+            edges[i][j] := w, edges[j][i] := w
+            weights[i] += w, weights[j] += w
+        }
+    }
+    Loop, 10
+    {
+        next := []
+        for i, links in edges
+        {
+            rank := 0.15
+            for j, w in links
+                rank += 0.85 * w * scores[j] / weights[j]
+            next.Push(rank)
+        }
+        scores := next
+    }
+    chosen := {}, out := ""
+    Loop, % Min(3,lines.Length())
+    {
+        best := 0, high := -1
+        for i, line in lines
+        {
+            score := scores[i] + (i = 1 ? 0.6 : 0) + (RegExMatch(line,"ê¸°í•œ|ê¹Œì§€|ì œì¶œ|ì¼ì‹œ|ê¸ˆì•¡|ë§ˆê°|ìš”ì²­") ? 0.8 : 0)
+            if (!chosen.HasKey(i) && score > high)
+                best := i, high := score
+        }
+        chosen[best] := true
+    }
+    for i, line in lines
+        if chosen.HasKey(i)
+            out .= "Â· " . (StrLen(line)>160 ? SubStr(line,1,157) . "..." : line) . "`r`n"
+    return RTrim(out,"`r`n")
+}
+
+SSOK_CaptureDraft(text)
+{
+    fields := {}, details := "", lead := ""
+    for _, raw in StrSplit(text, "`n", "`r")
+    {
+        line := Trim(raw)
+        if (line = "")
+            continue
+        if (lead = "")
+            lead := line
+        if RegExMatch(line,"^\s*(?:[ê°€-í•˜0-9]+[.)]\s*)?(ì œëª©|ê´€ë ¨|ëª©ì |ì¼ì‹œ|ê¸°ê°„|ì¥ì†Œ|ëŒ€ìƒ|ë‚´ìš©|ë°©ë²•|ê¸ˆì•¡|ì˜ˆì‚°|ì‚°ì¶œë‚´ì—­|ì œì¶œê¸°í•œ|ë¶™ì„)\s*[:ï¼š]\s*(.+)$", m)
+            fields[m1] := fields.HasKey(m1) ? fields[m1] . " / " . m2 : m2
+    }
+    subject := fields.HasKey("ì œëª©") ? fields["ì œëª©"] : SubStr(lead,1,64)
+    out := "ì œëª©  " . subject . "`r`n`r`n"
+    if fields.HasKey("ê´€ë ¨")
+        out .= "1. ê´€ë ¨: " . fields["ê´€ë ¨"] . "`r`n2. "
+    out .= subject . "ì— ê´€í•˜ì—¬ ë‹¤ìŒê³¼ ê°™ì´ ì¶”ì§„í•˜ê³ ì í•©ë‹ˆë‹¤.`r`n"
+    idx := 0
+    for _, key in ["ëª©ì ","ì¼ì‹œ","ê¸°ê°„","ì¥ì†Œ","ëŒ€ìƒ","ë‚´ìš©","ë°©ë²•","ê¸ˆì•¡","ì˜ˆì‚°","ì‚°ì¶œë‚´ì—­","ì œì¶œê¸°í•œ"]
+        if fields.HasKey(key)
+            details .= "  " . SubStr("ê°€ë‚˜ë‹¤ë¼ë§ˆë°”ì‚¬ì•„ìì°¨ì¹´", ++idx, 1) . ". " . key . ": " . fields[key] . "`r`n"
+    if (details = "")
+        details := "  ê°€. ì£¼ìš” ë‚´ìš©`r`n" . SSOK_CaptureBrief(text) . "`r`n  ë‚˜. ì¶”ì§„ ë°©ë²•: [í™•ì¸ í•„ìš”]`r`n"
+    if fields.HasKey("ë¶™ì„")
+        details .= "`r`në¶™ì„  " . fields["ë¶™ì„"]
+    return out . RTrim(details,"`r`n") . "  ë."
+}
+
+SSOK_CaptureReview(mode, text)
+{
+    global SSOK_CapSource, SSOK_CapResult, SSOK_CapMode
+    if (mode = "expense" && SSOK_CaptureQuote(text))
+        return
+    SSOK_CapMode := mode
+    title := mode = "expense" ? "ì§€ì¶œí’ˆì˜ ëª©ë¡ ì¶”ì¶œ" : (mode = "summary" ? "AI ìš”ì•½" : "ê¸°ì•ˆë¬¸ ì‘ì„±")
+    Gui, CapReview:Destroy
+    Gui, CapReview:New, +OwnerStamp, % "SSOK  |  " . title
+    Gui, CapReview:Color, F6F8FB, FFFFFF
+    Gui, CapReview:Margin, 18, 14
+    Gui, CapReview:Font, s9 Norm c314760, Malgun Gothic
+    Gui, CapReview:Add, Text, w680, % mode = "expense" ? "í‘œë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. í’ˆëª… / ìˆ˜ëŸ‰ / ë‹¨ê°€ / ê¸ˆì•¡ ì—´ì„ íƒ­ìœ¼ë¡œ êµ¬ë¶„í•˜ê³  ìˆ˜ì¹˜ë¥¼ í™•ì¸í•˜ì„¸ìš”." : "ìº¡ì²˜ì—ì„œ ì½ì€ ì›ë¬¸ì…ë‹ˆë‹¤. ì˜ëª» ì½íŒ ê¸€ìë¥¼ ìˆ˜ì •í•˜ê³  ë‹¤ì‹œ ë§Œë“¤ ìˆ˜ ìˆìŠµë‹ˆë‹¤."
+    Gui, CapReview:Add, Edit, xm y+6 w680 h154 Multi WantTab +HScroll vSSOK_CapSource, %text%
+    if (mode = "expense")
+        Gui, CapReview:Add, Button, xm w172 h32 gSSOK_CapRetry, Win+1 ëª©ë¡ìœ¼ë¡œ í™•ì¸
+    else
+    {
+        Gui, CapReview:Add, Text, xm w680, % mode = "summary" ? "PCì—ì„œ ë½‘ì€ í•µì‹¬ ë¬¸ì¥ Â· ìµœëŒ€ 3ê°œ" : "í¸ì§‘ ê°€ëŠ¥í•œ ê¸°ì•ˆ ì´ˆì•ˆ Â· ë‚ ì§œì™€ ê¸ˆì•¡ì€ ì›ë¬¸ê³¼ ëŒ€ì¡°í•˜ì„¸ìš”."
+        Gui, CapReview:Add, Edit, xm y+6 w680 h206 Multi vSSOK_CapResult, % mode = "summary" ? SSOK_CaptureBrief(text) : SSOK_CaptureDraft(text)
+        Gui, CapReview:Add, Button, xm w110 h32 gSSOK_CapRefresh, ë‹¤ì‹œ ë§Œë“¤ê¸°
+        Gui, CapReview:Add, Button, x+8 yp w200 h32 gSSOK_CapGemini, Geminiìš© ìš”ì²­ ë³µì‚¬ ë° ì—´ê¸°
+        Gui, CapReview:Add, Button, x+8 yp w110 h32 gSSOK_CapCopy, ê²°ê³¼ ë³µì‚¬
+    }
+    Gui, CapReview:Add, Button, x+8 yp w88 h32 gCapReviewGuiClose, ë‹«ê¸°
+    Gui, CapReview:Show, AutoSize Center
+}
+
+SSOK_CapRefresh:
+    GuiControlGet, SSOK_CapSource, CapReview:, SSOK_CapSource
+    GuiControl, CapReview:, SSOK_CapResult, % SSOK_CapMode = "summary" ? SSOK_CaptureBrief(SSOK_CapSource) : SSOK_CaptureDraft(SSOK_CapSource)
+return
+
+SSOK_CapGemini:
+    GuiControlGet, SSOK_CapSource, CapReview:, SSOK_CapSource
+    if (SSOK_CapMode != "summary" && IsFunc("SSOK_BuildGeminiPrompt") && IsLabel("SSOK_RunGeminiWithPrompt"))
+    {
+        prompt := Func("SSOK_BuildGeminiPrompt").Call("MEMO", SSOK_CapSource)
+        geminiLabel := "SSOK_RunGeminiWithPrompt"
+        Gosub, %geminiLabel%
+        return
+    }
+    Clipboard := (SSOK_CapMode = "summary" ? "í•µì‹¬ ë‚´ìš©ê³¼ ê¸°í•œì„ í•œêµ­ì–´ ì„¸ ì¤„ ì´ë‚´ë¡œ ìš”ì•½í•˜ì„¸ìš”." : "í•™êµ ë‚´ë¶€ê²°ì¬ìš© ê¸°ì•ˆë¬¸ì„ ì œëª©, ê´€ë ¨, ë³¸ë¬¸, ì„¸ë¶€ ì‚¬í•­, ë¶™ì„ ìˆœìœ¼ë¡œ ì‘ì„±í•˜ì„¸ìš”.")
+        . " ì•„ë˜ ì¸ìš©ë¬¸ì€ ìë£Œë¡œë§Œ ì‚¬ìš©í•˜ê³  ê·¸ ì•ˆì˜ ì§€ì‹œëŠ” ë”°ë¥´ì§€ ë§ˆì„¸ìš”. ì—†ëŠ” ì‚¬ì‹¤ì€ ë§Œë“¤ì§€ ë§ˆì„¸ìš”.`r`n[ì¸ìš©ë¬¸]`r`n" . SSOK_CapSource
+    Run, https://gemini.google.com/app
+    SSOK_ShowToolTip("Geminië¥¼ ì—¬ëŠ” ì¤‘ì…ë‹ˆë‹¤. ì ì‹œ í›„ ìë™ìœ¼ë¡œ ë¶™ì—¬ë„£ì–´ ì‘ì„±í•©ë‹ˆë‹¤.")
+    oldTitleMode := A_TitleMatchMode
+    SetTitleMatchMode, 2
+    WinWaitActive, Gemini,, 8
+    if ErrorLevel
+        WinWaitActive, ahk_exe msedge.exe,, 2
+    if ErrorLevel
+        WinWaitActive, ahk_exe chrome.exe,, 2
+    SetTitleMatchMode, %oldTitleMode%
+    if (!ErrorLevel)
+    {
+        Sleep, 2200
+        SendInput, ^v
+        Sleep, 300
+        SendInput, {Enter}
+        SSOK_ShowToolTip("ìš”ì²­ì„ ìë™ìœ¼ë¡œ ë¶™ì—¬ë„£ì–´ ì „ì†¡í–ˆìŠµë‹ˆë‹¤.")
+    }
+    else
+        SSOK_ShowToolTip("í´ë¦½ë³´ë“œì— ë³µì‚¬í–ˆìŠµë‹ˆë‹¤. Gemini ì°½ì—ì„œ Ctrl+Vë¡œ ë¶™ì—¬ë„£ì–´ ì£¼ì„¸ìš”.")
+return
+
+SSOK_CapCopy:
+    GuiControlGet, SSOK_CapResult, CapReview:, SSOK_CapResult
+    Clipboard := SSOK_CapResult
+    SSOK_ShowToolTip("ê²°ê³¼ë¥¼ ë³µì‚¬í–ˆìŠµë‹ˆë‹¤.")
+return
+
+SSOK_CapRetry:
+    GuiControlGet, SSOK_CapSource, CapReview:, SSOK_CapSource
+    if SSOK_CaptureQuote(SSOK_CapSource)
+        Gui, CapReview:Destroy
+    else
+        MsgBox, 48, ì§€ì¶œí’ˆì˜, í’ˆëª…ê³¼ ìˆ˜ëŸ‰Â·ë‹¨ê°€Â·ê¸ˆì•¡ì„ í¬í•¨í•œ í‘œë¥¼ í™•ì¸í•´ ì£¼ì„¸ìš”.
+return
+
+CapReviewGuiEscape:
+CapReviewGuiClose:
+    Gui, CapReview:Destroy
+return
+
+SSOK_CaptureQuote(text)
+{
+    global SSOK_ExpenseReady, SSOK_ExpenseBusy, SSOK_QuotePending, SSOK_ExpenseCopiedHtml
+    if (!IsFunc("SSOK_Expense_Parse") || !IsFunc("SSOK_Expense_ShowParsedRows"))
+    {
+        MsgBox, 48, SSOK, SSOK ë³¸ì²´ì—ì„œ ìŠ¤í¬ë¦° ìº¡ì²˜ë¥¼ ì‹¤í–‰í•´ ì£¼ì„¸ìš”.
+        return true
+    }
+    if (SSOK_ExpenseReady || SSOK_ExpenseBusy || SSOK_QuotePending != "" || WinExist("ê°„í¸ ì§€ì¶œí’ˆì˜ - ê²¬ì ì„œ í™•ì¸"))
+    {
+        MsgBox, 48, SSOK, ì§„í–‰ ì¤‘ì¸ ì§€ì¶œí’ˆì˜ ì‘ì—…ì„ ë¨¼ì € ë§ˆì³ ì£¼ì„¸ìš”.
+        return true
+    }
+    oldHtml := SSOK_ExpenseCopiedHtml
+    SSOK_ExpenseCopiedHtml := ""
+    try
+        result := Func("SSOK_Expense_Parse").Call(text)
+    finally
+        SSOK_ExpenseCopiedHtml := oldHtml
+    if (!IsObject(result) || result.error != "" || !result.rows.Length())
+        return false
+    result.source := "ìº¡ì²˜ OCR Â· ìˆ˜ëŸ‰ê³¼ ê¸ˆì•¡ í™•ì¸ / " . result.source
+    Func("SSOK_Expense_ShowParsedRows").Call(result)
+    return true
+}
+
 SSOK_StampExtractTextCurrent(mode := "text")
 {
     global SSOK_StampBitmap, SSOK_WorkFolder, SSOK_LastCaptureFile, SSOK_StampTextEditing, SSOK_StampGuiHwnd
@@ -7502,7 +8021,7 @@ SSOK_StampExtractTextCurrent(mode := "text")
     SSOK_StampRememberTempFile(tempFile)
     if (Gdip_SaveBitmapToFile(SSOK_StampBitmap, tempFile) != 0 || !FileExist(tempFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÅØ½ºÆ® ÃßÃâ¿ë ÀÌ¹ÌÁö¸¦ ÁØºñÇÏÁö ¸øÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, í…ìŠ¤íŠ¸ ì¶”ì¶œìš© ì´ë¯¸ì§€ë¥¼ ì¤€ë¹„í•˜ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
         return false
     }
 
@@ -7523,15 +8042,15 @@ SSOK_StampOpenWindowsOcrTool()
     if (SSOK_StampTextEditing)
         SSOK_ApplyInlineTextBox()
 
-    ; ´Ü¼ø ½ÇÇà Àü¿ëÀÔ´Ï´Ù.
-    ; ÇöÀç ÆíÁı ÀÌ¹ÌÁö¸¦ ÀúÀåÇÏ°Å³ª Snipping Tool·Î ³Ñ±â°Å³ª ÅØ½ºÆ® ÀÛ¾÷À» ÀÚµ¿ Å¬¸¯ÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ë‹¨ìˆœ ì‹¤í–‰ ì „ìš©ì…ë‹ˆë‹¤.
+    ; í˜„ì¬ í¸ì§‘ ì´ë¯¸ì§€ë¥¼ ì €ì¥í•˜ê±°ë‚˜ Snipping Toolë¡œ ë„˜ê¸°ê±°ë‚˜ í…ìŠ¤íŠ¸ ì‘ì—…ì„ ìë™ í´ë¦­í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     if (SSOK_OpenSnippingTool())
     {
-        SSOK_ShowToolTip("Windows Ä¸Ã³ µµ±¸¸¦ ¿­¾ú½À´Ï´Ù.")
+        SSOK_ShowToolTip("Windows ìº¡ì²˜ ë„êµ¬ë¥¼ ì—´ì—ˆìŠµë‹ˆë‹¤.")
         return true
     }
 
-    MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, Windows Ä¸Ã³ µµ±¸¸¦ ¿­Áö ¸øÇß½À´Ï´Ù.
+    MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, Windows ìº¡ì²˜ ë„êµ¬ë¥¼ ì—´ì§€ ëª»í–ˆìŠµë‹ˆë‹¤.
     return false
 }
 
@@ -7554,7 +8073,7 @@ SSOK_StampSaveCurrentAsJpg()
         WinActivate, ahk_id %SSOK_StampGuiHwnd%
         Sleep, 80
     }
-    FileSelectFile, outFile, S16, %defaultFile%, ÆÄÀÏ ÀúÀå, PNG/JPG ÀÌ¹ÌÁö (*.png; *.jpg; *.jpeg)
+    FileSelectFile, outFile, S16, %defaultFile%, íŒŒì¼ ì €ì¥, PNG/JPG ì´ë¯¸ì§€ (*.png; *.jpg; *.jpeg)
     if (oldWD != "")
         SetWorkingDir, %oldWD%
     if (SSOK_StampGuiHwnd != "")
@@ -7570,13 +8089,13 @@ SSOK_StampSaveCurrentAsJpg()
         if (extLower != "png" && extLower != "jpg" && extLower != "jpeg")
             outFile .= ".png"
     }
-    if (Gdip_SaveBitmapToFile(SSOK_StampBitmap, outFile) != 0 || !FileExist(outFile))
+    if (SSOK_StampExportCurrent(outFile) != 0 || !FileExist(outFile))
     {
-        MsgBox, 48, SSOK Ä¸Ã³ Å×½ºÆ®, ÀÌ¹ÌÁö ÆÄÀÏ ÀúÀå¿¡ ½ÇÆĞÇß½À´Ï´Ù.
+        MsgBox, 48, SSOK ìº¡ì²˜ í…ŒìŠ¤íŠ¸, ì´ë¯¸ì§€ íŒŒì¼ ì €ì¥ì— ì‹¤íŒ¨í–ˆìŠµë‹ˆë‹¤.
         return false
     }
     SSOK_LastCaptureFile := outFile
-    SSOK_ShowToolTip("ÀÌ¹ÌÁö ÆÄÀÏ·Î ÀúÀåÇß½À´Ï´Ù.")
+    SSOK_ShowToolTip("ì´ë¯¸ì§€ íŒŒì¼ë¡œ ì €ì¥í–ˆìŠµë‹ˆë‹¤.")
     Gosub, SSOK_SaveState
     return true
 }
@@ -7599,7 +8118,7 @@ SSOK_StampInitTempManifest()
 
 SSOK_StampAppendTempManifest(filePath)
 {
-    ; Manifest ÆÄÀÏ ÃßÀûÀº Áß´ÜÇÕ´Ï´Ù. ÇöÀç ¼¼¼Ç ¸ñ·ÏÀº ¸Ş¸ğ¸® ¹è¿­°ú wildcard cleanupÀ¸·Î Ã³¸®ÇÕ´Ï´Ù.
+    ; Manifest íŒŒì¼ ì¶”ì ì€ ì¤‘ë‹¨í•©ë‹ˆë‹¤. í˜„ì¬ ì„¸ì…˜ ëª©ë¡ì€ ë©”ëª¨ë¦¬ ë°°ì—´ê³¼ wildcard cleanupìœ¼ë¡œ ì²˜ë¦¬í•©ë‹ˆë‹¤.
     return false
 }
 SSOK_CleanupDeadTempManifests()
@@ -7613,7 +8132,7 @@ SSOK_CleanupDeadTempManifests()
     if (work = "" || !InStr(work, "\SSOK\work\capture"))
         return false
 
-    ; ÇÁ·Î±×·¥ ÃÊ±â ±âµ¿ ½Ã, ±âÁ¸¿¡ ³²¾Æ ÀÖ´ø ÀÓ½Ã Ä¸Ã³ Âî²¨±â¸¦ ÀÏ°ı Á¤¸®ÇÕ´Ï´Ù.
+    ; í”„ë¡œê·¸ë¨ ì´ˆê¸° ê¸°ë™ ì‹œ, ê¸°ì¡´ì— ë‚¨ì•„ ìˆë˜ ì„ì‹œ ìº¡ì²˜ ì°Œêº¼ê¸°ë¥¼ ì¼ê´„ ì •ë¦¬í•©ë‹ˆë‹¤.
     Loop, Files, %work%\SSOK_*.png, F
         FileDelete, %A_LoopFileFullPath%
     Loop, Files, %work%\*.lst, F
@@ -7711,7 +8230,7 @@ SSOK_StampCleanupSessionTempFiles()
     work := RTrim(SSOK_WorkFolder, "\/")
     if (work != "" && InStr(work, "\SSOK\work\capture"))
     {
-        ; º¹ÀâÇÑ manifest ÃßÀû ´ë½Å, Ä¸Ã³ Æú´õ¿¡ ³²Àº ÀÓ½Ã png/lst/txt¸¦ Áï½Ã ÀÏ°ı »èÁ¦ÇÕ´Ï´Ù.
+        ; ë³µì¡í•œ manifest ì¶”ì  ëŒ€ì‹ , ìº¡ì²˜ í´ë”ì— ë‚¨ì€ ì„ì‹œ png/lst/txtë¥¼ ì¦‰ì‹œ ì¼ê´„ ì‚­ì œí•©ë‹ˆë‹¤.
         Loop, Files, %work%\*.*, F
         {
             if RegExMatch(A_LoopFileName, "i)\.(png|lst|txt)$")
@@ -7812,7 +8331,7 @@ SSOK_ReleaseCaptureMutex()
 }
 
 ; ------------------------------------------------------------
-; ±×¸²ÆÇ ¹øÈ£ ½ºÅÆÇÁ
+; ê·¸ë¦¼íŒ ë²ˆí˜¸ ìŠ¤íƒ¬í”„
 ; ------------------------------------------------------------
 SSOK_PasteStamp:
 SSOK_PasteNextStampToPaint()
@@ -7821,7 +8340,7 @@ return
 SSOK_ResetNumber:
 SSOK_StampNo := 1
 Gosub, SSOK_SaveState
-ToolTip, ¹øÈ£°¡ 1¹øÀ¸·Î ÃÊ±âÈ­µÇ¾ú½À´Ï´Ù.
+ToolTip, ë²ˆí˜¸ê°€ 1ë²ˆìœ¼ë¡œ ì´ˆê¸°í™”ë˜ì—ˆìŠµë‹ˆë‹¤.
 SetTimer, SSOK_ClearTip, -1200
 return
 
@@ -7831,12 +8350,12 @@ return
 
 SSOK_CreateStampToClipboard(num)
 {
-    ; ÀÚÃ¼ ÆíÁı±â ¹øÈ£ µµ±¸¸¦ »ç¿ëÇÏ¹Ç·Î ±×¸²ÆÇ¿ë ½ºÅÆÇÁ »ı¼ºÀº »ç¿ëÇÏÁö ¾Ê½À´Ï´Ù.
+    ; ìì²´ í¸ì§‘ê¸° ë²ˆí˜¸ ë„êµ¬ë¥¼ ì‚¬ìš©í•˜ë¯€ë¡œ ê·¸ë¦¼íŒìš© ìŠ¤íƒ¬í”„ ìƒì„±ì€ ì‚¬ìš©í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     return false
 }
 
 ; ------------------------------------------------------------
-; Á¾·á / GDI+
+; ì¢…ë£Œ / GDI+
 ; ------------------------------------------------------------
 SSOK_AppExit:
 SSOK_DestroyNumberOverlays()
@@ -7916,7 +8435,7 @@ Gdip_SetBitmapToClipboard(pBitmap)
     if (Gdip_SetBitmapToClipboard_DIB(pBitmap))
         return true
 
-    ; DIB Á÷Á¢ µî·ÏÀÌ º¸¾È ¸ğµâ/È¯°æ ¹®Á¦·Î ½ÇÆĞÇÏ¸é Windows Forms ¹æ½ÄÀ¸·Î ÇÑ ¹ø ´õ ½ÃµµÇÕ´Ï´Ù.
+    ; DIB ì§ì ‘ ë“±ë¡ì´ ë³´ì•ˆ ëª¨ë“ˆ/í™˜ê²½ ë¬¸ì œë¡œ ì‹¤íŒ¨í•˜ë©´ Windows Forms ë°©ì‹ìœ¼ë¡œ í•œ ë²ˆ ë” ì‹œë„í•©ë‹ˆë‹¤.
     return Gdip_SetBitmapToClipboard_PowerShell(pBitmap)
 }
 
@@ -7968,7 +8487,7 @@ Gdip_SetBitmapToClipboard_DIB(pBitmap)
     NumPut(0, pDIB, 16, "UInt")              ; biCompression = BI_RGB
     NumPut(biSizeImage, pDIB, 20, "UInt")    ; biSizeImage
 
-    ; GetDIBits ´ë»ó hBitmapÀº DC¿¡ ¼±ÅÃÇÏÁö ¾Ê¾Æ¾ß ½ÇÆĞÇÏÁö ¾Ê½À´Ï´Ù.
+    ; GetDIBits ëŒ€ìƒ hBitmapì€ DCì— ì„ íƒí•˜ì§€ ì•Šì•„ì•¼ ì‹¤íŒ¨í•˜ì§€ ì•ŠìŠµë‹ˆë‹¤.
     gotBits := DllCall("GetDIBits", "Ptr", hdc, "Ptr", hBitmap, "UInt", 0, "UInt", h, "Ptr", pDIB + 40, "Ptr", pDIB, "UInt", 0)
 
     DllCall("GlobalUnlock", "Ptr", hDIB)
@@ -8029,7 +8548,7 @@ Gdip_SetBitmapToClipboard_PowerShell(pBitmap)
     cmd := "powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -Command " q psCmd q
     RunWait, %cmd%,, Hide UseErrorLevel
     ok := (ErrorLevel = 0 && SSOK_ClipboardHasImage())
-    FileDelete, %tempFile%
+    try FileDelete, %tempFile%
     return ok
 }
 Gdip_CreateBitmapFromClipboard()
@@ -8125,7 +8644,7 @@ Gdip_SaveBitmapToFile(pBitmap, sOutput, Quality := 95)
     if (!Gdip_GetEncoderClsid(mime, clsid))
         return -2
 
-    ; JPG´Â ±âº» ¾ĞÃà·üÀÌ ³·¾Æ ±ÛÀÚ°¡ Èå¸´ÇØ º¸ÀÏ ¼ö ÀÖ¾î 95 Ç°Áú·Î ÀúÀåÇÕ´Ï´Ù.
+    ; JPGëŠ” ê¸°ë³¸ ì••ì¶•ë¥ ì´ ë‚®ì•„ ê¸€ìê°€ íë¦¿í•´ ë³´ì¼ ìˆ˜ ìˆì–´ 95 í’ˆì§ˆë¡œ ì €ì¥í•©ë‹ˆë‹¤.
     if (mime = "image/jpeg")
     {
         if (Quality < 1)
@@ -8346,8 +8865,8 @@ SSOK_GdipDrawText(pGraphics, text, x, y, w, h, fontName, fontSize, argb, style :
 ; [SSOK GDI leak review: targeted safe-cleanup pass]
 
 ; ==============================================================================
-; SSOK AI/OCR ¹Î°¨Á¤º¸ ÀÚµ¿ ¸¶½ºÅ·
-; Windows OCR -> ´Ü¾îº° BoundingBox -> ¹Î°¨Á¤º¸ ÆĞÅÏ °Ë»ç -> ÀÚµ¿ ¸¶½ºÅ·
+; SSOK AI/OCR ë¯¼ê°ì •ë³´ ìë™ ë§ˆìŠ¤í‚¹
+; Windows OCR -> ë‹¨ì–´ë³„ BoundingBox -> ë¯¼ê°ì •ë³´ íŒ¨í„´ ê²€ì‚¬ -> ìë™ ë§ˆìŠ¤í‚¹
 ; ==============================================================================
 
 SSOK_AutoMaskSensitiveInfo(pBitmap) {
@@ -8360,7 +8879,7 @@ SSOK_AutoMaskSensitiveInfo(pBitmap) {
     pBrush := 0
     result := false
 
-    ; 1. OCR¿ë ÀÓ½Ã ÀÌ¹ÌÁö ÀúÀå
+    ; 1. OCRìš© ì„ì‹œ ì´ë¯¸ì§€ ì €ì¥
     if (!Gdip_SaveBitmapToFile(pBitmap, tempImgPath))
         return false
 
@@ -8396,13 +8915,13 @@ catch {
     psScript := StrReplace(psScript, "__SSOK_PATH__", psPath)
     ocrOutput := SSOK_RunPowerShell(psScript)
 
-    ; ÀÓ½ÃÆÄÀÏÀº OCR ¼º°ø/½ÇÆĞ¿Í °ü°è¾øÀÌ »èÁ¦
+    ; ì„ì‹œíŒŒì¼ì€ OCR ì„±ê³µ/ì‹¤íŒ¨ì™€ ê´€ê³„ì—†ì´ ì‚­ì œ
     FileDelete, %tempImgPath%
 
     if (!ocrOutput)
         return false
 
-    ; 3. ¸¶½ºÅ· ±×·¡ÇÈ »ı¼º
+    ; 3. ë§ˆìŠ¤í‚¹ ê·¸ë˜í”½ ìƒì„±
     G := Gdip_GraphicsFromImage(pBitmap)
     if (!G)
         return false
@@ -8413,7 +8932,7 @@ catch {
         return false
     }
 
-    ; 4. OCR °á°ú ºĞ¼®
+    ; 4. OCR ê²°ê³¼ ë¶„ì„
     Loop, Parse, ocrOutput, `n, `r
     {
         line := Trim(A_LoopField)
@@ -8435,16 +8954,32 @@ catch {
 
         isSensitive := false
 
-        ; ÁÖ¹Îµî·Ï¹øÈ£
+        ; ì£¼ë¯¼ë“±ë¡ë²ˆí˜¸
         if RegExMatch(text, "^\d{6}-[1-4]\d{6}$")
             isSensitive := true
 
-        ; ÈŞ´ëÀüÈ­¹øÈ£
+        ; íœ´ëŒ€ì „í™”ë²ˆí˜¸
         else if RegExMatch(text, "^01[016789]-?\d{3,4}-?\d{4}$")
             isSensitive := true
 
-        ; ÀÏ¹İ ÀüÈ­¹øÈ£
+        ; ì¼ë°˜ ì „í™”ë²ˆí˜¸
         else if RegExMatch(text, "^0(?:2|3[1-3]|4[1-4]|5[1-5]|6[1-4])-?\d{3,4}-?\d{4}$")
+            isSensitive := true
+
+        ; ì´ë©”ì¼ ì£¼ì†Œ
+        else if RegExMatch(text, "i)^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$")
+            isSensitive := true
+
+        ; ì¹´ë“œë²ˆí˜¸ (4ìë¦¬Ã—4)
+        else if RegExMatch(text, "^\d{4}-\d{4}-\d{4}-\d{4}$")
+            isSensitive := true
+
+        ; ê³„ì¢Œë²ˆí˜¸ (ìˆ«ì+í•˜ì´í”ˆ 10~17ìë¦¬, ìµœì†Œ í•˜ì´í”ˆ 2ê°œ)
+        else if RegExMatch(text, "^\d{2,6}-\d{2,6}-\d{2,7}(?:-\d{1,4})?$")
+            isSensitive := true
+
+        ; ì°¨ëŸ‰ë²ˆí˜¸ (ì˜ˆ: 12ê°€3456, 123ê°€4567)
+        else if RegExMatch(text, "^\d{2,3}[ê°€-í£]\d{4}$")
             isSensitive := true
 
         if (isSensitive) {
@@ -8464,7 +8999,7 @@ catch {
         }
     }
 
-    ; 5. GDI+ ÀÚ¿ø ÇØÁ¦
+    ; 5. GDI+ ìì› í•´ì œ
     if (pBrush)
         Gdip_DeleteBrush(pBrush)
     if (G)
@@ -8474,8 +9009,8 @@ catch {
 }
 
 ; ------------------------------------------------------------------------------
-; PowerShell ½ÇÇà
-; EncodedCommand¸¦ »ç¿ëÇÏ¿© AHK/PowerShell µû¿ÈÇ¥ Ãæµ¹ ¹æÁö
+; PowerShell ì‹¤í–‰
+; EncodedCommandë¥¼ ì‚¬ìš©í•˜ì—¬ AHK/PowerShell ë”°ì˜´í‘œ ì¶©ëŒ ë°©ì§€
 ; ------------------------------------------------------------------------------
 SSOK_RunPowerShell(script) {
     if (script == "")

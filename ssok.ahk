@@ -1098,10 +1098,28 @@ SSOK_ShowSidebar:
     Gui, SSOKSide:Font, s6 norm, Malgun Gothic
     Gui, SSOKSide:Add, Progress, x12 y123 w%SSOK_SidebarSepW% h1 vSSOK_SidebarSepF2 BackgroundE6EAEE cE6EAEE
     Gui, SSOKSide:Add, Text, x8 y131 w%SSOK_SidebarCaptionW% h12 vSSOK_SidebarHintF2 c6B7280 Center gSSOK_Sidebar_F2, Win + F2
-    Gui, SSOKSide:Font, s9 bold c005BAC, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x8 y144 w%SSOK_SidebarBtnF1W% h25 vSSOK_SidebarBtnDraft gSSOK_Sidebar_Draft, 간단 작성
-    Gui, SSOKSide:Font, s8 bold c005BAC, Malgun Gothic
-    Gui, SSOKSide:Add, Button, x%SSOK_SidebarCalcX% y144 w%SSOK_SidebarCalcW% h25 vSSOK_SidebarBtnExpense gSSOK_Sidebar_Expense, 품의
+    SSOK_WonhaengOpen := false
+    SSOK_WHRowW := SSOK_SidebarButtonW
+    SSOK_WHBtn1W := Floor(SSOK_WHRowW * 0.48)
+    SSOK_WHBtn2W := Floor(SSOK_WHRowW * 0.26)
+    SSOK_WHBtn3W := SSOK_WHRowW - SSOK_WHBtn1W - SSOK_WHBtn2W - 4
+    SSOK_WHBtn2X := 8 + SSOK_WHBtn1W + 2
+    SSOK_WHBtn3X := SSOK_WHBtn2X + SSOK_WHBtn2W + 2
+    SSOK_WHSubW := Floor(SSOK_WHRowW / 4)
+    SSOK_WHSubX1 := 8
+    SSOK_WHSubX2 := SSOK_WHSubX1 + SSOK_WHSubW
+    SSOK_WHSubX3 := SSOK_WHSubX2 + SSOK_WHSubW
+    SSOK_WHSubX4 := SSOK_WHSubX3 + SSOK_WHSubW
+    Gui, SSOKSide:Font, s7 bold c005BAC, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x8 y144 w%SSOK_WHBtn1W% h25 vSSOK_SidebarBtnDraft gSSOK_Sidebar_Draft, 간단작성
+    Gui, SSOKSide:Font, s6 bold c005BAC, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x%SSOK_WHBtn2X% y144 w%SSOK_WHBtn2W% h25 vSSOK_SidebarBtnExpense gSSOK_Sidebar_Expense, 품의
+    Gui, SSOKSide:Add, Button, x%SSOK_WHBtn3X% y144 w%SSOK_WHBtn3W% h25 vSSOK_SidebarBtnWonhaeng gSSOK_Sidebar_ToggleWonhaeng, 원행
+    Gui, SSOKSide:Font, s6 bold c334155, Malgun Gothic
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX1% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH1 gSSOK_Sidebar_WH_Vendor Hidden, 업체
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX2% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH2 gSSOK_Sidebar_WH_Summary Hidden, 개요
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX3% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH3 gSSOK_Sidebar_WH_Approve Hidden, 결재
+    Gui, SSOKSide:Add, Button, x%SSOK_WHSubX4% y170 w%SSOK_WHSubW% h23 vSSOK_SidebarBtnWH4 gSSOK_Sidebar_WH_Items Hidden, 품목
 
     ; 한방 정리: 간단 작성(s9 bold)보다 약 10% 크게/굵게 + 진초록
     ; 표준 버튼의 hover 반응은 유지
@@ -2001,8 +2019,22 @@ SSOK_Sidebar_ApplyWidth(w)
 
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarSepF2, w%sepW%
     GuiControl, SSOKSide:MoveDraw, SSOK_SidebarHintF2, w%captionW%
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnDraft, w%f1W%
-    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnExpense, x%calcX% w%calcW%
+    whW1 := Floor(buttonW * 0.48)
+    whW2 := Floor(buttonW * 0.26)
+    whW3 := buttonW - whW1 - whW2 - 4
+    whX2 := 8 + whW1 + 2
+    whX3 := whX2 + whW2 + 2
+    whSubW := Floor(buttonW / 4)
+    whSubX2 := 8 + whSubW
+    whSubX3 := whSubX2 + whSubW
+    whSubX4 := whSubX3 + whSubW
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnDraft, x8 w%whW1%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnExpense, x%whX2% w%whW2%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWonhaeng, x%whX3% w%whW3%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH1, x8 w%whSubW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH2, x%whSubX2% w%whSubW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH3, x%whSubX3% w%whSubW%
+    GuiControl, SSOKSide:MoveDraw, SSOK_SidebarBtnWH4, x%whSubX4% w%whSubW%
     if (buttonW >= 135)
     {
         Gui, SSOKSide:Font, s9 bold c006400, Malgun Gothic
@@ -2502,6 +2534,67 @@ SSOK_Sidebar_F1:
     Gosub, SSOK_DoF1
 return
 
+
+SSOK_Sidebar_ToggleWonhaeng:
+    oldCtrlDelay := A_ControlDelay
+    oldWinDelay := A_WinDelay
+    SetControlDelay, -1
+    SetWinDelay, -1
+    SSOK_WonhaengOpen := !SSOK_WonhaengOpen
+    whDelta := SSOK_WonhaengOpen ? 26 : -26
+    WinGetPos, whWinX, whWinY, whWinW, whWinH, ahk_id %SSOK_SidebarHwnd%
+    if (whWinH > 0)
+        WinMove, ahk_id %SSOK_SidebarHwnd%,,,,, % (whWinH + whDelta)
+    WinGet, whCtrls, ControlListHwnd, ahk_id %SSOK_SidebarHwnd%
+    Loop, Parse, whCtrls, `n
+    {
+        whCtrl := A_LoopField
+        if (whCtrl = "")
+            continue
+        ControlGetPos,, whCY,,, , ahk_id %whCtrl%
+        if (whCY >= 169 && whCtrl != SSOK_SidebarOneShotHwnd)
+        {
+            GuiControlGet, whName, SSOKSide:Name, %whCtrl%
+            if (whName = "SSOK_SidebarBtnWH1" || whName = "SSOK_SidebarBtnWH2" || whName = "SSOK_SidebarBtnWH3" || whName = "SSOK_SidebarBtnWH4")
+                continue
+            ControlMove,, , % (whCY + whDelta),,, ahk_id %whCtrl%
+        }
+    }
+    if (SSOK_WonhaengOpen)
+    {
+        GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH1
+        GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH2
+        GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH3
+        GuiControl, SSOKSide:Show, SSOK_SidebarBtnWH4
+        GuiControl, SSOKSide:Move, SSOK_SidebarOneShot, y196
+    }
+    else
+    {
+        GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH1
+        GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH2
+        GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH3
+        GuiControl, SSOKSide:Hide, SSOK_SidebarBtnWH4
+        GuiControl, SSOKSide:Move, SSOK_SidebarOneShot, y170
+    }
+    SetControlDelay, %oldCtrlDelay%
+    SetWinDelay, %oldWinDelay%
+    DllCall("RedrawWindow", "Ptr", SSOK_SidebarHwnd, "Ptr", 0, "Ptr", 0, "UInt", 0x0585)
+return
+SSOK_Sidebar_WH_Vendor:
+    SSOK_CardRun(6)
+return
+
+SSOK_Sidebar_WH_Summary:
+    SSOK_CardRun(7)
+return
+
+SSOK_Sidebar_WH_Approve:
+    SSOK_CardRun(8)
+return
+
+SSOK_Sidebar_WH_Items:
+    SSOK_WinNineTap()
+return
 SSOK_Sidebar_Expense:
     Gosub, SSOK_Sidebar_PrepareAction
     SSOK_Expense_Run()
@@ -2603,12 +2696,30 @@ SSOK_Sidebar_PCOff:
 return
 
 SSOK_Sidebar_Capture:
+    if (GetKeyState("LButton", "P"))
+    {
+        KeyWait, LButton, T0.22
+        if (ErrorLevel)
+        {
+            PostMessage, 0xA1, 2,,, ahk_id %SSOK_SidebarHwnd%
+            return
+        }
+    }
     Gosub, SSOK_Sidebar_PrepareAction
     if (!SSOK_StartCapturePreferred())
         MsgBox, 48, SSOK 안내, 스크린 캡처 통합 모듈 실행에 실패했습니다.
 return
 
 SSOK_Sidebar_Hide:
+    if (GetKeyState("LButton", "P"))
+    {
+        KeyWait, LButton, T0.22
+        if (ErrorLevel)
+        {
+            PostMessage, 0xA1, 2,,, ahk_id %SSOK_SidebarHwnd%
+            return
+        }
+    }
     Gosub, SSOK_Advanced_SaveMovedPos
     if (SSOK_SidebarHwnd != "")
     {
@@ -9740,13 +9851,21 @@ SSOK_EDU_SchoolGuiEscape:
     Gui, SSOKEDUSchool:Destroy
 return
 
+SSOK_EDU_GuiSize:
+    if (A_EventInfo = 1)
+        return
+    GuiControl, SSOKEDU:Move, SSOK_EDU_Tab, % "w" . (A_GuiWidth - 24) . " h" . (A_GuiHeight - 75)
+    GuiControl, SSOKEDU:Move, SSOK_EDU_TTLV, % "w" . (A_GuiWidth - 58) . " h" . (A_GuiHeight - 180)
+    GuiControl, SSOKEDU:Move, SSOK_EDU_MealLV, % "w" . (A_GuiWidth - 58) . " h" . (A_GuiHeight - 180)
+return
+
 SSOK_EDU_GuiClose:
 SSOK_EDU_GuiEscape:
     Gui, SSOKEDU:Destroy
 return
 
 SSOK_EDU_MealPrev:
-    SSOK_EDU_MealDate := SSOK_EDU_ShiftDate(SSOK_EDU_MealDate, -1)
+    SSOK_EDU_MealDate := SSOK_EDU_ShiftDate(SSOK_EDU_MealDate, -7)
     SSOK_EDU_LoadMeal()
 return
 
@@ -9756,7 +9875,7 @@ SSOK_EDU_MealToday:
 return
 
 SSOK_EDU_MealNext:
-    SSOK_EDU_MealDate := SSOK_EDU_ShiftDate(SSOK_EDU_MealDate, 1)
+    SSOK_EDU_MealDate := SSOK_EDU_ShiftDate(SSOK_EDU_MealDate, 7)
     SSOK_EDU_LoadMeal()
 return
 
@@ -9781,8 +9900,19 @@ SSOK_EDU_TTNext:
 return
 
 SSOK_EDU_TTLoad:
-    Gui, SSOKEDU:Submit, NoHide
     SSOK_EDU_LoadTimetable()
+return
+
+SSOK_EDU_TTFilter:
+    SSOK_EDU_RenderTimetable()
+return
+
+SSOK_EDU_MealPrint:
+    SSOK_EDU_PrintMealWeek()
+return
+
+SSOK_EDU_TTPrint:
+    SSOK_EDU_PrintTimetable()
 return
 
 SSOK_EDU_ClassLoad:
@@ -11021,16 +11151,16 @@ SSOK_EDU_SelectSchoolRow(row)
 SSOK_EDU_OpenSchool(school)
 {
     global SSOK_EDU_SelectedSchool, SSOK_EDU_MealDate, SSOK_EDU_TTDate
-    global SSOK_EDU_TTGrade, SSOK_EDU_TTClass, SSOK_EDU_ScheduleMonth
+    global SSOK_EDU_MealPrintButton, SSOK_EDU_TTPrintButton
+    global SSOK_EDU_TTStatus, SSOK_EDU_TTGrade, SSOK_EDU_TTRows, SSOK_EDU_TTPrinted, SSOK_EDU_ScheduleMonth
     global SSOK_EDU_ClassYear, SSOK_EDU_ClassGrade, SSOK_EDU_ClassLV
     global SSOK_EDU_Tab, SSOK_EDU_SchoolInfoText, SSOK_EDU_MealDateText
-    global SSOK_EDU_MealLV, SSOK_EDU_TTLV, SSOK_EDU_ScheduleMonthText, SSOK_EDU_ScheduleLV
+    global SSOK_EDU_MealLV, SSOK_EDU_MealWeek, SSOK_EDU_TTLV, SSOK_EDU_ScheduleMonthText, SSOK_EDU_ScheduleLV
 
     SSOK_EDU_SelectedSchool := school
     SSOK_EDU_MealDate := A_YYYY . A_MM . A_DD
     SSOK_EDU_TTDate := SSOK_EDU_MealDate
-    SSOK_EDU_TTGrade := 1
-    SSOK_EDU_TTClass := 1
+    SSOK_EDU_TTRows := SSOK_EDU_TTPrinted := SSOK_EDU_MealWeek := ""
     SSOK_EDU_ScheduleMonth := A_YYYY . A_MM
     SSOK_EDU_ClassYear := A_YYYY
     SSOK_EDU_ClassGrade := "전체"
@@ -11056,13 +11186,14 @@ SSOK_EDU_OpenSchool(school)
     Gui, SSOKEDU:Add, Edit, x28 y96 w802 h405 vSSOK_EDU_SchoolInfoText ReadOnly +Multi -WantReturn, %schoolText%
 
     Gui, SSOKEDU:Tab, 식단정보
-    Gui, SSOKEDU:Add, Button, x28 y94 w70 h26 gSSOK_EDU_MealPrev, ◀ 이전날
-    Gui, SSOKEDU:Add, Button, x102 y94 w60 h26 gSSOK_EDU_MealToday, 오늘
-    Gui, SSOKEDU:Add, Button, x166 y94 w70 h26 gSSOK_EDU_MealNext, 다음날 ▶
+    Gui, SSOKEDU:Add, Button, x28 y94 w70 h26 gSSOK_EDU_MealPrev, ◀ 이전 주
+    Gui, SSOKEDU:Add, Button, x102 y94 w70 h26 gSSOK_EDU_MealToday, 이번 주
+    Gui, SSOKEDU:Add, Button, x176 y94 w70 h26 gSSOK_EDU_MealNext, 다음 주 ▶
+    Gui, SSOKEDU:Add, Button, x256 y94 w60 h26 gSSOK_EDU_MealPrint vSSOK_EDU_MealPrintButton Disabled, 인쇄
     Gui, SSOKEDU:Font, s10 bold c005BAC, Malgun Gothic
-    Gui, SSOKEDU:Add, Text, x250 y98 w190 h22 vSSOK_EDU_MealDateText, % SSOK_EDU_FormatDate8(SSOK_EDU_MealDate)
+    Gui, SSOKEDU:Add, Text, x328 y98 w495 h22 vSSOK_EDU_MealDateText
     Gui, SSOKEDU:Font, s9 norm c222222, Malgun Gothic
-    Gui, SSOKEDU:Add, ListView, x28 y130 w802 h365 vSSOK_EDU_MealLV, 날짜|구분|식단|칼로리
+    Gui, SSOKEDU:Add, ListView, x28 y130 w802 h365 vSSOK_EDU_MealLV NoSortHdr, 날짜|식단
 
     Gui, SSOKEDU:Tab, 시간표
     Gui, SSOKEDU:Add, Button, x28 y94 w60 h26 gSSOK_EDU_TTPrev, ◀ 이전
@@ -11070,12 +11201,12 @@ SSOK_EDU_OpenSchool(school)
     Gui, SSOKEDU:Add, Button, x148 y94 w60 h26 gSSOK_EDU_TTNext, 다음 ▶
     Gui, SSOKEDU:Add, Text, x220 y100 w30 h18, 날짜
     Gui, SSOKEDU:Add, Edit, x252 y96 w82 h24 vSSOK_EDU_TTDate, %SSOK_EDU_TTDate%
-    Gui, SSOKEDU:Add, Text, x348 y100 w30 h18, 학년
-    Gui, SSOKEDU:Add, DropDownList, x380 y96 w58 h220 vSSOK_EDU_TTGrade Choose1, 1|2|3|4|5|6
-    Gui, SSOKEDU:Add, Text, x450 y100 w20 h18, 반
-    Gui, SSOKEDU:Add, Edit, x472 y96 w42 h24 vSSOK_EDU_TTClass, 1
-    Gui, SSOKEDU:Add, Button, x524 y95 w60 h26 gSSOK_EDU_TTLoad Default, 조회
-    Gui, SSOKEDU:Add, ListView, x28 y130 w802 h365 vSSOK_EDU_TTLV, 날짜|학년|반|교시|수업내용
+    Gui, SSOKEDU:Add, Button, x346 y95 w60 h26 gSSOK_EDU_TTLoad Default, 조회
+    gradeChoices := InStr(school.kind, "초등") ? "전체|1학년|2학년|3학년|4학년|5학년|6학년" : "전체|1학년|2학년|3학년"
+    Gui, SSOKEDU:Add, DropDownList, x418 y96 w82 vSSOK_EDU_TTGrade gSSOK_EDU_TTFilter Choose1, %gradeChoices%
+    Gui, SSOKEDU:Add, Button, x510 y95 w60 h26 gSSOK_EDU_TTPrint vSSOK_EDU_TTPrintButton Disabled, 인쇄
+    Gui, SSOKEDU:Add, Text, x580 y100 w250 h25 vSSOK_EDU_TTStatus
+    Gui, SSOKEDU:Add, ListView, x28 y130 w802 h365 vSSOK_EDU_TTLV NoSortHdr, 교시
 
     Gui, SSOKEDU:Tab, 학사일정
     Gui, SSOKEDU:Add, Button, x28 y94 w70 h26 gSSOK_EDU_SchedulePrev, ◀ 이전달
@@ -11105,37 +11236,80 @@ SSOK_EDU_OpenSchool(school)
 
 SSOK_EDU_LoadMeal()
 {
-    global SSOK_EDU_SelectedSchool, SSOK_EDU_MealDate, SSOK_EDU_MealDateText, SSOK_EDU_MealLV
+    global SSOK_EDU_SelectedSchool, SSOK_EDU_MealDate, SSOK_EDU_MealLV, SSOK_EDU_MealWeek
     if (!IsObject(SSOK_EDU_SelectedSchool))
         return
 
-    GuiControl, SSOKEDU:, SSOK_EDU_MealDateText, % SSOK_EDU_FormatDate8(SSOK_EDU_MealDate)
-    p := Object("ATPT_OFCDC_SC_CODE", SSOK_EDU_SelectedSchool.officeCode
-              , "SD_SCHUL_CODE", SSOK_EDU_SelectedSchool.schoolCode
-              , "MLSV_YMD", SSOK_EDU_MealDate)
-    url := SSOK_EDU_BuildUrl("mealServiceDietInfo", p, 50, SSOK_EDU_GetApiKey())
-    resp := SSOK_EDU_HttpGet(url)
-    rows := resp.ok ? SSOK_EDU_ParseMeal(resp.text) : []
-
+    SSOK_EDU_MealWeek := ""
+    GuiControl, SSOKEDU:Disable, SSOK_EDU_MealPrintButton
+    FormatTime, weekday, % SSOK_EDU_MealDate . "000000", WDay
+    monday := SSOK_EDU_ShiftDate(SSOK_EDU_MealDate, -Mod(weekday + 5, 7))
+    sunday := SSOK_EDU_ShiftDate(monday, 6)
+    range := SSOK_EDU_FormatDate8(monday) . " ~ " . SSOK_EDU_FormatDate8(sunday)
+    GuiControl, SSOKEDU:, SSOK_EDU_MealDateText, %range%
+    names := ["월", "화", "수", "목", "금", "토", "일"]
+    days := []
     Gui, SSOKEDU:Default
     Gui, ListView, SSOK_EDU_MealLV
     LV_Delete()
-    if (!IsObject(rows) || rows.Length() < 1)
-        LV_Add("", SSOK_EDU_FormatDate8(SSOK_EDU_MealDate), "-", "급식 정보가 없습니다.", "")
-    else
+    Loop, 7
     {
-        for idx, item in rows
-            LV_Add("", SSOK_EDU_FormatDate8(item.date), item.mealName, item.dish, item.calorie)
+        date := SSOK_EDU_ShiftDate(monday, A_Index - 1)
+        heading := (SubStr(date, 7, 2) + 0) . "일 (" . names[A_Index] . ")"
+        days.Push({date: date, heading: heading, meals: []})
+        LV_Add("", heading, "조회 중")
     }
-    LV_ModifyCol(1, 95)
-    LV_ModifyCol(2, 80)
-    LV_ModifyCol(3, 500)
-    LV_ModifyCol(4, 90)
+    LV_ModifyCol(1, 82)
+    LV_ModifyCol(2, 680)
+
+    p := Object("ATPT_OFCDC_SC_CODE", SSOK_EDU_SelectedSchool.officeCode
+              , "SD_SCHUL_CODE", SSOK_EDU_SelectedSchool.schoolCode
+              , "MLSV_FROM_YMD", monday, "MLSV_TO_YMD", sunday)
+    url := SSOK_EDU_BuildUrl("mealServiceDietInfo", p, 50, SSOK_EDU_GetApiKey())
+    resp := SSOK_EDU_HttpGet(url)
+    rows := resp.ok ? SSOK_EDU_ParseMeal(resp.text) : []
+    success := rows.Length() || (resp.ok && InStr(resp.text, "<CODE>INFO-200</CODE>"))
+    menus := {}
+    order := {"조식": 1, "중식": 2, "석식": 3}
+    for _, item in rows
+    {
+        block := "[" . item.mealName . "] " . StrReplace(item.dish, "`r`n", " / ")
+        if (item.calorie != "")
+            block .= " · " . item.calorie
+        rank := order.HasKey(item.mealName) ? order[item.mealName] : 4
+        if (!menus.HasKey(item.date))
+            menus[item.date] := {}
+        if (!menus[item.date].HasKey(rank))
+            menus[item.date][rank] := []
+        menus[item.date][rank].Push(block)
+    }
+    Gui, SSOKEDU:Default
+    Gui, ListView, SSOK_EDU_MealLV
+    LV_Delete()
+    for _, day in days
+    {
+        if (menus.HasKey(day.date))
+        {
+            for _, group in menus[day.date]
+                for _, meal in group
+                    day.meals.Push(meal)
+        }
+        else
+            day.meals.Push(success ? "급식 정보 없음" : "조회 실패")
+        for index, meal in day.meals
+            LV_Add("", index = 1 ? day.heading : "", meal)
+    }
+    LV_ModifyCol(2, "AutoHdr")
+    if (success)
+    {
+        SSOK_EDU_MealWeek := {range: range, days: days}
+        GuiControl, SSOKEDU:Enable, SSOK_EDU_MealPrintButton
+    }
 }
 
 SSOK_EDU_LoadTimetable()
 {
-    global SSOK_EDU_SelectedSchool, SSOK_EDU_TTDate, SSOK_EDU_TTGrade, SSOK_EDU_TTClass, SSOK_EDU_TTLV
+    global SSOK_EDU_SelectedSchool, SSOK_EDU_TTDate, SSOK_EDU_TTLV, SSOK_EDU_TTRows, SSOK_EDU_TTPrinted, SSOK_EDU_TTLoadedDate
     if (!IsObject(SSOK_EDU_SelectedSchool))
         return
 
@@ -11148,37 +11322,275 @@ SSOK_EDU_LoadTimetable()
     }
     SSOK_EDU_TTDate := date
     GuiControl, SSOKEDU:, SSOK_EDU_TTDate, %date%
+    SSOK_EDU_TTRows := SSOK_EDU_TTPrinted := ""
+    GuiControl, SSOKEDU:Disable, SSOK_EDU_TTPrintButton
     endpoint := SSOK_EDU_TimetableEndpoint(SSOK_EDU_SelectedSchool.kind)
 
     Gui, SSOKEDU:Default
     Gui, ListView, SSOK_EDU_TTLV
     LV_Delete()
+    while (LV_GetCount("Column") > 1)
+        LV_DeleteCol(LV_GetCount("Column"))
+    LV_ModifyCol(1, 62)
     if (endpoint = "")
     {
-        LV_Add("", SSOK_EDU_FormatDate8(date), "-", "-", "해당 학교급의 시간표 API를 지원하지 않습니다.")
+        GuiControl, SSOKEDU:, SSOK_EDU_TTStatus, 해당 학교급의 시간표 API를 지원하지 않습니다.
         return
     }
 
+    GuiControl, SSOKEDU:, SSOK_EDU_TTStatus, 나이스에서 시간표를 조회하는 중입니다.
     p := Object("ATPT_OFCDC_SC_CODE", SSOK_EDU_SelectedSchool.officeCode
               , "SD_SCHUL_CODE", SSOK_EDU_SelectedSchool.schoolCode
-              , "ALL_TI_YMD", date
-              , "GRADE", SSOK_EDU_TTGrade
-              , "CLASS_NM", SSOK_EDU_TTClass)
-    url := SSOK_EDU_BuildUrl(endpoint, p, 100, SSOK_EDU_GetApiKey())
-    resp := SSOK_EDU_HttpGet(url)
-    rows := resp.ok ? SSOK_EDU_ParseTimetable(resp.text) : []
-    if (!IsObject(rows) || rows.Length() < 1)
-        LV_Add("", SSOK_EDU_FormatDate8(date), SSOK_EDU_TTGrade, SSOK_EDU_TTClass, "시간표 정보가 없습니다.")
-    else
+              , "ALL_TI_YMD", date)
+    rows := []
+    pageSize := 500
+    pageCount := 1
+    key := SSOK_EDU_GetApiKey()
+    Loop
     {
-        for idx, item in rows
-            LV_Add("", SSOK_EDU_FormatDate8(item.date), item.grade, item.className, item.period . "교시  " . item.content)
+        url := SSOK_EDU_BuildUrl(endpoint, p, pageSize, key, A_Index)
+        resp := SSOK_EDU_HttpGet(url)
+        page := resp.ok ? SSOK_EDU_ParseTimetable(resp.text) : []
+        if (!page.Length())
+        {
+            noData := resp.ok && A_Index = 1 && InStr(resp.text, "<CODE>INFO-200</CODE>")
+            status := noData ? "이 날짜의 시간표 정보가 없습니다." : "나이스 시간표를 불러오지 못했습니다. 다시 조회해 주세요."
+            GuiControl, SSOKEDU:, SSOK_EDU_TTStatus, %status%
+            return
+        }
+        if (A_Index = 1)
+            pageCount := Max(1, Ceil(SSOK_EDU_ParseTotalCount(resp.text) / pageSize))
+        for _, item in page
+            rows.Push(item)
+        if (A_Index >= pageCount)
+            break
     }
-    LV_ModifyCol(1, 100)
-    LV_ModifyCol(2, 60)
-    LV_ModifyCol(3, 60)
-    LV_ModifyCol(4, 80)
-    LV_ModifyCol(5, 470)
+
+    SSOK_EDU_TTRows := rows
+    SSOK_EDU_TTLoadedDate := date
+    SSOK_EDU_RenderTimetable()
+}
+
+SSOK_EDU_RenderTimetable()
+{
+    global SSOK_EDU_TTRows, SSOK_EDU_TTLoadedDate, SSOK_EDU_TTLV, SSOK_EDU_TTPrinted
+    if (!IsObject(SSOK_EDU_TTRows))
+        return
+
+    GuiControlGet, selection, SSOKEDU:, SSOK_EDU_TTGrade
+    grade := RegExReplace(selection, "[^0-9]")
+    grid := SSOK_EDU_BuildTimetableGrid(SSOK_EDU_TTRows, grade)
+    Gui, SSOKEDU:Default
+    Gui, ListView, SSOK_EDU_TTLV
+    GuiControl, SSOKEDU:-Redraw, SSOK_EDU_TTLV
+    LV_Delete()
+    while (LV_GetCount("Column") > 1)
+        LV_DeleteCol(LV_GetCount("Column"))
+    for _, heading in grid.classes
+        LV_InsertCol(LV_GetCount("Column") + 1, "Center", heading)
+    for _, values in grid.rows
+        LV_Add("", values*)
+    GuiControlGet, listHwnd, SSOKEDU:Hwnd, SSOK_EDU_TTLV
+    for index, heading in grid.classes
+    {
+        col := index + 1
+        LV_ModifyCol(col, "Auto")
+        SendMessage, 0x101D, %index%, 0,, ahk_id %listHwnd%
+        if (ErrorLevel != "FAIL" && ErrorLevel < Round(76 * A_ScreenDPI / 96))
+            LV_ModifyCol(col, 76)
+    }
+    GuiControl, SSOKEDU:+Redraw, SSOK_EDU_TTLV
+    hasClasses := grid.classes.Length() > 0
+    SSOK_EDU_TTPrinted := hasClasses ? {date: SSOK_EDU_TTLoadedDate, selection: selection, grid: grid} : ""
+    GuiControl, % hasClasses ? "SSOKEDU:Enable" : "SSOKEDU:Disable", SSOK_EDU_TTPrintButton
+    status := hasClasses ? grid.classes.Length() . "개 학급" : "해당 학년의 시간표가 없습니다."
+    GuiControl, SSOKEDU:, SSOK_EDU_TTStatus, %status%
+}
+
+SSOK_EDU_BuildTimetableGrid(items, grade := "")
+{
+    classes := ""
+    seen := {}
+    periods := {}
+    for _, item in items
+    {
+        if ((grade != "" && item.grade != grade) || item.grade = "" || item.className = "" || !RegExMatch(item.period, "^\d+$"))
+            continue
+        period := item.period + 0
+        heading := item.grade . "-" . item.className
+        if (!seen.HasKey(heading))
+        {
+            seen[heading] := true
+            classes .= heading . "`n"
+        }
+        if (!periods.HasKey(period))
+            periods[period] := {}
+        if (!periods[period].HasKey(heading))
+            periods[period][heading] := {}
+        if (item.content != "")
+            periods[period][heading][item.content] := true
+    }
+    classes := Trim(classes, "`n")
+    Sort, classes, F SSOK_EDU_CompareClassHeadings
+    headings := classes = "" ? [] : StrSplit(classes, "`n")
+    rows := []
+    for period, lessons in periods
+    {
+        values := [period . "교시"]
+        for _, heading in headings
+        {
+            cell := ""
+            if (lessons.HasKey(heading))
+            {
+                for content in lessons[heading]
+                    cell .= (cell = "" ? "" : " / ") . content
+            }
+            values.Push(cell)
+        }
+        rows.Push(values)
+    }
+    return {classes: headings, rows: rows}
+}
+
+SSOK_EDU_CompareClassHeadings(left, right, offset)
+{
+    return DllCall("Shlwapi\StrCmpLogicalW", "WStr", left, "WStr", right, "Int")
+}
+
+SSOK_EDU_PrintMealWeek()
+{
+    global SSOK_EDU_MealWeek
+    if (!IsObject(SSOK_EDU_MealWeek))
+        return
+
+    body := "<section><p>" . DOC_EscapeHtml(SSOK_EDU_MealWeek.range) . "</p>"
+          . "<table><thead><tr><th class='meal-date' scope='col'>날짜</th><th scope='col'>식단</th></tr></thead>"
+    for _, day in SSOK_EDU_MealWeek.days
+    {
+        body .= "<tbody class='meal-day'>"
+        for index, meal in day.meals
+        {
+            body .= "<tr>"
+            if (index = 1)
+                body .= "<th scope='rowgroup' rowspan='" . day.meals.Length() . "'>" . DOC_EscapeHtml(day.heading) . "</th>"
+            body .= "<td>" . DOC_EscapeHtml(meal) . "</td></tr>"
+        }
+        body .= "</tbody>"
+    }
+    body .= "</table></section>"
+    SSOK_EDU_OpenPrintView("주간 식단", [body])
+}
+
+SSOK_EDU_PrintTimetable()
+{
+    global SSOK_EDU_TTPrinted
+    if (!IsObject(SSOK_EDU_TTPrinted))
+        return
+
+    sheet := SSOK_EDU_TTPrinted
+    grid := sheet.grid
+    grades := {}
+    for index, heading in grid.classes
+    {
+        grade := SubStr(heading, 1, InStr(heading, "-") - 1) + 0
+        if (!grades.HasKey(grade))
+            grades[grade] := []
+        grades[grade].Push(index)
+    }
+
+    pages := []
+    for grade, columns in grades
+    {
+        subtitle := SSOK_EDU_FormatDate8(sheet.date) . " · " . grade . "학년"
+        body := "<section><p>" . DOC_EscapeHtml(subtitle) . "</p>"
+        columnsPerTable := 12
+        Loop, % Ceil(columns.Length() / columnsPerTable)
+        {
+            start := (A_Index - 1) * columnsPerTable + 1
+            count := Min(columnsPerTable, columns.Length() - start + 1)
+            body .= "<table><thead><tr><th class='period' scope='col'>교시</th>"
+            Loop, %count%
+                body .= "<th scope='col'>" . DOC_EscapeHtml(grid.classes[columns[start + A_Index - 1]]) . "</th>"
+            body .= "</tr></thead><tbody>"
+            for _, row in grid.rows
+            {
+                body .= "<tr><th scope='row'>" . DOC_EscapeHtml(row[1]) . "</th>"
+                Loop, %count%
+                    body .= "<td>" . DOC_EscapeHtml(row[columns[start + A_Index - 1] + 1]) . "</td>"
+                body .= "</tr>"
+            }
+            body .= "</tbody></table>"
+        }
+        pages.Push(body . "</section>")
+    }
+    SSOK_EDU_OpenPrintView("시간표", pages)
+}
+
+SSOK_EDU_OpenPrintView(title, pages)
+{
+    global SSOK_EDU_SelectedSchool
+    heading := DOC_EscapeHtml(SSOK_EDU_SelectedSchool.schoolName . " " . title)
+    sheets := ""
+    for _, body in pages
+        sheets .= "<main class='paper'><div class='content'><h1>" . heading . "</h1>" . body . "</div></main>"
+    style := "
+    ( LTrim
+        @page{size:A4 landscape;margin:10mm}
+        body{font:12pt 'Malgun Gothic',sans-serif;margin:24px;color:#17222d}
+        h1{font-size:20pt;margin:0 0 12px}
+        p{margin:0 0 10px}
+        table{width:100%;border-collapse:collapse;table-layout:fixed}
+        th,td{border:1px solid #656d76;padding:7px;vertical-align:top;overflow-wrap:anywhere}
+        th{background:#eef3f7}
+        td{white-space:pre-wrap}
+        .period{width:48px}
+        .meal-date{width:74px}
+        .meal-day{break-inside:avoid}
+        button{margin-bottom:12px;padding:6px 14px}
+        table+table{margin-top:12px}
+        .paper{position:relative;width:275mm;height:185mm;overflow:hidden}
+        .content{position:absolute;top:0;left:0;width:100%;transform-origin:top left}
+        @media print{
+            html,body{margin:0;padding:0}
+            button{display:none}
+            .paper+.paper{break-before:page}
+        }
+    )"
+    script := "
+    ( LTrim
+        function fitPage() {
+            document.querySelectorAll('.paper').forEach(function (paper) {
+                const content = paper.firstElementChild;
+                const width = content.scrollWidth || 1;
+                const height = content.scrollHeight || 1;
+                const scale = Math.min(1, paper.clientWidth / width, paper.clientHeight / height);
+                content.style.transform = 'scale(' + scale + ')';
+            });
+        }
+        window.addEventListener('beforeprint', fitPage);
+        window.addEventListener('resize', fitPage);
+        function printPage() {
+            fitPage();
+            window.print();
+        }
+        window.addEventListener('load', function () {
+            if (document.fonts) document.fonts.ready.then(printPage);
+            else printPage();
+        });
+    )"
+    html := "<!doctype html><html lang='ko'><meta charset='utf-8'><title>" . heading
+          . "</title><style>" . style . "</style><body><button onclick='printPage()'>인쇄</button>"
+          . sheets
+          . "<script>" . script . "</script></body></html>"
+    file := A_Temp . "\SSOK-edu-" . DllCall("GetCurrentProcessId") . "-" . A_TickCount . ".html"
+    FileAppend, %html%, %file%, UTF-8
+    if (!ErrorLevel)
+    {
+        Run, % """" . file . """",, UseErrorLevel
+        if (!ErrorLevel)
+            return
+    }
+    MsgBox, 48, SSOK 교육정보, 인쇄 화면을 열지 못했습니다.
 }
 
 SSOK_EDU_LoadSchedule()
@@ -11557,12 +11969,10 @@ SSOK_EDU_CleanText(text)
 
 SSOK_EDU_CleanMealText(text)
 {
-    text := StrReplace(text, "<br/>", " / ")
-    text := StrReplace(text, "<br />", " / ")
-    text := StrReplace(text, "<br>", " / ")
+    text := RegExReplace(text, "i)<br\s*/?>", "`n")
     text := RegExReplace(text, "<[^>]+>", "")
-    text := RegExReplace(text, "\s+", " ")
-    return Trim(text)
+    text := RegExReplace(text, "[\r\n]+", "`r`n")
+    return Trim(text, " `t`r`n")
 }
 
 SSOK_EDU_FormatSchoolInfo(school)
@@ -13667,3 +14077,4 @@ return
 
 ; SSOK 간편 지출품의 모듈
 #Include %A_ScriptDir%\ssok_tool_expense.ahk
+
