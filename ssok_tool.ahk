@@ -6494,14 +6494,13 @@ SSOK_ShowWorkToolsGui:
     Gui, SSOKWorkTools:Add, Button, x8 y473 w%SSOK_WorkToolsButtonW% h25 gSSOK_WorkTools_ContractG2B, 계약현황 (나라장터)
     Gui, SSOKWorkTools:Add, Button, x8 y504 w%SSOK_WorkToolsButtonW% h25 gSSOK_WorkTools_ContractLofin365, 계약현황 (지방재정365)
     Gui, SSOKWorkTools:Add, Button, x8 y535 w%SSOK_WorkToolsButtonW% h25 gSSOK_WorkTools_ContractSejong, 계약현황 (세종)
-    Gui, SSOKWorkTools:Add, Button, x8 y566 w%SSOK_WorkToolsButtonW% h25 gSSOK_ManageEduBrowser, 에듀파인 연결 관리
-    Gui, SSOKWorkTools:Add, Button, x8 y597 w%SSOK_WorkToolsButtonW% h25 gSSOK_WorkTools_Update, 업데이트(Update)
-    Gui, SSOKWorkTools:Add, Button, x8 y628 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Exit gSSOK_Tool_SidebarDeleteProxy, 종료
-    Gui, SSOKWorkTools:Add, Button, x8 y659 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Win1 gSSOK_Advanced_Win1 Hidden, 간편 원인행위(win+2)
-    Gui, SSOKWorkTools:Add, Button, x8 y690 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Win2 gSSOK_Advanced_Win2 Hidden, 간편 원인행위(win+4)
-    Gui, SSOKWorkTools:Add, Button, x8 y721 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_ExpenseDraft gSSOK_Advanced_ExpenseDraft Hidden, 간편 지출품의(win+1)
+    Gui, SSOKWorkTools:Add, Button, x8 y566 w%SSOK_WorkToolsButtonW% h25 gSSOK_OpenSettingsMenu, Setup && Update
+    Gui, SSOKWorkTools:Add, Button, x8 y597 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Exit gSSOK_Tool_SidebarDeleteProxy, 종료
+    Gui, SSOKWorkTools:Add, Button, x8 y628 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Win1 gSSOK_Advanced_Win1 Hidden, 간편 원인행위(win+2)
+    Gui, SSOKWorkTools:Add, Button, x8 y659 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_Win2 gSSOK_Advanced_Win2 Hidden, 간편 원인행위(win+4)
+    Gui, SSOKWorkTools:Add, Button, x8 y690 w%SSOK_WorkToolsButtonW% h25 vSSOK_WorkTools_ExpenseDraft gSSOK_Advanced_ExpenseDraft Hidden, 간편 지출품의(win+1)
 
-    SSOK_WorkToolsH := 660
+    SSOK_WorkToolsH := 629
     SSOK_WorkToolsBetaExpanded := 0
 
     SSOK_WorkToolsX := SSOK_SidebarX - SSOK_WorkToolsW
@@ -6534,6 +6533,268 @@ SSOK_WorkTools_BudgetDashboard:
         Gosub, %SSOK_ToolDynamicLabel%
 return
 
+SSOK_OpenSettingsMenu:
+    currentKey := SSOK_GetGeminiApiKey()
+    apiStatus := (currentKey != "") ? "등록됨" : "미등록"
+    Gui, SSOKSettings:Destroy
+    Gui, SSOKSettings:New, +AlwaysOnTop +ToolWindow, Setup && Update
+    Gui, SSOKSettings:Color, F8FAFC
+    Gui, SSOKSettings:Margin, 20, 16
+    Gui, SSOKSettings:Font, s13 Bold c0F4C81, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, w400, Setup && Update
+
+    ; 1) 업데이트(UPDATE)
+    Gui, SSOKSettings:Add, Progress, x20 y+10 w400 h1 +Disabled BackgroundD5E0EC cD5E0EC, 100
+    Gui, SSOKSettings:Font, s10 Bold c1E293B, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 1) 업데이트 (UPDATE)
+    Gui, SSOKSettings:Font, s9 Norm c475569, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+4 w270, GitHub 최신 버전으로 SSOK를 업데이트합니다.
+    Gui, SSOKSettings:Add, Button, x300 yp-4 w120 h30 gSSOK_Settings_RunUpdate, 업데이트 실행
+
+    ; 2) GOOGLE API
+    Gui, SSOKSettings:Add, Progress, x20 y+12 w400 h1 +Disabled BackgroundD5E0EC cD5E0EC, 100
+    Gui, SSOKSettings:Font, s10 Bold c1E293B, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 2) GOOGLE API (Gemini)  —  상태: %apiStatus%
+    Gui, SSOKSettings:Font, s9 Norm c475569, 맑은 고딕
+    curModel := SSOK_GetGeminiModel()
+    Gui, SSOKSettings:Add, Edit, x20 y+6 w305 h26 vSSOK_SettingsApiEdit, %currentKey%
+    Gui, SSOKSettings:Add, Button, x332 yp-1 w88 h28 gSSOK_Settings_SaveApiInline, 저장
+    Gui, SSOKSettings:Add, Text, x20 y+8 w60, AI 모델:
+    Gui, SSOKSettings:Add, DropDownList, x82 yp-4 w220 vSSOK_SettingsModelChoice, gemini-2.5-pro|gemini-2.5-flash|gemini-2.0-flash
+    GuiControl, SSOKSettings:ChooseString, SSOK_SettingsModelChoice, %curModel%
+
+    ; 3) Browser & K-Edufine 연동 (별도 창 없이 바로 실행)
+    Gui, SSOKSettings:Add, Progress, x20 y+12 w400 h1 +Disabled BackgroundD5E0EC cD5E0EC, 100
+    Gui, SSOKSettings:Font, s10 Bold c1E293B, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 3) Browser && K-Edufine 연동
+    Gui, SSOKSettings:Font, s9 Norm c334155, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+8 w260, Microsoft Edge  (edge://extensions/)
+    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h30 gSSOK_Settings_InstallEdge, 설치 / 관리
+    Gui, SSOKSettings:Add, Text, x20 y+12 w260, Google Chrome   (chrome://extensions/)
+    Gui, SSOKSettings:Add, Button, x290 yp-5 w130 h30 gSSOK_Settings_InstallChrome, 설치 / 관리
+    Gui, SSOKSettings:Font, s8 Norm c64748B, 맑은 고딕
+    Gui, SSOKSettings:Add, Text, x20 y+10 w400, 1. 확장 화면에서 개발자 모드를 켜세요.`n2. 열린 [extention] 폴더를 창으로 드래그하거나 경로를 Ctrl+V 하세요.
+    Gui, SSOKSettings:Font, s9 Norm, 맑은 고딕
+    Gui, SSOKSettings:Add, Button, x20 y+10 w140 h30 gSSOK_Settings_CopyExtPath, 폴더 경로 복사
+    Gui, SSOKSettings:Add, Button, x168 yp w100 h30 gSSOK_Settings_OpenExtFolder, 폴더 열기
+    Gui, SSOKSettings:Add, Button, x320 yp w100 h30 gSSOKSettingsGuiClose, 닫기
+    Gui, SSOKSettings:Show, AutoSize Center
+return
+
+SSOK_Settings_InstallEdge:
+    SSOK_SettingsOpenBrowserExt("msedge.exe", "edge://extensions/")
+return
+
+SSOK_Settings_InstallChrome:
+    SSOK_SettingsOpenBrowserExt("chrome.exe", "chrome://extensions/")
+return
+
+SSOK_Settings_CopyExtPath:
+    extDir := A_ScriptDir . "\extention"
+    Clipboard := extDir
+    MsgBox, 64, Setup && Update, 폴더 경로를 복사했습니다.`n%extDir%
+return
+
+SSOK_Settings_OpenExtFolder:
+    extDir := A_ScriptDir . "\extention"
+    if FileExist(extDir)
+        Run, explorer.exe "%extDir%"
+    else
+        MsgBox, 48, Setup && Update, extention 폴더를 찾을 수 없습니다.`n%extDir%
+return
+
+SSOK_SettingsOpenBrowserExt(browserExe, extUrl)
+{
+    extDir := A_ScriptDir . "\extention"
+    Clipboard := extUrl
+    Run, %browserExe%,, UseErrorLevel
+    if ErrorLevel
+    {
+        MsgBox, 48, Setup && Update, %browserExe% 브라우저를 실행하지 못했습니다.
+        return
+    }
+    Sleep, 1800
+    SendInput, ^l
+    Sleep, 120
+    SendInput, ^v{Enter}
+    Sleep, 250
+    Clipboard := extDir
+    if FileExist(extDir)
+        Run, explorer.exe "%extDir%"
+}
+SSOK_Settings_RunUpdate:
+    Gui, SSOKSettings:Destroy
+    Gosub, SSOK_WorkTools_Update
+return
+
+SSOK_Settings_OpenBrowserMgr:
+    Gui, SSOKSettings:Destroy
+    Gosub, SSOK_ManageEduBrowser
+return
+
+SSOK_Settings_SaveApiInline:
+    GuiControlGet, newKey, SSOKSettings:, SSOK_SettingsApiEdit
+    GuiControlGet, newModel, SSOKSettings:, SSOK_SettingsModelChoice
+    newKey := Trim(newKey)
+    newModel := Trim(newModel)
+    IniWrite, %newKey%, % A_ScriptDir . "\ssok.ini", AI, GeminiApiKey
+    if (newModel != "")
+        IniWrite, %newModel%, % A_ScriptDir . "\ssok.ini", AI, GeminiModel
+    if (newKey != "")
+        MsgBox, 64, Setup && Update, Gemini API 키가 저장되었습니다.
+    else
+        MsgBox, 64, Setup && Update, Gemini API 키가 해제되었습니다.
+    Gosub, SSOK_OpenSettingsMenu
+return
+SSOKSettingsGuiEscape:
+SSOKSettingsGuiClose:
+    Gui, SSOKSettings:Destroy
+return
+
+SSOK_GetGeminiApiKey()
+{
+    IniRead, apiKey, % A_ScriptDir . "\ssok.ini", AI, GeminiApiKey, __EMPTY__
+    if (apiKey = "__EMPTY__" || apiKey = "ERROR")
+        return ""
+    return Trim(apiKey)
+}
+
+SSOK_GetGeminiModel()
+{
+    IniRead, mdl, % A_ScriptDir . "\ssok.ini", AI, GeminiModel, __EMPTY__
+    if (mdl = "__EMPTY__" || mdl = "ERROR" || Trim(mdl) = "")
+        return "gemini-2.5-pro"
+    return Trim(mdl)
+}
+
+SSOK_GetGeminiModelChain()
+{
+    selected := SSOK_GetGeminiModel()
+    all := ["gemini-2.5-pro", "gemini-2.5-flash", "gemini-2.0-flash"]
+    chain := [selected]
+    for _, m in all
+        if (m != selected)
+            chain.Push(m)
+    return chain
+}
+
+SSOK_CallGeminiVision(imagePath, prompt)
+{
+    apiKey := SSOK_GetGeminiApiKey()
+    if (apiKey = "" || !FileExist(imagePath))
+        return ""
+    try
+    {
+        stream := ComObjCreate("ADODB.Stream")
+        stream.Type := 1
+        stream.Open()
+        stream.LoadFromFile(imagePath)
+        bytes := stream.Read()
+        stream.Close()
+        xml := ComObjCreate("MSXML2.DOMDocument.6.0")
+        node := xml.createElement("b64")
+        node.dataType := "bin.base64"
+        node.nodeTypedValue := bytes
+        imgB64 := RegExReplace(node.text, "\s+", "")
+        escaped := StrReplace(prompt, "\", "\\")
+        escaped := StrReplace(escaped, """", "\""")
+        escaped := StrReplace(escaped, "`r", "")
+        escaped := StrReplace(escaped, "`n", "\n")
+        body := "{""contents"":[{""parts"":[{""text"":""" . escaped . """},{""inline_data"":{""mime_type"":""image/png"",""data"":""" . imgB64 . """}}]}]}"
+        for _, modelName in SSOK_GetGeminiModelChain()
+        {
+            url := "https://generativelanguage.googleapis.com/v1beta/models/" . modelName . ":generateContent?key=" . apiKey
+            http := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+            http.SetTimeouts(5000, 5000, 20000, 20000)
+            http.Open("POST", url, false)
+            http.SetRequestHeader("Content-Type", "application/json; charset=UTF-8")
+            http.Send(body)
+            if (http.Status != 200)
+                continue
+            if RegExMatch(http.ResponseText, """text""\s*:\s*""((?:\\.|[^""\\])*)""", m)
+            {
+                out := m1
+                out := StrReplace(out, "\n", "`r`n")
+                out := StrReplace(out, "\t", "`t")
+                out := StrReplace(out, "\""", """")
+                out := StrReplace(out, "\\", "\")
+                return Trim(out)
+            }
+        }
+    }
+    catch
+        return ""
+    return ""
+}
+SSOK_CallGeminiText(prompt)
+{
+    apiKey := SSOK_GetGeminiApiKey()
+    if (apiKey = "")
+    {
+        MsgBox, 48, SSOK AI, Gemini API 키가 등록되지 않았습니다.`n[업무용 도구 → SSOK 환경설정 → 2) API 등록]에서 키를 먼저 등록해 주세요.
+        return ""
+    }
+    url := "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" . apiKey
+    escaped := StrReplace(prompt, "\", "\\")
+    escaped := StrReplace(escaped, """", "\""")
+    escaped := StrReplace(escaped, "`r", "")
+    escaped := StrReplace(escaped, "`n", "\n")
+    body := "{""contents"":[{""parts"":[{""text"":""" . escaped . """}]}]}"
+    try
+    {
+        http := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+        http.Open("POST", url, false)
+        http.SetRequestHeader("Content-Type", "application/json; charset=UTF-8")
+        http.Send(body)
+        if (http.Status != 200)
+            return ""
+        resp := http.ResponseText
+        if RegExMatch(resp, """text""\s*:\s*""((?:\\.|[^""\\])*)""", m)
+        {
+            out := m1
+            out := StrReplace(out, "\n", "`r`n")
+            out := StrReplace(out, "\""", """")
+            out := StrReplace(out, "\\", "\")
+            return out
+        }
+    }
+    catch
+        return ""
+    return ""
+}
+SSOK_CheckMonthlyUpdate()
+{
+    iniPath := A_ScriptDir . "\ssok.ini"
+    curMonth := A_YYYY . A_MM
+    IniRead, lastMonth, %iniPath%, Update, LastCheckMonth, % ""
+    if (lastMonth = curMonth)
+        return
+    IniWrite, %curMonth%, %iniPath%, Update, LastCheckMonth
+    try
+    {
+        http := ComObjCreate("WinHttp.WinHttpRequest.5.1")
+        http.SetTimeouts(2000, 2000, 3000, 3000)
+        http.Open("GET", "https://api.github.com/repos/imyungho-sjeai/ssok4edu/commits?per_page=1", false)
+        http.SetRequestHeader("User-Agent", "SSOK4EDU")
+        http.Send()
+        if (http.Status != 200)
+            return
+        if RegExMatch(http.ResponseText, """sha""\s*:\s*""([0-9a-f]{7})", m)
+        {
+            latestSha := m1
+            IniRead, seenSha, %iniPath%, Update, LastSeenSha, % ""
+            IniWrite, %latestSha%, %iniPath%, Update, LastSeenSha
+            if (seenSha != "" && seenSha != latestSha)
+            {
+                MsgBox, 36, SSOK 업데이트 알림, GitHub에 새 버전이 등록되었습니다.`n지금 업데이트를 실행할까요?
+                IfMsgBox, Yes
+                    Gosub, SSOK_WorkTools_Update
+            }
+        }
+    }
+    catch
+        return
+}
 SSOK_ManageEduBrowser:
     if WinExist("쏙  |  에듀파인 연결 관리 ahk_exe powershell.exe") {
         WinRestore
@@ -9235,10 +9496,51 @@ SSOK_AI_OpenSite5:
     SSOK_AI_OpenSiteIndex(5)
 return
 
+SSOK_ShowGeminiResultWindow(resultText)
+{
+    global SSOK_GeminiDirectResult
+    SSOK_GeminiDirectResult := resultText
+    Gui, SSOKGeminiRes:Destroy
+    Gui, SSOKGeminiRes:New, +AlwaysOnTop +Resize, SSOK AI 결과
+    Gui, SSOKGeminiRes:Color, F8FAFC
+    Gui, SSOKGeminiRes:Margin, 16, 14
+    Gui, SSOKGeminiRes:Font, s10 Norm c1E293B, 맑은 고딕
+    Gui, SSOKGeminiRes:Add, Edit, w680 h360 Multi vSSOK_GeminiDirectResult, %resultText%
+    Gui, SSOKGeminiRes:Add, Button, xm y+10 w140 h34 gSSOK_GeminiRes_Copy, 결과 복사
+    Gui, SSOKGeminiRes:Add, Button, x+10 yp w100 h34 gSSOKGeminiResGuiClose, 닫기
+    Gui, SSOKGeminiRes:Show, AutoSize Center
+}
+
+SSOK_GeminiRes_Copy:
+    GuiControlGet, SSOK_GeminiDirectResult, SSOKGeminiRes:, SSOK_GeminiDirectResult
+    Clipboard := SSOK_GeminiDirectResult
+    ToolTip, 결과를 복사했습니다.
+    SetTimer, SSOK_GeminiRes_TipOff, -1500
+return
+
+SSOK_GeminiRes_TipOff:
+    ToolTip
+return
+
+SSOKGeminiResGuiEscape:
+SSOKGeminiResGuiClose:
+    Gui, SSOKGeminiRes:Destroy
+return
 SSOK_RunGeminiWithPrompt:
     ClipSaved2 := ClipboardAll
     if (prompt = "")
         return
+    if (SSOK_GetGeminiApiKey() != "")
+    {
+        ToolTip, Gemini AI 작성 중...
+        aiText := SSOK_CallGeminiText(prompt)
+        ToolTip
+        if (aiText != "")
+        {
+            SSOK_ShowGeminiResultWindow(aiText)
+            return
+        }
+    }
 
     ; 첫 실행과 브라우저를 새로 켜는 경우에는 준비 시간을 더 둡니다.
     SSOK_AI_FirstPrompt := !SSOK_AI_PromptBrowserPrepared

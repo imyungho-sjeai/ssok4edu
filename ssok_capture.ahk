@@ -8052,6 +8052,29 @@ SSOK_StampExtractTextCurrent(mode := "text")
         WinActivate, ahk_id %SSOK_StampGuiHwnd%
         Sleep, 80
     }
+    if ((mode = "summary" || mode = "draft" || mode = "expense") && IsFunc("SSOK_GetGeminiApiKey") && IsFunc("SSOK_CallGeminiVision"))
+    {
+        if (Func("SSOK_GetGeminiApiKey").Call() != "")
+        {
+            vPrompt := (mode = "summary") ? "이 이미지의 핵심 내용을 한국어 3줄 이내로 깔끔하게 요약하세요. 없는 사실은 만들지 마세요."
+                : (mode = "draft") ? "이 이미지를 바탕으로 학교 내부결재용 기안문을 제목, 관련, 본문, 세부 사항, 붙임 순으로 작성하세요. 견적서나 구매 내역이면 품목, 수량, 금액을 정확히 포함하세요."
+                : "이 이미지에서 구매 품목 표(견적서/영수증)를 찾아 각 품목을 한 줄씩 '품명<TAB>수량<TAB>단가<TAB>금액' 형식으로만 출력하세요. 숫자는 쉼표와 원 단위 없이 정수만 쓰고 머리글·합계·설명은 제외하세요."
+            SSOK_ShowToolTip("Gemini Vision AI 분석 중...")
+            vResp := Func("SSOK_CallGeminiVision").Call(tempFile, vPrompt)
+            ToolTip
+            if (vResp != "")
+            {
+                if (mode = "expense")
+                    SSOK_CaptureReview("expense", vResp)
+                else
+                {
+                    SSOK_CaptureReview(mode, vResp)
+                    GuiControl, CapReview:, SSOK_CapResult, %vResp%
+                }
+                return true
+            }
+        }
+    }
     SSOK_ExtractTextFromCapture(mode)
     return true
 }
