@@ -83,9 +83,8 @@ call :GET ssok_tool.ahk
 if errorlevel 1 goto FAIL_DOWNLOAD
 call :GET ssok_tool_expense.ahk
 if errorlevel 1 goto FAIL_DOWNLOAD
-if errorlevel 1 goto FAIL_DOWNLOAD
 rem Only update an existing package. New registrations start in the SSOK menu.
-if not exist "%INSTALL%\extention\manifest.json" if not exist "%LOCALAPPDATA%\SSOK\extention\manifest.json" goto EXT_READY
+rem always download extention folder
 mkdir "%SSOK_UPDATE_TEMP%\extention"
 if errorlevel 1 goto FAIL_FOLDER
 for %%F in (manifest.json engine.js key.js worker.js restore.js check.html check.js shop.html shop.js cart.js order.js review.js) do (
