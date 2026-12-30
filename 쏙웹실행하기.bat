@@ -139,6 +139,7 @@ cd /d "%INSTALL%"
 echo 쏙을 다시 실행합니다...
 start "" "%AHK%" "%MAIN%"
 endlocal
+timeout /t 3 >nul
 exit /b 0
 
 :FAIL_DOWNLOAD
