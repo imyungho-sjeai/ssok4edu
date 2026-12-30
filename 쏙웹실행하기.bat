@@ -98,7 +98,8 @@ echo.
 echo 다운로드 완료. C:\ssok 폴더에 파일을 복사합니다...
 del /q "%SSOK_UPDATE_TEMP%\restart.xml" >nul 2>&1
 if not exist "%SSOK_UPDATE_TEMP%\extention\manifest.json" goto EXT_COPIED
-if exist "%INSTALL%\extention\manifest.json" copy /Y "%SSOK_UPDATE_TEMP%\extention\*" "%INSTALL%\extention\" >nul
+if not exist "%INSTALL%\extention" mkdir "%INSTALL%\extention"
+copy /Y "%SSOK_UPDATE_TEMP%\extention\*" "%INSTALL%\extention\" >nul
 if errorlevel 1 goto FAIL_COPY
 if exist "%LOCALAPPDATA%\SSOK\extention\manifest.json" copy /Y "%SSOK_UPDATE_TEMP%\extention\*" "%LOCALAPPDATA%\SSOK\extention\" >nul
 if errorlevel 1 goto FAIL_COPY
