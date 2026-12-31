@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "SSOK 에듀파인 Win+2·3·4·5·9",
+  "version": "1.6.7",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwR37JAQpSFhhhz7T7oiJ+dDFrGDeWB6l/lnYvTUN3hI8MuhpDhMmi6/YSAIzAXqNUiru4u1r96LFb5EZzxJDKVJrcwaaglZob7+3v2fr3ETID1TSlmqOOd9RVKyN5uwgOX/89ye3dNhH+KDsWrqBXB622x91O3YH2TEYeG8KNTPno1Qjd3/YrW9ISQwPjzgOEUuo6xUh+71VZR9hDjWGJIgzO9O8RHJ648dEAmzxQEERp8BXnDb0uxnmXEWxlr7rkZgz7BtpCTS8h2aF9Fi9qX5REklC1Xcnqj+o/BvHBlk/xQZDabDAHKtG/0bjCL9AcSn/0CU2sWHLWVOl6VvgLwIDAQAB",
+  "permissions": [
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "host_permissions": [
+    "https://klef.sje.go.kr/*",
+    "https://klef.cbe.go.kr/*",
+    "https://klef.sen.go.kr/*",
+    "https://klef.pen.go.kr/*",
+    "https://klef.dge.go.kr/*",
+    "https://klef.ice.go.kr/*",
+    "https://klef.gen.go.kr/*",
+    "https://klef.dje.go.kr/*",
+    "https://klef.use.go.kr/*",
+    "https://klef.goe.go.kr/*",
+    "https://klef.gwe.go.kr/*",
+    "https://klef.cne.go.kr/*",
+    "https://klef.jbe.go.kr/*",
+    "https://klef.jne.go.kr/*",
+    "https://klef.gbe.go.kr/*",
+    "https://klef.gne.go.kr/*",
+    "https://klef.jje.go.kr/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://klef.sje.go.kr/*",
+        "https://klef.cbe.go.kr/*",
+        "https://klef.sen.go.kr/*",
+        "https://klef.pen.go.kr/*",
+        "https://klef.dge.go.kr/*",
+        "https://klef.ice.go.kr/*",
+        "https://klef.gen.go.kr/*",
+        "https://klef.dje.go.kr/*",
+        "https://klef.use.go.kr/*",
+        "https://klef.goe.go.kr/*",
+        "https://klef.gwe.go.kr/*",
+        "https://klef.cne.go.kr/*",
+        "https://klef.jbe.go.kr/*",
+        "https://klef.jne.go.kr/*",
+        "https://klef.gbe.go.kr/*",
+        "https://klef.gne.go.kr/*",
+        "https://klef.jje.go.kr/*"
+      ],
+      "js": [
+        "key.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_title": "SSOK 에듀파인 연결 확인",
+    "default_popup": "check.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "picker.html"
+      ],
+      "matches": [
+        "https://klef.sje.go.kr/*",
+        "https://klef.cbe.go.kr/*",
+        "https://klef.sen.go.kr/*",
+        "https://klef.pen.go.kr/*",
+        "https://klef.dge.go.kr/*",
+        "https://klef.ice.go.kr/*",
+        "https://klef.gen.go.kr/*",
+        "https://klef.dje.go.kr/*",
+        "https://klef.use.go.kr/*",
+        "https://klef.goe.go.kr/*",
+        "https://klef.gwe.go.kr/*",
+        "https://klef.cne.go.kr/*",
+        "https://klef.jbe.go.kr/*",
+        "https://klef.jne.go.kr/*",
+        "https://klef.gbe.go.kr/*",
+        "https://klef.gne.go.kr/*",
+        "https://klef.jje.go.kr/*"
+      ]
+    }
+  ]
+}

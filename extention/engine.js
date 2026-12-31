@@ -3,7 +3,7 @@ if(location.origin!==job.origin||(!job.preview&&!document.hasFocus())||document.
 
  if(window.__ssokCard&&!window.__ssokCard.done&&window.__ssokCard.deadline>Date.now())return '이미 진행 중입니다.';
  const state={token:job.token,begin:performance.now(),status:'원인행위 화면 확인',deadline:Date.now()+12000};
- const quotePayload=job.quote, found=[], mode=job.mode;
+ const quotePayload=job.quote, found=[], mode=job.mode, quoteGrids=new Set();
  function visit(w){
    try{
      if(w.location.origin!==location.origin)return;
@@ -740,7 +740,7 @@ function inspect(budget,prices){
   requireValue(prices.length&&prices.every(x=>money(x)>=0),'품목 단가 확인 필요 · '+prices.filter(x=>money(x)>=0).length+'/'+prices.length+'행');
   return false
 }
-const amountRE=/((?:(?:총\s*)?(?:소\s*요\s*)?(?:예\s*상|예\s*산)\s*금\s*액|총\s*소\s*요\s*예\s*산|총\s*소\s*요\s*금\s*액|총\s*금\s*액|총\s*액|계\s*약\s*금\s*액|임\s*차\s*비|용\s*역\s*비|소\s*요\s*금\s*액|소\s*요\s*예\s*산|예\s*산\s*액|사\s*업\s*예\s*산|예\s*상\s*금\s*액|추\s*정\s*금\s*액|지\s*급\s*금\s*액|출\s*장\s*비|강\s*사\s*비|협\s*의\s*회\s*비|소\s*요\s*경\s*비|예\s*상\s*단\s*가|금\s*액|비\s*용|예\s*산)[ \t:：·-]*)(?:총\s*)?(?:일?금\s*)?[\d,]+(?:[ \t]*(?:원|월|일|개월|개|명|회|식)?[ \t]*[*×xX÷/+=-][ \t]*[\d,]+)*\s*원(?:[ \t]*\([금영일이삼사오육칠팔구십백천만억조경\s]+원정?\))*/g;
+const amountRE=/((?:(?:총\s*)?(?:소\s*요\s*)?(?:예\s*상|예\s*산)\s*금\s*액|총\s*소\s*요\s*예\s*산|총\s*소\s*요\s*금\s*액|총\s*금\s*액|총\s*액|계\s*약\s*금\s*액|임\s*차\s*비|용\s*역\s*비|소\s*요\s*금\s*액|소\s*요\s*예\s*산|예\s*산\s*액|사\s*업\s*예\s*산|예\s*상\s*금\s*액|추\s*정\s*금\s*액|지\s*급\s*금\s*액|출\s*장\s*비|강\s*사\s*비|협\s*의\s*회\s*비|소\s*요\s*경\s*비|예\s*상\s*단\s*가|금\s*액|비\s*용|예\s*산)[ \t:：·-]*)(?:총\s*)?(?:일?금\s*)?[\d,]+(?:[ \t]*(?:원|월|일|개월|개|명|회|식)?[ \t]*[*×xX÷/+=-][ \t]*[\d,]+)*\s*(?:원(?:[ \t]*\([금영일이삼사오육칠팔구십백천만억조경\s]+원정?\))*|[ \t]*\([금영일이삼사오육칠팔구십백천만억조경\s]+원정?\))/g;
 function summary(text,n){
   requireValue(n>0&&Number.isSafeInteger(n),'총액 오류');
   requireValue([...text.matchAll(amountRE)].length===1,'개요에서 총금액·소요예산 등 금액 항목 한 곳을 확인해 주세요.');
@@ -1339,17 +1339,69 @@ async function choosePaymentType(){
     return choice;
   }finally{state.paymentWait=false;host.remove()}
 }
+async function invoiceVendorTab(main){
+  const sc=refreshScope(main);
+  for(const tab of compsOf(sc)){
+    if(typeOf(tab)!=='Tab'||!tab.tabpages)continue;
+    const index=Array.from(tab.tabpages).findIndex(page=>norm(page.text)==='거래처정보');
+    if(index<0)continue;
+    if(Number(tab.tabindex)===index)return;
+    const element=domOf(tab);
+    const node=element&&Array.from(element.querySelectorAll('*')).find(el=>el.children.length===0&&norm(el.textContent)==='거래처정보');
+    if(node){
+      // Use the page's normal tab event once; do not also synthesize onchanged.
+      requireValue(cardFocused()&&alive(main),'거래처정보 이동 전 문서가 바뀌었습니다.');
+      domClick(node);
+      requireValue(await waitFor(()=>Number(tab.tabindex)===index,4000),'거래처정보 탭 전환 결과를 확인하세요.');
+      return;
+    }
+  }
+  await showTab(sc,['거래처정보']);
+}
+function invoiceVendorSelection(main){
+  const matches=[];
+  for(const grid of gridsWithRows(compsOf(refreshScope(main)))){
+    const col=gridHeadCell(grid,['거래처명','거래처','업체명']);
+    if(col<0||!isOnTop(grid))continue;
+    const ds=gridDs(grid),count=ds.getRowCount();
+    const row=Number.isInteger(ds.rowposition)&&ds.rowposition>=0?ds.rowposition:count===1?0:-1;
+    if(row<0||row>=count)continue;
+    const key=gridBindCol(grid,col);
+    const name=String(grid.getCellText?.(row,col)||key&&ds.getColumn(row,key)||'').trim();
+    if(name&&!/^(선택|미지정|-)$/.test(name))matches.push({grid,ds,row,name,count});
+  }
+  return matches.length===1?matches[0]:null;
+}
 async function finishInvoice(main,unchanged){
   requireValue(unchanged(),'문서 또는 개요 금액이 변경되었습니다.');
   requireValue(!selected(refreshScope(main),LABELS.corpCard,OPT.cardYes),'법인카드 사용이 예입니다. 아니요로 변경한 뒤 세금계산서를 선택하세요.');
-  await showTab(refreshScope(main),['거래처정보']);
-  await sleep(300);
-  const active=()=>cardFocused()&&alive(main)&&unchanged();
-  requireValue(active(),'거래처정보의 원인행위 화면을 확인하세요.');
+  step('거래처정보 탭 조회 및 선택 행 확인 중');
+  await invoiceVendorTab(main);
+  let last=null,stableAt=0;
+  const vendor=need(await waitFor(()=>{
+    requireValue(cardFocused()&&alive(main)&&unchanged(),'문서 또는 화면이 변경되었습니다.');
+    const current=invoiceVendorSelection(main);
+    if(!current){last=null;return null}
+    if(!last||last.ds!==current.ds||last.row!==current.row||last.name!==current.name||last.count!==current.count){last=current;stableAt=Date.now();return null}
+    return Date.now()-stableAt>=600?current:null;
+  },15000),'거래처 조회·선택 상태를 확인하지 못했습니다. 거래처정보에서 해당 행이 표시되고 선택되어 있는지 확인하세요.');
+  if(vendor.ds.rowposition!==vendor.row){
+    requireValue(vendor.count===1&&typeof vendor.ds.set_rowposition==='function','거래처 행을 직접 선택하세요.');
+    vendor.ds.set_rowposition(vendor.row);
+  }
+  const active=()=>{
+    const current=invoiceVendorSelection(main);
+    return cardFocused()&&alive(main)&&unchanged()&&current&&current.ds===vendor.ds&&current.row===vendor.row&&current.name===vendor.name&&current.count===vendor.count&&vendor.ds.rowposition===vendor.row;
+  };
+  requireValue(await waitFor(()=>{
+    if(!active())return false;
+    const recipient=compsOf(refreshScope(main)).find(c=>c.name==='editRlPymnt');
+    return recipient&&norm(recipient.value??recipient.text)===norm(vendor.name);
+  },8000),'선택한 거래처의 실지급처 상세정보가 준비되지 않았습니다. 지급방법은 변경하지 않았습니다.');
   const payment=need(await waitFor(()=>findLabel(compsOf(refreshScope(main)),['지급방법']),4000),'지급방법');
   const config={c1:PAY.c1,c2:['e교육금고(계좌이체)','e교육금고 (계좌이체)']};
   step('e교육금고 계좌이체 설정 중');
-  await setPayMethodIn(refreshScope(main),payment,false,config,active);
+  await setPayMethodIn(refreshScope(main),payment,true,config,active);
   requireValue(active(),'지급방법 설정 중 문서가 변경되었습니다.');
   const proof=need(await waitFor(()=>field(refreshScope(main),['증빙구분','증빙종류'],/Combo|Radio|ListBox/),3000),'증빙구분');
   requireValue(isEnabled(proof)&&isOnTop(proof),'증빙구분 선택칸을 확인하세요.');
@@ -1401,6 +1453,39 @@ async function finishCard(main,box,top){
   return 'SSOK_CARD_IMPORTED';
 }
 // Win+4: Verify settings before requesting approval.
+function receiptApprovalActions(){
+  const actions=[],roots=new Set(visibleForms().map(rootFormOf));
+  for(const root of roots){
+    const sc=scopeFromRoot(root),cc=compsOf(sc);
+    // Restrict the request to the receipt detail form, never a list or an unrelated approval dialog.
+    const labels=cc.map(c=>norm(textOf(c)));
+    const request=cc.filter(c=>typeOf(c)==='Button'&&norm(textOf(c))==='결재요청'&&isEnabled(c)&&isOnTop(c));
+    if(request.length===1&&labels.includes('원인행위번호')&&labels.includes('개요')&&labels.includes('계약구분'))
+      actions.push(()=>requestReceiptApproval(sc,request[0]));
+  }
+  return actions;
+}
+async function requestReceiptApproval(sc,button){
+  requireValue(alive(sc)&&cardFocused()&&isOnTop(button),'품의접수 화면을 확인하세요.');
+  const before=snapshot();
+  step('품의접수 결재요청');
+  await clickBtn(button,'결재요청');
+  const dialog=need(await waitFor(()=>{
+    const dialogs=newScopes(before);
+    return dialogs.length===1?dialogs[0]:null;
+  },10000),'결재요청 확인창');
+  // Read leaf message controls; form/container text may repeat the title and prompt.
+  const messages=compsOf(dialog).filter(c=>/^(Static|Edit|TextArea)$/.test(typeOf(c)))
+    .map(c=>textOf(c).replace(/<[^>]*>/g,'').replace(/\s/g,'')).filter(Boolean);
+  const requestPrompt=/^(?:알림|확인)?(?:결재를?요청|결재요청을)하시겠습니까[?？]?$/;
+  requireValue(messages.some(t=>requestPrompt.test(t))&&messages.every(t=>requestPrompt.test(t)||/^(확인|알림|[?？])$/.test(t)),
+    '결재요청 확인창 내용을 직접 확인하세요.');
+  const ok=need(findButton(compsOf(dialog),['확인','예']),'결재요청 확인 버튼');
+  requireValue(cardFocused()&&alive(dialog)&&isEnabled(ok),'결재요청 확인창이 바뀌었습니다.');
+  // Hand native-window waiting to AutoHotkey immediately after the authorized confirmation.
+  ok.click();
+  return 'SSOK_PREPARE_DRAFT';
+}
 function approvalActions(){
   const actions=[],roots=new Set(visibleForms().map(rootFormOf));
   for(const root of roots){
@@ -1563,10 +1648,94 @@ if(ctl&&typeOf(ctl)!=='Button')await applyLine(ctl);
   }
   return '결재요청을 눌렀습니다. 추가 확인창과 처리 결과를 확인하세요.'
 }
+// Win+1: reuse the actual Win+2 quick-writing text supplied by AHK.
+  function titleTemplateActions(payload) {
+    const actions=[];
+    for(const form of visibleForms().filter(f=>f.name==='FADMANGEXCN001M01'||f.id==='FADMANGEXCN001M01')){
+      const scope=scopeFromRoot(form),cc=compsOf(scope);
+      const field=(name,label,kind)=>{
+        const named=cc.filter(c=>c.name===name&&typeOf(c)===kind);
+        if(named.length===1)return named[0];
+        const labels=cc.filter(c=>typeOf(c)==='Static'&&norm(textOf(c))===label);
+        return labels.length===1?findNear(cc,labels[0],t=>t===kind):null;
+      };
+      const title=field('edtCnsulSj','제목','Edit');
+      const overview=field('txtareaCnsulSumrCn','개요','TextArea');
+      if(!title||!overview)continue;
+      actions.push(async()=>{
+        const plain=v=>String(v??'').replace(/\r/g,'');
+        const read=c=>plain(c.value??c.text??'');
+        const active=()=>{
+          checkCancel();
+          const current=compsOf(scopeFromRoot(form));
+          requireValue(cardFocused()&&alive(scope)&&[title,overview].every(c=>current.includes(c)&&isVisible(c)&&isEnabled(c)&&isOnTop(c)),'품의 작성 화면 또는 입력칸이 변경되었습니다.');
+        };
+        active();
+        const originalTitle=read(title),originalOverview=read(overview);
+        const compact=v=>String(v??'').replace(/[\s()[\]·]/g,'').toLowerCase();
+        const seed=compact(originalTitle);
+        requireValue(Array.isArray(payload.templates)&&payload.templates.length,'간단 작성 양식을 불러오지 못했습니다. 쏙을 다시 실행하세요.');
+        const templates=payload.templates.map(entry=>{
+          const raw=plain(entry.text).replace(/^\uFEFF/,'').trim();
+          const match=/^제목\s*[:：]\s*([^\n]+)\n([\s\S]+)$/.exec(raw);
+          // 전입금은 제목 표시 없이 첫 줄이 제목인 기존 미완성 양식입니다.
+          const transfer=!match&&entry.label==='전입금'?/^([^\n]+)\n([\s\S]+)$/.exec(raw):null;
+          const parsed=match||transfer;
+          return {...entry,title:parsed?parsed[1].trim():null,body:parsed?parsed[2].trim():raw,
+            aliases:[entry.label,...String(entry.keywords??'').split(',')].map(compact).filter(Boolean)};
+        });
+        let matches=templates.filter(t=>t.aliases.includes(seed)||t.title&&compact(t.title)===seed);
+        if(!matches.length){
+          matches=templates.filter(t=>t.aliases.some(a=>seed.includes(a)));
+          // Broad words should not override a more specific saved template.
+          const general=['일반물품','일반용역','계획수립','행사안내','징수(일반)'];
+          const specific=matches.filter(t=>!general.includes(t.label));
+          if(specific.length)matches=specific;
+        }
+        if(!matches.length)return 'SSOK_TEMPLATE_NO_MATCH';
+        requireValue(matches.length===1,'여러 양식이 해당됩니다: '+matches.map(t=>t.label).join(', ')+'. 제목에 사용할 양식명 하나를 입력하세요.');
+        const template=matches[0],newTitle=template.title||originalTitle,newOverview=template.body;
+        requireValue(newTitle&&newOverview,'간단 작성 양식의 제목·내용을 확인하세요.');
+        requireValue(!boundDiffers(title)&&!boundDiffers(overview),'제목·개요의 화면 값과 연결 값이 다릅니다. 입력을 마친 뒤 다시 누르세요.');
+        if(originalTitle===newTitle&&originalOverview===newOverview)return 'OK:이미 같은 간편작성 양식이 입력되어 있습니다.';
+        requireValue(!originalOverview.trim(),'개요에 기존 내용이 있어 유지했습니다. 새 양식을 넣으려면 개요를 비운 뒤 Win+1을 누르세요.');
+        requireValue([title,overview].every(c=>typeof c.set_value==='function'),'제목·개요 입력 기능을 확인하세요.');
+        step('간편작성 양식으로 제목·개요 입력');
+        const write=(c,value)=>{
+          c.set_value(value);
+          if(c.updateToDataset)c.updateToDataset();
+          requireValue(read(c)===value&&!boundDiffers(c),'제목·개요 반영을 확인하지 못했습니다.');
+        };
+        active();
+        requireValue(read(title)===originalTitle&&read(overview)===originalOverview,'입력 중 내용이 변경되어 중단했습니다.');
+        // Both changes are synchronous; restore only our own values if a setter fails.
+        try{
+          write(overview,newOverview);
+          active();
+          requireValue(read(title)===originalTitle,'제목이 변경되어 중단했습니다.');
+          write(title,newTitle);
+          requireValue(read(overview)===newOverview&&!boundDiffers(overview),'개요 반영을 다시 확인하세요.');
+        }catch(e){
+          let restored=true;
+          for(const [c,before,after] of [[title,originalTitle,newTitle],[overview,originalOverview,newOverview]]){
+            try{
+              if(read(c)===after)write(c,before);
+              else if(read(c)!==before)restored=false;
+              if(boundDiffers(c))restored=false;
+            }catch{restored=false}
+          }
+          throw Error(e.message+(restored?' 기존 제목·개요를 유지했습니다.':' 일부 변경이 남았을 수 있으니 제목·개요를 확인하세요.'));
+        }
+        return 'OK:간단 작성의 '+template.label+' 양식을 '+(template.title?'제목과 개요에':'개요에')+' 입력했습니다.'+(!template.title?' 원본에 제목이 없어 기존 제목을 유지했습니다.':'')+(newOverview.includes('추후 작성')?' 원본이 미완성 양식이므로 본문을 작성해 주세요.':' 금액·기간·빈칸을 확인하세요.');
+      });
+    }
+    return actions;
+  }
+
 // Win+5: map captions to bound columns, never use keyboard navigation.
   function quoteActions(payload) {
     const cause=payload.kind==='cause', actions=[];
-    const clean=v=>String(v??'').replace(/[\s*※()]/g,'');
+    const clean=v=>String(v??'').replace(/<[^>]*>/g,'').replace(/필수입력|필수/g,'').replace(/[\s*※()▲▼△▽]/g,'');
     const labels=[['내용','품명','품목명','물품명','품목'],['규격'],['수량'],['단위'],['예상단가','단가','계약단가','원인행위단가'],['예상금액','금액','계약금액','원인행위금액'],['조달수수료'],['용도적요','용도','적요']];
     const components=[...new Set(compsOf({forms:visibleForms(),at:Date.now()}))];
     for(const g of components.filter(c=>typeOf(c)==='Grid'&&isEnabled(c))){
@@ -1585,6 +1754,8 @@ if(ctl&&typeOf(ctl)!=='Button')await applyLine(ctl);
       });
       if(!cols.slice(0,6).every(Boolean)||cause!==!!(cols[6]&&cols[7])||(!cause&&(cols[6]||cols[7])))continue;
       if(new Set(cols.filter(Boolean).map(c=>c.key)).size!==(cause?8:6))continue;
+      if(quoteGrids.has(g))continue;
+      quoteGrids.add(g);
       actions.push(async()=>{
         const count=()=>d.getRowCount(), read=(r,k)=>String(d.getColumn(r,cols[k].key)??'').trim();
         const active=()=>{
@@ -1615,28 +1786,41 @@ if(ctl&&typeOf(ctl)!=='Button')await applyLine(ctl);
         const empty=r=>cols.every((c,k)=>!c||k===3||!read(r,k)||([2,4,5,6].includes(k)&&Number(read(r,k))===0));
         const matches=(r,k,v)=>[2,4,5,6].includes(k)?read(r,k)!==''&&Number(read(r,k).replace(/,/g,''))===Number(v):read(r,k)===String(v).trim();
 const done=[];
-        let next=Math.max(0,Number(g.currentrow)||0);
-        for(const a of rows){
+        const expenseForm=g.parent;
+        const budget=expenseForm&&expenseForm.dsBgtDtlList;
+        const draft=!cause&&g.name==='grdPrdlstDtl'&&expenseForm.name==='FADMANGEXCN001M01'&&expenseForm.dsPrdlstDtlList===d&&budget&&budget.getRowCount()===0;
+        if(draft)requireValue(typeof d.addRow==='function','임시 품목 행을 만들 수 없습니다.');
+        const available=[];
+        for(let row=Math.max(0,Number(g.currentrow)||0);row<count();row++)if(empty(row))available.push(row);
+        // Prepare all blank rows before entering the first product.
+        while(available.length<rows.length){
+          active();step('행추가 '+available.length+' / '+rows.length+' · 품목 입력 준비');
+          const box=rectOf(g);
+          const buttons=components.filter(c=>{
+            if(typeOf(c)!=='Button'||!isEnabled(c)||rootFormOf(c.parent)!==rootFormOf(g.parent)||!/^행추가$/.test(clean(textOf(c)||c.tooltiptext)))return false;
+            const b=rectOf(c);
+            return b&&b.right>=box.left&&b.left<=box.right&&box.top-b.bottom>=-6&&box.top-b.bottom<160;
+          });
+          requireValue(buttons.length===1,'품목내역 행추가 버튼을 확인하세요. 입력은 아직 시작하지 않았습니다.');
+          const n=count();
+          if(draft){
+            // Local unsaved products only; no budget row or budget code is invented.
+            const r=d.addRow();
+            requireValue(r===n,'임시 품목 행 위치를 확인하세요.');
+            for(const [key,value] of [['cddcSeCd',expenseForm.fv_cddcSecd],['accnutSeCd',expenseForm.fv_accnutSeCd],['accnutYr',expenseForm.divMain?.form?.cboAccnutYr?.value],['instCd',expenseForm.fv_instCd],['cnsulManId',expenseForm.fv_usid]]){
+              if(value!=null&&value!=='')d.setColumn(r,key,value);
+            }
+          }else buttons[0].click();
+          requireValue(await waitFor(()=>count()===n+1,4000,80),'행 추가 결과를 확인하지 못했습니다. 입력은 아직 시작하지 않았습니다.');
           active();
-          step((done.length+1)+' / '+rows.length+' 품목 입력');
-          while(next<count()&&!empty(next))next++;
-          if(next>=count()){
-            const box=rectOf(g);
-            const buttons=components.filter(c=>{
-              if(typeOf(c)!=='Button'||!isEnabled(c)||rootFormOf(c.parent)!==rootFormOf(g.parent)||!/^행추가$/.test(clean(textOf(c)||c.tooltiptext)))return false;
-              const b=rectOf(c);
-              return b&&b.right>=box.left&&b.left<=box.right&&box.top-b.bottom>=-6&&box.top-b.bottom<100;
-            });
-            requireValue(buttons.length===1,'품목내역 행추가 버튼을 확인하세요. 완료 '+done.length+'건');
-            const n=count();
-            buttons[0].click();
-            await waitFor(()=>count()>n,1500,50);
-            active();
-            requireValue(count()===n+1,'행 추가 확인 실패');
-            next=empty(n)?n:d.rowposition;
-          }
-          const r=next;
-          requireValue(r>=0&&r<count()&&empty(r),'빈 행을 확인하세요.');
+          const added=empty(n)?n:d.rowposition;
+          requireValue(added>=0&&added<count()&&empty(added)&&!available.includes(added),'새 빈 행을 확인하지 못했습니다.');
+          available.push(added);
+        }
+        for(const a of rows){
+          active();step((done.length+1)+' / '+rows.length+' 품목 입력');
+          const r=available[done.length];
+          requireValue(r>=0&&r<count()&&empty(r),'입력할 빈 행이 변경되었습니다.');
           d.set_rowposition(r);
           requireValue(d.rowposition===r&&empty(r),'빈 행 선택 실패');
           for(const k of [0,1,3,2,4,5,6,7]){
@@ -1646,7 +1830,6 @@ const done=[];
             requireValue(matches(r,k,a[k]),(done.length+1)+'번째 '+labels[k][0]+' 입력 실패');
           }
           done.push([r,a]);
-          next=r+1;
           await sleep(25);
         }
         active();
@@ -1678,7 +1861,7 @@ const done=[];
             }catch(e){report.push(label+' '+e.message)}
           }
         }
-        return 'OK:품목 '+done.length+'건 입력 확인. '+report.join(' / ')+' 저장 전에 예산과 문구를 확인하세요.';
+        return 'OK:품목 '+done.length+'건 입력 확인. '+report.join(' / ')+(draft?' 예산 미연결 임시 입력입니다. 저장 전에 예산과 품목 연결을 확인하세요.':' 저장 전에 예산과 문구를 확인하세요.');
       });
     }
     return actions;
@@ -1826,19 +2009,26 @@ const done=[];
    return;
  }
  if(mode===5){
+   if(quotePayload?.kind==='template'){
+     state.status='품의 제목에 맞는 간편작성 양식 확인';
+     for(const action of titleTemplateActions(quotePayload))found.push(action);
+     return;
+   }
    state.status='품목내역 표 확인';
    for(const action of quoteActions(quotePayload))found.push(action);
    return;
  }
  if(mode===8){
    state.status='공개구분과 결재선 찾는 중';
-   for(const action of approvalActions())found.push(action);
+   const approvals=approvalActions();
+   for(const action of (approvals.length?approvals:receiptApprovalActions()))found.push(action);
    return;
  }
  if(mode===6){receiptCards();return;}
  if(mode===7)finishScopes();
  }
  visit(window);
+ if(mode===5&&quotePayload?.kind==='template'&&found.length!==1)return found.length?'품의 작성 화면 한 개만 표시해 주세요.':'SSOK_TEMPLATE_NO_FORM';
  if(mode===9)return found.length===1?found[0]():found.length?'작업할 원인행위 작성 화면을 앞에 표시해 주세요.':'원인행위 작성 화면을 열어 주세요. 목록 화면에서는 실행할 수 없습니다.';
  if(job.preview&&state.contract)return state.contract;
  if(job.preview)return '작성 화면 후보 '+(state.candidates||0)+'개 / 앞에 보이는 화면 '+found.length+'개'+(found.length===1?' · '+state.detail:found.length?' · 최대화 필요':' · '+(state.reason||'작성 화면 없음'));

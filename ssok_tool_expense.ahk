@@ -5,8 +5,8 @@
 ; ------------------------------------------------------------
 ; 지출품의 전용 Win 단축키
 ; - Win+1 : 견적서 읽기 / 지출품의 품목 등록
-; - Win+5 : K-에듀파인 화면을 MSAA로 읽어 검수여부·전자조달구매·총원인행위액 처리
-; - Win+2 : 개요 한방 정리 + 원인행위총액 반영 / Win+3 : 기존 Tab 순서 실행
+; - Win+5 : 견적서 읽기 / 선택한 유형의 품목 자동 입력 (확장 연결)
+; - Win+2 : 계약·거래처·승낙사항 / Win+3 : 개요·지급 방식 / Win+4 : 결재 설정
 ; Win+1 / Win+5 / Win+2를 이 파일에서 직접 처리합니다.
 ;
 ; 별도 #If 컨텍스트를 사용하여 구형 ssok_tool.ahk에 같은 단축키가
@@ -19,16 +19,83 @@
 return
 
 #1::
-    if (SSOK_CardBusy || SSOK_LegacyBusy)
+    SSOK_WinOneTap()
+    KeyWait, 1
+return
+
+SSOK_WinOneTap() {
+    global SSOK_OneTaps, SSOK_OneFirst, SSOK_OneTarget, SSOK_OneResetPending
+    global SSOK_CardBusy, SSOK_CardFromWinOne, SSOK_CardStop, SSOK_ExpenseCancel
+    if (!SSOK_OneTaps || A_TickCount - SSOK_OneFirst > 1000) {
+        SSOK_OneTaps := 0
+        SSOK_OneFirst := A_TickCount
+        SSOK_OneTarget := WinExist("A")
+    }
+    SSOK_OneTaps += 1
+    if (SSOK_OneTaps >= 3) {
+        SetTimer, SSOK_WinOneDispatch, Off
+        SSOK_OneResetPending := true
+        SSOK_ExpenseCancel := true
+        if (SSOK_CardBusy && SSOK_CardFromWinOne)
+            SSOK_CardStop := true
+        SetTimer, SSOK_WinOneResetDispatch, -10
+    } else {
+        delay := Max(10, 1000 - (A_TickCount - SSOK_OneFirst))
+        SetTimer, SSOK_WinOneDispatch, % -delay
+    }
+}
+
+SSOK_WinOneDispatch:
+    if (GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("1", "P")) {
+        SetTimer, SSOK_WinOneDispatch, -40
+        return
+    }
+    SSOK_OneTaps := 0
+    if (SSOK_OneResetPending || SSOK_CardBusy || SSOK_LegacyBusy || !WinActive("ahk_id " . SSOK_OneTarget))
         return
     SSOK_LegacyBusy := true
     try {
-        KeyWait, LWin
-        KeyWait, RWin
         SSOK_Expense_Run()
     } finally {
         SSOK_LegacyBusy := false
     }
+return
+
+SSOK_WinOneResetDispatch:
+    if (!SSOK_OneResetPending)
+        return
+    ; A different shortcut owns the shared browser worker.
+    if (SSOK_CardBusy && !SSOK_CardFromWinOne) {
+        SSOK_OneResetPending := false
+        SSOK_OneTaps := 0
+        return
+    }
+    SSOK_ExpenseCancel := true
+    if (SSOK_CardBusy)
+        SSOK_CardStop := true
+    for _, title in ["간편 지출품의", "SSOK Win+1", "쏙 Win+1"] {
+        if WinActive(title . " ahk_class #32770 ahk_exe AutoHotkey.exe")
+            WinClose
+    }
+    if (SSOK_CardBusy || SSOK_ExpenseBusy || SSOK_LegacyBusy) {
+        SetTimer, SSOK_WinOneResetDispatch, -120
+        return
+    }
+    Gui, SSOKExpense:Destroy
+    SSOK_Expense_HideRegisterProgress()
+    SSOK_Expense_ResetRegistration()
+    SSOK_ExpenseRows := []
+    SSOK_ExpenseReady := false
+    SSOK_ExpenseStage := ""
+    SSOK_OneTaps := 0
+    SSOK_OneResetPending := false
+    ToolTip, Win+1 초기화 완료 · 화면에 입력된 내용은 유지됩니다.
+    SetTimer, SSOK_WinOneClearResetHint, -1800
+return
+
+SSOK_WinOneClearResetHint:
+    if (!SSOK_CardBusy && !SSOK_ExpenseBusy && !SSOK_LegacyBusy)
+        ToolTip
 return
 
 
@@ -48,12 +115,117 @@ SSOK_Expense_Run()
         MsgBox, 48, SSOK, Win+5 입력 대기 중입니다. Win+5로 입력하거나 Esc로 취소하세요.
         return
     }
+    if (SSOK_Expense_TryTitleTemplate())
+        return
     if (SSOK_ExpenseReady)
     {
         SSOK_Expense_Write()
         return
     }
     SSOK_Expense_Capture()
+}
+
+SSOK_Expense_TryTitleTemplate()
+{
+    global SSOK_ExpenseReady, SSOK_OneResetPending
+    if (!(WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")))
+        return false
+    WinGetTitle, activeTitle, A
+    if (!InStr(activeTitle, "에듀파인"))
+        return false
+    result := SSOK_CardRun(5, "template", "", false, true)
+    if (SSOK_OneResetPending || result = "SSOK_SETUP" || result = "")
+        return true
+    if (result = "SSOK_TEMPLATE_NO_FORM")
+        return false
+    if (result = "SSOK_TEMPLATE_NO_MATCH")
+    {
+        if (SSOK_ExpenseReady)
+            return false
+        MsgBox, 64, 간편 지출품의 Win+1, 제목에 간단 작성의 양식명이나 키워드를 입력하고 Win+1을 누르세요.`n예: 방과후, 공사, 학습준비물, 협의회비, 출장비, 예산요구서`n견적서 품목 입력은 견적서를 먼저 읽은 뒤 사용하세요.
+        return true
+    }
+    if (SubStr(result, 1, 3) = "OK:")
+        result := SubStr(result, 4)
+    MsgBox, 64, 간편 지출품의 Win+1, %result%
+    return true
+}
+
+SSOK_Expense_TemplateCatalog()
+{
+    ; 간단 작성 메뉴의 모든 문서 양식. 별도 업무 도구 바로가기는 제외합니다.
+    ; 양식명 | 추가 인식어 | 기존 양식 함수 (본문은 복제하지 않습니다.)
+    definitions =
+(
+일반물품|물품,물품구입|TPL_GoodsGeneral
+학습준비물|준비물|TPL_Supplies
+도서|도서구입,도서구매|TPL_Book
+졸업앨범|앨범|TPL_Album
+돌봄교실 간식|돌봄,간식|TPL_CareSnack
+비품|비품구입|TPL_Furniture
+노후화 환경개선|노후화,환경개선|TPL_OldGoodsImprove
+학교 급식|급식,식재료|TPL_SchoolMeal
+일반용역|용역|TPL_ServiceGeneral
+현장체험 차량임차|현장체험,차량임차|TPL_FieldTripBus
+수학여행 용역|수학여행|TPL_SchoolTrip
+방과후학교 위탁|방과후|TPL_AfterSchool
+통학버스 임차|통학버스|TPL_SchoolBus
+청소용역|청소|TPL_CleaningService
+협의회비|협의회,회의비,식비,식대,업무추진비,간담회|TPL_MeetingFee
+강사비|강사료,강사수당|TPL_LecturerFee
+출장비|출장,여비|TPL_TravelFee
+상품권|상품권구입|TPL_OtherGift
+법인카드사용부|법인카드,카드사용부|TPL_OtherCard
+일반공사|공사|TPL_Construction
+예산요구서|본예산,예산요구|TPL_BudgetRequest
+추가경정예산|추경|TPL_BudgetSupplementary
+성립전(목적사업비)|목적사업비성립전,성립전목적사업비|TPL_BudgetPurposeFund
+성립전(수익자부담)|수익자부담성립전,성립전수익자부담|TPL_BudgetBeneficiaryFund
+과목경정|과목변경|TPL_BudgetSubjectChange
+징수(일반)|일반징수,징수결의|TPL_RevenueCollect
+징수(현장체험학습)|현장체험학습비징수,현장체험징수|TPL_RevenueFieldTrip
+은행이자|이자|TPL_RevenueInterest
+전입금|운영비전입금|TPL_RevenueTransfer
+수익자 정산|수익자부담금정산,수익자부담정산|TPL_RevenueSettlement
+반환(목적사업비)|목적사업비반환,지원금반환|TPL_RevenueRefund
+반환(수익자부담)|수익자부담반환,수익자부담금반환|TPL_RevenueRefundBeneficiary
+계획수립|계획|TPL_GeneralPlan
+행사안내|행사,개최안내|TPL_GeneralEventNotice
+국민신문고|민원답변|TPL_NationalPetition
+학교장터|S2B|TPL_SchoolMarket
+법령근거|법적근거|TPL_LegalBasis
+)
+    result := []
+    for _, line in StrSplit(definitions, "`n", "`r")
+    {
+        fields := StrSplit(line, "|")
+        if (fields.Length() = 3)
+            result.Push({label:fields[1], keywords:fields[2], text:Func(fields[3]).Call()})
+    }
+    return result
+}
+
+SSOK_Expense_TemplateJson()
+{
+    json := "["
+    for index, entry in SSOK_Expense_TemplateCatalog()
+    {
+        json .= (index > 1 ? "," : "") . "{"
+        for _, key in ["label", "keywords", "text"]
+            json .= (key != "label" ? "," : "") . SSOK_Expense_JsonString(key) . ":" . SSOK_Expense_JsonString(entry[key])
+        json .= "}"
+    }
+    return json . "]"
+}
+
+SSOK_Expense_JsonString(value)
+{
+    value := StrReplace(value, "\", "\\")
+    value := StrReplace(value, Chr(34), "\" . Chr(34))
+    value := StrReplace(value, "`r", "\r")
+    value := StrReplace(value, "`n", "\n")
+    value := StrReplace(value, "`t", "\t")
+    return Chr(34) . value . Chr(34)
 }
 
 SSOK_Expense_GetClipboardHtml()
@@ -4043,6 +4215,8 @@ SSOK_Expense_Write_Impl()
     needRows := SSOK_ExpenseRows.Length()
     if (needRows <= 0)
         return
+    if ((WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")) && SSOK_ExpenseStage != "resume-input")
+        return SSOK_Expense_WriteBrowser(target)
 
     if (IsObject(SSOK_ExpensePendingAdd) && SSOK_ExpensePendingAdd.target != target)
     {
@@ -4215,14 +4389,19 @@ SSOK_Expense_DoInput(target, includeDetails := true)
 
 SSOK_Expense_WriteOverviewOnly(target, textOnly := false)
 {
-    global SSOK_ExpenseRows
+    global SSOK_ExpenseRows, SSOK_ExpenseCancel
 
     if (!SSOK_Expense_Active(target))
         return false
 
     total := 0
+    businessItem := ""
     for _, row in SSOK_ExpenseRows
+    {
         total += row.amount
+        if (businessItem = "" && RegExMatch(row.name, "회의비|식비|식대|업무추진비|협의회비|간담회비"))
+            businessItem := row.name
+    }
 
     amountNumber := SSOK_Expense_FormatNumber(total)
     amountKorean := SSOK_Expense_NumberToKorean(total)
@@ -4232,6 +4411,8 @@ SSOK_Expense_WriteOverviewOnly(target, textOnly := false)
 
     if (itemCount >= 1)
         firstItem := SSOK_ExpenseRows[1].name
+    firstItem := Trim(RegExReplace(firstItem, "\[[^\[\]\r\n]*\]", ""))
+    firstItem := RegExReplace(firstItem, "\h{2,}", " ")
 
     if (itemCount > 1)
         calcText := firstItem . " 외 " . (itemCount - 1) . "건"
@@ -4246,12 +4427,40 @@ SSOK_Expense_WriteOverviewOnly(target, textOnly := false)
     FormatTime, currentMonth,, M
     yearMonth := currentYear . "." . currentMonth . "."
 
+    useBusinessForm := false
+    if (businessItem != "")
+    {
+        MsgBox, 292, 간편 지출품의 - 개요 양식, % "업무추진비 관련 품목이 감지되었습니다.`n`n품목: " . businessItem . "`n`n업무추진비 양식으로 입력할까요?`n예: 협의회 개요 양식`n아니요: 기존 물품 구입 양식`n`n일시·장소·참석인원은 직접 작성해 주세요."
+        IfMsgBox, Yes
+            useBusinessForm := true
+        ; 확인창이 닫힌 뒤 원래 입력 대상의 포커스를 복원합니다.
+        if (SSOK_ExpenseCancel || !WinExist("ahk_id " . target))
+            return false
+        WinActivate, ahk_id %target%
+        WinWaitActive, ahk_id %target%,, 2
+        if (!SSOK_Expense_Active(target))
+            return false
+    }
+
     overviewText := ""
     overviewText .= "1. 관련: " . institution . "-○○○(" . yearMonth . ")(대호 없을시 생략가능)`r`n"
-    overviewText .= "2. ○○○ 관련 물품을 아래와 같이 구입하고자 합니다.`r`n"
-    overviewText .= "  가. 용도: `r`n"
-    overviewText .= "  나. 소요예산: 금" . amountNumber . "원(금" . amountKorean . "원)`r`n"
-    overviewText .= "  다. 산출내역: " . calcText . "`r`n"
+    if (useBusinessForm)
+    {
+        overviewText .= "2. ○○○ 협의회를 다음과 같이 실시하고자 합니다.`r`n"
+        overviewText .= "  가. 목적: ○○○`r`n"
+        overviewText .= "  나. 일시: ○○○`r`n"
+        overviewText .= "  다. 장소: ○○○`r`n"
+        overviewText .= "  라. 참석대상: ○○○ 등 ○명`r`n"
+        overviewText .= "  마. 소요예산: 금" . amountNumber . "원(금" . amountKorean . "원)`r`n"
+        overviewText .= "  바. 산출내역: 1인당 ○○원 × ○명`r`n"
+    }
+    else
+    {
+        overviewText .= "2. ○○○ 관련 물품을 아래와 같이 구입하고자 합니다.`r`n"
+        overviewText .= "  가. 용도: `r`n"
+        overviewText .= "  나. 소요예산: 금" . amountNumber . "원(금" . amountKorean . "원)`r`n"
+        overviewText .= "  다. 품목: " . calcText . "`r`n"
+    }
     overviewText .= "`r`n"
     overviewText .= "붙임  지출품의서 1부.  끝."
 
@@ -15602,18 +15811,12 @@ SSOK_QuoteRun() {
 
 ; SSOK_CARD_INLINE_BEGIN
 ; SSOK 에듀파인 확장 프로그램 단축키
-#If WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")
+#If SSOK_WinTwoContext()
 #2::
-    if (SSOK_CardBusy || SSOK_LegacyBusy || SSOK_ExpenseBusy)
-        return
-    SSOK_SixHwnd := 0
-    Gui, SSOKResultSix:Destroy
-    KeyWait, LWin
-    KeyWait, RWin
+    SSOK_WinTwoTap()
     KeyWait, 2
-    if (WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe"))
-        SSOK_CardRun(6)
 return
+#If WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")
 #3::
     KeyWait, LWin
     KeyWait, RWin
@@ -15636,6 +15839,91 @@ Esc::
     SSOK_CardStop := true
 return
 #If
+
+SSOK_WinTwoContext() {
+    global SSOK_SixHwnd
+    return WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe")
+        || (SSOK_SixHwnd && WinActive("ahk_id " . SSOK_SixHwnd))
+        || WinActive("쏙 Win+2 ahk_class #32770 ahk_exe AutoHotkey.exe")
+        || WinActive("SSOK Win+2 ahk_class #32770 ahk_exe AutoHotkey.exe")
+}
+
+SSOK_WinTwoTap() {
+    global SSOK_TwoTaps, SSOK_TwoFirst, SSOK_TwoTarget, SSOK_TwoResetPending
+    global SSOK_CardBusy, SSOK_CardMode, SSOK_CardStop
+    current := WinExist("A")
+    if (!SSOK_TwoTaps || A_TickCount - SSOK_TwoFirst > 1000 || current != SSOK_TwoTarget) {
+        SSOK_TwoTaps := 0
+        SSOK_TwoFirst := A_TickCount
+        SSOK_TwoTarget := current
+    }
+    SSOK_TwoTaps += 1
+    if (SSOK_TwoTaps >= 3) {
+        SSOK_TwoResetPending := true
+        if (SSOK_CardBusy && SSOK_CardMode = 6)
+            SSOK_CardStop := true
+        SetTimer, SSOK_WinTwoResetDispatch, -10
+    } else {
+        delay := Max(10, 1000 - (A_TickCount - SSOK_TwoFirst))
+        SetTimer, SSOK_WinTwoDispatch, % -delay
+    }
+}
+
+SSOK_WinTwoDispatch:
+    if (GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("2", "P")) {
+        SetTimer, SSOK_WinTwoDispatch, -40
+        return
+    }
+    if (SSOK_TwoResetPending)
+        return
+    SSOK_TwoTaps := 0
+    if (!WinActive("ahk_id " . SSOK_TwoTarget) || SSOK_CardBusy || SSOK_LegacyBusy || SSOK_ExpenseBusy)
+        return
+    if !(WinActive("ahk_exe msedge.exe") || WinActive("ahk_exe chrome.exe"))
+        return
+    SSOK_SixHwnd := 0
+    Gui, SSOKResultSix:Destroy
+    SSOK_CardRun(6)
+return
+
+SSOK_WinTwoResetDispatch:
+    if (GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("2", "P")) {
+        SetTimer, SSOK_WinTwoResetDispatch, -40
+        return
+    }
+    if (SSOK_TwoResetPending) {
+        if (SSOK_CardBusy && SSOK_CardMode = 6) {
+            SSOK_CardStop := true
+            SetTimer, SSOK_WinTwoResetDispatch, -120
+            return
+        }
+        ; Another shortcut owns the shared connection: do not change its flags or hints.
+        if (SSOK_CardBusy) {
+            SSOK_TwoTaps := 0
+            SSOK_TwoResetPending := false
+            return
+        }
+        SSOK_SixHwnd := 0
+        SSOK_SixMessage := ""
+        Gui, SSOKResultSix:Destroy
+        Gui, SSOKVendorHint:Destroy
+        for _, title in ["쏙 Win+2", "SSOK Win+2"] {
+            if WinActive(title . " ahk_class #32770 ahk_exe AutoHotkey.exe")
+                WinClose
+        }
+        SSOK_TwoTaps := 0
+        SSOK_TwoResetPending := false
+        SSOK_CardStop := false
+        ToolTip, Win+2 작업 초기화 완료 · 입력된 문서 값은 유지됩니다.
+        SetTimer, SSOK_WinTwoClearResetHint, -1800
+        return
+    }
+return
+
+SSOK_WinTwoClearResetHint:
+    if (!SSOK_CardBusy && !SSOK_ExpenseBusy && !SSOK_LegacyBusy)
+        ToolTip
+return
 
 SSOK_WinNineTap() {
     global SSOK_NineTaps, SSOK_NineFirst, SSOK_NineTarget
@@ -15676,15 +15964,23 @@ SSOK_WinNineDispatch:
     SSOK_CardRun(9, "", "", SSOK_NineReset)
 return
 
-SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
-    displayMode := (mode >= 6 && mode <= 8) ? mode - 4 : mode
-    global SSOK_CardBusy, SSOK_CardStop, SSOK_ExpenseBusy, SSOK_LegacyBusy, SSOK_CardMode
-    if (SSOK_CardBusy || SSOK_ExpenseBusy || SSOK_LegacyBusy)
+SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false, fromWinOne := false) {
+    global SSOK_CardFromWinOne, SSOK_OneResetPending
+    displayMode := fromWinOne ? 1 : (mode >= 6 && mode <= 8) ? mode - 4 : mode
+    global SSOK_CardBusy, SSOK_CardStop, SSOK_ExpenseBusy, SSOK_LegacyBusy, SSOK_CardMode, SSOK_TwoResetPending
+    if (SSOK_CardBusy || SSOK_ExpenseBusy || (SSOK_LegacyBusy && !(fromWinOne && mode = 5)))
         return
+    SSOK_CardFromWinOne := fromWinOne
     SSOK_CardBusy := true
     SSOK_CardMode := mode
     SSOK_CardStop := false
     ssokTarget := WinExist("A")
+    draftBefore := {}
+    if (mode = 8) {
+        WinGet, draftWindows, List, ahk_exe WXSClient.exe
+        Loop, %draftWindows%
+            draftBefore[draftWindows%A_Index%] := true
+    }
     Random, suffix, 100000, 999999
     job := A_Temp "\ssok-card-" A_TickCount "-" suffix
     FileCreateDir, %job%
@@ -15695,6 +15991,13 @@ SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
             FileAppend, %quote%, %job%\quote.tsv, UTF-8-RAW
             if ErrorLevel
                 throw Exception("견적서 전달 실패")
+            if (quote = "template") {
+                ; Win+2 간편작성의 원본 함수를 호출해 날짜와 양식을 공유합니다.
+                templates := SSOK_Expense_TemplateJson()
+                FileAppend, %templates%, %job%\templates.json, UTF-8-RAW
+                if ErrorLevel
+                    throw Exception("간편작성 양식 전달 실패")
+            }
         }
         if (overview != "") {
             FileAppend, %overview%, %job%\overview.txt, UTF-8-RAW
@@ -15706,7 +16009,16 @@ SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
         FileAppend, %payload%, %job%\run.ps1, UTF-8
         if ErrorLevel
             throw Exception("임시 실행 파일 작성 실패")
-        Run, powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%job%\run.ps1" -Mode %mode% -JobDir "%job%",, Hide UseErrorLevel, pid
+        browserMode := SSOK_GetBrowserMode()
+        if (browserMode = "CDP") {
+            cdpRunner := A_ScriptDir . "\extention\cdp-run.ps1"
+            if !FileExist(cdpRunner)
+                throw Exception("CDP 연결 파일이 없습니다. extention 폴더의 cdp-run.ps1을 확인하세요.")
+            triggered := true
+            Run, powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%cdpRunner%" -Mode %mode% -JobDir "%job%",, Hide UseErrorLevel, pid
+        } else {
+            Run, powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "%job%\run.ps1" -Mode %mode% -JobDir "%job%",, Hide UseErrorLevel, pid
+        }
         if ErrorLevel
             throw Exception("PowerShell 실행 실패")
         Loop {
@@ -15734,10 +16046,10 @@ SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
                         ToolTip
                         Gui, SSOKVendorHint:New, +AlwaysOnTop -Caption +ToolWindow +E0x08000020
                         Gui, SSOKVendorHint:Color, FFE566
-                        Gui, SSOKVendorHint:Margin, 16, 9
-                        Gui, SSOKVendorHint:Font, s12 Bold c202020, Malgun Gothic
-                        Gui, SSOKVendorHint:Add, Text, BackgroundTrans, 거래처를 직접 입력하세요.
-                        Gui, SSOKVendorHint:Show, AutoSize NoActivate y80 xCenter
+                        Gui, SSOKVendorHint:Margin, 24, 14
+                        Gui, SSOKVendorHint:Font, s20 Bold c202020, Malgun Gothic
+                        Gui, SSOKVendorHint:Add, Text, w460 Center BackgroundTrans, 거래처를 직접 입력하세요.
+                        Gui, SSOKVendorHint:Show, AutoSize NoActivate y220 xCenter
                         vendorHint := true
                     }
                 } else {
@@ -15766,21 +16078,28 @@ SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
     } finally {
         ToolTip
         Gui, SSOKVendorHint:Destroy
+        SSOK_CardFromWinOne := false
         SSOK_CardBusy := false
         SSOK_CardMode := 0
-        for _, file in ["run.ps1","ready","overview.txt","quote.tsv","input","output","formatted","cancel","status","result"]
-            FileDelete, % job "\" file
-        FileRemoveDir, %job%
+        SSOK_CardCleanup(job)
     }
+    if (mode = 6 && SSOK_TwoResetPending)
+        return
     if (mode = 9 && (result = "SSOK_SHOP_OK" || result = "SSOK_SHOP_RESET" || SSOK_CardStop))
         return
     if (mode = 9 && result = "SSOK_SETUP") {
         MsgBox, 48, 쏙 Win+9, 원인행위 화면에서 Win+9를 누르고 쇼핑몰을 선택하세요.`n같은 브라우저의 장바구니에서 다시 Win+9를 누르세요.`n응답이 없으면 에듀파인 연결 관리에서 확장 프로그램을 다시 로드하세요.
         return
     }
+    if (fromWinOne && SSOK_OneResetPending)
+        return result
     if (result = "SSOK_SETUP") {
         MsgBox, 48, 쏙 Win+%displayMode%, 에듀파인 탭에서 연결을 확인하세요.`n설치 및 재연결은 쏙의 [업무용 도구] → [에듀파인 연결 관리]에서 할 수 있습니다.
         return result
+    }
+    if (mode = 8 && result = "SSOK_PREPARE_DRAFT") {
+        SSOK_WaitReceiptDraft(draftBefore)
+        return
     }
     if (mode = 5)
         return result
@@ -15803,6 +16122,12 @@ SSOK_CardRun(mode, quote := "", overview := "", resetPurchase := false) {
 
 SSOK_ShowSixResult(result) {
     global SSOK_SixMessage, SSOK_SixHwnd
+    if RegExMatch(result, "^\s*1\s*$") {
+        Gui, SSOKResultSix:Destroy
+        SSOK_SixHwnd := 0
+        SSOK_SixMessage := ""
+        return
+    }
     SSOK_SixMessage := "SSOK Win+2 [" . A_Hour . ":" . A_Min . ":" . A_Sec . "] " . result
     Gui, SSOKResultSix:Destroy
     Gui, SSOKResultSix:New, +AlwaysOnTop +ToolWindow +LabelSSOKSix +HwndSSOK_SixHwnd, SSOK Win+2
@@ -15855,9 +16180,13 @@ function Invoke-Extension {
         $job=@{mode=$Mode;token=$token}
         if($Mode -eq 5){
             $lines=[IO.File]::ReadAllLines("$JobDir\quote.tsv",$utf)
-            if($lines.Length -lt 2 -or $lines[0] -notin 'all','items','cause'){throw '품목 자료 오류'}
-            $overview=if($lines[0] -eq 'all'){[IO.File]::ReadAllText("$JobDir\overview.txt",$utf)}else{''}
-            $job.quote=@{kind=$lines[0];overview=$overview;rows=@($lines[1..($lines.Length-1)])}
+            if($lines.Length -eq 1 -and $lines[0] -eq 'template'){
+                $job.quote=@{kind='template';templates=@([IO.File]::ReadAllText("$JobDir\templates.json",$utf)|ConvertFrom-Json)}
+            }else{
+                if($lines.Length -lt 2 -or $lines[0] -notin 'all','items','cause'){throw '품목 자료 오류'}
+                $overview=if($lines[0] -eq 'all'){[IO.File]::ReadAllText("$JobDir\overview.txt",$utf)}else{''}
+                $job.quote=@{kind=$lines[0];overview=$overview;rows=@($lines[1..($lines.Length-1)])}
+            }
         }
         $until=(Get-Date).AddMinutes(22)
         $limit=(Get-Date).AddSeconds(8)
@@ -15939,6 +16268,87 @@ try {
 return
 #If
 
+SSOK_WaitReceiptDraft(before)
+{
+    global SSOK_CardBusy, SSOK_CardStop, SSOK_CardMode
+    SSOK_CardBusy := true
+    SSOK_CardMode := 8
+    started := A_TickCount
+    target := 0
+    infoLastClick := 0
+    try {
+        Loop {
+            if (SSOK_CardStop)
+                throw Exception("사용자가 중지했습니다.")
+            if (A_TickCount - started > 180000)
+                throw Exception("새 기안 창 대기 시간이 초과되었습니다. 기안 창에서 Win+4로 진행하세요.")
+            ToolTip, SSOK Win+4 · 새 기안 창과 결재정보 대기 중 (최대 3분)`nEsc 중지
+            if (!target) {
+                candidates := []
+                WinGet, windows, List, ahk_exe WXSClient.exe
+                Loop, %windows% {
+                    hwnd := windows%A_Index%
+                    WinGetTitle, title, ahk_id %hwnd%
+                    if (!before.HasKey(hwnd) && InStr(title, "기안"))
+                        candidates.Push(hwnd)
+                }
+                if (candidates.Length() > 1)
+                    throw Exception("새 기안 창이 여러 개입니다. 작업할 창에서 직접 Win+4를 누르세요.")
+                if (candidates.Length() = 1) {
+                    target := candidates[1]
+                    WinActivate, ahk_id %target%
+                }
+            }
+            if (target) {
+                if !WinExist("ahk_id " . target)
+                    throw Exception("새 기안 창이 닫혔습니다.")
+                if WinActive("ahk_id " . target) {
+                    hits := SSOK_DraftEightNodes(target)
+                    ready := true
+                    for _, key in ["part","6호","7호","line","submit"]
+                        if (hits[key].Length() != 1)
+                            ready := false
+                    if (ready) {
+                        ToolTip
+                        SSOK_DraftEight(false)
+                        return
+                    }
+                    if (!infoLastClick || A_TickCount - infoLastClick >= 2000) {
+                        tabs := []
+                        root := SSOK_Expense_MSAA_FromWindow(target, -4)
+                        SSOK_ReceiptInfoTab(root, 0, tabs)
+                        if (tabs.Length() = 1) {
+                            tabs[1].accDoDefaultAction(0)
+                            infoLastClick := A_TickCount
+                        }
+                    }
+                }
+            }
+            Sleep, 400
+        }
+    } catch e {
+        MsgBox, 48, 쏙 Win+4, % "[중단]  " . e.Message
+    } finally {
+        ToolTip
+        SSOK_CardBusy := false
+        SSOK_CardMode := 0
+    }
+}
+
+SSOK_ReceiptInfoTab(acc, depth, tabs)
+{
+    if (depth > 28 || !IsObject(acc))
+        return
+    state := SSOK_Expense_MSAA_Get(acc,"State",0)
+    role := SSOK_Expense_MSAA_Get(acc,"Role",0)
+    name := SSOK_Expense_MSAA_Get(acc,"Name",0)
+    if (!(state & 0x18001) && (role = 30 || role = 37 || role = 43) && RegExMatch(name,"^결재정보(?:\s|[0-9]|$)"))
+        tabs.Push(acc)
+    for _, c in SSOK_Expense_MSAA_GetChildren(acc)
+        if (c.kind = 2)
+            SSOK_ReceiptInfoTab(c.acc, depth+1, tabs)
+}
+
 SSOK_DraftEightFind(acc, depth, hits)
 {
     if (hits.part.Length() && hits["6호"].Length() && hits["7호"].Length() && hits.line.Length() && hits.submit.Length())
@@ -15969,7 +16379,7 @@ SSOK_DraftEightNodes(target)
     SSOK_DraftEightFind(root, 0, hits)
     return hits
 }
-SSOK_DraftEight()
+SSOK_DraftEight(prepareOnly := false)
 {
     static busy := false
     if (busy)
@@ -16020,12 +16430,149 @@ SSOK_DraftEight()
         p := hits.part[1], six := hits["6호"][1], seven := hits["7호"][1]
         if (!(SSOK_Expense_MSAA_Get(p.acc,"State",0) & 0x10) || (SSOK_Expense_MSAA_Get(six.acc,"State",0) & 0x10) || !(SSOK_Expense_MSAA_Get(seven.acc,"State",0) & 0x10))
             throw Exception("공개 설정이 변경되어 결재올림을 중단했습니다.")
+        if (prepareOnly)
+            return
         hits.submit[1].acc.accDoDefaultAction(0)
-        ; 최종 확인창은 사용자가 직접 확인합니다.
+        SSOK_ConfirmInternalDraft(target)
     } catch e {
         msg := "[중단]  " . e.Message
         MsgBox, 48, 쏙 Win+4, %msg%
     } finally {
         busy := false
     }
+}
+
+SSOK_InternalDraftPrompt(text) {
+    text := RegExReplace(text, "\s", "")
+    return text = "수신자를지정하지않으면내부결재로처리됩니다.계속하시겠습니까?"
+}
+
+SSOK_InternalDraftDialogNodes(acc, child, depth, hits) {
+    if (depth > 24 || !IsObject(acc))
+        return
+    role := SSOK_Expense_MSAA_Get(acc,"Role",child)
+    state := SSOK_Expense_MSAA_Get(acc,"State",child)
+    name := Trim(SSOK_Expense_MSAA_Get(acc,"Name",child))
+    if (!(state & 0x18001)) {
+        if (role = 41 && name != "")
+            hits.messages.Push(name)
+        if (role = 43 && name = "확인")
+            hits.ok.Push({acc:acc,child:child})
+    }
+    if (child)
+        return
+    for _, c in SSOK_Expense_MSAA_GetChildren(acc) {
+        if (c.kind = 2)
+            SSOK_InternalDraftDialogNodes(c.acc,0,depth+1,hits)
+        else if (c.kind = 1)
+            SSOK_InternalDraftDialogNodes(acc,c.id,depth+1,hits)
+    }
+}
+
+SSOK_ConfirmInternalDraft(target) {
+    global SSOK_CardBusy, SSOK_CardMode, SSOK_CardStop
+    WinGet, targetPid, PID, ahk_id %target%
+    started := A_TickCount
+    Loop {
+        if (SSOK_CardBusy && SSOK_CardMode = 8 && SSOK_CardStop)
+            return
+        if (A_TickCount - started > 10000)
+            return
+        popup := WinExist("A")
+        if (popup && popup != target) {
+            WinGet, popupPid, PID, ahk_id %popup%
+            owner := DllCall("GetAncestor","Ptr",popup,"UInt",3,"Ptr")
+            targetOwner := DllCall("GetAncestor","Ptr",target,"UInt",3,"Ptr")
+            if (popupPid != targetPid || owner != targetOwner)
+                return
+            hits := {messages:[],ok:[]}
+            root := SSOK_Expense_MSAA_FromWindow(popup,-4)
+            SSOK_InternalDraftDialogNodes(root,0,0,hits)
+            if (hits.messages.Length() = 1 && hits.ok.Length() = 1 && SSOK_InternalDraftPrompt(hits.messages[1])) {
+                if WinActive("ahk_id " . popup)
+                    hits.ok[1].acc.accDoDefaultAction(hits.ok[1].child)
+                return
+            }
+            ; Never acknowledge a different warning or a second confirmation.
+            if (hits.messages.Length())
+                return
+        }
+        Sleep, 150
+    }
+}
+
+SSOK_Expense_WriteBrowser(target) {
+    global SSOK_ExpenseRows, SSOK_ExpenseMode, SSOK_ExpenseReady, SSOK_ExpenseStage, SSOK_ExpenseCancel
+    mode := SSOK_ExpenseMode
+    if (mode != "all" && mode != "items" && mode != "cause")
+        mode := "all"
+    data := mode
+    for _, row in SSOK_ExpenseRows {
+        fields := SSOK_Expense_RowFields(row, mode)
+        fields[4] := row.unit != "" ? row.unit : "개"
+        for j, value in fields
+            data .= (j = 1 ? "`n" : "`t") . RegExReplace(value,"[\r\n\t]+"," ")
+    }
+    overview := mode = "all" ? SSOK_Expense_WriteOverviewOnly(target,true) : ""
+    if (mode = "all" && !overview)
+        return false
+    SSOK_ExpenseCancel := false
+    SSOK_ExpenseStage := "browser-input"
+    SSOK_ExpenseReady := false
+    SSOK_Expense_HideRegisterProgress()
+    global SSOK_OneResetPending
+    result := SSOK_CardRun(5,data,overview,false,true)
+    if (SSOK_OneResetPending)
+        return false
+    if (SubStr(result,1,3) = "OK:") {
+        SSOK_ExpenseStage := ""
+        MsgBox, 64, 간편 지출품의 Win+1, % SubStr(result,4)
+        return true
+    }
+    ; Re-arm only failures known to occur before any row was entered.
+    if (result = "SSOK_SETUP" || InStr(result,"CDP 전용 브라우저") || InStr(result,"선택한 유형에 맞는 품목내역 표")) {
+        SSOK_ExpenseReady := true
+        SSOK_ExpenseStage := "auto"
+    } else {
+        SSOK_ExpenseStage := ""
+        result .= "`n입력된 행을 확인한 뒤 남은 품목만 새로 읽어 주세요."
+    }
+    if (result != "SSOK_SETUP")
+        MsgBox, 48, 간편 지출품의 Win+1, %result%
+    return false
+}
+
+SSOK_CardCleanup(job) {
+    ; Cleanup must never replace a completed result or the original error.
+    prefix := A_Temp . "\ssok-card-"
+    if (SubStr(job,1,StrLen(prefix)) != prefix || InStr(SubStr(job,StrLen(prefix)+1),"\") || InStr(job,".."))
+        return false
+    pending := 0
+    for _, file in ["run.ps1","ready","overview.txt","quote.tsv","templates.json","input","output","formatted","cancel","status","result"] {
+        for _, suffix in ["", ".tmp"] {
+            path := job . "\" . file . suffix
+            try {
+                if FileExist(path) {
+                    FileDelete, %path%
+                    if ErrorLevel
+                        pending++
+                }
+            } catch cleanupError {
+                pending++
+            }
+        }
+    }
+    try {
+        if FileExist(job) {
+            FileRemoveDir, %job%
+            if ErrorLevel
+                pending++
+        }
+    } catch cleanupError {
+        pending++
+    }
+    if (pending) {
+        try SSOK_Expense_Log("card-cleanup-pending count=" . pending)
+    }
+    return pending = 0
 }

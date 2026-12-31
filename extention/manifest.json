@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SSOK 에듀파인 Win+2·3·4·5·9",
-  "version": "1.6.3",
+  "version": "1.7.2",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwR37JAQpSFhhhz7T7oiJ+dDFrGDeWB6l/lnYvTUN3hI8MuhpDhMmi6/YSAIzAXqNUiru4u1r96LFb5EZzxJDKVJrcwaaglZob7+3v2fr3ETID1TSlmqOOd9RVKyN5uwgOX/89ye3dNhH+KDsWrqBXB622x91O3YH2TEYeG8KNTPno1Qjd3/YrW9ISQwPjzgOEUuo6xUh+71VZR9hDjWGJIgzO9O8RHJ648dEAmzxQEERp8BXnDb0uxnmXEWxlr7rkZgz7BtpCTS8h2aF9Fi9qX5REklC1Xcnqj+o/BvHBlk/xQZDabDAHKtG/0bjCL9AcSn/0CU2sWHLWVOl6VvgLwIDAQAB",
   "permissions": [
     "scripting",

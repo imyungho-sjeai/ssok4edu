@@ -279,7 +279,7 @@ globalThis.ssokCart=(()=>{
       const locate={};
       const qty=add(tr,'td','—'),amount=add(tr,'td','—');
       const checked=sorted.filter(x=>x.item.checked&&x.score>=.28);
-      if(checked.length===1)select.value=String(checked[0].index);
+      // Checked products are assigned only when both item and row are unambiguous.
       locate.onclick=()=>{
         const item=items[select.value];
         if(!item?.root.isConnected)return;
@@ -292,7 +292,7 @@ globalThis.ssokCart=(()=>{
         const button=add(recommendations,'button',String(rank+1));
         button.style.cssText='padding:2px 7px;margin:0;flex-shrink:0';
         button.title=[entry.item.name,entry.item.spec].filter(Boolean).join(' · ');
-        button.onclick=()=>{select.value=String(entry.index);refresh();locate.onclick()};
+        button.onclick=()=>{applyChoice(controls.findIndex(c=>c.select===select),String(entry.index));locate.onclick()};
       }
       if(!candidates.length)add(recommendations,'small','추천 없음');
       return {select,option,qty,amount,locate,candidates};
@@ -301,6 +301,9 @@ globalThis.ssokCart=(()=>{
     const actions=add(panel,'div','','action'),save=add(actions,'button','확인 · 저장','primary');
     add(actions,'span','선택한 품목만 반영합니다.');
     const status=add(panel,'div','','status');
+    const unmatched=add(panel,'div');
+    let unmatchedKey='';
+    unmatched.setAttribute('aria-label','연결할 품의 항목 선택');
     let saved=false;
     function selection(){
       return controls.map(c=>c.select.value===''?null:items[Number(c.select.value)]);
@@ -332,43 +335,76 @@ globalThis.ssokCart=(()=>{
       if(ids.length!==new Set(ids).size){ready=false;status.textContent='같은 장바구니 상품이 중복 선택되었습니다.'}
       if(!items.length)status.textContent='장바구니를 읽는 중입니다. 로그인 상태와 상품 표시를 확인하세요.';
       save.disabled=!ready||selectedCount===0;
+      controls.forEach(c=>c.linkedValue=c.select.value);
+      showUnmatched();
     }
     
-    function assignRecommendations(checkedOnly=false){
+    function assignRecommendations(){
       const used=new Set(),assigned=new Set();
-      if(checkedOnly)controls.forEach((c,r)=>{
+      controls.forEach((c,r)=>{
         const index=c.select.value===''?-1:Number(c.select.value);
-        if(!c.fee&&index>=0&&items[index]?.box.checked&&!used.has(index)){
+        if(!c.fee&&index>=0&&items[index]?.box.isConnected&&items[index].box.checked&&!used.has(index)){
           used.add(index);assigned.add(r);
         }else c.select.value='';
       });
-      const edges=controls.flatMap((c,r)=>c.candidates.map(entry=>({
-        r,index:entry.index,score:entry.score+(items[entry.index].box.checked?.2:0)
-      }))).filter(edge=>!checkedOnly||items[edge.index].box.checked).sort((a,b)=>b.score-a.score);
+      const edges=controls.flatMap((c,r)=>c.candidates.map(entry=>({r,index:entry.index,score:entry.score})))
+        .filter(e=>!assigned.has(e.r)&&!used.has(e.index)&&items[e.index]?.box.isConnected&&items[e.index].box.checked&&e.score>=.45);
       for(const edge of edges){
         if(assigned.has(edge.r)||used.has(edge.index))continue;
-        controls[edge.r].select.value=String(edge.index);
-        assigned.add(edge.r);used.add(edge.index);
+        // Do not guess between similar items or between multiple possible budget rows.
+        if(edges.some(e=>e!==edge&&(e.r===edge.r||e.index===edge.index)&&e.score>edge.score-.12))continue;
+        controls[edge.r].select.value=String(edge.index);assigned.add(edge.r);used.add(edge.index);
       }
     }
-    controls.forEach(c=>c.select.onchange=()=>{refresh();c.locate.onclick()});
+    function applyChoice(row,value){
+      if(saved||row<0||!controls[row]||controls[row].fee)return;
+      const c=controls[row],previous=c.linkedValue??'';
+      const item=value===''?null:items[Number(value)];
+      if(value!==''&&(!item?.box.isConnected||item.box.disabled)){
+        c.select.value=previous;status.textContent='장바구니 상품이 변경되었거나 선택할 수 없습니다. 다시 Win+9로 확인하세요.';return;
+      }
+      c.select.value=value;
+      // One shopping-cart product belongs to one budget row.
+      controls.forEach((other,i)=>{if(i!==row&&value!==''&&other.select.value===value)other.select.value=''});
+      if(previous!==''&&previous!==value&&!controls.some(other=>other.select.value===previous)){
+        const old=items[Number(previous)];
+        if(old?.box.isConnected&&!old.box.disabled&&old.box.checked)old.box.click();
+      }
+      if(item&&!item.box.checked)item.box.click();
+      refresh();
+      setTimeout(sync,200);
+    }
+    function showUnmatched(){
+      const key=items.map((item,i)=>[i,item.box.isConnected,item.box.checked].join(':')).join('|')+';'+controls.map(c=>c.select.value).join(',');
+      if(key===unmatchedKey)return;
+      unmatchedKey=key;
+      unmatched.replaceChildren();
+      const linked=new Set(controls.map(c=>c.select.value).filter(v=>v!==''));
+      items.forEach((item,index)=>{
+        if(!item.box.isConnected||!item.box.checked||linked.has(String(index)))return;
+        const line=add(unmatched,'div');line.style.cssText='margin-top:8px;padding:8px;background:#fff7e6;border-radius:6px';
+        add(line,'small','장바구니에 체크된 상품: '+[item.name,item.spec].filter(Boolean).join(' · '));
+        const select=add(line,'select');select.setAttribute('aria-label',item.name+'의 연결할 품의 항목');
+        select.add(new Option('연결할 품의 항목 선택 (연결 전에는 저장에 포함되지 않습니다)',''));
+        controls.forEach((c,r)=>{if(!c.fee)select.add(new Option(rows[r].name,String(r)))});
+        select.onchange=()=>{if(select.value!=='')applyChoice(Number(select.value),String(index))};
+      });
+    }
+    controls.forEach((c,r)=>{if(!c.fee)c.select.onchange=()=>{applyChoice(r,c.select.value);c.locate.onclick()}});
     assignRecommendations();
     refresh();
     const sync=()=>{
       if(saved)return;
       const live=scan();
       items.forEach(item=>{const current=live.find(x=>x.box===item.box);if(current)Object.assign(item,current)});
-      if(items.some(item=>item.box.checked))assignRecommendations(true);
+      assignRecommendations();
       refresh();
     };
     const onChange=event=>{if(event.target?.matches?.('input[type="checkbox"]'))setTimeout(sync,180)};
     document.addEventListener('change',onChange,true);
     document.addEventListener('click',onChange,true);
-    let lastFingerprint='';
     const updateTimer=setInterval(()=>{
-      if(!host.isConnected)return;
-      const fingerprint=items.map(item=>[item.box.checked,item.qty,item.amount,item.shipping].join(':')).join('|');
-      if(fingerprint!==lastFingerprint){lastFingerprint=fingerprint;sync()}
+      if(host.isConnected)sync();
     },700);
 
     save.onclick=async()=>{
